@@ -1,11 +1,18 @@
-import { Injectable, Inject, Logger, NotFoundException, BadRequestException, forwardRef } from '@nestjs/common';
+import { Injectable, Inject, Logger, NotFoundException, BadRequestException } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import type { ContractStatus, ContractAlertType, Prisma } from '@prisma/client';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { WORK_OBLIGATION_SETTLED, type ObligationSettledPayload } from '@keyflow/shared';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { runForTenant } from '../../core/tenant/tenant-context';
-import { DocumentIntelligenceService, DocumentExtractionResult, documentExtractionFailed, DocumentExtractionFailedError } from '../ai/document-intelligence.service';
+import {
+  DOCUMENT_INTELLIGENCE_PORT,
+  type DocumentExtractionRequest,
+  type DocumentIntelligencePort,
+  type DocumentExtractionResult,
+  documentExtractionFailed,
+  DocumentExtractionFailedError,
+} from '../../core/ports/document-intelligence.port';
 import type { CreateContractDto } from './dto/create-contract.dto';
 import type { UpdateContractDto } from './dto/update-contract.dto';
 import type { ExtractContractTermsDto } from './dto/extract-contract-terms.dto';
@@ -35,7 +42,7 @@ export class ContractsService {
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
-    @Inject(forwardRef(() => DocumentIntelligenceService)) private readonly docIntel: DocumentIntelligenceService,
+    @Inject(DOCUMENT_INTELLIGENCE_PORT) private readonly docIntel: DocumentIntelligencePort,
     @Inject(EventEmitter2) private readonly events: EventEmitter2,
   ) {}
 
@@ -345,7 +352,7 @@ export class ContractsService {
   private async buildExtractionRequest(
     businessId: string,
     dto: ExtractContractTermsDto,
-  ): Promise<Parameters<DocumentIntelligenceService['extractFromDocument']>[0]> {
+  ): Promise<DocumentExtractionRequest> {
     if (dto.url || dto.base64Content) {
       if (!dto.mimeType || !dto.filename) {
         throw new BadRequestException('mimeType and filename are required when providing raw document content');

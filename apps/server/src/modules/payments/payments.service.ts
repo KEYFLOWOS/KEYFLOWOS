@@ -1,5 +1,6 @@
 import { logNonFatalError } from '../../core/observability/non-fatal-error';
-import { BadRequestException, ConflictException, ForbiddenException, Inject, Injectable, Logger, NotFoundException, Optional, forwardRef } from '@nestjs/common';
+import { BadRequestException, ConflictException, ForbiddenException, Inject, Injectable, Logger, NotFoundException, Optional } from '@nestjs/common';
+import { ModuleRef } from '@nestjs/core';
 import { createHash, createHmac, timingSafeEqual } from 'crypto';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -40,8 +41,8 @@ import {
   stripeConfigured,
 } from './storefront-checkout-methods';
 import { StripeConnector } from '../../core/connectors/implementations/stripe.connector';
-import { LegacyModulesService } from '../identity/legacy-modules.service';
-import { StoreOrderService, isClosedStorefrontOrder } from '../site/store-order.service';
+import { LegacyModulesService } from '../../core/identity/legacy-modules.service';
+import { STORE_ORDER_PORT, type StoreOrderPort, isClosedStorefrontOrder } from '../../core/ports/store-order.port';
 import { CheckoutPaymentIntent, Client, Environment, LogLevel, OrdersController } from '@paypal/paypal-server-sdk';
 
 interface WipayCallbackParams {
@@ -328,12 +329,23 @@ export class PaymentsService {
     @Inject(RevenuePostingService) private readonly revenuePosting: RevenuePostingService,
     @Optional() @Inject(WiPayConnector) private readonly wipayConnector?: WiPayConnector,
     @Optional() @Inject(PayPalConnector) private readonly paypalConnector?: PayPalConnector,
-    @Optional() @Inject(forwardRef(() => StoreOrderService)) private readonly storeOrderService?: StoreOrderService,
+    @Optional() @Inject(STORE_ORDER_PORT) private readonly injectedStoreOrderService?: StoreOrderPort,
     // FOLLOW3-A3 (D-56): the provider read that binds a platform-signed refund to its business.
     @Optional() @Inject(StripeConnector) private readonly stripeConnector?: StripeConnector,
     // P253 (FU-STORE-GATE-SIDE-DOORS, D-297/D-315): direct store-module legacy gate for storefront_order checkouts.
     @Optional() @Inject(LegacyModulesService) private readonly legacyModules?: LegacyModulesService,
+    @Optional() @Inject(ModuleRef) private readonly moduleRef?: ModuleRef,
   ) {}
+
+  private get storeOrderService(): StoreOrderPort | undefined {
+    if (this.injectedStoreOrderService) return this.injectedStoreOrderService;
+    if (!this.moduleRef) return undefined;
+    try {
+      return this.moduleRef.get<StoreOrderPort>(STORE_ORDER_PORT, { strict: false });
+    } catch {
+      return undefined;
+    }
+  }
 
   private resolveLegacyModules(): LegacyModulesService {
     return this.legacyModules ?? new LegacyModulesService(this.prisma);
@@ -1470,6 +1482,13 @@ export class PaymentsService {
     const timestamp = parts.t;
     const provided = parts.v1;
     if (!timestamp || !provided) return false;
+    // Enforce Stripe's standard 300-second replay tolerance window (reject stale or future timestamps).
+    if (!/^\d+$/.test(timestamp)) return false;
+    const tsSeconds = Number(timestamp);
+    const nowSeconds = Math.floor(Date.now() / 1000);
+    if (!Number.isSafeInteger(tsSeconds) || Math.abs(nowSeconds - tsSeconds) > 300) {
+      return false;
+    }
     const expected = createHmac('sha256', secret)
       .update(`${timestamp}.${rawPayload}`)
       .digest('hex');

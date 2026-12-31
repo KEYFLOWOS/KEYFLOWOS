@@ -44,11 +44,9 @@ import {
   createTesseractCrystalCageMaterial,
 } from "./key-hologram-editions";
 import { KeyGltfHybridAssembly } from "./key-gltf-hybrid-assembly";
+import { prefersReducedMotionCached, useDisposeThree } from "@/lib/key-avatar/three-gpu-hygiene";
 
-function prefersReducedMotion(): boolean {
-  if (typeof window === "undefined" || typeof window.matchMedia !== "function") return false;
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
+const prefersReducedMotion = prefersReducedMotionCached;
 
 function slotPalette(
   base: KeyAvatarPaletteConfig,
@@ -292,6 +290,7 @@ function CoreObsidianKeyholeHalo({
       glowMaterial: glowMat,
     };
   }, [palette.core, palette.primary, palette.secondary]);
+  useDisposeThree([extrudeGeom, innerRimFront, innerRimBack, outerHaloRim, glowMaterial]);
 
   useFrame((clockState) => {
     const t = prefersReducedMotion() ? 0 : clockState.clock.getElapsedTime() * speed;
@@ -979,6 +978,7 @@ function LatticeObsidianGeodesicWeb({
 
     return { outer, inner, auroraShellMat };
   }, [opacity, palette.core, palette.primary, palette.secondary]);
+  useDisposeThree([geoData.auroraShellMat]);
 
   useLayoutEffect(() => {
     const dummy = new THREE.Object3D();
@@ -1425,6 +1425,7 @@ function FieldSlotContent({
 
   const waveShellA = useMemo(() => create3DDimensionalWaveShellMaterial(palette, config.singularity, 0), [palette, config.singularity]);
   const waveShellB = useMemo(() => create3DDimensionalWaveShellMaterial(palette, config.singularity, 2.2), [palette, config.singularity]);
+  useDisposeThree([v1Mat, torusGeoms, torusMatA, torusMatB, auroraMat, waveShellA, waveShellB]);
 
   useFrame((clockState) => {
     if (!grpRef.current) return;

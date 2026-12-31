@@ -24,6 +24,7 @@
  * Reads are never run twice at once.
  */
 import { useEffect, useSyncExternalStore } from "react";
+import { getInMemoryAccessToken, getInMemoryAdminToken } from "@/lib/auth/session-memory";
 import { apiGet } from "@/lib/api";
 
 export interface KeyEnabledState {
@@ -50,7 +51,13 @@ const listeners = new Set<() => void>();
 function sessionKey(): string {
   if (typeof window === "undefined") return "";
   try {
-    return window.localStorage?.getItem("kf_admin_token") ?? window.localStorage?.getItem("kf_token") ?? "";
+    return (
+      getInMemoryAdminToken() ??
+      getInMemoryAccessToken() ??
+      window.localStorage?.getItem("kf_admin_token") ??
+      window.localStorage?.getItem("kf_token") ??
+      ""
+    );
   } catch (__nfErr) { console.warn(`[use-key-enabled] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return "";
   }

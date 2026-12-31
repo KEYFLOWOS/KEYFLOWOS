@@ -62,6 +62,7 @@ vi.mock("next/navigation", () => ({
 }));
 
 import { RequireAuth } from "../require-auth";
+import { getStoredRefreshToken, getStoredToken } from "@/lib/workspace";
 import { consoleErrors } from "@/test/console-errors";
 
 // ── tokens shaped like Supabase's (header.payload.signature, base64url) ───
@@ -416,7 +417,7 @@ describe("FU-REQUIRE-AUTH-REMOUNT repair: the boundary's other paths", () => {
     expect(consoleErrors()).toEqual([]);
   });
 
-  it("S13 a 401 with a refresh token: the refreshed token is verified and stored, no sign-out", async () => {
+  it("S13 a 401 with a refresh token: the refreshed token is verified and stored in memory (R31: scrubbed from localStorage), no sign-out", async () => {
     const refreshed = jwt("user-1");
     window.localStorage.setItem("kf_refresh_token", "refresh-1");
     refreshAnswer = { status: 200, body: { accessToken: refreshed, refreshToken: "refresh-2" } };
@@ -424,15 +425,17 @@ describe("FU-REQUIRE-AUTH-REMOUNT repair: the boundary's other paths", () => {
     render(<App />);
     await screen.findByTestId("shell");
     expect(meCalls()).toEqual([TOKEN_A, refreshed]);
-    expect(window.localStorage.getItem("kf_token")).toBe(refreshed);
-    expect(window.localStorage.getItem("kf_refresh_token")).toBe("refresh-2");
+    expect(getStoredToken()).toBe(refreshed);
+    expect(getStoredRefreshToken()).toBe("refresh-2");
+    expect(window.localStorage.getItem("kf_token")).toBeNull();
+    expect(window.localStorage.getItem("kf_refresh_token")).toBeNull();
     expect(nav.router.replace).not.toHaveBeenCalled();
   });
 
-  it("S14 a stored token is mirrored into the kf_token cookie the middleware reads", async () => {
+  it("S14 R31: a stored token is NEVER mirrored into script-readable document.cookie (HttpOnly BFF cookies own persistence)", async () => {
     expect(document.cookie).not.toContain("kf_token=");
     await renderVerified();
-    expect(document.cookie).toContain(`kf_token=${encodeURIComponent(TOKEN_A)}`);
+    expect(document.cookie).not.toContain(`kf_token=${encodeURIComponent(TOKEN_A)}`);
   });
 
   it("S15 a global 401 during the first verification: one redirect, and the late answer shows nothing", async () => {

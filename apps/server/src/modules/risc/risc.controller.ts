@@ -1,7 +1,8 @@
-import { Controller, Post, Req, BadRequestException, Headers, Inject, Logger } from '@nestjs/common';
+import { Controller, Post, Req, BadRequestException, Headers, HttpCode, Inject, Logger, UseGuards } from '@nestjs/common';
 import type { Request } from 'express';
 import { RiscService } from './risc.service';
 import { Public } from '../../core/auth/public.decorator';
+import { PublicRateLimit, PublicRateLimitGuard } from '../../core/guards/public-rate-limit.guard';
 
 /**
  * Google Cross-Account Protection (RISC) event receiver.
@@ -11,13 +12,16 @@ import { Public } from '../../core/auth/public.decorator';
  * authenticity is verified cryptographically inside {@link RiscService}.
  */
 @Controller('webhooks/risc')
+@UseGuards(PublicRateLimitGuard)
 export class RiscController {
   private readonly logger = new Logger(RiscController.name);
 
   constructor(@Inject(RiscService) private readonly risc: RiscService) {}
 
   @Public('Google RISC security event receiver (JWT verified)')
+  @PublicRateLimit(120, 60_000)
   @Post()
+  @HttpCode(202)
   async receiveEvent(
     @Req() req: Request,
     @Headers('content-type') contentType?: string,

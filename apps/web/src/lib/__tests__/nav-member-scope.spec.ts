@@ -308,9 +308,9 @@ const MODULE_TABLE: Record<string, { modules: string[]; cite: string[] }> = {
   "/app/capture": { modules: [], cite: ["unscoped:modules/device/device.controller.ts#GET captures"] },
   // Work
   "/app/work/projects": { modules: ["projects"], cite: [SRV("projects/projects.controller.ts", "GET businesses/:businessId")] },
-  // The manual tab's reads are unscoped; D-179 keeps this operations surface (its KEY tab reads ai-approvals,
-  // operations) out of a menu without operations (orchestrator acceptance M1).
-  "/app/approvals": { modules: ["operations"], cite: ["unscoped:modules/approvals/approval.controller.ts#GET businesses/:businessId/approvals", SRV("ai/ai-approvals.controller.ts", "GET items"), "D-179:operations"] },
+  // Both tabs' reads enforce operations:read (AUDIT-P0-WAVE-1 tightened ApprovalController.list/getById);
+  // D-179 keeps this operations surface out of a menu without operations (orchestrator acceptance M1).
+  "/app/approvals": { modules: ["operations"], cite: [SRV("approvals/approval.controller.ts", "GET businesses/:businessId/approvals"), SRV("ai/ai-approvals.controller.ts", "GET items"), "D-179:operations"] },
   "/app/performance": { modules: ["operations"], cite: [SRV("staff-performance/staff-performance.controller.ts", "GET team-summary")] },
   // Its time-entry reads are unscoped; every entry is logged against a project, read through the projects picker.
   "/app/time-tracking": { modules: ["projects"], cite: ["unscoped:modules/time-tracking/time-entry.controller.ts#GET businesses/:businessId/running", SRV("projects/projects.controller.ts", "GET businesses/:businessId")] },

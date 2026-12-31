@@ -21,7 +21,7 @@ import {
   ChevronUp,
 } from "lucide-react";
 import { bootstrapIdentity, identitySignup, identityResendVerification } from "@/lib/client";
-import { setStoredToken, setStoredRefreshToken, setStoredBusinessId, clearAdminSession } from "@/lib/workspace";
+import { setStoredToken, setStoredRefreshToken, setStoredBusinessId, clearAdminSession, syncHttpOnlySession } from "@/lib/workspace";
 import {
   generateCodeVerifier,
   generateCodeChallenge,
@@ -236,6 +236,10 @@ export default function AuthSignup() {
         clearAdminSession(); // RR-ADMIN-LOGOUT
         setStoredToken(data.accessToken);
         if (data.refreshToken) setStoredRefreshToken(data.refreshToken);
+        void syncHttpOnlySession({
+          accessToken: data.accessToken,
+          refreshToken: data.refreshToken,
+        });
         const bootstrap = await bootstrapIdentity({
           email: email.trim(),
           username: trimmedUsername || undefined,

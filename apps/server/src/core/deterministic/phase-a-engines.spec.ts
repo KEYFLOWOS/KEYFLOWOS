@@ -69,6 +69,34 @@ describe('Computational Capability Atlas — Phase A Deterministic Engines & Pro
       });
       expect(approvalExpired.allowed).toBe(false);
       expect(approvalExpired.code).toBe('GUARD_FAILED');
+
+      // INV-SM-03 (AUDIT-P0-WAVE-1): separation of duties — requester may NEVER self-approve.
+      const selfApproval = APPROVAL_STATE_MACHINE.transition('PENDING', 'APPROVE', {
+        requesterId: 'u1',
+        actorId: 'u1',
+        actorAuthorized: true,
+        expired: false,
+      });
+      expect(selfApproval.allowed).toBe(false);
+      expect(selfApproval.code).toBe('GUARD_FAILED');
+
+      const paddedSelfApproval = APPROVAL_STATE_MACHINE.transition('PENDING', 'APPROVE', {
+        requesterId: 'u1',
+        actorId: '  u1  ',
+        actorAuthorized: true,
+        expired: false,
+      });
+      expect(paddedSelfApproval.allowed).toBe(false);
+      expect(paddedSelfApproval.code).toBe('GUARD_FAILED');
+
+      const independentApproval = APPROVAL_STATE_MACHINE.transition('PENDING', 'APPROVE', {
+        requesterId: 'u1',
+        actorId: 'u2',
+        actorAuthorized: true,
+        expired: false,
+      });
+      expect(independentApproval.allowed).toBe(true);
+      expect(independentApproval.to).toBe('APPROVED');
     });
 
     it('rejects malformed machine definitions with outgoing terminal transitions', () => {

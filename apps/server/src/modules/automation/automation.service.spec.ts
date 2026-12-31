@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { AutomationService } from './automation.service';
+import { AutomationController } from './automation.controller';
 
 describe('SEC-SWEEP-1 AutomationService: tenant-scoped rule dispatch & deduplicated tagging', () => {
   it('executes CREATE_TASK and TAG_CONTACT scoped to businessId on invoice.overdue', async () => {
@@ -60,5 +61,36 @@ describe('SEC-SWEEP-1 AutomationService: tenant-scoped rule dispatch & deduplica
         actorType: 'SYSTEM',
       }),
     );
+  });
+
+  it('AUDIT-P0-WAVE-1: public GET /automation/health exposes status only and never leaks cross-tenant recent businessId/contactId', async () => {
+    const crm = {
+      addTask: vi.fn().mockResolvedValue({ id: 't1' }),
+      contactDetail: vi.fn().mockResolvedValue({ contact: { tags: [] } }),
+      updateContact: vi.fn().mockResolvedValue({ ok: true }),
+      logContactEvent: vi.fn().mockResolvedValue({ ok: true }),
+    };
+    const service = new AutomationService(crm as never);
+    await service.handle({
+      type: 'invoice.overdue',
+      businessId: 'biz_secret_tenant',
+      contactId: 'contact_secret_pii',
+      invoiceId: 'inv_secret',
+    });
+    // Internal service telemetry still records events
+    expect(service.health().recent).toHaveLength(1);
+
+    const controller = new AutomationController(
+      service,
+      {} as never,
+      {} as never,
+      undefined,
+      {} as never,
+    );
+    const publicHealth = controller.health();
+    expect(publicHealth).toEqual({ status: 'ok' });
+    expect(JSON.stringify(publicHealth)).not.toContain('biz_secret_tenant');
+    expect(JSON.stringify(publicHealth)).not.toContain('contact_secret_pii');
+    expect('recent' in publicHealth).toBe(false);
   });
 });

@@ -1,9 +1,24 @@
 import { NextResponse } from "next/server";
+import {
+  isKeyEgressDisabled,
+  verifyAuthenticatedApiRequest,
+} from "@/lib/auth/verify-api-request";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function POST(req: Request) {
+  const auth = await verifyAuthenticatedApiRequest(req);
+  if (!auth.authenticated) {
+    return NextResponse.json({ ok: false, error: auth.error }, { status: auth.status });
+  }
+  const disabledSwitch = isKeyEgressDisabled("speech");
+  if (disabledSwitch) {
+    return NextResponse.json(
+      { ok: false, error: `Speech STT disabled by kill-switch (${disabledSwitch}).` },
+      { status: 503 },
+    );
+  }
   const bridgeBase = (process.env.KEY_VOICE_BRIDGE_URL || "http://127.0.0.1:8091").replace(/\/+$/, "");
   const contentType = req.headers.get("content-type") || "audio/webm";
   const audio = await req.arrayBuffer();

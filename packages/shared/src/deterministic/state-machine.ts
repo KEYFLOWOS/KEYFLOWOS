@@ -422,8 +422,12 @@ export const APPROVAL_STATE_MACHINE = createStateMachine<
       from: 'PENDING',
       event: 'APPROVE',
       to: 'APPROVED',
-      guard: (c) => c.actorAuthorized && !c.expired && c.actorId.trim().length > 0,
-      guardReason: 'Approval requires an authorized, non-empty actor before expiration',
+      guard: (c) =>
+        c.actorAuthorized &&
+        !c.expired &&
+        c.actorId.trim().length > 0 &&
+        c.actorId.trim() !== c.requesterId.trim(),
+      guardReason: 'INV-SM-03: Approval requires an authorized, non-empty actor distinct from requester before expiration',
       sideEffects: ['outbox:approval.approved'],
     },
     {

@@ -32,6 +32,7 @@ const APP_DIR = path.join(WEB_SRC, 'app');
 /** Screens allowed to render without a data source, with the reason. */
 const STATIC_BY_DESIGN: Record<string, string> = {
   '/app/finance': 'redirect shim',
+  '/app/key/chat': 'redirect shim',
   '/app/notifications': 'redirect shim',
   '/app/workflows': 'redirect shim',
 };
@@ -331,15 +332,19 @@ describe('no component renders invented data', () => {
    */
   const FABRICATION_ALLOWED: Record<string, string> = {};
 
-  /** Every .tsx/.ts file under app/, which is where screens and their parts live. */
+  /** Every .tsx/.ts file under app/ and components/, closing the components/ fabrication blind spot. */
+  const COMPONENTS_DIR = path.join(WEB_SRC, 'components');
   function walk(dir: string, out: string[] = []): string[] {
+    if (!fs.existsSync(dir)) return out;
     for (const entry of fs.readdirSync(dir)) {
+      if (entry === '__tests__') continue;
       const full = path.join(dir, entry);
       if (isDir(full)) walk(full, out);
-      else if (/\.tsx?$/.test(entry)) out.push(full);
+      else if (/\.tsx?$/.test(entry) && !/\.(test|spec)\.tsx?$/.test(entry)) out.push(full);
     }
     return out;
   }
+  const walkUiTrees = () => [...walk(APP_DIR), ...walk(COMPONENTS_DIR)];
 
   /**
    * Deliberately NOT the transitive hasDataSource() above.
@@ -353,7 +358,7 @@ describe('no component renders invented data', () => {
   const fetchesItself = (body: string) => /from ["']@\/lib\/(api|client)/.test(body);
 
   it('no file seeds its own render state from a hardcoded dataset', () => {
-    const fabricated = walk(APP_DIR)
+    const fabricated = walkUiTrees()
       .filter((file) => {
         const rel = path.relative(WEB_SRC, file).split(path.sep).join('/');
         if (FABRICATION_ALLOWED[rel]) return false;
@@ -382,7 +387,7 @@ describe('no component renders invented data', () => {
     // deterministic RNG in a rendering component has no honest use — real
     // randomness is not reproducible, and reproducibility is only wanted when
     // the output is meant to look like data.
-    const synthesised = walk(APP_DIR)
+    const synthesised = walkUiTrees()
       .filter((file) => {
         const body = fs.readFileSync(file, 'utf8');
         return /function seed[Rr]andom|const\s+\w*(rng|RNG)\w*\s*=\s*seed/.test(body);
@@ -434,7 +439,7 @@ describe('no component renders invented data', () => {
     };
 
     const hits: string[] = [];
-    for (const file of walk(APP_DIR)) {
+    for (const file of walkUiTrees()) {
       const rel = path.relative(WEB_SRC, file).split(path.sep).join('/');
       if (rel.includes('__tests__/') || /\.(test|spec)\.tsx?$/.test(rel)) continue;
       if (rel.endsWith('-skeleton.tsx') || rel.includes('/skeleton')) continue;

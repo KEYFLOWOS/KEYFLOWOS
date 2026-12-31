@@ -16,6 +16,7 @@ import { createHash, randomBytes } from 'node:crypto';
 import { existsSync, readFileSync, appendFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readUnifiedLegacySources } from './sync-room-sources.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -285,9 +286,24 @@ export function compileAgentRoomState(options = {}) {
   const eventsPath = options.eventsPath ?? DEFAULT_EVENTS_PATH;
   const repoRoot = options.repoRoot ?? REPO_ROOT;
   const nowMs = options.nowMs ?? Date.now();
+  const includeLegacyBridge =
+    options.includeLegacyBridge ?? resolve(eventsPath) === resolve(DEFAULT_EVENTS_PATH);
 
   const { raw: cardManifest, agents, byId } = loadAgentCards(cardsPath);
   const rawEvents = loadRoomEvents(eventsPath);
+  const legacy = includeLegacyBridge
+    ? readUnifiedLegacySources(repoRoot)
+    : {
+        summary: {
+          workLedgerPresent: false,
+          workLedgerOpenQuestions: 0,
+          workLedgerInFlight: 0,
+          workLedgerFollowUps: 0,
+          osCyclesStatus: 'isolated',
+          publicControlRoomIssue: 273,
+        },
+        bridgedDecisions: [],
+      };
 
   const seenIds = new Set();
   const validationErrors = [];
@@ -330,13 +346,14 @@ export function compileAgentRoomState(options = {}) {
     respondedKeys.add(`thread:${ev.threadId}::${ev.from}::${ev.hlc}`);
   }
 
-  // Decisions Inbox projection
+  // Decisions Inbox projection (native Agent Room + read-only CQRS bridge from WORK-LEDGER.json)
   const decisionsById = new Map();
   for (const ev of validEvents) {
     if (invalidatedIds.has(ev.id)) continue;
     if (ev.type === 'founder.decision.requested' && ev.decision && !ev._trust.quarantined) {
       decisionsById.set(ev.decision.id, {
         id: ev.decision.id,
+        origin: 'agent-room',
         eventId: ev.id,
         threadId: ev.threadId,
         hlc: ev.hlc,
@@ -351,7 +368,16 @@ export function compileAgentRoomState(options = {}) {
         status: 'pending',
         resolution: null,
       });
-    } else if (ev.type === 'founder.decision.recorded' && ev.resolution && !ev._trust.quarantined) {
+    }
+  }
+  for (const bridged of legacy.bridgedDecisions) {
+    if (!decisionsById.has(bridged.id)) {
+      decisionsById.set(bridged.id, { ...bridged });
+    }
+  }
+  for (const ev of validEvents) {
+    if (invalidatedIds.has(ev.id)) continue;
+    if (ev.type === 'founder.decision.recorded' && ev.resolution && !ev._trust.quarantined) {
       const target = decisionsById.get(ev.resolution.decisionId);
       if (target) {
         target.status = 'resolved';
@@ -497,9 +523,12 @@ export function compileAgentRoomState(options = {}) {
       invalidatedEvents: invalidatedIds.size,
       quarantinedEvents: validEvents.filter((e) => e._trust.quarantined).length,
       pendingDecisions: allDecisions.filter((d) => d.status === 'pending').length,
+      pendingRoomDecisions: allDecisions.filter((d) => d.status === 'pending' && d.origin === 'agent-room').length,
+      pendingWorkLedgerDecisions: allDecisions.filter((d) => d.status === 'pending' && d.origin === 'work-ledger').length,
       resolvedDecisions: allDecisions.filter((d) => d.status === 'resolved').length,
       deadLetters: deadLetters.length,
     },
+    unifiedSources: legacy.summary,
     agents,
     roleInboxes,
     deadLetters,

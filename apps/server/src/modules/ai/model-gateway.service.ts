@@ -1,7 +1,7 @@
 import { logNonFatalError } from '../../core/observability/non-fatal-error';
 import { Injectable, Logger, Inject, Optional, ServiceUnavailableException, HttpException } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { randomBytes, scryptSync } from 'crypto';
+import { createHash, randomBytes, scryptSync } from 'crypto';
 import OpenAI from 'openai';
 import {
   AiContractViolationError,
@@ -488,6 +488,46 @@ export class ModelGatewayService {
   private opensourceAliasWarned = false;
   private admission?: LlmAdmissionController;
 
+  private static readonly DEFAULT_UPSTREAM_TIMEOUT_MS = Math.max(
+    5_000,
+    Number(process.env.AI_UPSTREAM_TIMEOUT_MS) || 60_000,
+  );
+  private static readonly STREAM_UPSTREAM_TIMEOUT_MS = Math.max(
+    10_000,
+    Number(process.env.AI_STREAM_UPSTREAM_TIMEOUT_MS) || 120_000,
+  );
+  private static readonly MAX_POOLED_CLIENTS = 64;
+  private readonly pooledOpenAiClients = new Map<string, OpenAI>();
+
+  private getOpenAiClient(
+    apiKey: string,
+    baseURL?: string,
+    timeoutMs: number = ModelGatewayService.DEFAULT_UPSTREAM_TIMEOUT_MS,
+  ): OpenAI {
+    const cacheKey = createHash('sha256')
+      .update(`${baseURL ?? 'openai-default'}::${timeoutMs}::${apiKey}`)
+      .digest('hex');
+    const existing = this.pooledOpenAiClients.get(cacheKey);
+    if (existing) {
+      // Refresh LRU position
+      this.pooledOpenAiClients.delete(cacheKey);
+      this.pooledOpenAiClients.set(cacheKey, existing);
+      return existing;
+    }
+    const client = new OpenAI({
+      apiKey,
+      ...(baseURL ? { baseURL } : {}),
+      timeout: timeoutMs,
+      maxRetries: 0,
+    });
+    if (this.pooledOpenAiClients.size >= ModelGatewayService.MAX_POOLED_CLIENTS) {
+      const oldestKey = this.pooledOpenAiClients.keys().next().value;
+      if (oldestKey !== undefined) this.pooledOpenAiClients.delete(oldestKey);
+    }
+    this.pooledOpenAiClients.set(cacheKey, client);
+    return client;
+  }
+
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
     private readonly llmCost: LLMCostService,
@@ -539,6 +579,8 @@ export class ModelGatewayService {
     this.openai = new OpenAI({
       apiKey: openaiKey ?? 'openai-api-key-not-configured',
       baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL,
+      timeout: ModelGatewayService.DEFAULT_UPSTREAM_TIMEOUT_MS,
+      maxRetries: 0,
     });
 
     this.routingTable = structuredClone(DEFAULT_ROUTING_TABLE);
@@ -1357,7 +1399,9 @@ export class ModelGatewayService {
     request: GatewayRequest,
     byokKey?: string,
   ): AsyncGenerator<StreamChunk> {
-    const client = byokKey ? new OpenAI({ apiKey: byokKey }) : this.openai;
+    const client = byokKey
+      ? this.getOpenAiClient(byokKey, undefined, ModelGatewayService.STREAM_UPSTREAM_TIMEOUT_MS)
+      : this.openai;
 
     const { params } = buildOpenAiCompatStreamParams('openai', model, messages, request);
 
@@ -1491,6 +1535,7 @@ export class ModelGatewayService {
         'anthropic-version': '2023-06-01',
       },
       body: JSON.stringify(body),
+      signal: AbortSignal.timeout(ModelGatewayService.STREAM_UPSTREAM_TIMEOUT_MS),
     });
 
     if (!response.ok) {
@@ -1655,10 +1700,11 @@ export class ModelGatewayService {
     const apiKey = byokKey || process.env.XAI_API_KEY;
     if (!apiKey) throw new Error('xAI API key not configured');
 
-    const client = new OpenAI({
+    const client = this.getOpenAiClient(
       apiKey,
-      baseURL: 'https://api.x.ai/v1',
-    });
+      'https://api.x.ai/v1',
+      ModelGatewayService.STREAM_UPSTREAM_TIMEOUT_MS,
+    );
 
     const { params } = buildOpenAiCompatStreamParams('xai', model, messages, request);
 
@@ -1739,10 +1785,11 @@ export class ModelGatewayService {
     const apiKey = byokKey || process.env.KIMI_API_KEY;
     if (!apiKey) throw new Error('Kimi API key not configured');
 
-    const client = new OpenAI({
+    const client = this.getOpenAiClient(
       apiKey,
-      baseURL: 'https://api.moonshot.cn/v1',
-    });
+      'https://api.moonshot.cn/v1',
+      ModelGatewayService.STREAM_UPSTREAM_TIMEOUT_MS,
+    );
 
     const { params } = buildOpenAiCompatStreamParams('kimi', model, messages, request);
 
@@ -1833,10 +1880,11 @@ export class ModelGatewayService {
     // "this endpoint does not want one" rather than "nobody configured this".
     const apiKey = byokKey || process.env.NATIVE_AI_API_KEY || 'no-key-required';
 
-    const client = new OpenAI({
+    const client = this.getOpenAiClient(
       apiKey,
       baseURL,
-    });
+      ModelGatewayService.STREAM_UPSTREAM_TIMEOUT_MS,
+    );
 
     yield* this.streamOpenAiCompatDirect(client, 'native', messages, model, request);
   }
@@ -1849,7 +1897,7 @@ export class ModelGatewayService {
     const baseURL = normalizeOllamaV1BaseUrl();
     if (!baseURL) throw new Error('Ollama AI provider not configured (OLLAMA_BASE_URL)');
     const resolvedModel = resolveOllamaModelForDispatch(model);
-    const client = new OpenAI({ apiKey: 'ollama', baseURL });
+    const client = this.getOpenAiClient('ollama', baseURL, ModelGatewayService.STREAM_UPSTREAM_TIMEOUT_MS);
     yield* streamOllamaWithToolsRetry(request, (req) => this.streamOpenAiCompatDirect(client, 'ollama', messages, resolvedModel, req));
   }
 
@@ -1862,10 +1910,11 @@ export class ModelGatewayService {
     if (!openrouterKey) {
       throw new Error('OpenRouter AI provider not configured (OPENROUTER_API_KEY)');
     }
-    const client = new OpenAI({
-      apiKey: openrouterKey,
-      baseURL: 'https://openrouter.ai/api/v1',
-    });
+    const client = this.getOpenAiClient(
+      openrouterKey,
+      'https://openrouter.ai/api/v1',
+      ModelGatewayService.STREAM_UPSTREAM_TIMEOUT_MS,
+    );
     yield* this.streamOpenAiCompatDirect(client, 'openrouter', messages, model, request);
   }
 
@@ -2288,7 +2337,7 @@ export class ModelGatewayService {
     byokKey?: string,
   ): Promise<Omit<GatewayResponse, 'provider' | 'model' | 'latencyMs' | 'fallbackUsed' | 'fallbackProvider'>> {
     const client = byokKey
-      ? new OpenAI({ apiKey: byokKey })
+      ? this.getOpenAiClient(byokKey)
       : this.openai;
 
     const { params, outputStrategy } = buildOpenAiCompatParams('openai', model, messages, request);
@@ -2389,6 +2438,7 @@ export class ModelGatewayService {
         'anthropic-version': '2023-06-01',
       },
       body: JSON.stringify(body),
+      signal: AbortSignal.timeout(ModelGatewayService.DEFAULT_UPSTREAM_TIMEOUT_MS),
     });
 
     if (!response.ok) {
@@ -2470,10 +2520,7 @@ export class ModelGatewayService {
     const apiKey = byokKey || process.env.XAI_API_KEY;
     if (!apiKey) throw new Error('xAI API key not configured');
 
-    const client = new OpenAI({
-      apiKey,
-      baseURL: 'https://api.x.ai/v1',
-    });
+    const client = this.getOpenAiClient(apiKey, 'https://api.x.ai/v1');
 
     const { params, outputStrategy } = buildOpenAiCompatParams('xai', model, messages, request);
 
@@ -2528,10 +2575,7 @@ export class ModelGatewayService {
     const apiKey = byokKey || process.env.KIMI_API_KEY;
     if (!apiKey) throw new Error('Kimi API key not configured');
 
-    const client = new OpenAI({
-      apiKey,
-      baseURL: 'https://api.moonshot.cn/v1',
-    });
+    const client = this.getOpenAiClient(apiKey, 'https://api.moonshot.cn/v1');
 
     const { params, outputStrategy } = buildOpenAiCompatParams('kimi', model, messages, request);
 
@@ -2600,10 +2644,10 @@ export class ModelGatewayService {
     const apiKey = byokKey || process.env.GOOGLE_API_KEY || process.env.GEMINI_API_KEY;
     if (!apiKey) throw new Error('Google API key not configured');
 
-    const client = new OpenAI({
+    const client = this.getOpenAiClient(
       apiKey,
-      baseURL: 'https://generativelanguage.googleapis.com/v1beta/openai/',
-    });
+      'https://generativelanguage.googleapis.com/v1beta/openai/',
+    );
 
     const { params, outputStrategy } = buildOpenAiCompatParams('google', model, messages, request);
 
@@ -2655,10 +2699,11 @@ export class ModelGatewayService {
     const apiKey = byokKey || process.env.GOOGLE_API_KEY || process.env.GEMINI_API_KEY;
     if (!apiKey) throw new Error('Google API key not configured');
 
-    const client = new OpenAI({
+    const client = this.getOpenAiClient(
       apiKey,
-      baseURL: 'https://generativelanguage.googleapis.com/v1beta/openai/',
-    });
+      'https://generativelanguage.googleapis.com/v1beta/openai/',
+      ModelGatewayService.STREAM_UPSTREAM_TIMEOUT_MS,
+    );
 
     const { params } = buildOpenAiCompatStreamParams('google', model, messages, request);
 
@@ -2750,10 +2795,7 @@ export class ModelGatewayService {
     // "this endpoint does not want one" rather than "nobody configured this".
     const apiKey = byokKey || process.env.NATIVE_AI_API_KEY || 'no-key-required';
 
-    const client = new OpenAI({
-      apiKey,
-      baseURL,
-    });
+    const client = this.getOpenAiClient(apiKey, baseURL);
 
     return this.callOpenAiCompatDirect(client, messages, model, request);
   }
@@ -2773,7 +2815,7 @@ export class ModelGatewayService {
     const baseURL = normalizeOllamaV1BaseUrl();
     if (!baseURL) throw new Error('Ollama AI provider not configured (OLLAMA_BASE_URL)');
     const resolvedModel = resolveOllamaModelForDispatch(model);
-    const client = new OpenAI({ apiKey: 'ollama', baseURL });
+    const client = this.getOpenAiClient('ollama', baseURL);
     return callOllamaWithToolsRetry(request, (req) => this.callOpenAiCompatDirect(client, messages, resolvedModel, req));
   }
 
@@ -2786,10 +2828,7 @@ export class ModelGatewayService {
     if (!openrouterKey) {
       throw new Error('OpenRouter AI provider not configured (OPENROUTER_API_KEY)');
     }
-    const client = new OpenAI({
-      apiKey: openrouterKey,
-      baseURL: 'https://openrouter.ai/api/v1',
-    });
+    const client = this.getOpenAiClient(openrouterKey, 'https://openrouter.ai/api/v1');
     return this.callOpenAiCompatDirect(client, messages, model, request);
   }
 

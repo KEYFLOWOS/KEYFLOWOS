@@ -36,7 +36,7 @@ import { ExpensesService } from './expenses.service';
 import { ExpensePostingService } from '../finance/expense-posting.service';
 import { PostingService } from '../finance/posting.service';
 import { TimelineService } from '../timeline/timeline.service';
-import { DocumentIntelligenceService } from '../ai/document-intelligence.service';
+import { DOCUMENT_INTELLIGENCE_PORT } from '../../core/ports/document-intelligence.port';
 import { ObjectStorageService } from '../../core/object-storage/objectStorage';
 
 const BIZ_A = 'biz_r2_a';
@@ -122,7 +122,7 @@ beforeAll(async () => {
       { provide: PostingService, useValue: {} },
       { provide: EventEmitter2, useValue: { emit: vi.fn() } },
       { provide: TimelineService, useValue: { recordEvent: vi.fn() } },
-      { provide: DocumentIntelligenceService, useValue: {} },
+      { provide: DOCUMENT_INTELLIGENCE_PORT, useValue: {} },
     ],
   })
     .overrideGuard(AuthGuard).useValue(allowGuard)

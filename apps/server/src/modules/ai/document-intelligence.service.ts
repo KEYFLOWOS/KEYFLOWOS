@@ -10,153 +10,38 @@ import { CommerceService } from '../commerce/commerce.service';
 import { DocumentParsingService } from '../ingestion/document-parsing.service';
 import { ObjectNotFoundError, ObjectStorageService } from '../../core/object-storage/objectStorage';
 import { parseOcrBankTransferSlip, parseReceiptDocument } from '@keyflow/shared';
+import {
+  type DocumentExtractionRequest,
+  type DocumentExtractionResult,
+  type ExtractedContactData,
+  type ExtractedContractCustomTerm,
+  type ExtractedContractData,
+  type ExtractedContractParty,
+  type ExtractedCreditNoteData,
+  type ExtractedInvoiceData,
+  DocumentExtractionFailedError,
+  documentExtractionFailed,
+  markDocumentExtractionFailed,
+} from '../../core/ports/document-intelligence.port';
 
-export interface DocumentExtractionRequest {
-  businessId: string;
-  source: string;
-  mimeType: string;
-  url?: string;
-  base64Content?: string;
-  filename: string;
-  externalId?: string;
-  sourceConnector?: string;
-  sourceId?: string;
-}
-
-export interface ExtractedInvoiceData {
-  contactName?: string;
-  contactEmail?: string;
-  contactPhone?: string;
-  lineItems: Array<{ description: string; quantity: number; unitPrice: number; total: number }>;
-  subtotal: number;
-  taxRate?: number;
-  taxAmount?: number;
-  total: number;
-  currency: string;
-  issueDate?: string;
-  dueDate?: string;
-  invoiceNumber?: string;
-  notes?: string;
-  confidence: number;
-}
-
-export interface ExtractedContactData {
-  firstName?: string;
-  lastName?: string;
-  email?: string;
-  phone?: string;
-  companyName?: string;
-  address?: string;
-  city?: string;
-  country?: string;
-  source?: string;
-  confidence: number;
-}
-
-export interface ExtractedCreditNoteData {
-  originalInvoiceNumber?: string;
-  contactName?: string;
-  contactEmail?: string;
-  contactPhone?: string;
-  amountPaid?: number;
-  amountCredited?: number;
-  totalOriginalAmount?: number;
-  currency?: string;
-  issueDate?: string;
-  reason?: string;
-  lineItems?: Array<{ description: string; quantity: number; unitPrice: number; total: number }>;
-  confidence: number;
-}
-
-export interface ExtractedContractParty {
-  role?: string;
-  name: string;
-  email?: string;
-  phone?: string;
-  address?: string;
-  notes?: string;
-  contactId?: string;
-}
-
-export interface ExtractedContractCustomTerm {
-  key: string;
-  value: string;
-  sourceText?: string;
-  confidence?: number;
-}
-
-export interface ExtractedContractData {
-  contractType?: string;
-  parties?: ExtractedContractParty[];
-  effectiveDate?: string;
-  expiryDate?: string;
-  renewalDate?: string;
-  renewalType?: string;
-  renewalNoticeDays?: number;
-  contractValue?: number;
-  currency?: string;
-  termLength?: string;
-  renewalClause?: string;
-  terminationClause?: string;
-  paymentTerms?: string;
-  liabilityCap?: string;
-  governingLaw?: string;
-  jurisdiction?: string;
-  keyClauses?: string[];
-  customTerms?: ExtractedContractCustomTerm[];
-  rawText?: string;
-  confidence: number;
-  sourceAssetId?: string;
-  sourceDocumentInstanceId?: string;
-  sourceDriveFileId?: string;
-}
-
-export interface DocumentExtractionResult {
-  documentType: 'invoice' | 'receipt' | 'credit_note' | 'contact_card' | 'contract' | 'unknown';
-  sourceId?: string;
-  filename?: string;
-  invoiceData?: ExtractedInvoiceData;
-  creditNoteData?: ExtractedCreditNoteData;
-  contactData?: ExtractedContactData;
-  contractData?: ExtractedContractData;
-  rawText?: string;
-  confidence: number;
-  suggestedActions: Array<{
-    action: string;
-    toolName?: string;
-    description: string;
-    payload: Record<string, any>;
-  }>;
-}
-
-/**
- * W11-DISPATCH-REFUSAL-FINAL review SEC2-1, COR2-1 (owner ruling D-134): the results extractFromDocument
- * answered because the read itself failed (anything its catch received: the model did not answer, timed
- * out, was rate-limited or switched off, or answered something unreadable), kept beside the result so its
- * shape, and what every caller and route answers with it, is unchanged. Not kept: a refusal given before
- * any read (isFinalRefusal; review COR3-1), which a retry answers the same way. A caller that must tell
- * "could not read" from "read, and it is not that kind of document" asks documentExtractionFailed.
- */
-const FAILED_EXTRACTIONS = new WeakSet<object>();
+export {
+  type DocumentExtractionRequest,
+  type DocumentExtractionResult,
+  type ExtractedContactData,
+  type ExtractedContractCustomTerm,
+  type ExtractedContractData,
+  type ExtractedContractParty,
+  type ExtractedCreditNoteData,
+  type ExtractedInvoiceData,
+  DocumentExtractionFailedError,
+  documentExtractionFailed,
+};
 
 /** A 4xx other than 408 and 429 (what ActionDispatcherService's isToolRefusal takes as final): the door refused; nothing failed. */
 function isFinalRefusal(err: unknown): boolean {
   if (!(err instanceof HttpException)) return false;
   const status = err.getStatus();
   return status >= 400 && status < 500 && status !== HttpStatus.REQUEST_TIMEOUT && status !== HttpStatus.TOO_MANY_REQUESTS;
-}
-
-/** True when `result` is extractFromDocument's answer for a read that failed, not a document it classified. */
-export function documentExtractionFailed(result: object): boolean {
-  return FAILED_EXTRACTIONS.has(result);
-}
-
-/** The cause on a 4xx a service answers for a document the model could not read at all (see documentExtractionFailed). */
-export class DocumentExtractionFailedError extends Error {
-  constructor() {
-    super('The document could not be read: the extraction failed');
-    this.name = 'DocumentExtractionFailedError';
-  }
 }
 
 @Injectable()
@@ -230,7 +115,7 @@ export class DocumentIntelligenceService {
     if (resolved === 'storage_failed') {
       this.logger.warn(`Document source for ${request.source} could not be read from storage now; nothing was sent to the model.`);
       const failed: DocumentExtractionResult = { documentType: 'unknown', confidence: 0, rawText: '', suggestedActions: [] };
-      FAILED_EXTRACTIONS.add(failed);
+      markDocumentExtractionFailed(failed);
       return failed;
     }
     if (!resolved) {
@@ -455,7 +340,7 @@ Respond ONLY with valid JSON in this exact shape:
       // a failed read, not a document read and found unknown, is kept beside it (documentExtractionFailed).
       // Review COR3-1: a refusal given before any read (a 4xx other than 408 and 429: the business has
       // no AI credits left) is no failed read; asking again gets the same answer.
-      if (!isFinalRefusal(err)) FAILED_EXTRACTIONS.add(failed);
+      if (!isFinalRefusal(err)) markDocumentExtractionFailed(failed);
       return failed;
     }
   }

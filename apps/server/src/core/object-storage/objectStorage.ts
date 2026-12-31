@@ -278,9 +278,17 @@ export class ObjectStorageService {
   }
 
   async searchPublicObject(filePath: string): Promise<S3FileRef | null> {
+    if (!filePath || filePath.includes("\0") || filePath.includes("\\")) {
+      return null;
+    }
+    const segments = trimSlashes(filePath).split("/").filter(Boolean);
+    if (segments.length === 0 || segments.some((seg) => seg === "." || seg === "..")) {
+      return null;
+    }
+    const safePath = segments.join("/");
     const { client, bucket } = getClient();
     for (const searchPath of this.getPublicObjectSearchPaths()) {
-      const key = `${searchPath}/${trimSlashes(filePath)}`;
+      const key = `${searchPath}/${safePath}`;
       const ref = makeFileRef(bucket, key, client);
       if (await ref.exists()) {
         return ref;
@@ -301,6 +309,9 @@ export class ObjectStorageService {
 
       res.set({
         "Content-Type": contentType || "application/octet-stream",
+        "X-Content-Type-Options": "nosniff",
+        "Content-Security-Policy": "default-src 'none'; sandbox",
+        "Content-Disposition": "attachment",
         "Cache-Control": `${
           isPublic ? "public" : "private"
         }, max-age=${cacheTtlSec}`,
@@ -381,6 +392,7 @@ export class ObjectStorageService {
         Key: key,
         Body: buffer,
         ContentType: opts.contentType || "application/octet-stream",
+        ServerSideEncryption: "AES256",
       }),
     );
     const entityId = `${subdir}/${tail}`;

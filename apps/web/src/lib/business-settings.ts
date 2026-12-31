@@ -35,6 +35,7 @@
  */
 import { useCallback, useEffect, useMemo, useSyncExternalStore } from "react";
 import { apiGet, apiPatch } from "./api";
+import { getInMemoryAccessToken, getInMemoryAdminToken } from "./auth/session-memory";
 import { getStoredBusinessId } from "./workspace";
 
 const BUSINESS_CHANGED_EVENT_NAME = "kf:business-changed";
@@ -139,7 +140,11 @@ function actingMember(): string {
   if (typeof window === "undefined") return "none";
   let token: string | null = null;
   try {
-    token = window.localStorage.getItem("kf_admin_token") ?? window.localStorage.getItem("kf_token");
+    token =
+      getInMemoryAdminToken() ??
+      getInMemoryAccessToken() ??
+      window.localStorage.getItem("kf_admin_token") ??
+      window.localStorage.getItem("kf_token");
   } catch (__nfErr) { console.warn(`[business-settings] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return "none";
   }

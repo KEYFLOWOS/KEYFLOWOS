@@ -182,12 +182,12 @@ export function AdRoiFunnelPanel({
             <div key={ch.channel} className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-2.5 space-y-1">
               <div className="flex items-center justify-between text-xs">
                 <span className="font-semibold text-white truncate">{ch.channel}</span>
-                <span className="font-mono text-[10px] text-teal-300">{ch.sharePercent}%</span>
+                <span className="font-mono text-[10px] text-teal-300">{ch.attributionSharePct}%</span>
               </div>
               <div className="h-1.5 w-full rounded-full bg-white/[0.08] overflow-hidden">
                 <div
                   className="h-full rounded-full bg-gradient-to-r from-orange-500 to-teal-400"
-                  style={{ width: `${Math.min(100, ch.sharePercent)}%` }}
+                  style={{ width: `${Math.min(100, ch.attributionSharePct)}%` }}
                 />
               </div>
               <div className="flex justify-between font-mono text-[10px] text-neutral-400">

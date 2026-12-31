@@ -31,9 +31,17 @@ function isTokenExpiredOrInvalid(token: string): boolean {
   try {
     const parts = token.split(".");
     if (parts.length !== 3) return true;
+    // Reject empty header, payload, or signature segments.
+    if (!parts[0] || !parts[1] || !parts[2] || parts[2].trim().length === 0) return true;
+    const header = JSON.parse(base64UrlDecode(parts[0])) as Record<string, unknown>;
+    if (!header || typeof header !== "object") return true;
     const payload = JSON.parse(base64UrlDecode(parts[1])) as Record<string, unknown>;
+    if (!payload || typeof payload !== "object") return true;
     if (typeof payload.exp !== "number" || !Number.isFinite(payload.exp)) return true;
     const now = Math.floor(Date.now() / 1000);
+    if (typeof payload.nbf === "number" && Number.isFinite(payload.nbf) && payload.nbf > now + 60) {
+      return true;
+    }
     return payload.exp < now - 60; // 60 second clock-skew leeway
   } catch (__nfErr) { console.warn(`[middleware] non-fatal error:`, __nfErr instanceof Error ? __nfErr.message : String(__nfErr));
     return true;
@@ -121,6 +129,88 @@ function decodeAsciiEscapes(pathname: string): string {
   return pathname.replace(/%([0-7][0-9A-Fa-f])/g, (_, hex: string) => String.fromCharCode(parseInt(hex, 16)));
 }
 
+/**
+ * R31: Generate a 128-bit cryptographic per-request CSP nonce synchronously
+ * using Web Crypto (`crypto.getRandomValues`), compatible with Edge & Node.
+ */
+function generateCspNonce(): string {
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  let binary = "";
+  for (let i = 0; i < bytes.length; i += 1) {
+    binary += String.fromCharCode(bytes[i]);
+  }
+  return btoa(binary);
+}
+
+/**
+ * R31: Build a strict per-request nonce Content-Security-Policy for authenticated
+ * `/app/*` and `/admin/*` shells — removing `'unsafe-inline'` from `script-src`
+ * in production in favor of `'nonce-<random>' 'strict-dynamic'`.
+ */
+function buildNonceCsp(nonce: string): string {
+  const isProd = process.env.NODE_ENV === "production";
+  const configuredApiOrigin = (() => {
+    try {
+      const raw = process.env.NEXT_PUBLIC_API_BASE_URL?.trim();
+      if (!raw || raw.startsWith("/")) return "";
+      return new URL(raw).origin;
+    } catch {
+      return "";
+    }
+  })();
+  const allowLoopbackHttp =
+    !isProd ||
+    configuredApiOrigin.startsWith("http://localhost") ||
+    configuredApiOrigin.startsWith("http://127.0.0.1") ||
+    configuredApiOrigin.endsWith(".test.local");
+  const extraConnect = [
+    configuredApiOrigin,
+    ...(allowLoopbackHttp
+      ? ["http://localhost:*", "http://127.0.0.1:*", "ws://localhost:*", "ws://127.0.0.1:*"]
+      : []),
+  ]
+    .filter(Boolean)
+    .join(" ");
+  const extraImg = [
+    configuredApiOrigin,
+    ...(allowLoopbackHttp ? ["http://localhost:*", "http://127.0.0.1:*"] : []),
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  return [
+    "default-src 'self'",
+    "base-uri 'self'",
+    "object-src 'none'",
+    "form-action 'self'",
+    isProd
+      ? `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`
+      : `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' 'unsafe-eval'`,
+    "style-src 'self' 'unsafe-inline'",
+    extraImg ? `img-src 'self' data: blob: https: ${extraImg}` : "img-src 'self' data: blob: https:",
+    "font-src 'self' data: https:",
+    "media-src 'self' blob: https:",
+    "worker-src 'self' blob:",
+    extraConnect ? `connect-src 'self' https: wss: ${extraConnect}` : "connect-src 'self' https: wss:",
+    "frame-src 'self' https:",
+    "frame-ancestors 'none'",
+    ...(isProd ? ["upgrade-insecure-requests"] : []),
+  ].join("; ");
+}
+
+function nextWithNonceCsp(req: NextRequest): NextResponse {
+  const nonce = generateCspNonce();
+  const csp = buildNonceCsp(nonce);
+  const requestHeaders = new Headers(req.headers);
+  requestHeaders.set("x-nonce", nonce);
+  requestHeaders.set("content-security-policy", csp);
+  const res = NextResponse.next({ request: { headers: requestHeaders } });
+  res.headers.set("Content-Security-Policy", csp);
+  res.headers.set("x-nonce", nonce);
+  return res;
+}
+
 export function middleware(req: NextRequest) {
   const { pathname, search } = req.nextUrl;
 
@@ -131,9 +221,9 @@ export function middleware(req: NextRequest) {
   // when it is an /admin path, judged with its valid ASCII escapes decoded
   // (so /%61dmin/%ZZ counts); any other keeps its own rules (COR-2).
   // Every /admin page except the login page requires an unexpired
-  // admin-shaped kf_admin_token cookie (lib/admin-session.ts); otherwise the
-  // shell's HTML is not served: redirect to /admin/login and clear the admin
-  // session's cookies. The static-file skip below does not apply here.
+  // admin-shaped (and HMAC-verified when ADMIN_JWT_SECRET is set)
+  // kf_admin_token cookie (lib/admin-session.ts); otherwise the shell's HTML
+  // is not served: redirect to /admin/login and clear the admin session's cookies.
   let decoded: string | null;
   try {
     decoded = decodeURIComponent(pathname);
@@ -143,17 +233,24 @@ export function middleware(req: NextRequest) {
   const underAdmin = (p: string) => p === "/admin" || p.startsWith("/admin/");
   if (underAdmin(decoded ?? decodeAsciiEscapes(pathname))) {
     if (decoded !== null && isAdminLoginPath(decoded)) {
-      return NextResponse.next();
+      return nextWithNonceCsp(req);
     }
     if (decoded !== null && isAdminTokenUsable(req.cookies.get(ADMIN_TOKEN_COOKIE)?.value)) {
-      return NextResponse.next();
+      return nextWithNonceCsp(req);
     }
     const adminLogin = req.nextUrl.clone();
     adminLogin.pathname = ADMIN_LOGIN_PATH;
     adminLogin.search = "";
     const refused = NextResponse.redirect(adminLogin);
+    const secure = process.env.NODE_ENV === "production" || req.nextUrl.protocol === "https:";
     for (const name of ADMIN_SESSION_COOKIES) {
-      refused.cookies.set(name, "", { maxAge: 0, path: "/" });
+      refused.cookies.set(name, "", {
+        maxAge: 0,
+        path: "/",
+        httpOnly: name === ADMIN_TOKEN_COOKIE,
+        sameSite: "lax",
+        secure,
+      });
     }
     return refused;
   }
@@ -177,7 +274,7 @@ export function middleware(req: NextRequest) {
   // redirect authenticated users into it.
   const tokenCookie = req.cookies.get(TOKEN_COOKIE)?.value;
   if (tokenCookie && !isTokenExpiredOrInvalid(tokenCookie)) {
-    return NextResponse.next();
+    return nextWithNonceCsp(req);
   }
 
   const url = req.nextUrl.clone();

@@ -11,7 +11,12 @@ import { EXCLUDE_WHATSAPP_INBOUND_SOURCE } from '../crm/whatsapp-inbound-exclusi
 import { CommerceService, OPERATOR_INVOICE_CONTACT_SELECT, OPERATOR_QUOTE_CONTACT_SELECT } from '../commerce/commerce.service';
 import { BookingsService } from '../bookings/bookings.service';
 import { BookingWaitlistService } from '../bookings/booking-waitlist.service';
-import { ProjectsService } from '../projects/projects.service';
+import {
+  COMMUNICATIONS_PORT,
+  PROJECTS_PORT,
+  type CommunicationsPort,
+  type ProjectsPort,
+} from '../../core/ports/platform-ports';
 import { ActivityLogService } from '../activity/activity.service';
 import { EmailMarketingService } from '../email-marketing/email-marketing.service';
 import { DelegationLoopService } from '../autopilot/delegation-loop.service';
@@ -41,7 +46,6 @@ import { FinanceCoaService } from '../finance/finance-coa.service';
 import { PostingService } from '../finance/posting.service';
 import { ContractsService } from '../contracts/contracts.service';
 import { ContractClauseService, DocumentHostUnavailableError } from '../contracts/contract-clause.service';
-import { CommunicationsService } from '../communications/communications.service';
 import { KeyInboxService } from '../key-inbox/key-inbox.service';
 import { McpClientManagerService } from '../mcp/mcp-client-manager.service';
 import { isMcpToolName } from '../mcp/mcp.types';
@@ -63,7 +67,7 @@ import { GenomeFactService } from '../business-genome/key-genome/genome-fact.ser
 // for flow-tool-effect-metadata REVIEWED_NON_READ_FAMILY_READ_TOOLS citations.
 import { genomeReaderReadsRevenue, isMoneyLabel, proposalTextStatesMoney } from '../business-genome/key-genome/genome-finance-scope';
 import { createReminderTask, createSentOverdueInvoiceReminderDraft, listSentOverdueInvoices, recommendStaleFollowUps, summarizePaidRevenue } from './legacy-promoted-tools.helper';
-import { isFlowToolReadOnly, v1HiddenModuleForTable, v1HiddenModuleForTool, v1ToolNeedsSight, v1ToolSightRefusal, V1_TOOL_UNAVAILABLE_MESSAGE } from './v1-tool-allowlist'; import { invalidateKeyToolSight, keyToolSightFor, type KeyToolSight } from './key-tool-sight'; import { LegacyModulesService } from '../identity/legacy-modules.service'; import { DeterministicRuntimeService } from '../../core/deterministic/phase-b-runtime.service'; import { appendPromptCanary, containsPromptCanary, makePromptCanary, PROMPT_CANARY_REFUSAL_REASON, PROMPT_LEAK_EVENT_TYPE, stripPromptCanary, type PromptCanary } from './prompt-canary'; import { matchPreInferenceFastPath } from '../../core/ai/pre-inference-router.helper';
+import { isFlowToolReadOnly, v1HiddenModuleForTable, v1HiddenModuleForTool, v1ToolNeedsSight, v1ToolSightRefusal, V1_TOOL_UNAVAILABLE_MESSAGE } from './v1-tool-allowlist'; import { invalidateKeyToolSight, keyToolSightFor, type KeyToolSight } from './key-tool-sight'; import { LegacyModulesService } from '../../core/identity/legacy-modules.service'; import { DeterministicRuntimeService } from '../../core/deterministic/phase-b-runtime.service'; import { appendPromptCanary, containsPromptCanary, makePromptCanary, PROMPT_CANARY_REFUSAL_REASON, PROMPT_LEAK_EVENT_TYPE, stripPromptCanary, type PromptCanary } from './prompt-canary'; import { matchPreInferenceFastPath } from '../../core/ai/pre-inference-router.helper';
 import {
   blueprintForReader,
   genomeFactsForReader,
@@ -597,7 +601,7 @@ export class FlowOrchestratorService implements OnModuleInit {
     return this.moduleRef.get(CommandService, { strict: false });
   }
   private getCommunications() {
-    return this.moduleRef.get(CommunicationsService, { strict: false });
+    return this.moduleRef.get<CommunicationsPort>(COMMUNICATIONS_PORT, { strict: false });
   }
   private getKeyInbox() {
     return this.moduleRef.get(KeyInboxService, { strict: false });
@@ -694,7 +698,7 @@ export class FlowOrchestratorService implements OnModuleInit {
     return this.moduleRef.get(BookingWaitlistService, { strict: false });
   }
   private getProjects() {
-    return this.moduleRef.get(ProjectsService, { strict: false });
+    return this.moduleRef.get<ProjectsPort>(PROJECTS_PORT, { strict: false });
   }
   private getProcurement() {
     return this.moduleRef.get(ProcurementService, { strict: false });
@@ -3258,14 +3262,11 @@ ${triage.standingContext}`;
     args: Record<string, any>,
     action?: KeyDispatchAction,
   ): Promise<unknown> {
-    // PR195-KEY-GATES (SEC-P195BW-1) + KEY-TOOL-ALLOWLIST (V1-63, D-318 Option 1): refuse v1-removed tools
-    // before memberlessKeyTurn/executeToolAction; otherwise hold memberless turns to the customer-safe allowlist.
-    const v1Refusal = await this.v1SightRefusal(businessId, toolName, args, action?.toolSight); // KEY-TOOL-DOMAIN-HIDE: the business's sight
-    if (v1Refusal) throw new ForbiddenException(v1Refusal);
-    if (memberlessKeyTurn(action)) {
-      const refusal = memberlessKeyToolRefusal(toolName, args, action?.surface ?? 'UNDECLARED');
-      if (refusal) throw new ForbiddenException(refusal);
-    }
+    // PR195-KEY-GATES (SEC-P195BW-1) + Wave 3A: enforce the full unified refusal chain
+    // (v1SightRefusal, memberlessKeyToolRefusal, AND memberToolScopeRefusal for member callers)
+    // so executeToolByName can never bypass module-scope authorization.
+    const refusal = await this.memberScopeRefusal(businessId, toolName, action, args);
+    if (refusal) throw new ForbiddenException(refusal);
     return this.executeToolAction(businessId, toolName, args, action);
   }
 

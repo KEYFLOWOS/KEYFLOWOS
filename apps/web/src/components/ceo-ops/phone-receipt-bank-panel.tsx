@@ -16,6 +16,7 @@ import {
 import { useUpload } from "@/hooks/use-upload";
 import { createExpense, fetchExpenses, type Expense } from "@/lib/client/expenses-ai-chat";
 import { fetchInvoices } from "@/lib/client/crm-contacts";
+import { formatCurrencyShort } from "@/lib/currency";
 import {
   matchDepositToUnpaidInvoices,
   parseReceiptOrBankAlertText,
@@ -27,30 +28,27 @@ interface PhoneReceiptBankPanelProps {
   businessId: string | null;
 }
 
-const SAMPLE_RECEIPT = [
-  "Apex Office & Tech Supplies",
+const EXAMPLE_RECEIPT_TEMPLATE = [
+  "Office Supplies Vendor",
   "Date: 2026-12-28",
   "Subtotal: $160.00",
   "VAT: $20.00",
   "Total: USD 180.00",
 ].join("\n");
 
-const SAMPLE_BANK_ALERT =
-  "Bank Alert: Incoming transfer credited USD 420.00 from Horizon Client Studio on 2026-12-28.";
+const EXAMPLE_BANK_ALERT_TEMPLATE =
+  "Bank Alert: Incoming transfer credited USD 420.00 from Client Studio on 2026-12-28.";
 
 function formatCents(cents: number, currency = "USD"): string {
-  const prefix = currency === "TTD" ? "TT$" : "$";
-  return `${prefix}${(cents / 100).toLocaleString("en-US", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })}`;
+  return formatCurrencyShort(cents / 100, currency);
 }
 
 export function PhoneReceiptBankPanel({ businessId }: PhoneReceiptBankPanelProps) {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const { uploadFile, isUploading, progress } = useUpload();
 
-  const [rawText, setRawText] = useState(SAMPLE_RECEIPT);
+  // Start clean so an accidental save never writes synthetic receipt data into live Postgres.
+  const [rawText, setRawText] = useState("");
   const [receiptUrl, setReceiptUrl] = useState<string | null>(null);
   const [uploadedName, setUploadedName] = useState<string | null>(null);
   const [uploadError, setUploadError] = useState<string | null>(null);
@@ -209,17 +207,17 @@ export function PhoneReceiptBankPanel({ businessId }: PhoneReceiptBankPanelProps
             <div className="flex flex-wrap gap-1.5">
               <button
                 type="button"
-                onClick={() => setRawText(SAMPLE_RECEIPT)}
+                onClick={() => setRawText(EXAMPLE_RECEIPT_TEMPLATE)}
                 className="rounded-full border border-white/[0.1] bg-white/[0.04] px-2.5 py-1 text-[11px] text-white/80 hover:border-orange-400/50 hover:text-white transition-colors"
               >
-                Sample Receipt
+                Insert Example Receipt
               </button>
               <button
                 type="button"
-                onClick={() => setRawText(SAMPLE_BANK_ALERT)}
+                onClick={() => setRawText(EXAMPLE_BANK_ALERT_TEMPLATE)}
                 className="rounded-full border border-white/[0.1] bg-white/[0.04] px-2.5 py-1 text-[11px] text-teal-200 hover:border-teal-400/50 hover:text-white transition-colors"
               >
-                Sample Bank Alert
+                Insert Example Alert
               </button>
             </div>
           </div>

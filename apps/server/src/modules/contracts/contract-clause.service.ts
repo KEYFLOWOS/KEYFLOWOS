@@ -3,7 +3,7 @@ import { Injectable, Logger, NotFoundException, BadRequestException } from '@nes
 import { ModuleRef } from '@nestjs/core';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { DocumentParsingService } from '../ingestion/document-parsing.service';
-import { AiUsageService } from '../ai/ai-usage.service';
+import { AI_USAGE_PORT, type AiUsagePort } from '../../core/ports/ai-usage.port';
 import { isIP } from 'node:net';
 import {
   CheckedAddress,
@@ -341,8 +341,8 @@ export class ContractClauseService {
   private getDocling() {
     return this.moduleRef.get(DocumentParsingService, { strict: false });
   }
-  private getAiUsage() {
-    return this.moduleRef.get(AiUsageService, { strict: false });
+  private getAiUsage(): AiUsagePort {
+    return this.moduleRef.get<AiUsagePort>(AI_USAGE_PORT, { strict: false });
   }
 
   async extractClauses(

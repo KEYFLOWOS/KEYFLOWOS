@@ -1,22 +1,33 @@
 import { NextResponse } from "next/server";
-import { keyMeshBus, type MeshForgeManifest } from "@/lib/key-mesh/server-mesh-bus";
+import { authorizeFounderRequest } from "@/lib/founder-chamber/founder-gate";
+import { getKeyMeshBus, resolveKeyMeshNamespace, type MeshForgeManifest } from "@/lib/key-mesh/server-mesh-bus";
 import { organismEvolution } from "@/lib/founder-chamber/evolution-engine";
 import type { KeyAvatarConfig } from "@/lib/key-avatar/key-avatar-config";
 import type { UiPresentationPreferences } from "@/lib/ui-preferences/ui-presentation-store";
 
 export const dynamic = "force-dynamic";
 
-export async function GET() {
+export async function GET(req: Request) {
+  const auth = await authorizeFounderRequest(req);
+  if (!auth.authorized) {
+    return NextResponse.json({ error: "KEY-MESH authorization required." }, { status: 403 });
+  }
+  const meshBus = getKeyMeshBus(resolveKeyMeshNamespace(req, auth.via));
   return NextResponse.json(
     {
-      sharedState: keyMeshBus.getSharedState(),
-      recentEvents: keyMeshBus.getRecentEvents(),
+      sharedState: meshBus.getSharedState(),
+      recentEvents: meshBus.getRecentEvents(),
     },
     { status: 200 },
   );
 }
 
 export async function POST(req: Request) {
+  const auth = await authorizeFounderRequest(req);
+  if (!auth.authorized) {
+    return NextResponse.json({ error: "KEY-MESH authorization required." }, { status: 403 });
+  }
+  const meshBus = getKeyMeshBus(resolveKeyMeshNamespace(req, auth.via));
   const body = (await req.json().catch(() => ({}))) as {
     sourceDeviceId?: string;
     avatar?: Partial<KeyAvatarConfig> | null;
@@ -31,7 +42,7 @@ export async function POST(req: Request) {
       : "unknown-device";
 
   if (body.stimulus) {
-    const evt = keyMeshBus.publish({
+    const evt = meshBus.publish({
       type: "stimulus",
       sourceDeviceId,
       payload: body.stimulus,
@@ -39,7 +50,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true, event: evt }, { status: 200 });
   }
 
-  const state = keyMeshBus.syncState({
+  const state = meshBus.syncState({
     sourceDeviceId,
     avatar: body.avatar,
     ui: body.ui,

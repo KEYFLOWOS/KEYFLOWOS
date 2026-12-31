@@ -34,6 +34,7 @@ const VOICE_AGENT_SRC = path.join(ROOT, 'apps/voice-agent/src');
 const REGISTRY_FILE = path.join(SERVER_SRC, 'core/ai/llm-mechanism-registry.ts');
 const POLICY_FILE = path.join(SERVER_SRC, 'core/ai/model-authorization-policy.ts');
 const GATEWAY_FILE = path.join(SERVER_SRC, 'modules/ai/model-gateway.service.ts');
+const GATEWAY_TYPES_FILE = path.join(SERVER_SRC, 'modules/ai/model-gateway.types.ts');
 const USAGE_FILE = path.join(SERVER_SRC, 'modules/ai/ai-usage.service.ts');
 const FACADE_FILE = path.join(SERVER_SRC, 'modules/ai/metered-ai-gateway.facade.ts');
 
@@ -269,7 +270,10 @@ export function auditGatewayAndUsageConsolidation(
   if (!/allModelEgressDisabled\(\)/.test(policySrc) || !/llmDisabled\(\)/.test(policySrc)) {
     errors.push('Policy engine missing llmDisabled() or allModelEgressDisabled() checks');
   }
-  if (!/operationId:\s*CanonicalOperationId;/.test(gatewaySrc)) {
+  const gatewayTypesSrc = fs.existsSync(GATEWAY_TYPES_FILE)
+    ? fs.readFileSync(GATEWAY_TYPES_FILE, 'utf8')
+    : '';
+  if (!/operationId:\s*CanonicalOperationId;/.test(gatewaySrc) && !/operationId:\s*CanonicalOperationId;/.test(gatewayTypesSrc)) {
     errors.push('GatewayRequest.operationId must be mandatory CanonicalOperationId at compile time');
   }
   const gwMatches = (gatewaySrc.match(/isConstitutionalPolicyDenial\(/g) || []).length;

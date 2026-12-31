@@ -7,7 +7,7 @@ import { BusinessMemberGuard } from '../../core/auth/business-member.guard';
 import { TeamAuditInterceptor, AuditAction } from '../../core/interceptors/team-audit.interceptor';
 import { IdempotencyInterceptor } from '../../core/interceptors/idempotency.interceptor';
 import { Response } from 'express';
-import { DocumentIntelligenceService } from '../ai/document-intelligence.service';
+import { DOCUMENT_INTELLIGENCE_PORT, type DocumentIntelligencePort } from '../../core/ports/document-intelligence.port';
 import { CreateExpenseCategoryDto, CreateExpenseDto, ScanExpenseReceiptDto, UpdateExpenseDto, UpsertExpenseBudgetDto } from './dto/expenses.dto';
 import { PlanLimitGuard, RequirePlanLimit } from '../subscriptions/plan-limit.guard';
 
@@ -15,7 +15,7 @@ import { PlanLimitGuard, RequirePlanLimit } from '../subscriptions/plan-limit.gu
 export class ExpensesController {
   constructor(
     @Inject(ExpensesService) private readonly expenses: ExpensesService,
-    @Inject(DocumentIntelligenceService) private readonly docIntel: DocumentIntelligenceService,
+    @Inject(DOCUMENT_INTELLIGENCE_PORT) private readonly docIntel: DocumentIntelligencePort,
   ) {}
 
   @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)

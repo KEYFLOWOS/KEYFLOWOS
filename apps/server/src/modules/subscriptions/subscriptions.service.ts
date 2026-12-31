@@ -195,14 +195,26 @@ export class SubscriptionsService {
 
     const sub = await this.planChangeTransaction(businessId, async (tx) => {
       // Checked under the lock, so concurrent trial starts cannot all pass it.
+      // Wave 3C (anti-trial-farming): also reject repeat trials when the business
+      // has previously held a trial (trialEndsAt != null) so expiring or cancelling
+      // a trial cannot be looped indefinitely.
       const existing = await tx.subscription.findFirst({
         where: {
           businessId,
-          status: { in: [...LIVE_STATUSES] },
-          plan: { not: 'FREE' },
+          OR: [
+            { status: { in: [...LIVE_STATUSES] }, plan: { not: 'FREE' } },
+            { trialEndsAt: { not: null } },
+          ],
         },
       });
-      if (existing) throw new BadRequestException('Business already has an active subscription');
+      if (existing) {
+        const alreadyLive = (LIVE_STATUSES as readonly string[]).includes(existing.status) && existing.plan !== 'FREE';
+        throw new BadRequestException(
+          alreadyLive
+            ? 'Business already has an active subscription'
+            : 'Business has already used its free trial',
+        );
+      }
 
       const created = await tx.subscription.create({
         data: {

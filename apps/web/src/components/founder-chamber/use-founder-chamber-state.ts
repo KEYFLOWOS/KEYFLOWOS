@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { getStoredToken } from "@/lib/workspace";
+import { subscribeFounderChamberStream } from "./founder-chamber-sse";
 import type {
   FileInspectionReport,
   FounderChamberGraph,
@@ -156,34 +157,23 @@ export function useFounderChamberState() {
       })
       .catch(() => {});
 
-    const streamUrl = sessionTokenRef.current
-      ? `/api/founder-chamber/stream?founderToken=${encodeURIComponent(sessionTokenRef.current)}`
-      : "/api/founder-chamber/stream";
-    const es = new EventSource(streamUrl);
-    es.addEventListener("hello", (ev) => {
-      setSseConnected(true);
-      try {
-        const data = JSON.parse((ev as MessageEvent).data) as { recentPulses?: OrganismPulseEvent[] };
-        if (Array.isArray(data.recentPulses)) setLivePulses(data.recentPulses.slice(-6).reverse());
-      } catch {
-        // Ignore parse error
-      }
-    });
-    es.addEventListener("pulse", (ev) => {
-      try {
-        const pulse = JSON.parse((ev as MessageEvent).data) as OrganismPulseEvent;
+    // Stream SSE via authenticated fetch() with x-founder-session header (never URL query params).
+    const unsubscribeStream = subscribeFounderChamberStream(headers, {
+      onHello: (recentPulses) => {
+        setSseConnected(true);
+        if (recentPulses.length > 0) setLivePulses(recentPulses.slice(-6).reverse());
+      },
+      onPulse: (pulse) => {
         setLivePulses((prev) => [pulse, ...prev].slice(0, 8));
         const ripples = [...pulse.changedPaths, ...pulse.ripplePaths];
         if (ripples.length > 0) setLiveRipplePaths(ripples);
-      } catch {
-        // Ignore parse error
-      }
+      },
+      onDisconnect: () => setSseConnected(false),
     });
-    es.onerror = () => setSseConnected(false);
+
     return () => {
       active = false;
-      es.close();
-      setSseConnected(false);
+      unsubscribeStream();
     };
   }, [unlocked]);
 

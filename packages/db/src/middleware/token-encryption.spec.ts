@@ -420,3 +420,134 @@ describe('SEC-CONNECTOR-TOKEN-ENCRYPTION: IntegrationConnection.authData at-rest
     ).rejects.toThrow(/requires a real key/i);
   });
 });
+
+describe('AUDIT-P0-WAVE-1: Full 12-op Prisma coverage & { set } scalar encryption across all 6 encrypted models', () => {
+  const REQUIRED_OPS = [
+    'create',
+    'createMany',
+    'createManyAndReturn',
+    'update',
+    'updateMany',
+    'updateManyAndReturn',
+    'upsert',
+    'findUnique',
+    'findUniqueOrThrow',
+    'findFirst',
+    'findFirstOrThrow',
+    'findMany',
+  ] as const;
+
+  function getAllModelHooks() {
+    let captured:
+      | {
+          query?: Record<
+            string,
+            Record<
+              string,
+              (ctx: { args: Record<string, unknown>; query: (a: Record<string, unknown>) => Promise<unknown> }) => Promise<unknown>
+            >
+          >;
+        }
+      | undefined;
+    const ext = tokenEncryption.tokenEncryptionExtension as unknown as
+      | ((client: { $extends: (def: unknown) => unknown }) => unknown)
+      | { query?: Record<string, Record<string, (ctx: { args: Record<string, unknown>; query: (a: Record<string, unknown>) => Promise<unknown> }) => Promise<unknown>>> };
+    if (typeof ext === 'function') {
+      ext({
+        $extends: (def) => {
+          captured = def as typeof captured;
+          return def;
+        },
+      });
+    } else {
+      captured = ext;
+    }
+    return captured?.query;
+  }
+
+  it('registers all 12 read/write Prisma query hooks on every encrypted model', () => {
+    const queryHooks = getAllModelHooks();
+    expect(queryHooks).toBeDefined();
+    for (const model of [
+      'business',
+      'socialConnection',
+      'channelConnection',
+      'webhook',
+      'bankConnection',
+      'integrationConnection',
+    ]) {
+      const modelHooks = queryHooks?.[model];
+      expect(modelHooks, `Missing hooks for model ${model}`).toBeDefined();
+      for (const op of REQUIRED_OPS) {
+        expect(typeof modelHooks?.[op], `Missing ${model}.${op} hook`).toBe('function');
+      }
+    }
+  });
+
+  it('encrypts Prisma { set: "..." } scalar updates and updateMany/createMany/findUniqueOrThrow across business, socialConnection, channelConnection, webhook, and bankConnection', async () => {
+    process.env.CONNECTOR_CREDENTIALS_KEY = 'audit-p0-wave1-key';
+    const queryHooks = getAllModelHooks()!;
+
+    const cases: Array<{ model: string; field: string; secret: string }> = [
+      { model: 'business', field: 'gmailAccessToken', secret: 'ya29.biz-gmail-secret' },
+      { model: 'socialConnection', field: 'token', secret: 'soc-access-secret' },
+      { model: 'channelConnection', field: 'refreshToken', secret: 'chan-refresh-secret' },
+      { model: 'webhook', field: 'secret', secret: 'whsec_secret_123' },
+      { model: 'bankConnection', field: 'accessToken', secret: 'bank-access-secret' },
+    ];
+
+    for (const { model, field, secret } of cases) {
+      const hooks = queryHooks[model];
+
+      // 1. Prisma scalar { set: "..." } syntax on update MUST encrypt (previously bypassed!).
+      let storedSet: unknown;
+      const updated = (await hooks.update({
+        args: { where: { id: 'id_1' }, data: { [field]: { set: secret } } },
+        query: async (a) => {
+          const data = a.data as Record<string, { set?: string }>;
+          storedSet = data[field]?.set;
+          return { id: 'id_1', [field]: storedSet };
+        },
+      })) as Record<string, unknown>;
+      expect(typeof storedSet, `${model}.${field} { set } must encrypt`).toBe('string');
+      expect(storedSet as string).toMatch(/^enc:v1:/);
+      expect(storedSet as string).not.toContain(secret);
+      expect(updated[field]).toBe(secret);
+
+      // 2. updateMany MUST encrypt both plain string and { set } writes.
+      let storedUpdateMany: unknown;
+      await hooks.updateMany({
+        args: { where: { id: 'id_1' }, data: { [field]: secret } },
+        query: async (a) => {
+          storedUpdateMany = (a.data as Record<string, unknown>)[field];
+          return { count: 1 };
+        },
+      });
+      expect(String(storedUpdateMany)).toMatch(/^enc:v1:/);
+
+      // 3. createMany MUST encrypt every row in array data.
+      let storedCreateMany: Array<Record<string, unknown>> = [];
+      await hooks.createMany({
+        args: { data: [{ [field]: secret }] },
+        query: async (a) => {
+          storedCreateMany = a.data as Array<Record<string, unknown>>;
+          return { count: 1 };
+        },
+      });
+      expect(String(storedCreateMany[0][field])).toMatch(/^enc:v1:/);
+
+      // 4. findUniqueOrThrow & findFirstOrThrow MUST decrypt stored ciphertext.
+      const uniqueRow = (await hooks.findUniqueOrThrow({
+        args: { where: { id: 'id_1' } },
+        query: async () => ({ id: 'id_1', [field]: storedSet }),
+      })) as Record<string, unknown>;
+      expect(uniqueRow[field]).toBe(secret);
+
+      const firstRow = (await hooks.findFirstOrThrow({
+        args: { where: { id: 'id_1' } },
+        query: async () => ({ id: 'id_1', [field]: storedSet }),
+      })) as Record<string, unknown>;
+      expect(firstRow[field]).toBe(secret);
+    }
+  });
+});

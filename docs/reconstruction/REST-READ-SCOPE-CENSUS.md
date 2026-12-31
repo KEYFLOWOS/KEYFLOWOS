@@ -28,22 +28,22 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 
 - Total `@Get` routes scanned in `apps/server/src`: **992** (plus **6** `@Sse` routes: 1 enforced, 5 membership-only)
 - Member `@Get` routes (with `AuthGuard`, `BusinessGuard`, or `OptionalAuthGuard`): **917** (plus **6** member `@Sse` routes)
-- Enforced-scope member `@Get` routes (`@RequireModuleScope` + `ModuleScopeGuard`): **356** (plus **1** enforced `@Sse` route)
-- Membership-only `@Get` routes (unenforced population): **561** (plus **5** membership-only `@Sse` routes)
-- Total rows pinned in this census: **607** (561 membership-only GET + 5 membership-only SSE + 41 pinned enforced `applied`/`secret-read`; 9 dead KeyCortexController GET rows retired in P446 / D-342)
+- Enforced-scope member `@Get` routes (`@RequireModuleScope` + `ModuleScopeGuard`): **360** (plus **1** enforced `@Sse` route)
+- Membership-only `@Get` routes (unenforced population): **557** (plus **5** membership-only `@Sse` routes)
+- Total rows pinned in this census: **607** (557 membership-only GET + 5 membership-only SSE + 45 pinned enforced `applied`/`secret-read`; 9 dead KeyCortexController GET rows retired in P446 / D-342)
 
 | Disposition | Count |
 | --- | ---: |
-| applied | 36 |
+| applied | 40 |
 | exempt-admin | 28 |
 | exempt-check | 75 |
 | exempt-guard | 6 |
 | exempt-membership | 1 |
-| exempt-own | 14 |
+| exempt-own | 13 |
 | exempt-owner | 1 |
 | exempt-public | 3 |
 | exempt-system | 10 |
-| open | 402 |
+| open | 399 |
 | secret-read | 31 |
 
 ## Expected V1 Plan Rows & Pinned Applied Reads
@@ -268,9 +268,9 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 
 | route | verb | path | disposition | reason |
 | --- | --- | --- | --- | --- |
-| `ApprovalController.getById` | GET | `/businesses/:businessId/approvals/:approvalId` | open | follow-up: `operations:read` (membership-only read; no enforced module scope) |
-| `ApprovalController.list` | GET | `/businesses/:businessId/approvals` | open | follow-up: `operations:read` (membership-only read; no enforced module scope) |
-| `ApprovalController.pendingForMe` | GET | `/businesses/:businessId/approvals/pending-for-me` | exempt-own | approvals specifically pending for the authenticated caller (`principalOf(req)`) |
+| `ApprovalController.getById` | GET | `/businesses/:businessId/approvals/:approvalId` | applied | `operations:read` — enforced via `@RequireModuleScope('operations', 'read')` + `ModuleScopeGuard` (AUDIT-P0-WAVE-1) |
+| `ApprovalController.list` | GET | `/businesses/:businessId/approvals` | applied | `operations:read` — enforced via `@RequireModuleScope('operations', 'read')` + `ModuleScopeGuard` (AUDIT-P0-WAVE-1) |
+| `ApprovalController.pendingForMe` | GET | `/businesses/:businessId/approvals/pending-for-me` | applied | `operations:read` — enforced via `@RequireModuleScope('operations', 'read')` + `ModuleScopeGuard` (AUDIT-P0-WAVE-1; aligns with `getById` sibling guard parity) |
 
 ### `modules/automation/automation.controller.ts` (1)
 
@@ -1043,7 +1043,7 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 
 | route | verb | path | disposition | reason |
 | --- | --- | --- | --- | --- |
-| `OsController.commandCenter` | GET | `/os/businesses/:businessId/command-center` | open | follow-up: `operations:read` (membership-only read; no enforced module scope) |
+| `OsController.commandCenter` | GET | `/os/businesses/:businessId/command-center` | applied | `operations:read` — enforced via `@RequireModuleScope('operations', 'read')` + `ModuleScopeGuard` |
 
 ### `modules/people-flow/people-flow.controller.ts` (3)
 

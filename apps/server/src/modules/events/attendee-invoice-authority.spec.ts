@@ -14,7 +14,7 @@
  * the request.
  */
 import { describe, it, expect, vi } from 'vitest';
-import { ForbiddenException } from '@nestjs/common';
+import { BadRequestException, ConflictException, ForbiddenException } from '@nestjs/common';
 import { AttendeeService } from './attendee.service';
 import { ROLE_DEFAULT_SCOPES } from '../../core/authority/module-vocabulary';
 
@@ -130,5 +130,30 @@ describe('C-7: EventAttendee.paymentId is server-owned', () => {
     const data = h.attendeeUpdate.mock.calls[0][0].data;
     expect(data).not.toHaveProperty('paymentId');
     expect(data).toMatchObject({ name: 'Renamed' });
+  });
+
+  it('Wave 3C: refuses swapping an attendee onto a paid ticket via updateAttendee (prevents free->VIP unpaid bypass)', async () => {
+    const h = harness();
+    await expect(
+      h.svc.updateAttendee(BIZ, EVENT, 'att_1', { ticketTypeId: TICKET }),
+    ).rejects.toBeInstanceOf(BadRequestException);
+    expect(h.attendeeUpdate).not.toHaveBeenCalled();
+  });
+
+  it('Wave 3C: rejects concurrent oversell with ConflictException when atomic CAS updateMany returns count=0', async () => {
+    const h = harness();
+    const tx = {
+      eventTicketType: {
+        findUnique: vi.fn(async () => ({ id: TICKET, quantity: 10, quantitySold: 9 })),
+        updateMany: vi.fn(async () => ({ count: 0 })),
+        update: vi.fn(),
+      },
+      eventAttendee: { create: vi.fn() },
+    };
+    h.prisma.client.$transaction = vi.fn(async (fn: (t: unknown) => Promise<unknown>) => fn(tx));
+    await expect(
+      h.svc.createAttendee(BIZ, EVENT, { ...DTO }, { id: 'u_owner', role: 'USER' }),
+    ).rejects.toBeInstanceOf(ConflictException);
+    expect(tx.eventAttendee.create).not.toHaveBeenCalled();
   });
 });

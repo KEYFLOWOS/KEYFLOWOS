@@ -172,14 +172,55 @@ export class AttendeeService {
     }
 
     const newTicketTypeId = dto.ticketTypeId !== undefined ? dto.ticketTypeId : existing.ticketTypeId;
-    if (newTicketTypeId && newTicketTypeId !== existing.ticketTypeId) {
-      await this.validateTicketType(eventId, newTicketTypeId);
+    const ticketChanged = newTicketTypeId !== existing.ticketTypeId;
+    if (ticketChanged && newTicketTypeId) {
+      const targetTicket = await this.validateTicketType(eventId, newTicketTypeId);
+      // Wave 3C (paid-ticket bypass defense): switching an existing attendee onto a
+      // paid ticket via PATCH would bypass invoice creation, revenue:write authority,
+      // and plan invoice limits while leaving paymentId unset.
+      if (Number(targetTicket.price) > 0) {
+        throw new BadRequestException(
+          'Cannot switch an attendee to a paid ticket type via update; cancel and register for the paid ticket so payment is collected.',
+        );
+      }
+    }
+
+    if (ticketChanged) {
+      return this.prisma.client.$transaction(async (tx) => {
+        if (existing.ticketTypeId) {
+          if (typeof tx.eventTicketType.updateMany === 'function') {
+            await tx.eventTicketType.updateMany({
+              where: { id: existing.ticketTypeId, quantitySold: { gt: 0 } },
+              data: { quantitySold: { decrement: 1 } },
+            });
+          } else {
+            await tx.eventTicketType.update({
+              where: { id: existing.ticketTypeId },
+              data: { quantitySold: { decrement: 1 } },
+            });
+          }
+        }
+        if (newTicketTypeId) {
+          await this.claimTicketSlot(tx, newTicketTypeId);
+        }
+        return tx.eventAttendee.update({
+          where: { id: attendeeId },
+          data: {
+            ticketTypeId: newTicketTypeId,
+            ...(dto.email !== undefined && { email: dto.email }),
+            ...(dto.name !== undefined && { name: dto.name }),
+            ...(dto.phone !== undefined && { phone: dto.phone }),
+            ...(dto.status !== undefined && { status: dto.status }),
+            ...(dto.checkedInAt !== undefined && { checkedInAt: dto.checkedInAt }),
+          },
+          include: { ticketType: true },
+        });
+      });
     }
 
     return this.prisma.client.eventAttendee.update({
       where: { id: attendeeId },
       data: {
-        ...(dto.ticketTypeId !== undefined && { ticketTypeId: dto.ticketTypeId }),
         ...(dto.email !== undefined && { email: dto.email }),
         ...(dto.name !== undefined && { name: dto.name }),
         ...(dto.phone !== undefined && { phone: dto.phone }),
@@ -207,10 +248,17 @@ export class AttendeeService {
       }
       await tx.eventAttendee.delete({ where: { id: attendeeId } });
       if (existing.ticketTypeId) {
-        await tx.eventTicketType.update({
-          where: { id: existing.ticketTypeId },
-          data: { quantitySold: { decrement: 1 } },
-        });
+        if (typeof tx.eventTicketType.updateMany === 'function') {
+          await tx.eventTicketType.updateMany({
+            where: { id: existing.ticketTypeId, quantitySold: { gt: 0 } },
+            data: { quantitySold: { decrement: 1 } },
+          });
+        } else {
+          await tx.eventTicketType.update({
+            where: { id: existing.ticketTypeId },
+            data: { quantitySold: { decrement: 1 } },
+          });
+        }
       }
     });
 
@@ -248,6 +296,17 @@ export class AttendeeService {
     }
     if (ticketType.quantity !== null && ticketType.quantitySold >= ticketType.quantity) {
       throw new ConflictException('Ticket type is sold out');
+    }
+    if (ticketType.quantity !== null && typeof tx.eventTicketType.updateMany === 'function') {
+      // Atomic conditional increment closes READ COMMITTED oversell races.
+      const claimed = await tx.eventTicketType.updateMany({
+        where: { id: ticketTypeId, quantitySold: { lt: ticketType.quantity } },
+        data: { quantitySold: { increment: 1 } },
+      });
+      if (claimed.count === 0) {
+        throw new ConflictException('Ticket type is sold out');
+      }
+      return;
     }
     await tx.eventTicketType.update({
       where: { id: ticketTypeId },

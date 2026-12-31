@@ -383,15 +383,13 @@ export function subscribeContactConversationStream(
   businessId: string = selectedBusinessId(),
 ): () => void {
   if (typeof window === "undefined" || typeof EventSource === "undefined") return () => {};
-  const token = window.localStorage?.getItem("kf_token");
-  // EventSource doesn't support Authorization headers; pass token via query string.
-  const url =
-    `${API_BASE}/crm/businesses/${encodeURIComponent(businessId)}/contacts/${encodeURIComponent(contactId)}/conversations/stream` +
-    (token ? `?access_token=${encodeURIComponent(token)}` : "");
+  // R31: Authenticate SSE strictly via HttpOnly session cookies (`withCredentials: true`)
+  // rather than leaking a raw JWT in the URL query string (?access_token=).
+  const url = `${API_BASE}/crm/businesses/${encodeURIComponent(businessId)}/contacts/${encodeURIComponent(contactId)}/conversations/stream`;
   if (namesNoBusiness(url)) return () => {};
   let es: EventSource | null = null;
   try {
-    es = new EventSource(url, { withCredentials: false });
+    es = new EventSource(url, { withCredentials: true });
     es.onmessage = (msg: MessageEvent) => {
       try {
         const payload = JSON.parse(msg.data);

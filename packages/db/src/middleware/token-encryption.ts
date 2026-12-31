@@ -628,263 +628,69 @@ export function decryptNestedRecord<T>(model: EncryptedModel, record: T): T {
   return decryptRow(record);
 }
 
-function encryptBusinessData(data: Record<string, unknown>): Record<string, unknown> {
-  const result = { ...data };
-  for (const key of Object.keys(result)) {
-    if (BUSINESS_ENCRYPTED_FIELDS.has(key) && typeof result[key] === 'string') {
-      result[key] = encryptToken(result[key] as string);
-    }
-  }
-  return result;
-}
-
-function decryptBusinessData<T>(data: T): T {
-  if (!data || typeof data !== 'object') return data;
-  const result = { ...(data as Record<string, unknown>) };
-  for (const key of Object.keys(result)) {
-    if (BUSINESS_ENCRYPTED_FIELDS.has(key) && typeof result[key] === 'string') {
-      result[key] = decryptToken(result[key] as string);
-    }
-  }
-  return result as T;
-}
-
-function encryptSocialData(data: Record<string, unknown>): Record<string, unknown> {
-  const result = { ...data };
-  for (const key of Object.keys(result)) {
-    if (SOCIAL_ENCRYPTED_FIELDS.has(key) && typeof result[key] === 'string') {
-      result[key] = encryptToken(result[key] as string);
-    }
-  }
-  return result;
-}
-
-function decryptSocialData<T>(data: T): T {
-  if (!data || typeof data !== 'object') return data;
-  const result = { ...(data as Record<string, unknown>) };
-  for (const key of Object.keys(result)) {
-    if (SOCIAL_ENCRYPTED_FIELDS.has(key) && typeof result[key] === 'string') {
-      result[key] = decryptToken(result[key] as string);
-    }
-  }
-  return result as T;
+function makeStringEncryptedHooks(fields: Set<string>, always = false) {
+  const encOne = (data: unknown) => encryptWith(fields, data as Record<string, unknown>, always);
+  const encMany = (data: unknown) =>
+    Array.isArray(data) ? data.map((d) => encOne(d)) : encOne(data);
+  const decOne = <T>(row: T): T => decryptWith(fields, row);
+  return {
+    async create({ args, query }: { args: any; query: any }) {
+      if (args.data) args = { ...args, data: encOne(args.data) };
+      return decOne(await query(args));
+    },
+    async createMany({ args, query }: { args: any; query: any }) {
+      if (args.data) args = { ...args, data: encMany(args.data) };
+      return query(args);
+    },
+    async createManyAndReturn({ args, query }: { args: any; query: any }) {
+      if (args.data) args = { ...args, data: encMany(args.data) };
+      const results = await query(args);
+      return Array.isArray(results) ? results.map(decOne) : decOne(results);
+    },
+    async update({ args, query }: { args: any; query: any }) {
+      if (args.data) args = { ...args, data: encOne(args.data) };
+      return decOne(await query(args));
+    },
+    async updateMany({ args, query }: { args: any; query: any }) {
+      if (args.data) args = { ...args, data: encOne(args.data) };
+      return query(args);
+    },
+    async updateManyAndReturn({ args, query }: { args: any; query: any }) {
+      if (args.data) args = { ...args, data: encOne(args.data) };
+      const results = await query(args);
+      return Array.isArray(results) ? results.map(decOne) : decOne(results);
+    },
+    async upsert({ args, query }: { args: any; query: any }) {
+      if (args.create) args = { ...args, create: encOne(args.create) };
+      if (args.update) args = { ...args, update: encOne(args.update) };
+      return decOne(await query(args));
+    },
+    async findUnique({ args, query }: { args: any; query: any }) {
+      return decOne(await query(args));
+    },
+    async findUniqueOrThrow({ args, query }: { args: any; query: any }) {
+      return decOne(await query(args));
+    },
+    async findFirst({ args, query }: { args: any; query: any }) {
+      return decOne(await query(args));
+    },
+    async findFirstOrThrow({ args, query }: { args: any; query: any }) {
+      return decOne(await query(args));
+    },
+    async findMany({ args, query }: { args: any; query: any }) {
+      const results = await query(args);
+      return Array.isArray(results) ? results.map(decOne) : decOne(results);
+    },
+  };
 }
 
 export const tokenEncryptionExtension = Prisma.defineExtension({
   query: {
-    business: {
-      async create({ args, query }) {
-        if (args.data) {
-          args = { ...args, data: encryptBusinessData(args.data as Record<string, unknown>) as any };
-        }
-        const result = await query(args);
-        return decryptBusinessData(result);
-      },
-      async update({ args, query }) {
-        if (args.data) {
-          args = { ...args, data: encryptBusinessData(args.data as Record<string, unknown>) as any };
-        }
-        const result = await query(args);
-        return decryptBusinessData(result);
-      },
-      async upsert({ args, query }) {
-        if (args.create) {
-          args = { ...args, create: encryptBusinessData(args.create as Record<string, unknown>) as any };
-        }
-        if (args.update) {
-          args = { ...args, update: encryptBusinessData(args.update as Record<string, unknown>) as any };
-        }
-        const result = await query(args);
-        return decryptBusinessData(result);
-      },
-      async findUnique({ args, query }) {
-        const result = await query(args);
-        return decryptBusinessData(result);
-      },
-      async findFirst({ args, query }) {
-        const result = await query(args);
-        return decryptBusinessData(result);
-      },
-      async findMany({ args, query }) {
-        const results = await query(args);
-        return results.map(decryptBusinessData);
-      },
-    },
-    socialConnection: {
-      async create({ args, query }) {
-        if (args.data) {
-          args = { ...args, data: encryptSocialData(args.data as Record<string, unknown>) as any };
-        }
-        const result = await query(args);
-        return decryptSocialData(result);
-      },
-      async update({ args, query }) {
-        if (args.data) {
-          args = { ...args, data: encryptSocialData(args.data as Record<string, unknown>) as any };
-        }
-        const result = await query(args);
-        return decryptSocialData(result);
-      },
-      async upsert({ args, query }) {
-        if (args.create) {
-          args = { ...args, create: encryptSocialData(args.create as Record<string, unknown>) as any };
-        }
-        if (args.update) {
-          args = { ...args, update: encryptSocialData(args.update as Record<string, unknown>) as any };
-        }
-        const result = await query(args);
-        return decryptSocialData(result);
-      },
-      async findUnique({ args, query }) {
-        const result = await query(args);
-        return decryptSocialData(result);
-      },
-      async findFirst({ args, query }) {
-        const result = await query(args);
-        return decryptSocialData(result);
-      },
-      async findMany({ args, query }) {
-        const results = await query(args);
-        return results.map(decryptSocialData);
-      },
-    },
-    channelConnection: {
-      async create({ args, query }) {
-        if (args.data) {
-          args = { ...args, data: encryptWith(CHANNEL_ENCRYPTED_FIELDS, args.data as Record<string, unknown>) as any };
-        }
-        return decryptWith(CHANNEL_ENCRYPTED_FIELDS, await query(args));
-      },
-      async update({ args, query }) {
-        if (args.data) {
-          args = { ...args, data: encryptWith(CHANNEL_ENCRYPTED_FIELDS, args.data as Record<string, unknown>) as any };
-        }
-        return decryptWith(CHANNEL_ENCRYPTED_FIELDS, await query(args));
-      },
-      async upsert({ args, query }) {
-        if (args.create) {
-          args = { ...args, create: encryptWith(CHANNEL_ENCRYPTED_FIELDS, args.create as Record<string, unknown>) as any };
-        }
-        if (args.update) {
-          args = { ...args, update: encryptWith(CHANNEL_ENCRYPTED_FIELDS, args.update as Record<string, unknown>) as any };
-        }
-        return decryptWith(CHANNEL_ENCRYPTED_FIELDS, await query(args));
-      },
-      async findUnique({ args, query }) {
-        return decryptWith(CHANNEL_ENCRYPTED_FIELDS, await query(args));
-      },
-      async findFirst({ args, query }) {
-        return decryptWith(CHANNEL_ENCRYPTED_FIELDS, await query(args));
-      },
-      async findMany({ args, query }) {
-        const results = await query(args);
-        return results.map((r) => decryptWith(CHANNEL_ENCRYPTED_FIELDS, r));
-      },
-    },
-    webhook: {
-      async create({ args, query }) {
-        if (args.data) {
-          args = { ...args, data: encryptWith(WEBHOOK_ENCRYPTED_FIELDS, args.data as Record<string, unknown>) as any };
-        }
-        return decryptWith(WEBHOOK_ENCRYPTED_FIELDS, await query(args));
-      },
-      async update({ args, query }) {
-        if (args.data) {
-          args = { ...args, data: encryptWith(WEBHOOK_ENCRYPTED_FIELDS, args.data as Record<string, unknown>) as any };
-        }
-        return decryptWith(WEBHOOK_ENCRYPTED_FIELDS, await query(args));
-      },
-      async upsert({ args, query }) {
-        if (args.create) {
-          args = { ...args, create: encryptWith(WEBHOOK_ENCRYPTED_FIELDS, args.create as Record<string, unknown>) as any };
-        }
-        if (args.update) {
-          args = { ...args, update: encryptWith(WEBHOOK_ENCRYPTED_FIELDS, args.update as Record<string, unknown>) as any };
-        }
-        return decryptWith(WEBHOOK_ENCRYPTED_FIELDS, await query(args));
-      },
-      async findUnique({ args, query }) {
-        return decryptWith(WEBHOOK_ENCRYPTED_FIELDS, await query(args));
-      },
-      async findFirst({ args, query }) {
-        return decryptWith(WEBHOOK_ENCRYPTED_FIELDS, await query(args));
-      },
-      async findMany({ args, query }) {
-        const results = await query(args);
-        return results.map((r) => decryptWith(WEBHOOK_ENCRYPTED_FIELDS, r));
-      },
-    },
-    bankConnection: {
-      async create({ args, query }) {
-        if (args.data) {
-          args = { ...args, data: encryptWith(BANK_CONNECTION_ENCRYPTED_FIELDS, args.data as Record<string, unknown>, true) as any };
-        }
-        return decryptWith(BANK_CONNECTION_ENCRYPTED_FIELDS, await query(args));
-      },
-      async createMany({ args, query }) {
-        if (args.data) {
-          const data = Array.isArray(args.data)
-            ? args.data.map((d) => encryptWith(BANK_CONNECTION_ENCRYPTED_FIELDS, d as Record<string, unknown>, true))
-            : encryptWith(BANK_CONNECTION_ENCRYPTED_FIELDS, args.data as Record<string, unknown>, true);
-          args = { ...args, data: data as any };
-        }
-        return query(args);
-      },
-      async update({ args, query }) {
-        if (args.data) {
-          args = { ...args, data: encryptWith(BANK_CONNECTION_ENCRYPTED_FIELDS, args.data as Record<string, unknown>, true) as any };
-        }
-        return decryptWith(BANK_CONNECTION_ENCRYPTED_FIELDS, await query(args));
-      },
-      async updateMany({ args, query }) {
-        if (args.data) {
-          args = { ...args, data: encryptWith(BANK_CONNECTION_ENCRYPTED_FIELDS, args.data as Record<string, unknown>, true) as any };
-        }
-        return query(args);
-      },
-      async upsert({ args, query }) {
-        if (args.create) {
-          args = { ...args, create: encryptWith(BANK_CONNECTION_ENCRYPTED_FIELDS, args.create as Record<string, unknown>, true) as any };
-        }
-        if (args.update) {
-          args = { ...args, update: encryptWith(BANK_CONNECTION_ENCRYPTED_FIELDS, args.update as Record<string, unknown>, true) as any };
-        }
-        return decryptWith(BANK_CONNECTION_ENCRYPTED_FIELDS, await query(args));
-      },
-      async findUnique({ args, query }) {
-        return decryptWith(BANK_CONNECTION_ENCRYPTED_FIELDS, await query(args));
-      },
-      async findFirst({ args, query }) {
-        return decryptWith(BANK_CONNECTION_ENCRYPTED_FIELDS, await query(args));
-      },
-      async findMany({ args, query }) {
-        const results = await query(args);
-        return results.map((r) => decryptWith(BANK_CONNECTION_ENCRYPTED_FIELDS, r));
-      },
-      async findUniqueOrThrow({ args, query }) {
-        return decryptWith(BANK_CONNECTION_ENCRYPTED_FIELDS, await query(args));
-      },
-      async findFirstOrThrow({ args, query }) {
-        return decryptWith(BANK_CONNECTION_ENCRYPTED_FIELDS, await query(args));
-      },
-      async createManyAndReturn({ args, query }) {
-        if (args.data) {
-          const data = Array.isArray(args.data)
-            ? args.data.map((d) => encryptWith(BANK_CONNECTION_ENCRYPTED_FIELDS, d as Record<string, unknown>, true))
-            : encryptWith(BANK_CONNECTION_ENCRYPTED_FIELDS, args.data as Record<string, unknown>, true);
-          args = { ...args, data: data as any };
-        }
-        const results = await query(args);
-        return results.map((r) => decryptWith(BANK_CONNECTION_ENCRYPTED_FIELDS, r));
-      },
-      async updateManyAndReturn({ args, query }) {
-        if (args.data) {
-          args = { ...args, data: encryptWith(BANK_CONNECTION_ENCRYPTED_FIELDS, args.data as Record<string, unknown>, true) as any };
-        }
-        const results = await query(args);
-        return results.map((r) => decryptWith(BANK_CONNECTION_ENCRYPTED_FIELDS, r));
-      },
-    },
+    business: makeStringEncryptedHooks(BUSINESS_ENCRYPTED_FIELDS, false),
+    socialConnection: makeStringEncryptedHooks(SOCIAL_ENCRYPTED_FIELDS, false),
+    channelConnection: makeStringEncryptedHooks(CHANNEL_ENCRYPTED_FIELDS, false),
+    webhook: makeStringEncryptedHooks(WEBHOOK_ENCRYPTED_FIELDS, false),
+    bankConnection: makeStringEncryptedHooks(BANK_CONNECTION_ENCRYPTED_FIELDS, true),
     integrationConnection: {
       async create({ args, query }) {
         if (args.data) {

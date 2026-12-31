@@ -1,7 +1,8 @@
-import { BadRequestException, HttpException, Inject, Injectable, Logger } from '@nestjs/common';
+import { BadRequestException, HttpException, Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { BlueprintService } from '../blueprint/blueprint.service';
 import type { GatewayMessage } from './model-gateway.service';
 import { AiUsageService } from './ai-usage.service';
+import { RedisService } from '../../core/redis/redis.service';
 import {
   BlueprintData,
   BlueprintOwner,
@@ -363,6 +364,8 @@ export class BlueprintOnboardingService {
    * typed text is the member's own.
    */
   private static readonly STATE_TTL_MS = 60 * 60_000;
+  private static readonly STATE_TTL_SECONDS = 60 * 60;
+  private static readonly REDIS_KEY_PREFIX = 'onboarding:transcript:';
   private static readonly STATE_MAX_ENTRIES = 500;
   /** The most messages one transcript keeps (the oldest go first). */
   private static readonly STATE_MAX_MESSAGES = 200;
@@ -371,6 +374,50 @@ export class BlueprintOnboardingService {
   /** The cache key of one member's conversation in one business. */
   private static transcriptKey(businessId: string, userId: string): string {
     return `${businessId}::${userId}`;
+  }
+
+  private persistTranscriptToRedis(key: string, state: BlueprintOnboardingState): void {
+    if (!this.redis) return;
+    const payload = JSON.stringify({
+      messages: state.messages.slice(-BlueprintOnboardingService.STATE_MAX_MESSAGES),
+      currentSection: state.currentSection,
+      currentQuestion: state.currentQuestion,
+    });
+    void this.redis
+      .setex(`${BlueprintOnboardingService.REDIS_KEY_PREFIX}${key}`, BlueprintOnboardingService.STATE_TTL_SECONDS, payload)
+      .catch((err: unknown) => {
+        this.logger.warn(
+          `Failed to persist onboarding transcript to Redis: ${err instanceof Error ? err.message : String(err)}`,
+        );
+      });
+  }
+
+  private async readTranscriptFromRedis(
+    key: string,
+  ): Promise<{ messages: OnboardingMessage[]; currentSection: BlueprintSectionKey | null; currentQuestion: string | null } | null> {
+    if (!this.redis) return null;
+    try {
+      const raw = await this.redis.get(`${BlueprintOnboardingService.REDIS_KEY_PREFIX}${key}`);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw) as {
+        messages?: unknown[];
+        currentSection?: BlueprintSectionKey | null;
+        currentQuestion?: string | null;
+      };
+      const messages = Array.isArray(parsed?.messages)
+        ? parsed.messages.filter(isTranscriptEntry).map((m) => ({ role: m.role, content: m.content }))
+        : [];
+      return {
+        messages: messages.slice(-BlueprintOnboardingService.STATE_MAX_MESSAGES),
+        currentSection: parsed?.currentSection ?? null,
+        currentQuestion: parsed?.currentQuestion ?? null,
+      };
+    } catch (err: unknown) {
+      this.logger.warn(
+        `Failed to hydrate onboarding transcript from Redis: ${err instanceof Error ? err.message : String(err)}`,
+      );
+      return null;
+    }
   }
 
   /** A live entry, or nothing — an expired one is a miss, not stale data. */
@@ -389,7 +436,7 @@ export class BlueprintOnboardingService {
     return hit.state;
   }
 
-  private writeCache(key: string, state: BlueprintOnboardingState): void {
+  private writeCache(key: string, state: BlueprintOnboardingState, persistToRedis = true): void {
     // Map iterates in insertion order, so the first key is the oldest write.
     // Deleting before setting keeps a refreshed entry from counting as old.
     this.stateCache.delete(key);
@@ -398,11 +445,15 @@ export class BlueprintOnboardingService {
       if (oldest !== undefined) this.stateCache.delete(oldest);
     }
     this.stateCache.set(key, { state, touchedAt: Date.now() });
+    if (persistToRedis && state.messages.length > 0) {
+      this.persistTranscriptToRedis(key, state);
+    }
   }
 
   constructor(
     @Inject(BlueprintService) private readonly blueprint: BlueprintService,
     @Inject(AiUsageService) private readonly aiUsage: AiUsageService,
+    @Optional() @Inject(RedisService) private readonly redis?: RedisService,
   ) {}
 
   /**
@@ -531,18 +582,24 @@ export class BlueprintOnboardingService {
     const cached = this.readCache(key);
     if (cached) return cached;
 
-    const blueprint = await this.blueprint.getBlueprint(businessId);
+    const [blueprint, redisSnapshot] = await Promise.all([
+      this.blueprint.getBlueprint(businessId),
+      this.readTranscriptFromRedis(key),
+    ]);
     const completedSections = this.getCompletedSections(blueprint);
-    const nextSection = this.chooseNextSection(blueprint, { completedSections, currentSection: null } as BlueprintOnboardingState);
+    const nextSection = this.chooseNextSection(blueprint, {
+      completedSections,
+      currentSection: redisSnapshot?.currentSection ?? null,
+    } as BlueprintOnboardingState);
 
     const state: BlueprintOnboardingState = {
-      messages: [],
+      messages: redisSnapshot?.messages ?? [],
       completedSections,
       currentSection: nextSection,
       currentQuestion: nextSection ? this.firstQuestionForSection(nextSection) : null,
     };
 
-    this.writeCache(key, state);
+    this.writeCache(key, state, false);
     return state;
   }
 
@@ -564,15 +621,20 @@ export class BlueprintOnboardingService {
    * with text is returned, whatever the cache holds (CR-1).
    */
   async getHistory(businessId: string, userId: string): Promise<OnboardingHistory> {
-    const cached = this.readCache(BlueprintOnboardingService.transcriptKey(businessId, userId));
-    const blueprint = await this.blueprint.getBlueprint(businessId);
+    const key = BlueprintOnboardingService.transcriptKey(businessId, userId);
+    const cached = this.readCache(key);
+    const [blueprint, redisSnapshot] = await Promise.all([
+      this.blueprint.getBlueprint(businessId),
+      cached ? Promise.resolve(null) : this.readTranscriptFromRedis(key),
+    ]);
     const completedSections = this.getCompletedSections(blueprint);
     const nextSection = this.chooseNextSection(blueprint, {
       completedSections,
-      currentSection: cached?.currentSection ?? null,
+      currentSection: cached?.currentSection ?? redisSnapshot?.currentSection ?? null,
     });
+    const rawMessages = cached?.messages ?? redisSnapshot?.messages ?? [];
     return {
-      messages: (cached?.messages ?? []).filter(isTranscriptEntry).map((m) => ({ role: m.role, content: m.content })),
+      messages: rawMessages.filter(isTranscriptEntry).map((m) => ({ role: m.role, content: m.content })),
       completedSections,
       nextSection,
       completeness: blueprint.completeness ?? 0,
@@ -581,7 +643,11 @@ export class BlueprintOnboardingService {
 
   /** Starts `userId`'s conversation in `businessId` over; nobody else's. */
   reset(businessId: string, userId: string): void {
-    this.stateCache.delete(BlueprintOnboardingService.transcriptKey(businessId, userId));
+    const key = BlueprintOnboardingService.transcriptKey(businessId, userId);
+    this.stateCache.delete(key);
+    if (this.redis) {
+      void this.redis.del(`${BlueprintOnboardingService.REDIS_KEY_PREFIX}${key}`).catch(() => undefined);
+    }
   }
 
   private buildSystemPrompt(blueprint: BlueprintData, state: BlueprintOnboardingState): string {

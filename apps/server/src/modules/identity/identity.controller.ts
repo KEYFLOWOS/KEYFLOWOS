@@ -436,7 +436,7 @@ export class IdentityController {
     // LC-D41 Wave 41b (EG-017): Enforce progressive per-account lockout isolated
     // from shared IP/NAT rate-limit buckets BEFORE contacting Supabase Auth.
     if (this.accountLockout) {
-      const lockStatus = this.accountLockout.checkStatus(email);
+      const lockStatus = await this.accountLockout.checkStatusAsync(email);
       if (lockStatus.locked) {
         await this.authSec.audit({ event: 'account_locked', outcome: 'rate_limited', email, ip, userAgent: ua, reason: 'login_lockout' });
         throw new HttpException(
@@ -480,7 +480,7 @@ export class IdentityController {
       // 'authenticated' and not audited as login_success: the 401 names why
       // (password_reset_required until a password reset after the cutoff).
       await this.refuseSessionAfterSignInCutoff(session.accessToken);
-      this.accountLockout?.recordSuccess(email);
+      await this.accountLockout?.recordSuccessAsync(email);
       await this.authSec.audit({ event: 'login_success', outcome: 'success', email, ip, userAgent: ua });
       setSessionCookies(res, req, {
         accessToken: session.accessToken,
@@ -497,7 +497,7 @@ export class IdentityController {
       const errResp = err instanceof HttpException ? err.getResponse() : null;
       const errCode = errResp && typeof errResp === 'object' ? (errResp as { code?: string }).code : undefined;
       if (errCode !== 'mfa_required') {
-        this.accountLockout?.recordFailure(email);
+        await this.accountLockout?.recordFailureAsync(email);
       }
       const reason = signInCutoffRefusalCodeOf(err) ?? errCode ?? (err instanceof BadRequestException
         ? (((err.getResponse() as { code?: string })?.code) ?? err.message)

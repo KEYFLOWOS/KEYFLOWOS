@@ -40,11 +40,17 @@ let adapter: PrismaPg | null = null;
 let pool: InstanceType<typeof Pool> | null = null;
 
 if (connectionString) {
+  const poolMax = Math.max(5, Math.min(100, Number(process.env.PG_POOL_MAX) || 30));
+  const statementTimeoutMs = Math.max(1000, Number(process.env.PG_STATEMENT_TIMEOUT_MS) || 30_000);
+  const idleInTxTimeoutMs = Math.max(1000, Number(process.env.PG_IDLE_IN_TX_TIMEOUT_MS) || 15_000);
+
   pool = new Pool({
     connectionString,
-    max: 20,
-    idleTimeoutMillis: 30000,
-    connectionTimeoutMillis: 5000,
+    max: poolMax,
+    idleTimeoutMillis: 30_000,
+    connectionTimeoutMillis: 5_000,
+    statement_timeout: statementTimeoutMs,
+    idle_in_transaction_session_timeout: idleInTxTimeoutMs,
   });
 
   // Handle pool errors gracefully — don't crash the process on transient DB hiccups

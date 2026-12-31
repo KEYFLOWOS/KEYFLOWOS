@@ -179,4 +179,32 @@ describe('B02: Universal Fail-Closed Do-Not-Contact (DNC) & Consent Choke Point'
     expect(aiSenderSrc).toContain('evaluateOutboundContactEligibility');
     expect(inboxSenderSrc).toContain('evaluateOutboundContactEligibility');
   });
+
+  it('SCHEMA PARITY: queries ConsentRecord ordered by createdAt (matching Prisma schema, never non-existent recordedAt)', async () => {
+    const findFirst = vi.fn().mockResolvedValue({ status: 'granted', channel: 'email' });
+    const db = {
+      consentRecord: { findFirst },
+    };
+
+    const res = await evaluateOutboundContactEligibility(db, {
+      businessId: 'biz_schema_check',
+      contactId: 'c_schema',
+      channel: 'email',
+      contactSnapshot: { doNotContact: false },
+    });
+
+    expect(res).toEqual({ allowed: true });
+    expect(findFirst).toHaveBeenCalledWith(
+      expect.objectContaining({
+        orderBy: { createdAt: 'desc' },
+      }),
+    );
+
+    const schemaPath = join(__dirname, '../../../../../packages/db/prisma/schema.prisma');
+    const schema = readFileSync(schemaPath, 'utf8');
+    const modelMatch = schema.match(/model\s+ConsentRecord\s*\{([\s\S]*?)\n\}/);
+    expect(modelMatch, 'ConsentRecord model must exist in Prisma schema').not.toBeNull();
+    expect(modelMatch![1]).toMatch(/\bcreatedAt\s+DateTime/);
+    expect(modelMatch![1]).not.toMatch(/\brecordedAt\b/);
+  });
 });

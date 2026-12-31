@@ -69,7 +69,7 @@ describe("content-and-roi-engine (Wave C: PKT-02 + PKT-03)", () => {
     expect(zero.roas).toBe(0);
     expect(zero.cplCents).toBe(0);
     expect(zero.ctrPercent).toBe(0);
-    expect(zero.channelAttribution.find((c) => c.channel === "Organic & WhatsApp")?.sharePercent).toBe(100);
+    expect(zero.channelAttribution.find((c) => c.channel === "Organic & WhatsApp")?.attributionSharePct).toBe(100);
   });
 
   it("builds deduplicated event_id server conversion payloads for Meta CAPI, GA4, and TikTok", () => {

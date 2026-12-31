@@ -16,6 +16,7 @@ export interface DecisionOption {
 
 export interface FounderDecisionItem {
   id: string;
+  origin?: "agent-room" | "work-ledger";
   eventId: string;
   threadId: string;
   hlc: string;
@@ -72,8 +73,18 @@ export interface AgentRoomApiState {
     invalidatedEvents: number;
     quarantinedEvents: number;
     pendingDecisions: number;
+    pendingRoomDecisions?: number;
+    pendingWorkLedgerDecisions?: number;
     resolvedDecisions: number;
     deadLetters: number;
+  };
+  unifiedSources?: {
+    workLedgerPresent: boolean;
+    workLedgerOpenQuestions: number;
+    workLedgerInFlight: number;
+    workLedgerFollowUps: number;
+    osCyclesStatus: string;
+    publicControlRoomIssue: number;
   };
   agents: AgentCard[];
   roleInboxes: Record<string, Array<{ id: string; summary: string; slaBreached: boolean }>>;

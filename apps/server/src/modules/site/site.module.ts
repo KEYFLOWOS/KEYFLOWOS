@@ -1,5 +1,6 @@
 import { Module, forwardRef } from '@nestjs/common';
 import { PrismaModule } from '../../core/prisma/prisma.module';
+import { STORE_ORDER_PORT } from '../../core/ports/store-order.port';
 import { AiModule } from '../ai/ai.module';
 import { PaymentsModule } from '../payments/payments.module';
 import { NotificationsModule } from '../notifications/notifications.module';
@@ -34,7 +35,7 @@ import { ExternalWebsiteImporterService } from './external-website-importer.serv
     PrismaModule,
     AiModule,
     SubscriptionsModule,
-    forwardRef(() => PaymentsModule),
+    PaymentsModule,
     NotificationsModule,
     CrmModule,
     CommerceModule,
@@ -44,7 +45,7 @@ import { ExternalWebsiteImporterService } from './external-website-importer.serv
     forwardRef(() => PublicEventsModule),
   ],
   controllers: [SiteController, PresenceController],
-  providers: [SiteService, BrandSiteSetupService, CustomDomainService, ExternalWebsiteImporterService, StoreOrderService, PromoCodeService, IntakeService, QualificationService, StorefrontConversionService, StorefrontConversionScheduler, PresenceService, PresenceOverviewService, StorefrontIntelligenceService, StorefrontIntelligenceScheduler, CustomerReferralService, CaseStudyService],
-  exports: [SiteService, BrandSiteSetupService, CustomDomainService, ExternalWebsiteImporterService, StoreOrderService, PromoCodeService, IntakeService, QualificationService, StorefrontConversionService, PresenceService, PresenceOverviewService, StorefrontIntelligenceService, CustomerReferralService, CaseStudyService],
+  providers: [SiteService, BrandSiteSetupService, CustomDomainService, ExternalWebsiteImporterService, StoreOrderService, { provide: STORE_ORDER_PORT, useExisting: StoreOrderService }, PromoCodeService, IntakeService, QualificationService, StorefrontConversionService, StorefrontConversionScheduler, PresenceService, PresenceOverviewService, StorefrontIntelligenceService, StorefrontIntelligenceScheduler, CustomerReferralService, CaseStudyService],
+  exports: [SiteService, BrandSiteSetupService, CustomDomainService, ExternalWebsiteImporterService, StoreOrderService, STORE_ORDER_PORT, PromoCodeService, IntakeService, QualificationService, StorefrontConversionService, PresenceService, PresenceOverviewService, StorefrontIntelligenceService, CustomerReferralService, CaseStudyService],
 })
 export class SiteModule {}

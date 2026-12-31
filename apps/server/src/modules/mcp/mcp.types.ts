@@ -12,7 +12,9 @@
  *   non-empty list of non-empty strings is dropped with an error log, so a
  *   server that is set but unbound serves no business (fail closed).
  */
+import { isIP } from 'node:net';
 import { Logger as __KfNfLogger } from '@nestjs/common';
+import { isNonPublicAddress } from '../../core/security/outbound-address';
 const __kfNfLogger = new __KfNfLogger('NonFatalError');
 export interface McpServerConfig {
   /** Short key used in tool names: mcp__{key}__{toolName} */
@@ -39,11 +41,50 @@ type ConfigLog = (message: string) => void;
 /** The longest server url accepted (it also bounds the log redaction's patterns). */
 export const MCP_URL_MAX = 2048;
 
+const ALWAYS_BLOCKED_MCP_HOSTS = new Set([
+  'metadata.google.internal',
+  'metadata.goog',
+  '169.254.169.254',
+  'instance-data',
+]);
+
+function isLoopbackHost(host: string): boolean {
+  return host === 'localhost' || host.endsWith('.localhost') || host === '::1' || host.startsWith('127.');
+}
+
 function isHttpUrl(url: string): boolean {
   if (url.length > MCP_URL_MAX) return false;
   try {
-    const { protocol } = new URL(url);
-    return protocol === 'https:' || protocol === 'http:';
+    const parsed = new URL(url);
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return false;
+    const host = parsed.hostname.replace(/^\[|\]$/g, '').toLowerCase();
+    if (!host || ALWAYS_BLOCKED_MCP_HOSTS.has(host)) return false;
+
+    const isProd = (process.env.NODE_ENV ?? '').trim().toLowerCase() === 'production';
+    const allowPrivate = process.env.MCP_ALLOW_PRIVATE_URLS === 'true';
+    const loopback = isLoopbackHost(host);
+    const ipFamily = isIP(host);
+
+    if (ipFamily !== 0) {
+      // Cloud metadata / link-local / unspecified IPs are ALWAYS refused regardless of env.
+      if (host.startsWith('169.254.') || host === '0.0.0.0' || host === '::' || host.startsWith('fe80:')) {
+        return false;
+      }
+      if (!allowPrivate && isNonPublicAddress(host)) {
+        // Loopback (127.x / ::1) is permitted only in non-production for local developer/owner MCP.
+        if (!(loopback && !isProd)) {
+          return false;
+        }
+      }
+    } else if (!allowPrivate) {
+      if (host.endsWith('.internal')) return false;
+      if (loopback && isProd) return false;
+    }
+
+    if (isProd && parsed.protocol !== 'https:' && !allowPrivate) {
+      return false;
+    }
+    return true;
   } catch (__nfErr) { __kfNfLogger.warn(`[mcp.types] non-fatal error: ${__nfErr instanceof Error ? __nfErr.message : String(__nfErr)}`);
     return false;
   }

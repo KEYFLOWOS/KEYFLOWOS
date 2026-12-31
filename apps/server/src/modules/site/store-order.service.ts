@@ -238,10 +238,8 @@ export const PROVIDER_LABEL: Record<string, string> = { wipay: 'WiPay', stripe: 
  * completion refuses it, a checkout retry starts no session for it and the
  * generic storefront checkout sends it to no provider.
  */
-export function isClosedStorefrontOrder(order: { status?: string | null; paymentStatus?: string | null }): boolean {
-  const status = (order.status ?? '').trim().toUpperCase();
-  return status === 'CANCELLED' || status === 'REFUNDED' || (order.paymentStatus ?? '').trim().toUpperCase() === 'REFUNDED';
-}
+import { isClosedStorefrontOrder } from '../../core/ports/store-order.port';
+export { isClosedStorefrontOrder };
 
 export const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { appendFile, mkdir, readFile } from "node:fs/promises";
 import path from "node:path";
+import { verifyTenantAccessForApiRequest } from "@/lib/auth/verify-api-request";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -41,6 +42,14 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "Invalid JSON" }, { status: 400 });
   }
 
+  const tenant = await verifyTenantAccessForApiRequest(
+    req,
+    typeof body.businessId === "string" ? body.businessId : null,
+  );
+  if (!tenant.authorized) {
+    return NextResponse.json({ ok: false, error: tenant.error }, { status: tenant.status });
+  }
+
   const text = typeof body.text === "string" ? body.text.trim().slice(0, 4000) : "";
   const id = typeof body.id === "string" ? body.id.trim().slice(0, 120) : "";
   const threadId = typeof body.threadId === "string" ? body.threadId.trim().slice(0, 120) : "";
@@ -51,7 +60,7 @@ export async function POST(req: Request) {
   const record: JournalEntry = {
     id,
     threadId,
-    businessId: typeof body.businessId === "string" ? body.businessId.slice(0, 120) : null,
+    businessId: tenant.businessId,
     at: typeof body.at === "string" ? body.at : new Date().toISOString(),
     role: body.role,
     inputMode: typeof body.inputMode === "string" ? body.inputMode.slice(0, 32) : undefined,
@@ -76,7 +85,12 @@ export async function POST(req: Request) {
 
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
-  const businessId = searchParams.get("businessId");
+  const requestedBusinessId = searchParams.get("businessId");
+  const tenant = await verifyTenantAccessForApiRequest(req, requestedBusinessId);
+  if (!tenant.authorized) {
+    return NextResponse.json({ ok: false, error: tenant.error }, { status: tenant.status });
+  }
+
   const limitRaw = Number(searchParams.get("limit") || "120");
   const limit = Number.isFinite(limitRaw) ? Math.min(300, Math.max(10, limitRaw)) : 120;
 
@@ -88,7 +102,8 @@ export async function GET(req: Request) {
     for (let i = lines.length - 1; i >= 0 && entries.length < limit; i -= 1) {
       try {
         const parsed = JSON.parse(lines[i]) as JournalEntry;
-        if (businessId && parsed.businessId && parsed.businessId !== businessId) continue;
+        // Strict fail-closed tenant match: never return another tenant's rows or unscoped null rows.
+        if (parsed.businessId !== tenant.businessId) continue;
         entries.push(parsed);
       } catch {
         // Skip malformed line

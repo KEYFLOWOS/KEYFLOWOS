@@ -268,6 +268,11 @@ describe('UH-01 Adversarial Negative Controls & Live Server Caller Wiring', () =
     expect(parseMoneyToCents('=CMD|" /C calc"!A0')).toBeNull();
     expect(parseMoneyToCents('NaN')).toBeNull();
     expect(parseMoneyToCents(Number.POSITIVE_INFINITY)).toBeNull();
+    // AUDIT-P0-WAVE-1: prevent double-negation of signed DR amounts (e.g. "-100.00 DR" must stay -10000, not +10000).
+    expect(parseMoneyToCents('-100.00 DR')).toBe(-10000);
+    expect(parseMoneyToCents('(100.00) DR')).toBe(-10000);
+    expect(parseMoneyToCents('100.00 DR')).toBe(-10000);
+    expect(parseMoneyToCents('100.00 CR')).toBe(10000);
     expect(sanitizeSpreadsheetCell('=SUM(A1:A5)')).toBe("'=SUM(A1:A5)");
     expect(sanitizeSpreadsheetCell('+1+1')).toBe("'+1+1");
     expect(sanitizeSpreadsheetCell('@SUM(1,2)')).toBe("'@SUM(1,2)");

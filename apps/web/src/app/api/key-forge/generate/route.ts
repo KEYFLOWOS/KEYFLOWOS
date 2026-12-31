@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { verifyAuthenticatedApiRequest } from "@/lib/auth/verify-api-request";
 import {
   resolveArchetypeFromPrompt,
   synthesizeKeyGlb,
@@ -11,7 +12,11 @@ import {
 
 export const dynamic = "force-dynamic";
 
-export async function GET() {
+export async function GET(req: Request) {
+  const auth = await verifyAuthenticatedApiRequest(req);
+  if (!auth.authenticated) {
+    return NextResponse.json({ error: auth.error }, { status: auth.status });
+  }
   return NextResponse.json(
     { providers: getKeyForgeProviderAvailability() },
     { status: 200 },
@@ -26,6 +31,10 @@ export async function GET() {
  * synthesizer (< 40 KB, zero external URIs).
  */
 export async function POST(req: Request) {
+  const auth = await verifyAuthenticatedApiRequest(req);
+  if (!auth.authenticated) {
+    return NextResponse.json({ error: auth.error }, { status: auth.status });
+  }
   const body = (await req.json().catch(() => ({}))) as {
     prompt?: string;
     archetype?: string;

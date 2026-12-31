@@ -105,6 +105,30 @@ describe('AdminAuthService', () => {
       expect(result).not.toBeNull();
       expect(result?.role).toBe('SUPER_ADMIN');
     });
+
+    it.each([
+      ['soft-deleted admin account', { id: 'u-del', email: 'admin@example.com', role: 'SUPER_ADMIN', deletedAt: new Date(), bannedAt: null }],
+      ['banned admin account', { id: 'u-ban', email: 'admin@example.com', role: 'SUPER_ADMIN', deletedAt: null, bannedAt: new Date() }],
+      ['demoted non-SUPER_ADMIN account', { id: 'u-usr', email: 'admin@example.com', role: 'USER', deletedAt: null, bannedAt: null }],
+    ])('AUDIT-P0-WAVE-1: rejects %s even when email and scrypt password match', async (_label, dbUser) => {
+      const password = 'admin-test-password-not-a-secret';
+      const crypto = await import('crypto');
+      const salt = crypto.randomBytes(16).toString('hex');
+      const derived = await new Promise<Buffer>((resolve, reject) => {
+        crypto.scrypt(password, salt, 64, (err, key) => {
+          if (err) reject(err);
+          else resolve(key);
+        });
+      });
+      process.env.ADMIN_EMAIL = 'admin@example.com';
+      process.env.ADMIN_PASSWORD_HASH = `${salt}:${derived.toString('hex')}`;
+      process.env.ADMIN_JWT_SECRET = 'secret';
+
+      mockPrismaClient.user.findFirst.mockResolvedValue(dbUser);
+
+      const result = await service.validateCredentials('admin@example.com', password);
+      expect(result).toBeNull();
+    });
   });
 
   describe('token round-trip', () => {

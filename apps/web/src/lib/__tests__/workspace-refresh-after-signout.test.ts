@@ -127,7 +127,7 @@ describe("a token refresh in flight at sign-out writes nothing (FU-REFRESH-AFTER
     expect(getStoredRefreshToken()).toBe("refresh_B_2");
   });
 
-  it("RAS-04: control: with no sign-out the answered tokens are stored and the refresh reports true", async () => {
+  it("RAS-04: control: with no sign-out the answered tokens are stored in memory only (R31: never localStorage or non-HttpOnly cookie) and the refresh reports true", async () => {
     setStoredToken("access_A_old");
     setStoredRefreshToken("refresh_A_1");
     const refreshed = refreshAccessToken();
@@ -136,7 +136,9 @@ describe("a token refresh in flight at sign-out writes nothing (FU-REFRESH-AFTER
     expect(await refreshed).toBe(true);
     expect(getStoredToken()).toBe("access_A_new");
     expect(getStoredRefreshToken()).toBe("refresh_A_2");
-    expect(tokenCookie()).not.toBeNull();
+    expect(tokenCookie(), "R31: kf_token must not be written to script-readable document.cookie").toBeNull();
+    expect(window.localStorage.getItem("kf_token"), "R31: kf_token must not persist in localStorage").toBeNull();
+    expect(window.localStorage.getItem("kf_refresh_token"), "R31: kf_refresh_token must not persist in localStorage").toBeNull();
   });
 
   it("RAS-05: a refresh whose request throws at once is not kept as the one in flight: the next refresh sends its own request", async () => {
