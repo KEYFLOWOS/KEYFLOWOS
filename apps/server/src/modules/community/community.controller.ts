@@ -32,6 +32,12 @@ import {
   UpdateQuoteRequestResponseDto,
   UpdateReferralStatusDto,
 } from './dto/community-actions.dto';
+import {
+  CreateOpportunityDto,
+  ProposePartnerProgramDto,
+  PublishResourceDto,
+  UpdateOpportunityDto,
+} from './dto/community-phase5.dto';
 import { CrmRateLimit, CrmRateLimitGuard } from '../../core/guards/crm-rate-limit.guard';
 import { ReputationService } from './reputation.service';
 import { OpportunityService } from './opportunity.service';
@@ -829,7 +835,7 @@ export class CommunityController {
   @Post('businesses/:businessId/community/opportunities')
   createOpportunity(
     @Param('businessId') businessId: string,
-    @Body() body: any,
+    @Body() body: CreateOpportunityDto,
   ) {
     return this.opportunities.create(businessId, body);
   }
@@ -845,7 +851,7 @@ export class CommunityController {
   updateOpportunity(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
-    @Body() body: any,
+    @Body() body: UpdateOpportunityDto,
   ) {
     return this.opportunities.update(businessId, id, body);
   }
@@ -911,7 +917,7 @@ export class CommunityController {
   @Post('businesses/:businessId/community/partner-programs')
   proposePartnerProgram(
     @Param('businessId') businessId: string,
-    @Body() body: any,
+    @Body() body: ProposePartnerProgramDto,
   ) {
     return this.partners.propose(businessId, body);
   }
@@ -997,9 +1003,9 @@ export class CommunityController {
   @Post('businesses/:businessId/community/resources')
   publishResource(
     @Param('businessId') businessId: string,
-    @Body() body: any,
+    @Body() body: PublishResourceDto,
   ) {
-    return this.resources.publish(businessId, body);
+    return this.resources.publish(businessId, body as any);
   }
 
   @UseGuards(AuthGuard, BusinessGuard)

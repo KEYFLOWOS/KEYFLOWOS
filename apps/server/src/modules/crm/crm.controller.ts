@@ -1,6 +1,7 @@
 import { BadRequestException, Body, Controller, Delete, Get, HttpException, Inject, NotFoundException, Param, Patch, Post, Put, Query, Req, Sse, UnauthorizedException, UploadedFile, UseGuards, UseInterceptors, Logger } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { Observable } from 'rxjs';
+import { RecomputeRelationshipHealthDto } from '../../core/dto/common-action.dto';
 import { CrmActionsService } from './crm-actions.service';
 import { CrmCommunicationService, type ConversationChannel, type ConversationDirection } from './crm-communication.service';
 import { ConversationAiService } from './conversation-ai.service';
@@ -1186,7 +1187,7 @@ export class CrmController {
   @Post('businesses/:businessId/relationship-health/recompute')
   recomputeRelationshipHealth(
     @Param('businessId') businessId: string,
-    @Body() body?: { dryRun?: boolean },
+    @Body() body?: RecomputeRelationshipHealthDto,
     @Req() req?: CrmAuthRequest,
   ) {
     return this.relationshipHealth.recomputeForBusiness(businessId, {

@@ -1,6 +1,9 @@
 export * from '@prisma/client';
 export {
   db,
+  buildPgPoolConfig,
+  runWithRlsTransactionBatch,
+  isRlsTransactionBatchActive,
   setTenantContextProvider,
   skipTenantIsolation,
   scopeTenantQueryArgs,
@@ -17,6 +20,7 @@ export {
   assertAuthorityLedgerMutable,
 } from './client';
 export type {
+  PgPoolConfigSummary,
   TokenEncryptionKeyVar,
   EncryptedModel,
   TokenEncryptionKeyLabel,

@@ -18,6 +18,11 @@ import { AdminGuard } from '../../core/auth/admin.guard';
 import { GdprPurgeService } from './gdpr-purge.service';
 import { GdprErasureRequestService } from './gdpr-erasure-request.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import {
+  CancelBusinessGdprDeleteDto,
+  ConfirmBusinessGdprDeleteDto,
+  RequestBusinessGdprDeleteDto,
+} from './dto/admin-business.dto';
 
 type AdminReq = {
   user?: { id?: string; email?: string | null };
@@ -117,7 +122,7 @@ export class AdminBusinessController {
   @Post(':businessId/gdpr-delete')
   async gdprDelete(
     @Param('businessId') businessId: string,
-    @Body() body?: { confirmSlug?: string; reason?: string },
+    @Body() body?: RequestBusinessGdprDeleteDto,
     @Req() req?: AdminReq,
   ) {
     if (!businessId) throw new BadRequestException('Business ID is required');
@@ -136,7 +141,7 @@ export class AdminBusinessController {
   async gdprDeleteConfirm(
     @Param('businessId') businessId: string,
     @Param('requestId') requestId: string,
-    @Body() body?: { confirmSlug?: string },
+    @Body() body?: ConfirmBusinessGdprDeleteDto,
     @Req() req?: AdminReq,
   ) {
     if (!businessId || !requestId) {
@@ -157,7 +162,7 @@ export class AdminBusinessController {
   async gdprDeleteCancel(
     @Param('businessId') businessId: string,
     @Param('requestId') requestId: string,
-    @Body() body?: { reason?: string },
+    @Body() body?: CancelBusinessGdprDeleteDto,
     @Req() req?: AdminReq,
   ) {
     if (!businessId || !requestId) {

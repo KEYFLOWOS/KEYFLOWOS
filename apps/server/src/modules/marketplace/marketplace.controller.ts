@@ -14,6 +14,27 @@ import {
   CreateBundleOrderProjectDto,
   FulfillMarketplaceOrderDto,
 } from './dto/marketplace-actions.dto';
+import {
+  AdjustInventoryDto,
+  CreateCustomsDeclarationDto,
+  CreateMarketplaceListingDto,
+  CreateMarketplaceOrderDto,
+  CreatePreOrderDto,
+  CreatePurchaseOrderDto,
+  CreateShipmentDto,
+  CreateShippingZoneDto,
+  CreateWarehouseDto,
+  TransferInventoryDto,
+  UpdateCustomsDeclarationDto,
+  UpdateFulfillmentRouteDto,
+  UpdateMarketplaceListingDto,
+  UpdateMarketplaceOrderStatusDto,
+  UpdatePreOrderDto,
+  UpdatePurchaseOrderDto,
+  UpdateShipmentDto,
+  UpdateShippingZoneDto,
+  UpdateWarehouseDto,
+} from './dto/marketplace-crud.dto';
 import { CrmRateLimit, CrmRateLimitGuard } from '../../core/guards/crm-rate-limit.guard';
 import { CommerceIntegrationService } from './commerce-integration.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -91,7 +112,7 @@ export class MarketplaceController {
   @CrmRateLimit(20, 60_000)
   @RequireModuleScope('storefront', 'write')
   @Post('businesses/:businessId/listings')
-  createListing(@Param('businessId') businessId: string, @Body() body: any) {
+  createListing(@Param('businessId') businessId: string, @Body() body: CreateMarketplaceListingDto) {
     return this.marketplaceService.createListing(businessId, body);
   }
 
@@ -100,7 +121,7 @@ export class MarketplaceController {
   updateListing(
     @Param('businessId') businessId: string,
     @Param('listingId') listingId: string,
-    @Body() body: any,
+    @Body() body: UpdateMarketplaceListingDto,
   ) {
     return this.marketplaceService.updateListing(businessId, listingId, body);
   }
@@ -122,7 +143,7 @@ export class MarketplaceController {
   @CrmRateLimit(10, 60_000)
   @RequireModuleScope('storefront', 'write')
   @Post('businesses/:businessId/shipping-zones')
-  createShippingZone(@Param('businessId') businessId: string, @Body() body: any) {
+  createShippingZone(@Param('businessId') businessId: string, @Body() body: CreateShippingZoneDto) {
     return this.marketplaceService.createShippingZone(businessId, body);
   }
 
@@ -131,7 +152,7 @@ export class MarketplaceController {
   updateShippingZone(
     @Param('businessId') businessId: string,
     @Param('zoneId') zoneId: string,
-    @Body() body: any,
+    @Body() body: UpdateShippingZoneDto,
   ) {
     return this.marketplaceService.updateShippingZone(businessId, zoneId, body);
   }
@@ -155,7 +176,7 @@ export class MarketplaceController {
   @CrmRateLimit(10, 60_000)
   @RequireModuleScope('storefront', 'write')
   @Post('businesses/:businessId/warehouses')
-  createWarehouse(@Param('businessId') businessId: string, @Body() body: any) {
+  createWarehouse(@Param('businessId') businessId: string, @Body() body: CreateWarehouseDto) {
     return this.marketplaceService.createWarehouse(businessId, body);
   }
 
@@ -164,7 +185,7 @@ export class MarketplaceController {
   updateWarehouse(
     @Param('businessId') businessId: string,
     @Param('warehouseId') warehouseId: string,
-    @Body() body: any,
+    @Body() body: UpdateWarehouseDto,
   ) {
     return this.marketplaceService.updateWarehouse(businessId, warehouseId, body);
   }
@@ -189,7 +210,7 @@ export class MarketplaceController {
   @CrmRateLimit(20, 60_000)
   @RequireModuleScope('storefront', 'write')
   @Post('businesses/:businessId/inventory')
-  upsertInventory(@Param('businessId') businessId: string, @Body() body: any, @Req() req: { user: { id: string } }) {
+  upsertInventory(@Param('businessId') businessId: string, @Body() body: Record<string, unknown>, @Req() req: { user: { id: string } }) {
     // W11-INV-SET-MOVEMENT (D-139): the set's stock movement names the acting member (AuthGuard's req.user), never the body.
     return this.marketplaceService.upsertInventory(businessId, body, req?.user?.id);
   }
@@ -241,7 +262,7 @@ export class MarketplaceController {
   @CrmRateLimit(20, 60_000)
   @RequireModuleScope('storefront', 'write')
   @Post('businesses/:businessId/orders')
-  createOrder(@Param('businessId') businessId: string, @Body() body: any, @Req() req: { user?: { id?: string } }) {
+  createOrder(@Param('businessId') businessId: string, @Body() body: CreateMarketplaceOrderDto, @Req() req: { user?: { id?: string } }) {
     return this.marketplaceService.createOrder(businessId, body, req?.user?.id ?? null);
   }
 
@@ -273,10 +294,10 @@ export class MarketplaceController {
   updateOrderStatus(
     @Param('businessId') businessId: string,
     @Param('orderId') orderId: string,
-    @Body() body: any,
+    @Body() body: UpdateMarketplaceOrderStatusDto,
     @Req() req: { user?: { id?: string } },
   ) {
-    return this.marketplaceService.updateOrderStatus(businessId, orderId, body.status, body, req?.user?.id ?? null);
+    return this.marketplaceService.updateOrderStatus(businessId, orderId, body.status as string, body, req?.user?.id ?? null);
   }
 
   @Get('businesses/:businessId/shipments')
@@ -291,7 +312,7 @@ export class MarketplaceController {
 
   @CrmRateLimit(20, 60_000)
   @Post('businesses/:businessId/shipments')
-  createShipment(@Param('businessId') businessId: string, @Body() body: any) {
+  createShipment(@Param('businessId') businessId: string, @Body() body: CreateShipmentDto) {
     return this.marketplaceService.createShipment(businessId, body);
   }
 
@@ -299,7 +320,7 @@ export class MarketplaceController {
   updateShipment(
     @Param('businessId') businessId: string,
     @Param('shipmentId') shipmentId: string,
-    @Body() body: any,
+    @Body() body: UpdateShipmentDto,
   ) {
     return this.marketplaceService.updateShipment(businessId, shipmentId, body);
   }
@@ -317,7 +338,7 @@ export class MarketplaceController {
 
   @CrmRateLimit(10, 60_000)
   @Post('businesses/:businessId/customs')
-  createCustomsDeclaration(@Param('businessId') businessId: string, @Body() body: any) {
+  createCustomsDeclaration(@Param('businessId') businessId: string, @Body() body: CreateCustomsDeclarationDto) {
     return this.marketplaceService.createCustomsDeclaration(businessId, body);
   }
 
@@ -325,7 +346,7 @@ export class MarketplaceController {
   updateCustomsDeclaration(
     @Param('businessId') businessId: string,
     @Param('declId') declId: string,
-    @Body() body: any,
+    @Body() body: UpdateCustomsDeclarationDto,
   ) {
     return this.marketplaceService.updateCustomsDeclaration(businessId, declId, body);
   }
@@ -342,7 +363,7 @@ export class MarketplaceController {
 
   @CrmRateLimit(10, 60_000)
   @Post('businesses/:businessId/pre-orders')
-  createPreOrder(@Param('businessId') businessId: string, @Body() body: any) {
+  createPreOrder(@Param('businessId') businessId: string, @Body() body: CreatePreOrderDto) {
     return this.marketplaceService.createPreOrder(businessId, body);
   }
 
@@ -350,7 +371,7 @@ export class MarketplaceController {
   updatePreOrder(
     @Param('businessId') businessId: string,
     @Param('preOrderId') preOrderId: string,
-    @Body() body: any,
+    @Body() body: UpdatePreOrderDto,
   ) {
     return this.marketplaceService.updatePreOrder(businessId, preOrderId, body);
   }
@@ -378,7 +399,7 @@ export class MarketplaceController {
   @Post('businesses/:businessId/purchase-orders')
   async createPurchaseOrder(
     @Param('businessId') businessId: string,
-    @Body() body: any,
+    @Body() body: CreatePurchaseOrderDto,
     @Req() req: { user?: { id?: string } },
   ) {
     await this.assertPurchaseOrderMember(req, businessId);
@@ -401,7 +422,7 @@ export class MarketplaceController {
   async updatePurchaseOrder(
     @Param('businessId') businessId: string,
     @Param('poId') poId: string,
-    @Body() body: any,
+    @Body() body: UpdatePurchaseOrderDto,
     @Req() req: { user?: { id?: string } },
   ) {
     await this.assertPurchaseOrderMember(req, businessId);
@@ -460,7 +481,7 @@ export class MarketplaceController {
   updateFulfillmentRoute(
     @Param('businessId') businessId: string,
     @Param('routeId') routeId: string,
-    @Body() body: any,
+    @Body() body: UpdateFulfillmentRouteDto,
   ) {
     return this.marketplaceService.updateFulfillmentRoute(businessId, routeId, body);
   }
@@ -510,7 +531,10 @@ export class MarketplaceController {
 
   @RequireModuleScope('storefront', 'write')
   @Put('businesses/:businessId/delivery-config')
-  updateDeliveryConfig(@Param('businessId') businessId: string, @Body() body: any) {
+  updateDeliveryConfig(@Param('businessId') businessId: string, @Body() body: Record<string, unknown>) {
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      throw new BadRequestException('Delivery config must be a JSON object');
+    }
     return this.marketplaceService.updateDeliveryConfig(businessId, body);
   }
 
@@ -623,12 +647,12 @@ export class MarketplaceController {
   @Post('businesses/:businessId/inventory/adjust')
   adjustInventory(
     @Param('businessId') businessId: string,
-    @Body() body: any,
+    @Body() body: AdjustInventoryDto,
     @Req() req: { user?: { id?: string } },
   ) {
     if (!body.reasonCode) throw new BadRequestException('reasonCode is required for stock adjustments');
     if (body.reasonCode === 'MANUAL' && !body.note?.trim()) throw new BadRequestException('A note is required for manual adjustments');
-    return this.marketplaceService.adjustInventory(businessId, { ...body, userId: req.user?.id });
+    return this.marketplaceService.adjustInventory(businessId, { ...(body as any), userId: req.user?.id });
   }
 
   @CrmRateLimit(20, 60_000)
@@ -636,10 +660,10 @@ export class MarketplaceController {
   @Post('businesses/:businessId/inventory/transfer')
   transferInventory(
     @Param('businessId') businessId: string,
-    @Body() body: any,
+    @Body() body: TransferInventoryDto,
     @Req() req: { user?: { id?: string } },
   ) {
-    return this.marketplaceService.transferInventory(businessId, { ...body, userId: req.user?.id });
+    return this.marketplaceService.transferInventory(businessId, { ...(body as any), userId: req.user?.id });
   }
 
   @Get('businesses/:businessId/inventory/export-excel')

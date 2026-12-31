@@ -437,6 +437,65 @@ export const STATUS_PATCH_CENSUS: readonly StatusPatchCensusEntry[] = [
       'OT-03 PATCH /site refuses moving a SHIPPED, DELIVERED, or COMPLETED order backwards (case-insensitive stored status); idempotent & forward moves stay valid',
   },
   {
+    file: 'apps/server/src/modules/community/dto/community-phase5.dto.ts',
+    dtoName: 'UpdateOpportunityDto',
+    fields: ['status'],
+    mode: 'FREE_LABEL',
+    reason:
+      'Validated PATCH DTO for community opportunity listing status label on hidden-in-v1 community module (migrated from @Body() any in Wave 8 BAN-006 sweep).',
+  },
+  {
+    file: 'apps/server/src/modules/marketplace/dto/marketplace-crud.dto.ts',
+    dtoName: 'UpdateCustomsDeclarationDto',
+    fields: ['status'],
+    mode: 'FREE_LABEL',
+    reason:
+      'Validated PATCH DTO for customs declaration status label on hidden-in-v1 marketplace logistics module (migrated from @Body() any in Wave 8 BAN-006 sweep).',
+  },
+  {
+    file: 'apps/server/src/modules/marketplace/dto/marketplace-crud.dto.ts',
+    dtoName: 'UpdateFulfillmentRouteDto',
+    fields: ['status'],
+    mode: 'FREE_LABEL',
+    reason:
+      'Validated PATCH DTO for fulfillment route operational status on hidden-in-v1 marketplace logistics module (migrated from @Body() any in Wave 8 BAN-006 sweep).',
+  },
+  {
+    file: 'apps/server/src/modules/marketplace/dto/marketplace-crud.dto.ts',
+    dtoName: 'UpdateMarketplaceOrderStatusDto',
+    fields: ['status'],
+    mode: 'TRANSITION_CHECKED',
+    reason:
+      'W1F-ORDER-TRANSITIONS: PATCH /marketplace orders/:orderId/status enforces forward-only order status transitions, blocks reopening terminal CANCELLED/REFUNDED orders, and uses compare-and-set concurrency guards (migrated from @Body() any to UpdateMarketplaceOrderStatusDto in Wave 8 BAN-006 sweep).',
+    specFile: 'apps/server/test/order-transitions.integration.test.ts',
+    specCaseTitle:
+      'OT-01 PATCH /marketplace refuses moving a SHIPPED order backwards (case-insensitive) and refuses backwards move with paymentStatus PAID; idempotent & forward moves stay valid',
+  },
+  {
+    file: 'apps/server/src/modules/marketplace/dto/marketplace-crud.dto.ts',
+    dtoName: 'UpdatePreOrderDto',
+    fields: ['status'],
+    mode: 'FREE_LABEL',
+    reason:
+      'Validated PATCH DTO for pre-order campaign tracking status on hidden-in-v1 marketplace module (migrated from @Body() any in Wave 8 BAN-006 sweep).',
+  },
+  {
+    file: 'apps/server/src/modules/marketplace/dto/marketplace-crud.dto.ts',
+    dtoName: 'UpdatePurchaseOrderDto',
+    fields: ['status'],
+    mode: 'FREE_LABEL',
+    reason:
+      'Validated PATCH DTO for marketplace purchase-order workflow status on hidden-in-v1 marketplace module (migrated from @Body() any in Wave 8 BAN-006 sweep).',
+  },
+  {
+    file: 'apps/server/src/modules/marketplace/dto/marketplace-crud.dto.ts',
+    dtoName: 'UpdateShipmentDto',
+    fields: ['status'],
+    mode: 'FREE_LABEL',
+    reason:
+      'Validated PATCH DTO for shipment tracking status on hidden-in-v1 marketplace logistics module (migrated from @Body() any in Wave 8 BAN-006 sweep).',
+  },
+  {
     file: 'apps/server/src/modules/sop/sop.controller.ts',
     dtoName: 'SopController.update@Body',
     fields: ['status'],

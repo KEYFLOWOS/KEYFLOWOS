@@ -3,7 +3,13 @@ import { Pool } from "pg";
 import { PrismaClient, Prisma } from "@prisma/client";
 import { softDelete } from "./middleware/soft-delete";
 import { tokenEncryptionExtension } from "./middleware/token-encryption";
-import { createTenantRlsDriverAdapterFactory, runWithRlsBypass } from "./rls-adapter";
+import {
+  createTenantRlsDriverAdapterFactory,
+  runWithRlsBypass,
+  runWithRlsTransactionBatch,
+  isRlsTransactionBatchActive,
+} from "./rls-adapter";
+export { runWithRlsTransactionBatch, isRlsTransactionBatchActive };
 export {
   tokenEncryptionKeySource,
   isProductionTokenEncryptionEnv,
@@ -40,19 +46,60 @@ const connectionString = process.env.DATABASE_URL;
 let adapter: PrismaPg | null = null;
 let pool: InstanceType<typeof Pool> | null = null;
 
-if (connectionString) {
-  const poolMax = Math.max(5, Math.min(100, Number(process.env.PG_POOL_MAX) || 20));
-  const statementTimeoutMs = Math.max(1000, Number(process.env.PG_STATEMENT_TIMEOUT_MS) || 30_000);
-  const idleInTxTimeoutMs = Math.max(1000, Number(process.env.PG_IDLE_IN_TX_TIMEOUT_MS) || 15_000);
+export interface PgPoolConfigSummary {
+  connectionString: string;
+  max: number;
+  idleTimeoutMillis: number;
+  connectionTimeoutMillis: number;
+  application_name: string;
+  pgbouncerTransactionMode: boolean;
+  statement_timeout?: number;
+  idle_in_transaction_session_timeout?: number;
+}
 
-  pool = new Pool({
-    connectionString,
+/**
+ * Builds the `pg.Pool` configuration with bounded pool sizing and optional
+ * PgBouncer transaction-pooling compatibility (`PG_PGBOUNCER_MODE=transaction`).
+ *
+ * When PgBouncer transaction pooling is active, startup session parameters such
+ * as `statement_timeout` and `idle_in_transaction_session_timeout` are omitted
+ * because PgBouncer rejects unsupported startup options in transaction mode;
+ * our transaction-local `SET LOCAL` RLS bindings (`is_local = true`) remain
+ * 100% transaction-pool safe.
+ */
+export function buildPgPoolConfig(
+  connStr: string,
+  env: Record<string, string | undefined> = process.env,
+): PgPoolConfigSummary {
+  const poolMax = Math.max(5, Math.min(100, Number(env.PG_POOL_MAX) || 20));
+  const statementTimeoutMs = Math.max(1000, Number(env.PG_STATEMENT_TIMEOUT_MS) || 30_000);
+  const idleInTxTimeoutMs = Math.max(1000, Number(env.PG_IDLE_IN_TX_TIMEOUT_MS) || 15_000);
+  const pgbouncerTransactionMode =
+    (env.PG_PGBOUNCER_MODE ?? "").trim().toLowerCase() === "transaction" ||
+    /[?&]pgbouncer=true(?:&|$)/i.test(connStr);
+
+  const base: PgPoolConfigSummary = {
+    connectionString: connStr,
     max: poolMax,
     idleTimeoutMillis: 30_000,
     connectionTimeoutMillis: 5_000,
-    statement_timeout: statementTimeoutMs,
-    idle_in_transaction_session_timeout: idleInTxTimeoutMs,
-  });
+    application_name: "keyflowos-api",
+    pgbouncerTransactionMode,
+  };
+
+  if (!pgbouncerTransactionMode) {
+    base.statement_timeout = statementTimeoutMs;
+    base.idle_in_transaction_session_timeout = idleInTxTimeoutMs;
+  }
+
+  return base;
+}
+
+if (connectionString) {
+  const poolCfg = buildPgPoolConfig(connectionString, process.env);
+  const { pgbouncerTransactionMode: _omitMode, ...pgOptions } = poolCfg;
+
+  pool = new Pool(pgOptions);
 
   // Handle pool errors gracefully — don't crash the process on transient DB hiccups
   pool.on("error", (err: Error) => {

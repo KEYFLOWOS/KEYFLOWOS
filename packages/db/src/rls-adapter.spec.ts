@@ -4,13 +4,16 @@ import {
   CLEAR_LOCAL_RLS_SQL,
   createTenantRlsDriverAdapterFactory,
   isRlsBypassActive,
+  isRlsTransactionBatchActive,
   runWithRlsBypass,
+  runWithRlsTransactionBatch,
   SET_LOCAL_STRICT_AND_TENANT_RLS_SQL,
   type DriverAdapter,
   type DriverAdapterFactory,
   type DriverSqlQuery,
   type DriverTransaction,
 } from './rls-adapter';
+import { buildPgPoolConfig } from './client';
 
 interface RecordedOp {
   txId: number | null;
@@ -234,5 +237,96 @@ describe('Strict PostgreSQL RLS Prisma driver adapter (Audit Finding #1 / EG-011
     expect(rlsBinds).toHaveLength(2);
     expect(rlsBinds.map((o) => o.args?.[0]).sort()).toEqual(['biz_concurrent_A', 'biz_concurrent_B']);
     expect(ops.filter((o) => o.kind === 'commit')).toHaveLength(2);
+  });
+
+  it('Wave 8: runWithRlsTransactionBatch amortizes BEGIN + SET LOCAL + COMMIT once across N queries for the same tenant', async () => {
+    const { factory, ops } = createFakeAdapterFactory();
+    const wrapped = createTenantRlsDriverAdapterFactory(factory, () => 'biz_batch_01');
+    const adapter = await wrapped.connect();
+
+    expect(isRlsTransactionBatchActive()).toBe(false);
+    await runWithRlsTransactionBatch(async () => {
+      expect(isRlsTransactionBatchActive()).toBe(true);
+      await adapter.queryRaw({ sql: 'SELECT 1', args: [], argTypes: [] });
+      await adapter.queryRaw({ sql: 'SELECT 2', args: [], argTypes: [] });
+      await Promise.all([
+        adapter.queryRaw({ sql: 'SELECT 3', args: [], argTypes: [] }),
+        adapter.executeRaw({ sql: 'UPDATE contacts SET status = $1', args: ['LEAD'], argTypes: [] }),
+      ]);
+      await adapter.queryRaw({ sql: 'SELECT 5', args: [], argTypes: [] });
+    });
+    expect(isRlsTransactionBatchActive()).toBe(false);
+
+    // Exactly ONE startTransaction, ONE set_config, FIVE domain queries, and ONE COMMIT
+    expect(ops.filter((o) => o.kind === 'startTransaction')).toHaveLength(1);
+    expect(ops.filter((o) => o.sql === SET_LOCAL_STRICT_AND_TENANT_RLS_SQL)).toHaveLength(1);
+    expect(ops.filter((o) => o.kind === 'commit')).toHaveLength(1);
+    expect(ops.filter((o) => o.sql === 'COMMIT')).toHaveLength(1);
+    expect(ops.filter((o) => o.txId === 1 && (o.sql?.startsWith('SELECT ') || o.sql?.startsWith('UPDATE ')))).toHaveLength(6); // 1 set_config + 5 queries
+  });
+
+  it('Wave 8 negative control: mid-batch query failure rolls back and releases the shared transaction cleanly', async () => {
+    const { factory, ops } = createFakeAdapterFactory({ failOnSql: /^SELECT fail/ });
+    const wrapped = createTenantRlsDriverAdapterFactory(factory, () => 'biz_batch_err');
+    const adapter = await wrapped.connect();
+
+    await expect(
+      runWithRlsTransactionBatch(async () => {
+        await adapter.queryRaw({ sql: 'SELECT ok', args: [], argTypes: [] });
+        await adapter.queryRaw({ sql: 'SELECT fail', args: [], argTypes: [] });
+      }),
+    ).rejects.toThrow('simulated failure');
+
+    expect(ops.filter((o) => o.kind === 'startTransaction')).toHaveLength(1);
+    expect(ops.filter((o) => o.kind === 'commit')).toHaveLength(0);
+    expect(ops.filter((o) => o.kind === 'rollback')).toHaveLength(1);
+    expect(ops.filter((o) => o.sql === 'ROLLBACK')).toHaveLength(1);
+  });
+
+  it('Wave 8 negative control: mid-batch tenant switch NEVER reuses tenant A bound transaction for tenant B', async () => {
+    const als = new AsyncLocalStorage<string>();
+    const { factory, ops } = createFakeAdapterFactory();
+    const wrapped = createTenantRlsDriverAdapterFactory(factory, () => als.getStore());
+    const adapter = await wrapped.connect();
+
+    await als.run('biz_outer_A', async () => {
+      await runWithRlsTransactionBatch(async () => {
+        await adapter.queryRaw({ sql: 'SELECT a1', args: [], argTypes: [] });
+        await als.run('biz_inner_B', async () => {
+          await adapter.queryRaw({ sql: 'SELECT b1', args: [], argTypes: [] });
+        });
+        await adapter.queryRaw({ sql: 'SELECT a2', args: [], argTypes: [] });
+      });
+    });
+
+    // Tenant A uses txId 1 (a1 + a2), Tenant B runs in isolated standalone txId 2 (b1)
+    expect(ops.filter((o) => o.kind === 'startTransaction')).toHaveLength(2);
+    const tx1Binds = ops.filter((o) => o.txId === 1 && o.sql === SET_LOCAL_STRICT_AND_TENANT_RLS_SQL);
+    const tx2Binds = ops.filter((o) => o.txId === 2 && o.sql === SET_LOCAL_STRICT_AND_TENANT_RLS_SQL);
+    expect(tx1Binds.map((o) => o.args?.[0])).toEqual(['biz_outer_A']);
+    expect(tx2Binds.map((o) => o.args?.[0])).toEqual(['biz_inner_B']);
+    expect(ops.find((o) => o.sql === 'SELECT b1')?.txId).toBe(2);
+    expect(ops.find((o) => o.sql === 'SELECT a2')?.txId).toBe(1);
+  });
+
+  it('Wave 8: buildPgPoolConfig enables PgBouncer transaction-pooling mode without startup timeout rejection', () => {
+    const std = buildPgPoolConfig('postgresql://127.0.0.1:5432/keyflow_test', {});
+    expect(std.pgbouncerTransactionMode).toBe(false);
+    expect(std.statement_timeout).toBe(30_000);
+    expect(std.idle_in_transaction_session_timeout).toBe(15_000);
+    expect(std.application_name).toBe('keyflowos-api');
+
+    const pgbEnv = buildPgPoolConfig('postgresql://pgbouncer.internal:6432/keyflow_test', {
+      PG_PGBOUNCER_MODE: 'transaction',
+      PG_POOL_MAX: '40',
+    });
+    expect(pgbEnv.pgbouncerTransactionMode).toBe(true);
+    expect(pgbEnv.max).toBe(40);
+    expect(pgbEnv.statement_timeout).toBeUndefined();
+    expect(pgbEnv.idle_in_transaction_session_timeout).toBeUndefined();
+
+    const pgbUrl = buildPgPoolConfig('postgresql://pgbouncer.internal:6432/keyflow_test?pgbouncer=true', {});
+    expect(pgbUrl.pgbouncerTransactionMode).toBe(true);
+    expect(pgbUrl.statement_timeout).toBeUndefined();
   });
 });

@@ -6,6 +6,7 @@ import { AuthGuard } from '../../../core/auth/auth.guard';
 import { BusinessGuard } from '../../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../../core/auth/module-scope.guard';
 import { PublicRateLimitGuard, PublicRateLimit } from '../../../core/guards/public-rate-limit.guard';
+import { RegeneratePresenceInsightsDto } from '../../../core/dto/common-action.dto';
 import { SavePresenceDraftDto } from './dto/save-presence-draft.dto';
 import { Public } from '../../../core/auth/public.decorator';
 
@@ -165,7 +166,7 @@ export class PresenceController {
   @Post('businesses/:businessId/insights/regenerate')
   regenerateInsights(
     @Param('businessId') businessId: string,
-    @Body() body?: { days?: number },
+    @Body() body?: RegeneratePresenceInsightsDto,
   ) {
     const d = body?.days ? Math.min(Math.max(body.days, 1), 365) : 30;
     return this.intelligence.regenerate(businessId, d);

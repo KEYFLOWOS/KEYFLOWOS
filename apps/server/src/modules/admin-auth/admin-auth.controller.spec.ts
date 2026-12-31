@@ -141,4 +141,51 @@ describe('AdminAuthController — LC-D41 Wave 36 (EG-017) lockout & TOTP MFA enf
     const res = await ctrl.login({ email: 'admin@keyflowos.com', password: 'correct-password' });
     expect(res.accessToken).toBe('signed.admin.token');
   });
+
+  it('Wave 8 multi-pod Redis TOTP replay protection blocks reusing an accepted code on a second pod', async () => {
+    vi.useFakeTimers();
+    try {
+      const fixedNow = Date.UTC(2026, 11, 11, 12, 5, 15);
+      vi.setSystemTime(fixedNow);
+
+      const secret = generateTotpSecret();
+      process.env.ADMIN_TOTP_SECRET = secret;
+
+      const store = new Map<string, string>();
+      const sharedRedis = {
+        get: vi.fn(async (k: string) => store.get(k) ?? null),
+        set: vi.fn(async (k: string, v: string) => {
+          store.set(k, v);
+        }),
+        setNx: vi.fn(async (k: string, v: string) => {
+          if (store.has(k)) return false;
+          store.set(k, v);
+          return true;
+        }),
+      } as any;
+
+      const podA = new AdminAuthController(makeAdminAuthMock(), new AccountLockoutService(), sharedRedis);
+      const podB = new AdminAuthController(makeAdminAuthMock(), new AccountLockoutService(), sharedRedis);
+
+      const validCode = generateTotpCode(secret, { timestampMs: fixedNow });
+      const resA = await podA.login({
+        email: 'admin@keyflowos.com',
+        password: 'correct-password',
+        totpCode: validCode,
+      });
+      expect(resA.accessToken).toBe('signed.admin.token');
+
+      // Replaying the exact same OTP code on Pod B MUST fail closed via shared Redis state!
+      await expect(
+        podB.login({
+          email: 'admin@keyflowos.com',
+          password: 'correct-password',
+          totpCode: validCode,
+        }),
+      ).rejects.toBeInstanceOf(UnauthorizedException);
+      expect(sharedRedis.setNx).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });

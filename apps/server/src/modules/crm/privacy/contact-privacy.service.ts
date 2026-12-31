@@ -106,8 +106,8 @@ const PURGE_RETAINED_BASIS_DETAIL =
  */
 const PURGE_NOT_SWEPT =
   'Records of other modules that reference the contact id and are not counted under erased or retained ' +
-  '(for example campaigns, deals and journeys) are not swept by this purge. Business events are ' +
-  'swept when their subject is the contact, their route named it (routeContactId), or, for a contact ' +
+  '(for example deals, projects, support tickets, contracts and financial ledger records) are not swept by this purge. ' +
+  'Business events are swept when their subject is the contact, their route named it (routeContactId), or, for a contact ' +
   'subject or a CRM note, task or contact-child route, the server response snapshot names it at the top level ' +
   '(contactId, fromContactId, toContactId, targetContactId); so are the KEY cortex bus copies of such events. ' +
   'Events of the retained records (invoices, quotes, bookings) and other non-contact ' +
@@ -1165,6 +1165,47 @@ export class ContactPrivacyService implements OnModuleInit, OnModuleDestroy {
       where: byContact,
       data: { contactId: null, data: {}, ipAddress: null },
     });
+    // Wave 8 (GDPR Art. 17 + Art. 22 complete personal-table & profiling sweep):
+    // Erase contact shares, sync audits, read states, channel stats, AI profiling insights,
+    // playbooks, list memberships, WhatsApp contacts/messages (cascade), email campaign
+    // recipients, momentum scores/recommendations, portal access tokens, visitor telemetry,
+    // bot conversation state, AI drafts/intents, customer journeys/touchpoints (cascade),
+    // and scrub customer notification logs.
+    const contactShares = await tx.contactShare.deleteMany({ where: byContact });
+    const contactSyncAudits = await tx.contactSyncAudit.deleteMany({ where: byContact });
+    const contactReadStates = await tx.contactReadState.deleteMany({ where: byContact });
+    const contactChannelStats = await tx.contactChannelStat.deleteMany({ where: byContact });
+    const conversationAiInsights = await tx.conversationAIInsight.deleteMany({ where: byContact });
+    const contactInsightSnapshots = await tx.contactInsightSnapshot.deleteMany({ where: byContact });
+    const contactPlaybooks = await tx.contactPlaybook.deleteMany({ where: byContact });
+    const contactListMembers = await tx.contactListMember.deleteMany({
+      where: { contactId: { in: ids } },
+    });
+    const whatsAppContacts = await tx.whatsAppContact.deleteMany({ where: byContact });
+    const emailCampaignContacts = await tx.emailCampaignContact.deleteMany({ where: byContact });
+    const contactMomentum = await tx.contactMomentum.deleteMany({ where: byContact });
+    const contactMomentumSnapshots = await tx.contactMomentumSnapshot.deleteMany({ where: byContact });
+    const momentumRecommendations = await tx.momentumRecommendation.deleteMany({ where: byContact });
+    const customerNotificationLogsScrubbed = await tx.customerNotificationLog.updateMany({
+      where: byContact,
+      data: {
+        contactId: null,
+        recipientEmail: '[erased]',
+        recipientName: null,
+        subject: '[erased per GDPR Art. 17]',
+        templateData: Prisma.DbNull,
+      },
+    });
+    const portalAccessTokensRevoked = await tx.portalAccess.deleteMany({ where: byContact });
+    const publicVisitorsUnlinked = await tx.publicVisitor.updateMany({
+      where: byContact,
+      data: { contactId: null },
+    });
+    const publicVisitorEvents = await tx.publicVisitorEvent.deleteMany({ where: byContact });
+    const botConversationStates = await tx.botConversationState.deleteMany({ where: byContact });
+    const responseDrafts = await tx.responseDraft.deleteMany({ where: byContact });
+    const interactionIntents = await tx.interactionIntent.deleteMany({ where: byContact });
+    const customerJourneys = await tx.customerJourney.deleteMany({ where: byContact });
 
     // 5. Scrub the audit trails: keep the entries (tamper-evident compliance
     //    evidence), anchored by each contact's hash only and carrying no
@@ -1298,6 +1339,27 @@ export class ContactPrivacyService implements OnModuleInit, OnModuleDestroy {
             inboxThreadsScrubbed: inboxThreadsScrubbed.count,
             inboxMessagesScrubbed: inboxMessagesScrubbed.count,
             leadFormSubmissionsScrubbed: leadFormSubmissionsScrubbed.count,
+            contactShares: contactShares.count,
+            contactSyncAudits: contactSyncAudits.count,
+            contactReadStates: contactReadStates.count,
+            contactChannelStats: contactChannelStats.count,
+            conversationAiInsights: conversationAiInsights.count,
+            contactInsightSnapshots: contactInsightSnapshots.count,
+            contactPlaybooks: contactPlaybooks.count,
+            contactListMembers: contactListMembers.count,
+            whatsAppContacts: whatsAppContacts.count,
+            emailCampaignContacts: emailCampaignContacts.count,
+            contactMomentum: contactMomentum.count,
+            contactMomentumSnapshots: contactMomentumSnapshots.count,
+            momentumRecommendations: momentumRecommendations.count,
+            customerNotificationLogsScrubbed: customerNotificationLogsScrubbed.count,
+            portalAccessTokensRevoked: portalAccessTokensRevoked.count,
+            publicVisitorsUnlinked: publicVisitorsUnlinked.count,
+            publicVisitorEvents: publicVisitorEvents.count,
+            botConversationStates: botConversationStates.count,
+            responseDrafts: responseDrafts.count,
+            interactionIntents: interactionIntents.count,
+            customerJourneys: customerJourneys.count,
             auditEntriesScrubbed,
             businessEventsScrubbed,
           },
