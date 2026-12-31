@@ -1,4 +1,5 @@
 import { CanActivate, ExecutionContext, ForbiddenException, Inject, Injectable, Optional } from '@nestjs/common';
+import { ModuleRef } from '@nestjs/core';
 import { BLUEPRINT_INTEGRITY_PORT, type BlueprintIntegrityPort } from '../ports/platform-ports';
 import { PrismaService } from '../prisma/prisma.service';
 import { genomeReaderReadsRevenue } from './genome-reader-revenue';
@@ -7,11 +8,30 @@ import type { DnaSectionKey } from '../blueprint/blueprint.types';
 @Injectable()
 export class GenomeGateGuard implements CanActivate {
   constructor(
-    @Inject(BLUEPRINT_INTEGRITY_PORT) private readonly blueprint: BlueprintIntegrityPort,
+    @Optional() @Inject(BLUEPRINT_INTEGRITY_PORT) private readonly blueprint?: BlueprintIntegrityPort,
     // FU-GENOME-EVOLUTION-SURFACES (D-233): to name the integrity only to a revenue reader. Optional so every existing
     // construction keeps working; without it the integrity is left out (fail closed).
     @Optional() @Inject(PrismaService) private readonly prisma?: PrismaService,
+    @Inject(ModuleRef) private readonly moduleRef?: ModuleRef,
   ) {}
+
+  private async resolveBlueprint(): Promise<BlueprintIntegrityPort | undefined> {
+    if (this.blueprint) return this.blueprint;
+    if (!this.moduleRef) return undefined;
+    try {
+      const viaPort = this.moduleRef.get<BlueprintIntegrityPort>(BLUEPRINT_INTEGRITY_PORT, { strict: false });
+      if (viaPort) return viaPort;
+    } catch (err) {
+      void err; // Fall through to concrete class lookup for isolated TestingModules.
+    }
+    try {
+      const { BlueprintService } = await import('../../modules/blueprint/blueprint.service');
+      return this.moduleRef.get<BlueprintIntegrityPort>(BlueprintService, { strict: false });
+    } catch (err) {
+      void err;
+      return undefined;
+    }
+  }
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const request = context.switchToHttp().getRequest();
@@ -21,7 +41,12 @@ export class GenomeGateGuard implements CanActivate {
       throw new ForbiddenException('Missing businessId');
     }
 
-    const result = await this.blueprint.calculateGenomeIntegrity(businessId);
+    const blueprint = await this.resolveBlueprint();
+    if (!blueprint) {
+      throw new ForbiddenException('Blueprint integrity service unavailable');
+    }
+
+    const result = await blueprint.calculateGenomeIntegrity(businessId);
     if (result.threePillarMinimumMet) {
       return true;
     }

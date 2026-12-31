@@ -686,11 +686,11 @@ function makeStringEncryptedHooks(fields: Set<string>, always = false) {
 
 export const tokenEncryptionExtension = Prisma.defineExtension({
   query: {
-    business: makeStringEncryptedHooks(BUSINESS_ENCRYPTED_FIELDS, false),
-    socialConnection: makeStringEncryptedHooks(SOCIAL_ENCRYPTED_FIELDS, false),
-    channelConnection: makeStringEncryptedHooks(CHANNEL_ENCRYPTED_FIELDS, false),
-    webhook: makeStringEncryptedHooks(WEBHOOK_ENCRYPTED_FIELDS, false),
-    bankConnection: makeStringEncryptedHooks(BANK_CONNECTION_ENCRYPTED_FIELDS, true),
+    business: { ...makeStringEncryptedHooks(BUSINESS_ENCRYPTED_FIELDS, false) },
+    socialConnection: { ...makeStringEncryptedHooks(SOCIAL_ENCRYPTED_FIELDS, false) },
+    channelConnection: { ...makeStringEncryptedHooks(CHANNEL_ENCRYPTED_FIELDS, false) },
+    webhook: { ...makeStringEncryptedHooks(WEBHOOK_ENCRYPTED_FIELDS, false) },
+    bankConnection: { ...makeStringEncryptedHooks(BANK_CONNECTION_ENCRYPTED_FIELDS, true) },
     integrationConnection: {
       async create({ args, query }) {
         if (args.data) {

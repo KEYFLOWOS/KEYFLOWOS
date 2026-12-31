@@ -195,7 +195,7 @@ function buildNonceCsp(nonce: string): string {
     extraConnect ? `connect-src 'self' https: wss: ${extraConnect}` : "connect-src 'self' https: wss:",
     "frame-src 'self' https:",
     "frame-ancestors 'none'",
-    ...(isProd ? ["upgrade-insecure-requests"] : []),
+    ...(isProd && !allowLoopbackHttp ? ["upgrade-insecure-requests"] : []),
   ].join("; ");
 }
 

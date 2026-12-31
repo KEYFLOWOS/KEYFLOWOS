@@ -76,8 +76,9 @@ export async function syncHttpOnlySession(tokens: {
         refreshToken: tokens.refreshToken ?? undefined,
       }),
     });
-  } catch {
+  } catch (err) {
     // Non-fatal: backend auth endpoints also emit HttpOnly cookies directly.
+    console.warn("[workspace] syncHttpOnlySession failed:", err instanceof Error ? err.message : String(err));
   }
 }
 
@@ -95,8 +96,9 @@ export async function syncAdminHttpOnlySession(accessToken: string): Promise<voi
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ accessToken }),
     });
-  } catch {
+  } catch (err) {
     // Non-fatal: backend /api/admin/auth/login also emits HttpOnly kf_admin_token.
+    console.warn("[workspace] syncHttpOnlyAdminSession failed:", err instanceof Error ? err.message : String(err));
   }
 }
 
@@ -108,8 +110,9 @@ export async function clearHttpOnlySession(): Promise<void> {
   try {
     const url = new URL("/api/auth/session", window.location.origin).toString();
     await fetch(url, { method: "DELETE", credentials: "include" });
-  } catch {
+  } catch (err) {
     // Non-fatal
+    console.warn("[workspace] clearHttpOnlySession failed:", err instanceof Error ? err.message : String(err));
   }
 }
 

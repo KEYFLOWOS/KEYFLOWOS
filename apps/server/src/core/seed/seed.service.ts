@@ -35,7 +35,7 @@ export class SeedService implements OnApplicationBootstrap {
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(SupabaseAdminService) private readonly supabaseAdmin: SupabaseAdminService,
     @Optional() @Inject(IDENTITY_BOOTSTRAP_PORT) private readonly identity?: IdentityBootstrapPort,
-    @Optional() @Inject(ModuleRef) private readonly moduleRef?: ModuleRef,
+    @Inject(ModuleRef) private readonly moduleRef?: ModuleRef,
   ) {}
 
   async onApplicationBootstrap() {

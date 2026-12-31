@@ -322,7 +322,7 @@ const PROCUREMENT_ROUTES: RouteCase[] = [
   { key: 'ProcurementController.approve', verb: 'post', level: 'write', build: async (b) => ({ url: await preq(b, '/approve') }) },
   { key: 'ProcurementController.reject', verb: 'post', level: 'write', build: async (b) => ({ url: await preq(b, '/reject'), body: { reason: `${P}not now` } }) },
   { key: 'ProcurementController.selectVendor', verb: 'post', level: 'write', build: async (b) => ({ url: await preq(b, '/vendor'), body: { supplierConnectionId: supplierOf(b) } }) },
-  { key: 'ProcurementController.issuePO', verb: 'post', level: 'write', build: async (b) => ({ url: await preq(b, '/issue-po', { supplier: supplierOf(b) }) }) },
+  { key: 'ProcurementController.issuePO', verb: 'post', level: 'write', build: async (b) => ({ url: await preq(b, '/issue-po', { supplier: supplierOf(b), status: 'APPROVED' }) }) },
   // W7-OPS-AUDIT-ACTOR review SEC-W7OAA-1 (D-40): each vendor transition moves a request only from the
   // step before it (OPS-20), so each is seeded at that step and an admitted caller's call is a real move
   { key: 'ProcurementController.acknowledgeVendor', verb: 'post', level: 'write', build: async (b) => ({ url: await preq(b, '/acknowledge', { status: 'PO_ISSUED' }) }) },

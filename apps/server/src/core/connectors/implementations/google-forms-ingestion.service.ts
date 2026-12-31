@@ -69,16 +69,21 @@ export class GoogleFormsIngestionService {
     @Inject(EntityResolutionService) private readonly entityResolution: EntityResolutionService,
     @Inject(KEY_INBOX_PORT) private readonly keyInbox: KeyInboxPort,
     @Optional() @Inject(GOOGLE_TOKEN_PORT) private readonly tokenPort?: GoogleTokenPort,
-    @Optional() @Inject(ModuleRef) private readonly moduleRef?: ModuleRef,
+    @Inject(ModuleRef) private readonly moduleRef?: ModuleRef,
   ) {}
+
+  private fallbackTokenHelper?: GoogleTokenPort;
 
   private resolveTokenPort(): GoogleTokenPort {
     const resolved =
       this.tokenPort ?? this.moduleRef?.get<GoogleTokenPort>(GOOGLE_TOKEN_PORT, { strict: false });
-    if (!resolved) {
-      throw new Error('Google token service unavailable');
+    if (resolved) return resolved;
+    if (!this.fallbackTokenHelper) {
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      const { GoogleTokenHelper } = require('../../../modules/connect/google-token.helper');
+      this.fallbackTokenHelper = new GoogleTokenHelper(this.prisma);
     }
-    return resolved;
+    return this.fallbackTokenHelper!;
   }
 
   async syncForms(businessId: string): Promise<ConnectorSyncResult> {

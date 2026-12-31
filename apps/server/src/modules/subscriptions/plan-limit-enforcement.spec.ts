@@ -73,7 +73,8 @@ const UNENFORCED_ACKNOWLEDGED = new Set<string>([
 ]);
 
 function declaredLimits(): string[] {
-  const src = readFileSync(join(__dirname, 'plans.ts'), 'utf8');
+  const sharedPlansPath = join(SRC, '..', '..', '..', 'packages', 'shared', 'src', 'subscription-plans.ts');
+  const src = readFileSync(sharedPlansPath, 'utf8');
   const at = src.indexOf('  limits: {');
   const block = src.slice(at, src.indexOf('  };', at));
   return [...block.matchAll(/^\s{4}(\w+):/gm)].map((m) => m[1]);

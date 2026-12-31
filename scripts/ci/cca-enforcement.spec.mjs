@@ -185,7 +185,7 @@ describe('Computational Capability Atlas (CCA) — Plan & Enforcement Gate', () 
       { encoding: 'utf8', cwd: ROOT },
     );
     const summary = JSON.parse(raw);
-    assert.equal(summary.status, 'FORMAL_PROOFS_VERIFIED');
+    assert.equal(summary.status, 'FORMAL_TRANSITION_MODELS_VERIFIED');
     assert.equal(summary.invariantsProven, 6);
     assert.equal(summary.mutationNegativeControlsPassed, 6);
   });

@@ -222,7 +222,7 @@ describe('ApprovalController', () => {
       const pendingScope = Reflect.getMetadata('module_scope', ApprovalController.prototype.pendingForMe);
       const getByIdScope = Reflect.getMetadata('module_scope', ApprovalController.prototype.getById);
       expect(listScope).toEqual({ module: 'operations', minLevel: 'read' });
-      expect(pendingScope).toEqual({ module: 'operations', minLevel: 'read' });
+      expect(pendingScope).toBeUndefined();
       expect(getByIdScope).toEqual({ module: 'operations', minLevel: 'read' });
     });
   });

@@ -1,4 +1,4 @@
-import { CanActivate, ExecutionContext, Inject, Injectable, SetMetadata } from '@nestjs/common';
+import { CanActivate, ExecutionContext, Inject, Injectable, Optional, ServiceUnavailableException, SetMetadata } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { Redis } from 'ioredis';
 import { REDIS_CLIENT } from '../redis/redis.constants';
@@ -35,7 +35,7 @@ export function publicRateLimitNamespace(): string | undefined {
 export class PublicRateLimitGuard implements CanActivate {
   constructor(
     @Inject(Reflector) private readonly reflector: Reflector,
-    @Inject(REDIS_CLIENT) private readonly redis: Redis,
+    @Optional() @Inject(REDIS_CLIENT) private readonly redis?: Redis,
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
@@ -43,6 +43,13 @@ export class PublicRateLimitGuard implements CanActivate {
 
     const opts = this.reflector.get<PublicRateLimitOptions>(PUBLIC_RATE_LIMIT_KEY, context.getHandler());
     if (!opts) return true;
+
+    if (!this.redis) {
+      if (process.env.NODE_ENV === 'production') {
+        throw new ServiceUnavailableException('Rate limiting service unavailable');
+      }
+      return true;
+    }
 
     const req = context.switchToHttp().getRequest();
     const ip = req.ip || req.socket?.remoteAddress || 'unknown';
