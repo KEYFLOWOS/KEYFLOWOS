@@ -14,7 +14,7 @@ import { IsIn, IsOptional, IsString, MaxLength, MinLength } from 'class-validato
 import { Response } from 'express';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
-import { PublicRateLimitGuard, PublicRateLimit } from '../../core/guards/public-rate-limit.guard';
+import { CrmRateLimitGuard, CrmRateLimit } from '../../core/guards/crm-rate-limit.guard';
 import { VoiceService } from './voice.service';
 import { HiddenModuleWrites, HiddenModuleWritesExempt } from '../../core/auth/hidden-module-writes.decorator';
 
@@ -56,8 +56,8 @@ export class VoiceController {
   @HiddenModuleWritesExempt("KEY chat's voice: it speaks KEY's reply to a member who may chat with KEY (KEY chat is every member's surface) and writes no row (SWP-CENSUS-HIDDEN review COR-HID-3)")
   @Post('businesses/:businessId/tts')
   @HttpCode(HttpStatus.OK)
-  @UseGuards(BusinessGuard, PublicRateLimitGuard)
-  @PublicRateLimit(30, 60_000)
+  @UseGuards(BusinessGuard, CrmRateLimitGuard)
+  @CrmRateLimit(30, 60_000)
   async synthesize(
     @Param('businessId') businessId: string,
     @Body() body: SynthesizeVoiceDto,

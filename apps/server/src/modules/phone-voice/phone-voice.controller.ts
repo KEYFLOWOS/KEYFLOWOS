@@ -15,7 +15,7 @@ import type { Request, Response } from 'express';
 import twilio from 'twilio';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
-import { PublicRateLimitGuard, PublicRateLimit } from '../../core/guards/public-rate-limit.guard';
+import { CrmRateLimitGuard, CrmRateLimit } from '../../core/guards/crm-rate-limit.guard';
 import { GuardedBusinessId } from '../../core/auth/request-business-id';
 import { keyDisabled } from '../../core/config/env';
 import { keyDisabledRefusal } from '../ai/model-gateway.service';
@@ -91,8 +91,8 @@ export class PhoneVoiceController {
    * and a body businessId that is not a string is refused outright.
    */
   @Post('outbound')
-  @UseGuards(AuthGuard, BusinessGuard, PublicRateLimitGuard)
-  @PublicRateLimit(15, 60_000)
+  @UseGuards(AuthGuard, BusinessGuard, CrmRateLimitGuard)
+  @CrmRateLimit(15, 60_000)
   async outbound(
     @Body() dto: OutboundPhoneCallDto,
     @GuardedBusinessId() businessId: string | undefined,
