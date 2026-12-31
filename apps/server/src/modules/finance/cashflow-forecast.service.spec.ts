@@ -176,7 +176,7 @@ describe('CashflowForecastService — FU-SERVER-CASHFLOW-FORECAST-CURRENCY', () 
           currency: 'USD',
           dueDate: in5Days,
           status: 'PARTIALLY_PAID',
-          payments: [{ amount: 750 }],
+          payments: [{ amount: 750, status: 'SUCCESSFUL' }],
         } as any,
       ],
       recurringExpenses: [

@@ -1185,6 +1185,10 @@ jobs:
       - name: Run apps/voice-agent tests
         run: pnpm --filter @keyflow/voice-agent test
 
+      # P285: packages/shared deterministic engine unit tests (pinned by workspace-tests-in-ci.spec.mjs).
+      - name: Run packages/shared tests
+        run: pnpm --filter @keyflow/shared test
+
       - name: Upload web shard report
         uses: actions/upload-artifact@v7
         with:

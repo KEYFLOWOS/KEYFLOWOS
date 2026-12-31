@@ -440,8 +440,8 @@ beforeAll(async () => {
   await db.business.create({ data: { id: ID.bizA, name: 'K13F Biz A', ownerId: ID.owner } });
   await db.business.create({ data: { id: ID.bizB, name: 'K13F Biz B', ownerId: ID.outsider } });
   await db.membership.create({ data: { id: `${P}m_owner`, userId: ID.owner, businessId: ID.bizA, role: 'OWNER' } });
-  await db.membership.create({ data: { id: `${P}m_crmWrite`, userId: ID.crmWrite, businessId: ID.bizA, role: 'STAFF', permissionScopes: { crm: 'write' } } });
-  await db.membership.create({ data: { id: `${P}m_crmRead`, userId: ID.crmRead, businessId: ID.bizA, role: 'STAFF', permissionScopes: { crm: 'read' } } });
+  await db.membership.create({ data: { id: `${P}m_crmWrite`, userId: ID.crmWrite, businessId: ID.bizA, role: 'STAFF', permissionScopes: { crm: 'write', operations: 'read' } } });
+  await db.membership.create({ data: { id: `${P}m_crmRead`, userId: ID.crmRead, businessId: ID.bizA, role: 'STAFF', permissionScopes: { crm: 'read', operations: 'read' } } });
   await db.membership.create({ data: { id: `${P}m_approver_a`, userId: ID.approver, businessId: ID.bizA, role: 'STAFF', permissionScopes: { operations: 'write' } } });
   await db.membership.create({ data: { id: `${P}m_approver_b`, userId: ID.approver, businessId: ID.bizB, role: 'STAFF', permissionScopes: { operations: 'write' } } });
   await db.membership.create({ data: { id: `${P}m_outsider_b`, userId: ID.outsider, businessId: ID.bizB, role: 'OWNER' } });

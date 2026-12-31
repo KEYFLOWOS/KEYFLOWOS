@@ -88,16 +88,21 @@ export class GmailIngestionService {
 
   private fallbackTokenHelper?: GoogleTokenPort;
 
-  private resolveTokenPort(): GoogleTokenPort {
-    const resolved =
-      this.tokenPort ?? this.moduleRef?.get<GoogleTokenPort>(GOOGLE_TOKEN_PORT, { strict: false });
-    if (resolved) return resolved;
+  private async resolveTokenPort(): Promise<GoogleTokenPort> {
+    if (this.tokenPort) return this.tokenPort;
+    if (this.moduleRef) {
+      try {
+        const viaPort = this.moduleRef.get<GoogleTokenPort>(GOOGLE_TOKEN_PORT, { strict: false });
+        if (viaPort) return viaPort;
+      } catch (err) {
+        void err;
+      }
+    }
     if (!this.fallbackTokenHelper) {
-      // eslint-disable-next-line @typescript-eslint/no-require-imports
-      const { GoogleTokenHelper } = require('../../../modules/connect/google-token.helper');
+      const { GoogleTokenHelper } = await import('../../../modules/connect/google-token.helper');
       this.fallbackTokenHelper = new GoogleTokenHelper(this.prisma);
     }
-    return this.fallbackTokenHelper!;
+    return this.fallbackTokenHelper;
   }
 
   async syncInbox(businessId: string): Promise<ConnectorSyncResult> {
@@ -111,7 +116,8 @@ export class GmailIngestionService {
       mailbox = await this.linkedMailboxOf(businessId);
       if (!mailbox) throw new Error('Gmail not connected');
 
-      const accessToken = await this.resolveTokenPort().getValidAccessToken(businessId, {
+      const tokenPort = await this.resolveTokenPort();
+      const accessToken = await tokenPort.getValidAccessToken(businessId, {
         access: 'gmailAccessToken',
         refresh: 'gmailRefreshToken',
         expiry: 'gmailTokenExpiry',
@@ -401,7 +407,8 @@ export class GmailIngestionService {
    * pipeline can decide how to route/deduplicate them.
    */
   async collectInboxInputs(businessId: string): Promise<IngestionItemInput[]> {
-    const accessToken = await this.resolveTokenPort().getValidAccessToken(businessId, {
+    const tokenPort = await this.resolveTokenPort();
+    const accessToken = await tokenPort.getValidAccessToken(businessId, {
       access: 'gmailAccessToken',
       refresh: 'gmailRefreshToken',
       expiry: 'gmailTokenExpiry',

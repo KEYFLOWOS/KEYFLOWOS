@@ -100,6 +100,7 @@ export class ApprovalController {
    * the order.
    */
   @Get('businesses/:businessId/approvals/pending-for-me')
+  @RequireModuleScope('operations', 'read')
   @RateLimit(60, 60_000)
   async pendingForMe(
     @Param('businessId') businessId: string,

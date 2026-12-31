@@ -74,23 +74,28 @@ export class GoogleFormsIngestionService {
 
   private fallbackTokenHelper?: GoogleTokenPort;
 
-  private resolveTokenPort(): GoogleTokenPort {
-    const resolved =
-      this.tokenPort ?? this.moduleRef?.get<GoogleTokenPort>(GOOGLE_TOKEN_PORT, { strict: false });
-    if (resolved) return resolved;
+  private async resolveTokenPort(): Promise<GoogleTokenPort> {
+    if (this.tokenPort) return this.tokenPort;
+    if (this.moduleRef) {
+      try {
+        const viaPort = this.moduleRef.get<GoogleTokenPort>(GOOGLE_TOKEN_PORT, { strict: false });
+        if (viaPort) return viaPort;
+      } catch (err) {
+        void err;
+      }
+    }
     if (!this.fallbackTokenHelper) {
-      // eslint-disable-next-line @typescript-eslint/no-require-imports
-      const { GoogleTokenHelper } = require('../../../modules/connect/google-token.helper');
+      const { GoogleTokenHelper } = await import('../../../modules/connect/google-token.helper');
       this.fallbackTokenHelper = new GoogleTokenHelper(this.prisma);
     }
-    return this.fallbackTokenHelper!;
+    return this.fallbackTokenHelper;
   }
 
   async syncForms(businessId: string): Promise<ConnectorSyncResult> {
     const start = Date.now();
 
     try {
-      const tokenPort = this.resolveTokenPort();
+      const tokenPort = await this.resolveTokenPort();
       const formsToken = await tokenPort.getValidAccessToken(
         businessId,
         { access: 'formsAccessToken', refresh: 'formsRefreshToken', expiry: 'formsTokenExpiry' },

@@ -1,4 +1,5 @@
-import { Body, Controller, Delete, Get, Header, Inject, Param, Patch, Post, Query, Res, UseGuards, UseInterceptors } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Header, Inject, Optional, Param, Patch, Post, Query, Res, ServiceUnavailableException, UseGuards, UseInterceptors } from '@nestjs/common';
+import { ModuleRef } from '@nestjs/core';
 import { ExpensesService } from './expenses.service';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
@@ -15,8 +16,29 @@ import { PlanLimitGuard, RequirePlanLimit } from '../subscriptions/plan-limit.gu
 export class ExpensesController {
   constructor(
     @Inject(ExpensesService) private readonly expenses: ExpensesService,
-    @Inject(DOCUMENT_INTELLIGENCE_PORT) private readonly docIntel: DocumentIntelligencePort,
+    @Optional() @Inject(DOCUMENT_INTELLIGENCE_PORT) private readonly injectedDocIntel?: DocumentIntelligencePort,
+    @Inject(ModuleRef) private readonly moduleRef?: ModuleRef,
   ) {}
+
+  private async resolveDocIntel(): Promise<DocumentIntelligencePort> {
+    if (this.injectedDocIntel) return this.injectedDocIntel;
+    if (this.moduleRef) {
+      try {
+        const viaPort = this.moduleRef.get<DocumentIntelligencePort>(DOCUMENT_INTELLIGENCE_PORT, { strict: false });
+        if (viaPort) return viaPort;
+      } catch (err) {
+        void err;
+      }
+      try {
+        const { DocumentIntelligenceService } = await import('../ai/document-intelligence.service');
+        const viaClass = this.moduleRef.get<DocumentIntelligencePort>(DocumentIntelligenceService, { strict: false });
+        if (viaClass) return viaClass;
+      } catch (err) {
+        void err;
+      }
+    }
+    throw new ServiceUnavailableException('Document intelligence service is unavailable');
+  }
 
   @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
   @RequireModuleScope('expenses', 'read')
@@ -268,7 +290,8 @@ export class ExpensesController {
     @Param('businessId') businessId: string,
     @Body() body: ScanExpenseReceiptDto,
   ) {
-    const result = await this.docIntel.extractFromDocument({
+    const docIntel = await this.resolveDocIntel();
+    const result = await docIntel.extractFromDocument({
       businessId,
       source: 'expense_receipt_upload',
       mimeType: 'image/jpeg',

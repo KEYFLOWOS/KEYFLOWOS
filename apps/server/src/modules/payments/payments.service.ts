@@ -337,23 +337,32 @@ export class PaymentsService {
     @Inject(ModuleRef) private readonly moduleRef?: ModuleRef,
   ) {}
 
-  private get storeOrderService(): StoreOrderPort | undefined {
+  private cachedStoreOrderService?: StoreOrderPort;
+
+  private async resolveStoreOrderService(): Promise<StoreOrderPort | undefined> {
     if (this.injectedStoreOrderService) return this.injectedStoreOrderService;
+    if (this.cachedStoreOrderService) return this.cachedStoreOrderService;
     if (!this.moduleRef) return undefined;
     try {
       const viaPort = this.moduleRef.get<StoreOrderPort>(STORE_ORDER_PORT, { strict: false });
-      if (viaPort) return viaPort;
+      if (viaPort) {
+        this.cachedStoreOrderService = viaPort;
+        return viaPort;
+      }
     } catch (err) {
       void err; // Fall through to concrete class lookup for isolated TestingModules.
     }
     try {
-      // eslint-disable-next-line @typescript-eslint/no-require-imports
-      const { StoreOrderService } = require('../site/store-order.service');
-      return this.moduleRef.get<StoreOrderPort>(StoreOrderService, { strict: false });
+      const { StoreOrderService } = await import('../site/store-order.service');
+      const viaClass = this.moduleRef.get<StoreOrderPort>(StoreOrderService, { strict: false });
+      if (viaClass) {
+        this.cachedStoreOrderService = viaClass;
+        return viaClass;
+      }
     } catch (err) {
       void err;
-      return undefined;
     }
+    return undefined;
   }
 
   private resolveLegacyModules(): LegacyModulesService {
@@ -1033,7 +1042,8 @@ export class PaymentsService {
     /** Related Stripe payment_intent / charge id stashed on Payment.reference for refund correlation. */
     providerReference?: string | null,
   ): Promise<boolean> {
-    if (!this.storeOrderService) return false;
+    const storeOrders = await this.resolveStoreOrderService();
+    if (!storeOrders) return false;
     const order = await this.prisma.client.marketplaceOrder.findUnique({
       where: { id: orderId },
       select: { id: true, businessId: true, paymentStatus: true, total: true, currency: true },
@@ -1073,9 +1083,9 @@ export class PaymentsService {
     }
     // Trial-N review (G6ML-3): the provider is the payment's (its deposit leg is PAYMENT_PROCESSOR, not CASH).
     if (providerReference) {
-      await this.storeOrderService.updatePaymentStatus(order.id, 'PAID', providerPaymentId, provider, providerReference);
+      await storeOrders.updatePaymentStatus(order.id, 'PAID', providerPaymentId, provider, providerReference);
     } else {
-      await this.storeOrderService.updatePaymentStatus(order.id, 'PAID', providerPaymentId, provider);
+      await storeOrders.updatePaymentStatus(order.id, 'PAID', providerPaymentId, provider);
     }
     return true;
   }
@@ -2206,7 +2216,8 @@ export class PaymentsService {
         );
         continue;
       }
-      if (store && !this.storeOrderService) {
+      const storeOrders = store ? await this.resolveStoreOrderService() : undefined;
+      if (store && !storeOrders) {
         // COR-W1FS-2: the refund of a store order is recorded with its order, or not at all (Stripe redelivers it).
         throw new Error(
           `Stripe refund ${refund.id ?? charge} of storefront order ${store.orderId} not recorded: the store orders are unavailable`,
@@ -2232,9 +2243,9 @@ export class PaymentsService {
         // Stripe refund rows written before V1-29c reference the charge id.
         [charge],
         undefined,
-        store
+        store && storeOrders
           ? async (tx, recorded) => {
-              ({ flipped } = await this.storeOrderService!.recordProviderRefundOnOrder(tx, {
+              ({ flipped } = await storeOrders.recordProviderRefundOnOrder(tx, {
                 orderId: store.orderId,
                 businessId: store.businessId,
                 invoiceId: original.invoiceId,
@@ -2261,7 +2272,7 @@ export class PaymentsService {
         });
       }
       if (persisted && flipped && store) {
-        await this.storeOrderService?.announceProviderRefund(store.orderId, store.businessId, original.invoiceId).catch((e) => {
+        await storeOrders?.announceProviderRefund(store.orderId, store.businessId, original.invoiceId).catch((e) => {
           this.logger.warn(`store_order.refunded for order ${store.orderId} not sent: ${e instanceof Error ? e.message : e}`);
         });
       }
@@ -3018,7 +3029,8 @@ export class PaymentsService {
       );
       return;
     }
-    if (store && !this.storeOrderService) {
+    const storeOrders = store ? await this.resolveStoreOrderService() : undefined;
+    if (store && !storeOrders) {
       // COR-PR210-1: the refund of a store order is recorded with its order, or not at all (PayPal redelivers it).
       throw new Error(`PayPal refund ${refundId} of storefront order ${store.orderId} not recorded: the store orders are unavailable`);
     }
@@ -3058,9 +3070,9 @@ export class PaymentsService {
           store ? (tx) => this.paypalStoreRefundToRecord(tx, captured, refundId, amount) : async () => amount,
           [],
           undefined,
-          store && this.storeOrderService
+          store && storeOrders
             ? async (tx, recorded) => {
-                ({ flipped } = await this.storeOrderService!.recordProviderRefundOnOrder(tx, {
+                ({ flipped } = await storeOrders.recordProviderRefundOnOrder(tx, {
                   orderId: store.orderId,
                   businessId: store.businessId,
                   invoiceId: captured.invoiceId,
@@ -3098,7 +3110,7 @@ export class PaymentsService {
     }
     if (flipped && store) {
       // COR-PR210-1: the order this refund flipped REFUNDED is announced once, after commit (as refundOrder announces).
-      await this.storeOrderService?.announceProviderRefund(store.orderId, store.businessId, target.invoiceId).catch((e) => {
+      await storeOrders?.announceProviderRefund(store.orderId, store.businessId, target.invoiceId).catch((e) => {
         this.logger.warn(`store_order.refunded for order ${store.orderId} not sent: ${e instanceof Error ? e.message : e}`);
       });
     }
@@ -3697,9 +3709,10 @@ export class PaymentsService {
     try {
       if (order) {
         // Storefront checkout path
-        if (order.paymentStatus !== 'PAID' && this.storeOrderService) {
+        const storeOrders = await this.resolveStoreOrderService();
+        if (order.paymentStatus !== 'PAID' && storeOrders) {
           // Trial-N review (G6ML-3): settled by WiPay (its deposit leg is PAYMENT_PROCESSOR, not CASH).
-          await this.storeOrderService.updatePaymentStatus(order.id, 'PAID', transaction_id, 'wipay');
+          await storeOrders.updatePaymentStatus(order.id, 'PAID', transaction_id, 'wipay');
         }
         return { success: true, invoiceId: order_id, message: 'Payment successful' };
       }

@@ -132,14 +132,27 @@ function getAuthHeaders(): Record<string, string> {
 
 const DEFAULT_TIMEOUT_MS = 30_000;
 
+/**
+ * Public unauthenticated storefront/customer-link API paths must NOT send
+ * cross-origin cookies (`credentials: "include"`): doing so leaks a logged-in
+ * founder's session cookie to public endpoints and violates CORS whenever an
+ * endpoint or edge cache answers with `Access-Control-Allow-Origin: *`.
+ */
+function isPublicUnauthenticatedApiUrl(url: string): boolean {
+  const withoutOrigin = url.replace(/^https?:\/\/[^/]+/i, "");
+  const pathname = withoutOrigin.split(/[?#]/, 1)[0] ?? "";
+  return pathname.includes("/public/") || pathname.startsWith("/identity/businesses/slug/");
+}
+
 function fetchWithTimeout(
   url: string,
   init: RequestInit,
   timeoutMs = DEFAULT_TIMEOUT_MS,
 ): Promise<Response> {
+  const defaultCredentials: RequestCredentials = isPublicUnauthenticatedApiUrl(url) ? "same-origin" : "include";
   return fetchWithRetry(
     url,
-    { credentials: init.credentials ?? "include", ...init },
+    { credentials: init.credentials ?? defaultCredentials, ...init },
     { timeoutMs, retries: 3 },
   );
 }
