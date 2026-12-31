@@ -18,18 +18,13 @@ interface InventoryMarginPanelProps {
 export function InventoryMarginPanel({ businessId }: InventoryMarginPanelProps) {
   const [skus, setSkus] = useState<InventorySkuInput[]>([]);
   const [currency, setCurrency] = useState<string>("USD");
-  const [loading, setLoading] = useState<boolean>(Boolean(businessId));
+  const [loadedBusinessId, setLoadedBusinessId] = useState<string | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const loading = Boolean(businessId && loadedBusinessId !== businessId);
 
   useEffect(() => {
-    if (!businessId) {
-      setLoading(false);
-      setSkus([]);
-      return;
-    }
+    if (!businessId) return;
     let cancelled = false;
-    setLoading(true);
-    setLoadError(null);
     void Promise.all([
       fetchProducts(businessId).catch((err) => ({ data: null, error: err instanceof Error ? err.message : "Failed to load catalog" })),
       getBusinessById(businessId).catch(() => ({ data: null })),
@@ -41,9 +36,10 @@ export function InventoryMarginPanel({ businessId }: InventoryMarginPanelProps) 
       if ("error" in res && res.error && !Array.isArray(res.data)) {
         setLoadError(res.error);
         setSkus([]);
-        setLoading(false);
+        setLoadedBusinessId(businessId);
         return;
       }
+      setLoadError(null);
       const products = Array.isArray(res.data) ? res.data : [];
       const mapped: InventorySkuInput[] = products.slice(0, 24).map((p) => {
         const rawPrice = Number(p.price ?? 0);
@@ -74,14 +70,15 @@ export function InventoryMarginPanel({ businessId }: InventoryMarginPanelProps) 
         };
       });
       setSkus(mapped);
-      setLoading(false);
+      setLoadedBusinessId(businessId);
     });
     return () => {
       cancelled = true;
     };
   }, [businessId]);
 
-  const analysis = useMemo(() => analyzeCatalogMarginAndReorder(skus), [skus]);
+  const effectiveSkus = useMemo(() => (businessId ? skus : []), [businessId, skus]);
+  const analysis = useMemo(() => analyzeCatalogMarginAndReorder(effectiveSkus), [effectiveSkus]);
   const fmtMoney = (cents: number) => formatCurrencyShort(cents / 100, currency);
 
   const updateSkuField = (id: string, field: "stockOnHand" | "unitCostCents" | "monthlyUnitDemand", val: number) => {

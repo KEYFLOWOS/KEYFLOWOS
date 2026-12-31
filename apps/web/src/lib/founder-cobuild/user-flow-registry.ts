@@ -169,13 +169,13 @@ const STATIC_ROUTE_TO_FILE: Readonly<Record<string, string>> = {
 export function resolveRouteSourceFile(pathname: string): string {
   const clean = pathname.split("?")[0].replace(/\/+$/, "") || "/";
   if (STATIC_ROUTE_TO_FILE[clean]) return STATIC_ROUTE_TO_FILE[clean];
-  if (clean.startsWith("/app/crm/contacts/")) {
+  if (/^\/app\/crm\/contacts\/.+/.test(clean)) {
     return "apps/web/src/app/app/crm/contacts/[contactId]/page.tsx";
   }
-  if (clean.startsWith("/app/commerce/invoices/") && clean !== "/app/commerce/invoices/new") {
+  if (/^\/app\/commerce\/invoices\/.+/.test(clean) && clean !== "/app/commerce/invoices/new") {
     return "apps/web/src/app/app/commerce/invoices/[id]/page.tsx";
   }
-  if (clean.startsWith("/book/")) {
+  if (/^\/book\/.+/.test(clean)) {
     return "apps/web/src/app/book/[slug]/page.tsx";
   }
   return `apps/web/src/app${clean}/page.tsx`;

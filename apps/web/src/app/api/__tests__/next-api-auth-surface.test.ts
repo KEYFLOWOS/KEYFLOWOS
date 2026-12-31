@@ -47,7 +47,7 @@ function walkRouteFiles(dir: string, out: string[] = []): string[] {
  * existing authenticated session before running. Every other route under
  * `apps/web/src/app/api/**\/route.ts` MUST enforce auth fail-closed.
  */
-const PUBLIC_NEXT_API_ALLOWLIST: Readonly<Record<string, string>> = Object.freeze({
+const PUBLIC_NEXT_API_ALLOWLIST: Readonly<Record<string, string>> = {
   "actions/route.ts": "410 Gone tombstone",
   "admin/session/route.ts": "R31 BFF HttpOnly admin cookie gate (validates admin JWT + HMAC before setting HttpOnly cookie)",
   "ai/suggest/route.ts": "410 Gone tombstone",
@@ -60,7 +60,7 @@ const PUBLIC_NEXT_API_ALLOWLIST: Readonly<Record<string, string>> = Object.freez
   "founder-chamber/lock/route.ts": "Session logout (clears HttpOnly founder cookie)",
   "founder-chamber/unlock/route.ts": "Credential verification gate (rate-limited + sets HttpOnly cookie)",
   "healthz/route.ts": "Liveness probe (zero secrets or tenant data)",
-});
+} as const;
 
 describe("AUDIT-P0-WAVE-1: Next.js App Router API Authentication & Founder Boundary Gate", () => {
   const savedEnv = {

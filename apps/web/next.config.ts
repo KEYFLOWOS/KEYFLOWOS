@@ -366,7 +366,7 @@ const nextConfig: NextConfig = {
         ? `connect-src 'self' https: wss: ${extraConnectSources}`
         : "connect-src 'self' https: wss:",
       "frame-src 'self' https:",
-      ...(isProd ? ["upgrade-insecure-requests"] : []),
+      ...(isProd && !allowLoopbackHttp ? ["upgrade-insecure-requests"] : []),
     ];
     const buildCsp = (frameAncestors: string) =>
       [...baseCspDirectives, `frame-ancestors ${frameAncestors}`].join("; ");

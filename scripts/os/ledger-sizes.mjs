@@ -138,6 +138,8 @@ export const LEDGERS = [
   { name: 'tests.lock_probe_mixed_files', file: 'apps/server/src/core/config/pg-lock-probe-census.spec.ts', constant: 'MIXED_PROBE_ALLOW_LIST', kind: 'record-keys', direction: 'shrink' },
   { name: 'tests.lock_probe_mixed_statements', file: 'apps/server/src/core/config/pg-lock-probe-census.spec.ts', constant: 'MIXED_PROBE_ALLOW_LIST', kind: 'record-sum', direction: 'shrink' },
   { name: 'tests.lock_probe_hand_written_files', file: 'apps/server/src/core/config/pg-lock-probe-census.spec.ts', constant: 'HAND_WRITTEN_PROBE_FILES', kind: 'strings', direction: 'shrink' },
+  // AUDIT-P0-WAVE-1: shrink-only allowlist of public Next.js App Router API routes.
+  { name: 'web.next_api_public_allowlist', file: 'apps/web/src/app/api/__tests__/next-api-auth-surface.test.ts', constant: 'PUBLIC_NEXT_API_ALLOWLIST', kind: 'object-keys', direction: 'shrink' },
   { name: 'tests.lock_probe_prisma_sql_regexes', file: 'apps/server/src/core/config/pg-lock-probe-census.spec.ts', constant: 'PRISMA_SQL_REGEX_ALLOW_LIST', kind: 'object-keys', direction: 'shrink' },
   { name: 'tests.lock_probe_race_budget_short', file: 'apps/server/src/core/config/pg-lock-probe-census.spec.ts', constant: 'RACE_BUDGET_ALLOW_LIST', kind: 'object-keys', direction: 'shrink' },
   // STATUS-RECORDED-DELIVERY part 1 (RND-STATUS-ID-ALIAS P2.6): packets guard G-ALIAS-5 may find named but not

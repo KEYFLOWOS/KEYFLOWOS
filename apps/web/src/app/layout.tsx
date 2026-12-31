@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { headers } from "next/headers";
 import "./globals.css";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Providers } from "@/components/providers";
@@ -48,11 +49,16 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // R31: Reading request headers in RootLayout enables dynamic SSR nonce
+  // propagation so Next.js attaches the middleware's per-request CSP nonce
+  // onto every framework chunk and hydration script tag.
+  const requestHeaders = await headers();
+  const nonce = requestHeaders.get("x-nonce") ?? undefined;
   return (
     <html
       lang="en"
@@ -68,6 +74,7 @@ export default function RootLayout({
         <meta name="mobile-web-app-capable" content="yes" />
         {/* Immediate SW cleanup on localhost — must run BEFORE any chunk loads to prevent ChunkLoadError from stale Turbopack chunks. */}
         <script
+          nonce={nonce}
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
@@ -97,6 +104,7 @@ export default function RootLayout({
         />
         {/* Global ChunkLoadError recovery — reload the page if a JS/CSS chunk fails to load */}
         <script
+          nonce={nonce}
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
@@ -118,6 +126,7 @@ export default function RootLayout({
         {/* Suppress the Next.js dev overlay for known upstream framework races.
             The errors are transient; the global-error boundary reloads once if needed. */}
         <script
+          nonce={nonce}
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
@@ -152,7 +161,7 @@ export default function RootLayout({
         <WebVitals />
         <RegisterSW />
         <OfflineBanner />
-        <Providers>{children}</Providers>
+        <Providers nonce={nonce}>{children}</Providers>
       </body>
     </html>
   );

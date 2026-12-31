@@ -1364,7 +1364,7 @@ const EVIDENCE: Array<{ tool: string; service: string; route: string; scope: str
  */
 const UNMAPPED: Record<string, string> = {
   // apply: granted since SWP-CENSUS-V1-A (P87) gated CatalogController.updateProduct (revenue write)
-  approval: 'P206 (FU-TODAY-APPROVALS-STAFF, D-298): ApprovalController.create moved to per-requestType assertMayCreateApprovalRequest; listForBusiness is unscoped; decideStep is GOVERNED_UNGRANTED (AMBIENT-BOUND)',
+  // approval: granted since AUDIT-P0-WAVE-1 gated ApprovalController.list (operations read); create/decide stay in UNGRANTED
   automations: 'FlowService.createAutomation/updateAutomation back no route; playbook routes (automation.controller) are unscoped',
   brand: 'Wave G1: delegated via executeGrowthTool helper outside FlowOrchestratorService switch body; HTTP routes gated by storefront:write',
   // bookings: granted since SWP-CENSUS-V1-A (P87) gated BookingsController write routes (bookings write)
@@ -1415,7 +1415,6 @@ const UNMAPPED: Record<string, string> = {
 
 /** The governed tools in UNMAPPED families (rule 4: GOVERNED_UNGRANTED). */
 const UNMAPPED_GOVERNED: Record<string, string[]> = {
-  approval: ['operations'],
   execute: ['ai', 'bookings', 'content', 'crm', 'expenses', 'operations', 'projects', 'revenue', 'settings', 'storefront', 'team'],
   send: ['crm'],
 };
@@ -1426,6 +1425,9 @@ const UNMAPPED_GOVERNED: Record<string, string[]> = {
  * granted exactly these (SEC-V21b-02: payroll_set_rate, payroll_generate_run, ...).
  */
 const UNGRANTED: Record<string, string> = {
+  // AUDIT-P0-WAVE-1: approval family now grants approval_list (operations read); create uses per-requestType assertMayCreateApprovalRequest (unscoped statically) and decideStep is ambient-bound
+  approval_create_request: 'ApprovalRequestService.createRequest is reached by approval.controller POST, which is unscoped statically (per-requestType assertMayCreateApprovalRequest)',
+  approval_decide_step: 'ApprovalRequestService.decideStep finds the approval request by its bare id (GOVERNED_UNGRANTED, AMBIENT-BOUND; operations:write is only a floor)',
   // SWP-CENSUS-V1-A (P87): bookings family now grants its write tools (bookings write); reads stay ungranted and offerSlot is ambient-bound
   bookings_list_bookings: 'reads Prisma directly; no service call',
   bookings_list_services: 'reads Prisma directly; no service call',
@@ -1757,6 +1759,8 @@ describe('job role tools — derived from the route decorators (V1-21b)', () => 
       },
       analytics: {},
       operations: {
+        // AUDIT-P0-WAVE-1: ApprovalController.list requires operations:read
+        approval_list: 'read',
         // P206 (FU-TODAY-APPROVALS-STAFF, D-298): ApprovalController.create moved to per-requestType assertMayCreateApprovalRequest
         // command_* and procurement_*: D-40 put the command-centre item and procurement routes
         // under operations (R0-13g-OPS-SCOPE-COMMAND-PROCUREMENT)

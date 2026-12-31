@@ -65,22 +65,27 @@ export function GenomeActionFeed({ compact }: ActionFeedProps) {
   const businessId = getStoredBusinessId();
   const [recommendations, setRecommendations] = useState<GenomeRecommendationData[]>([]);
   const [governance, setGovernance] = useState<KeyGenomeGovernanceSummary | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loadedKey, setLoadedKey] = useState<string | null>(null);
   const [processing, setProcessing] = useState<Record<string, boolean>>({});
+  const currentKey = businessId ? `${businessId}:${compact ? "c" : "f"}` : null;
+  const loading = Boolean(currentKey && loadedKey !== currentKey);
 
   useEffect(() => {
-    if (!businessId) {
-      setLoading(false);
-      return;
-    }
-    Promise.all([
+    if (!businessId) return;
+    let cancelled = false;
+    const key = `${businessId}:${compact ? "c" : "f"}`;
+    void Promise.all([
       getGenomeRecommendations(businessId, { status: "ACTIVE", limit: compact ? 3 : 10 }),
       getKeyGenomeGovernanceSummary(businessId),
     ]).then(([recs, gov]) => {
+      if (cancelled) return;
       setRecommendations(recs.data ?? []);
       setGovernance(gov.data ?? null);
-      setLoading(false);
+      setLoadedKey(key);
     });
+    return () => {
+      cancelled = true;
+    };
   }, [businessId, compact]);
 
   const handleAccept = async (id: string) => {

@@ -54,23 +54,18 @@ function mapLiveInboxThread(t: KeyInboxThread, nowMs: number): RawInboxThread {
 
 export function OmnichannelInboxPanel({ businessId }: OmnichannelInboxPanelProps) {
   const [rawThreads, setRawThreads] = useState<RawInboxThread[]>([]);
-  const [loading, setLoading] = useState(Boolean(businessId));
+  const [loadedBusinessId, setLoadedBusinessId] = useState<string | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [businessName, setBusinessName] = useState("our team");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [replyOverrides, setReplyOverrides] = useState<Record<string, string>>({});
   const [sendingId, setSendingId] = useState<string | null>(null);
   const [sentNotice, setSentNotice] = useState<string | null>(null);
+  const loading = Boolean(businessId && loadedBusinessId !== businessId);
 
   useEffect(() => {
-    if (!businessId) {
-      setLoading(false);
-      setRawThreads([]);
-      return;
-    }
+    if (!businessId) return;
     let cancelled = false;
-    setLoading(true);
-    setLoadError(null);
     void Promise.all([
       getBusinessById(businessId).catch(() => ({ data: null })),
       fetchThreads(businessId, { status: "OPEN", limit: 25 }).catch(() => ({
@@ -85,20 +80,22 @@ export function OmnichannelInboxPanel({ businessId }: OmnichannelInboxPanelProps
         setLoadError(threadsRes.error);
         setRawThreads([]);
       } else {
+        setLoadError(null);
         const nowMs = Date.now();
         const live = Array.isArray(threadsRes.data) ? threadsRes.data : [];
         setRawThreads(live.map((t) => mapLiveInboxThread(t, nowMs)));
       }
-      setLoading(false);
+      setLoadedBusinessId(businessId);
     });
     return () => {
       cancelled = true;
     };
   }, [businessId]);
 
+  const effectiveThreads = useMemo(() => (businessId ? rawThreads : []), [businessId, rawThreads]);
   const triage = useMemo(
-    () => triageOmnichannelMessages(rawThreads, businessName),
-    [rawThreads, businessName],
+    () => triageOmnichannelMessages(effectiveThreads, businessName),
+    [effectiveThreads, businessName],
   );
 
   const activeThread = useMemo(

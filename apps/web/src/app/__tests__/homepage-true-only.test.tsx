@@ -70,6 +70,7 @@ vi.stubGlobal("IntersectionObserver", NoIntersections);
 
 // R4-6: the layout is imported for its metadata only: its fonts and app-wide components are not what is pinned.
 vi.mock("next/font/google", () => ({ Geist: () => ({ variable: "" }), Geist_Mono: () => ({ variable: "" }) }));
+vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
 // R7: the providers, the offline banner, the service worker registration and web vitals are the real ones (`/` is read
 // as it is served, the layout's body around the page); only the fonts, which load files, are stubbed.
 
@@ -644,7 +645,7 @@ describe("P238 R6: the hero's words and the head are approved, exactly", () => {
 
 /** `/` as it is served: the real RootLayout's body (offline banner, providers with the toaster and install prompt) around Home. */
 async function renderSlash() {
-  const tree = RootLayout({ children: <Home /> }) as React.ReactElement<{ children: React.ReactNode }>;
+  const tree = (await RootLayout({ children: <Home /> })) as React.ReactElement<{ children: React.ReactNode }>;
   const body = (React.Children.toArray(tree.props.children) as React.ReactElement<{ children: React.ReactNode }>[]).find((c) => c.type === "body");
   expect(body, "the layout renders no <body>").toBeTruthy();
   render(<>{body!.props.children}</>);

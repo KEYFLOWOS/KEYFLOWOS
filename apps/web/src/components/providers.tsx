@@ -11,7 +11,7 @@ import { useSuppressTurbopackHmrFactoryError } from "@/components/dev-hmr-error-
 import { ComposeProvider } from "@/components/email/compose-context";
 import { KeyOmnipresentCoBuilder } from "@/components/founder-cobuild/key-omnipresent-cobuilder";
 
-export function Providers({ children }: { children: ReactNode }) {
+export function Providers({ children, nonce }: { children: ReactNode; nonce?: string }) {
   // Dev-only: suppress the recurring Turbopack jsx-dev-runtime HMR
   // factory-drop overlay error. The page renders correctly; only the
   // overlay is showing a stale internal-state warning. Real errors
@@ -21,7 +21,7 @@ export function Providers({ children }: { children: ReactNode }) {
 
   return (
     <MotionConfig reducedMotion="user">
-      <ThemeProvider>
+      <ThemeProvider nonce={nonce}>
         <ThemeColorsProvider>
           <PWAInstallPrompt />
           <UiPresentationBridge />

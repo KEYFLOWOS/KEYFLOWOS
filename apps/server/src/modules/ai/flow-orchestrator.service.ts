@@ -1,22 +1,21 @@
 import { executeGrowthTool } from './growth-tools';
 import { logNonFatalError } from '../../core/observability/non-fatal-error';
-import { Injectable, Logger, Inject, forwardRef, NotFoundException, BadRequestException, ConflictException, ForbiddenException, HttpException, HttpStatus, ServiceUnavailableException, type OnModuleInit } from '@nestjs/common';
+import { Injectable, Logger, Inject, forwardRef, NotFoundException, BadRequestException, ConflictException, ForbiddenException, HttpException, HttpStatus, type OnModuleInit } from '@nestjs/common';
 import { ModuleRef } from '@nestjs/core';
-import { createHash, randomUUID } from 'crypto';
+import { randomUUID } from 'crypto';
 import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { CrmService } from '../crm/crm.service';
 import { canonicalContactStatus } from '../crm/crm.constants';
 import { EXCLUDE_WHATSAPP_INBOUND_SOURCE } from '../crm/whatsapp-inbound-exclusion';
-import { CommerceService, OPERATOR_INVOICE_CONTACT_SELECT, OPERATOR_QUOTE_CONTACT_SELECT } from '../commerce/commerce.service';
+import { CommerceService } from '../commerce/commerce.service';
 import { BookingsService } from '../bookings/bookings.service';
 import { BookingWaitlistService } from '../bookings/booking-waitlist.service';
 import {
   COMMUNICATIONS_PORT,
-  PROJECTS_PORT,
   type CommunicationsPort,
-  type ProjectsPort,
 } from '../../core/ports/platform-ports';
+import { ProjectsService } from '../projects/projects.service';
 import { ActivityLogService } from '../activity/activity.service';
 import { EmailMarketingService } from '../email-marketing/email-marketing.service';
 import { DelegationLoopService } from '../autopilot/delegation-loop.service';
@@ -35,7 +34,7 @@ import { AiOversightService, type GovernanceDecision } from './ai-oversight.serv
 import { ConversationGenomeExtractorService } from './conversation-genome-extractor.service';
 import { describeFlowToolCall, formatFlowToolSuccess } from './flow-tool-presentation.helpers';
 import { createKeyRunBudget, toolCallBudgetExceededMessage } from './key-run-budget';
-import { resolveKeyHubProviderOverride, stripKeyHubRoutingHints } from './key-hub-provider-hints';
+import { resolveKeyHubProviderOverride } from './key-hub-provider-hints';
 import { parseAccountingBasis, parsePortalSettingsArgs, parseReportDateRange, redactPortalAccessRow, requireEnumArg, requireIsoDateArg, requireStringArrayArg, validateFlowToolInput, validateFlowToolObjectSchema } from './flow-tool-validation.helpers';
 import { FinanceAccountsService } from '../finance/finance-accounts.service';
 import { SafeToSpendService } from '../finance/safe-to-spend.service';
@@ -45,15 +44,15 @@ import { BankMatchingService } from '../finance/bank-matching.service';
 import { FinanceCoaService } from '../finance/finance-coa.service';
 import { PostingService } from '../finance/posting.service';
 import { ContractsService } from '../contracts/contracts.service';
-import { ContractClauseService, DocumentHostUnavailableError } from '../contracts/contract-clause.service';
+import { ContractClauseService } from '../contracts/contract-clause.service';
 import { KeyInboxService } from '../key-inbox/key-inbox.service';
 import { McpClientManagerService } from '../mcp/mcp-client-manager.service';
 import { isMcpToolName } from '../mcp/mcp.types';
 import { resolveToolMenuBudget, selectTopKToolsDeterministic } from './deterministic-tool-ranker';
 import { CodeExecutorService } from './code-executor.service';
 import type { JobRoleEnvelope } from '../structure/job-role-policy.service';
-import { CANONICAL_MODULE_TOOLS, HOLDER_ONLY_TOOLS, JobRolePolicyService, NO_JOB_ROLE } from '../structure/job-role-policy.service';
-import { LEVEL_RANK, defaultScopesForRole, memberModuleLevel, rankOf } from '../../core/authority/module-vocabulary';
+import { JobRolePolicyService, NO_JOB_ROLE } from '../structure/job-role-policy.service';
+import { memberModuleLevel } from '../../core/authority/module-vocabulary';
 import { MEMBERLESS_CONTACT_ANSWER, memberlessKeyToolRefusal } from './memberless-key-tools'; import { memberlessHandoffOffered, memberlessHandoffPromptRule, readBusinessContactRoute, withoutFollowUpPromises, type BusinessContactRoute } from './memberless-handoff';
 import { PayrollService, canReadPayrollMoney } from '../payroll/payroll.service';
 import { StaffPerformanceService } from '../staff-performance/staff-performance.service';
@@ -65,7 +64,7 @@ import { SocialAnalyticsService } from '../social/social-analytics.service';
 import { GenomeFactService } from '../business-genome/key-genome/genome-fact.service';
 // P160 (RR-LEGACY-FALLBACK-REMOVE): compact imports preserve existing executeTool case line numbers
 // for flow-tool-effect-metadata REVIEWED_NON_READ_FAMILY_READ_TOOLS citations.
-import { genomeReaderReadsRevenue, isMoneyLabel, proposalTextStatesMoney } from '../business-genome/key-genome/genome-finance-scope';
+import { genomeReaderReadsRevenue } from '../business-genome/key-genome/genome-finance-scope';
 import { createReminderTask, createSentOverdueInvoiceReminderDraft, listSentOverdueInvoices, recommendStaleFollowUps, summarizePaidRevenue } from './legacy-promoted-tools.helper';
 import { isFlowToolReadOnly, v1HiddenModuleForTable, v1HiddenModuleForTool, v1ToolNeedsSight, v1ToolSightRefusal, V1_TOOL_UNAVAILABLE_MESSAGE } from './v1-tool-allowlist'; import { invalidateKeyToolSight, keyToolSightFor, type KeyToolSight } from './key-tool-sight'; import { LegacyModulesService } from '../../core/identity/legacy-modules.service'; import { DeterministicRuntimeService } from '../../core/deterministic/phase-b-runtime.service'; import { appendPromptCanary, containsPromptCanary, makePromptCanary, PROMPT_CANARY_REFUSAL_REASON, PROMPT_LEAK_EVENT_TYPE, stripPromptCanary, type PromptCanary } from './prompt-canary'; import { matchPreInferenceFastPath } from '../../core/ai/pre-inference-router.helper';
 import {
@@ -75,32 +74,32 @@ import {
 } from '../key-cortex/genome-read-projections';
 import { BusinessGraphService } from './business-graph.service';
 import { PlannerService } from './planner.service';
-import { getOpenAiToolDefinitions, getToolByName, isReadOnlyTool, RiskLevel, ToolFamily, wrapToolResult, FlowTool, CORTEX_TOOL_BRIDGE, isCortexBridgedTool, PRO_AUTO_MONITOR_EXEMPT_READ_TOOLS } from './flow-tool-registry';
+import { getOpenAiToolDefinitions, getToolByName, wrapToolResult, CORTEX_TOOL_BRIDGE, isCortexBridgedTool, PRO_AUTO_MONITOR_EXEMPT_READ_TOOLS } from './flow-tool-registry';
 import { KeyCortexToolRegistryService } from '../key-cortex/key-cortex-tool-registry.service';
 import { classifyActionIntent } from '../key-cortex/action-intent'; import { loadLearnedPreferencesBlock, selectActivePromptVariantForBusiness } from '../key-cortex/learned-preferences-prompt';
 import { KEY_SYSTEM_ACTOR_ID } from '../../core/auth/system-actor';
 import { RetryableConflictException } from '../../core/utils/retryable-conflict';
 import { TransactionalEmailService } from '../notifications/transactional-email.service';
 import { AiMemoryService } from './ai-memory.service';
-import type { GatewayMessage, StreamChunk } from './model-gateway.service';
-import { DocumentIntelligenceService, DocumentExtractionFailedError } from './document-intelligence.service';
+import type { GatewayMessage } from './model-gateway.service';
+import { DocumentIntelligenceService } from './document-intelligence.service';
 import { CatalogService } from '../catalog/catalog.service';
 import { BlueprintService } from '../blueprint/blueprint.service';
 import { AiMessageSenderService } from './ai-message-sender.service';
 import { SemanticMemoryService } from './semantic-memory.service';
 import { ObjectStorageService } from '../../core/object-storage';
 import {
-  UNTRUSTED_ATTACHMENT_FILE_MAX_CHARS,
-  UNTRUSTED_MAX_CHARS,
-  capUntrusted,
-  containsUntrustedBlock,
   exceedsUntrustedCap,
   fenceUntrusted,
-  isValidFencedUntrusted,
-  withoutInvisible,
-  withUntrustedContentRule,
-  withoutUntrustedBlocks,
 } from './untrusted-content';
+// (preserve line count for executeTool case line-number citations)
+//
+//
+//
+//
+//
+//
+//
 import { RoleEngineService, BusinessRole, RoleDetectionContext, CrewResolution } from './role-engine.service';
 import { ContentRequestService } from '../content-ops/content-request.service';
 import { CallLogService, type CallLogViewer } from '../call-tasks/call-log.service';
@@ -150,17 +149,17 @@ import { UnifiedMemoryRetrievalService } from '../key-cortex/unified-memory-retr
 import type { MemoryFragment } from '../key-cortex/unified-memory.types';
 import {
   BUSINESS_WIDE_MEMORY_SOURCES,
-  NO_MODULE_SIGHT,
   PROMPT_MEMORY_HEADROOM,
-  moduleSightOf,
-  promptMemoryReader,
   readersModuleSight,
   readersOwnPromptMemory,
   readsDocumentExtractions,
-  type ModuleSight,
 } from '../key-cortex/key-cortex-prompt-context.service';
+//
+//
+//
+//
 import { KeyCortexConsciousnessService } from '../key-cortex/key-cortex-consciousness.service';
-import { aiMemoryRowVisibleTo, readerSearchOptions } from './semantic-memory-sight';
+import { readerSearchOptions } from './semantic-memory-sight';
 import { ProcurementService } from '../procurement/procurement.service';
 import {
   ActionNotClearedError,
@@ -698,7 +697,7 @@ export class FlowOrchestratorService implements OnModuleInit {
     return this.moduleRef.get(BookingWaitlistService, { strict: false });
   }
   private getProjects() {
-    return this.moduleRef.get<ProjectsPort>(PROJECTS_PORT, { strict: false });
+    return this.moduleRef.get(ProjectsService, { strict: false });
   }
   private getProcurement() {
     return this.moduleRef.get(ProcurementService, { strict: false });
