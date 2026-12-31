@@ -168,7 +168,7 @@ async function main() {
           role: 'SUPER_ADMIN',
           exclusive: args.exclusive,
           envFilesUpdated: envFiles,
-          generatedPassword: args.password ? '<provided>' : password,
+          passwordSource: args.password ? 'provided' : 'generated-and-stored-hashed',
         },
         null,
         2,

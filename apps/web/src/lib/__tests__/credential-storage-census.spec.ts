@@ -498,8 +498,12 @@ const SECURE_MARK = "; secure-on-https";
  * The source text of `const|let|var NAME = …` in the file, or null. With `at` (the write's offset), the nearest
  * declaration before it wins, so a block-scoped `const key` resolves to the one in scope; otherwise the first.
  */
+function escapeRegExpLiteral(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 function constText(src: string, name: string, at?: number): string | null {
-  const re = new RegExp(`\\b(?:const|let|var)\\s+${name.replace(/\$/g, "\\$")}\\b\\s*(?::\\s*[^=;\\n]+)?=(?!=)\\s*`, "g");
+  const re = new RegExp(`\\b(?:const|let|var)\\s+${escapeRegExpLiteral(name)}\\b\\s*(?::\\s*[^=;\\n]+)?=(?!=)\\s*`, "g");
   const all = [...src.matchAll(re)];
   if (all.length === 0) return null;
   const before = at === undefined ? [] : all.filter((m) => m.index! < at);
@@ -1100,7 +1104,7 @@ function scanSourceText(file: string, src: string, base: Ctx): Write[] {
   // Response cookies: res.cookies.set(…), cookies().set(…), (await cookies()).set(…), and a cookies() jar's .set(…)
   const jars = [...src.matchAll(/\b(?:const|let|var)\s+([\w$]+)\s*=\s*(?:await\s+)?cookies\s*\(\s*\)/g)].map((m) => m[1]);
   const responseCookie = new RegExp(
-    `(?:\\.cookies\\s*\\.\\s*set|\\bcookies\\s*\\(\\s*\\)\\s*\\)?\\s*\\.\\s*set${jars.map((j) => `|\\b${j.replace(/\$/g, "\\$")}\\s*\\.\\s*set`).join("")})\\s*\\(`,
+    `(?:\\.cookies\\s*\\.\\s*set|\\bcookies\\s*\\(\\s*\\)\\s*\\)?\\s*\\.\\s*set${jars.map((j) => `|\\b${escapeRegExpLiteral(j)}\\s*\\.\\s*set`).join("")})\\s*\\(`,
     "g",
   );
   for (const m of src.matchAll(responseCookie)) cookieCall("response-cookie", m.index!, m.index! + m[0].length);
@@ -1147,7 +1151,7 @@ function scanSourceText(file: string, src: string, base: Ctx): Write[] {
     if (inline) cachePut(nameExpr.end + 1, nameExpr.end + 1 + inline[0].length, nameExpr.text);
   }
   for (const [v, nameExpr] of cacheVars) {
-    for (const m of src.matchAll(new RegExp(`(?<![\\w$.])${v.replace(/\$/g, "\\$")}\\s*\\.\\s*put\\s*\\(`, "g"))) {
+    for (const m of src.matchAll(new RegExp(`(?<![\\w$.])${escapeRegExpLiteral(v)}\\s*\\.\\s*put\\s*\\(`, "g"))) {
       cachePut(m.index!, m.index! + m[0].length, nameExpr);
     }
   }
@@ -1170,7 +1174,7 @@ function scanSourceText(file: string, src: string, base: Ctx): Write[] {
   // Store receivers: a variable bound from .objectStore(…), a parameter typed IDBObjectStore, and, in a file that
   // opens a database, any store-named one. Cursor receivers: a name with "cursor" in it, `cur`, or a parameter
   // typed IDBCursor / IDBCursorWithValue (CSC-A3).
-  const esc = (v: string) => v.replace(/\$/g, "\\$");
+  const esc = (v: string) => escapeRegExpLiteral(v);
   const storeVars = [
     ...[...src.matchAll(/\b(?:const|let|var)\s+([\w$]+)\s*=\s*[^;\n]*\.objectStore\s*\(/g)].map((m) => m[1]),
     ...[...src.matchAll(/([\w$]+)\s*\??\s*:\s*IDBObjectStore\b/g)].map((m) => m[1]),
@@ -1731,9 +1735,9 @@ describe("CSC-01 the scanner finds the writes it must", () => {
     `export function save(t: string) {`,
     `  localStorage.setItem('kf_new_token', t);`,
     `  window.sessionStorage.setItem(NEW_KEY, t);`,
-    `  ls?.setItem(\`\${TOKEN_KEY}_copy\`, t);`,
-    `  document.cookie = \`\${TOKEN_KEY}=\${encodeURIComponent(t)}; Path=/; Max-Age=60\`;`,
-    `  document.cookie = \`\${TOKEN_KEY}=; Path=/; Max-Age=0\`;`,
+    '  ls?.setItem(`${TOKEN_KEY}_copy`, t);',
+    '  document.cookie = `${TOKEN_KEY}=${encodeURIComponent(t)}; Path=/; Max-Age=60`;',
+    '  document.cookie = `${TOKEN_KEY}=; Path=/; Max-Age=0`;',
     `  document.cookie = "kf_auth_flag=1; path=/";`,
     `  res.cookies.set("kf_server_session", t, { httpOnly: true });`,
     `  res.cookies.set("kf_token", "", { maxAge: 0, path: "/" });`,
@@ -1741,7 +1745,7 @@ describe("CSC-01 the scanner finds the writes it must", () => {
     `  localStorage.setItem("kf-products-view", "grid");`,
     `}`,
     `function writeCookie(name: string, value: string) {`,
-    `  document.cookie = \`\${name}=\${value}; Path=/\`;`,
+    '  document.cookie = `${name}=${value}; Path=/`;',
     `}`,
     `writeCookie("kf_wrapped_session", "x");`,
   ].join("\n");
@@ -1916,7 +1920,7 @@ describe("CSC-07 more write channels", () => {
     `  (await cookies()).set("kf_next2_token", t);`,
     `  const jar = await cookies();`,
     `  jar.set("kf_jar_token", t);`,
-    `  headers.append("Set-Cookie", \`kf_hdr_session=\${t}; Path=/; HttpOnly\`);`,
+    '  headers.append("Set-Cookie", `kf_hdr_session=${t}; Path=/; HttpOnly`);',
     `  return new Response(null, { headers: { "Set-Cookie": "kf_hdr2_token=x; Path=/" } });`,
     `}`,
     `const cache = await caches.open("kf-token-cache");`,
@@ -1956,7 +1960,7 @@ describe("CSC-08 a credential in the value counts", () => {
   const fixture = [
     `export function save(session: { access_token: string }, accessToken: string) {`,
     `  localStorage.setItem("kf_prefs", JSON.stringify({ accessToken }));`,
-    `  document.cookie = \`kf_x=\${session.access_token}; Path=/\`;`,
+    '  document.cookie = `kf_x=${session.access_token}; Path=/`;',
     `  sessionStorage.setItem("kf_draft", refreshToken);`,
     `  localStorage.setItem("kf_view", "grid");`,
     `  localStorage.setItem("kf_count", String(count));`,
@@ -1983,9 +1987,9 @@ describe("CSC-09 one-hop key resolution", () => {
     `import { STORE_KEY } from "./fixture-keys";`,
     `import { PLAIN as RENAMED } from "@/lib/fixture-keys";`,
     `const PREFIX = "kf-scroll-";`,
-    `const keyFor = (id: string) => \`kf_token_\${id}\`;`,
+    'const keyFor = (id: string) => `kf_token_${id}`;',
     `function vaultKey(id: string) {`,
-    `  return \`kf_vault_secret_\${id}\`;`,
+    '  return `kf_vault_secret_${id}`;',
     `}`,
     `export function save(route: string, id: string, t: string) {`,
     `  sessionStorage.setItem(PREFIX + route, t);`,
@@ -2042,7 +2046,7 @@ describe("CSC-12 cookie attributes are pinned", () => {
       `const MAX = 60 * 60 * 24 * 7;`,
       `export function w(t: string) {`,
       `  const secure = isHttps() ? "; Secure" : "";`,
-      `  document.cookie = \`\${K}=\${encodeURIComponent(t)}; Path=/; Max-Age=\${MAX}; SameSite=Lax\${secure}\`;`,
+      '  document.cookie = `${K}=${encodeURIComponent(t)}; Path=/; Max-Age=${MAX}; SameSite=Lax${secure}`;',
       `  document.cookie = "kf_plain_session=1; path=/; max-age=60; Secure; HttpOnly";`,
       `}`,
     ].join("\n");
@@ -2155,7 +2159,7 @@ describe("CSC-15 each resolution step decides a result", () => {
     const fixture = [
       `const OWNER_KEY = "kf_owner_secret";`,
       `function keyFor(owner: string | null) {`,
-      `  return owner ? \`\${OWNER_KEY}:\${owner}\` : null;`,
+      '  return owner ? `${OWNER_KEY}:${owner}` : null;',
       `}`,
       `export function save(flag: boolean, owner: string, t: string) {`,
       `  localStorage.setItem(flag ? "kf_tern_token" : "kf_other", t);`,
@@ -2168,9 +2172,9 @@ describe("CSC-15 each resolution step decides a result", () => {
   it("an inline https-only Secure is recorded as secure-on-https; attributes held in a local const are not read", () => {
     const fixture = [
       `export function w(t: string) {`,
-      `  document.cookie = \`kf_inline_token=\${t}; Path=/\${location.protocol === "https:" ? "; Secure" : ""}\`;`,
-      `  const attrs = \`; Path=/; SameSite=Lax\${location.protocol === "https:" ? "; Secure" : ""}\`;`,
-      `  document.cookie = \`kf_viaconst_token=\${t}\${attrs}\`;`,
+      '  document.cookie = `kf_inline_token=${t}; Path=/${location.protocol === "https:" ? "; Secure" : ""}`;',
+      '  const attrs = `; Path=/; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;',
+      '  document.cookie = `kf_viaconst_token=${t}${attrs}`;',
       `}`,
     ].join("\n");
     const ws = scan("src/fixture-secure.ts", fixture);
@@ -2184,7 +2188,7 @@ describe("CSC-16 more Set-Cookie and cookie-building shapes", () => {
   const fixture = [
     `const NAME = "kf_joined_session";`,
     `export function h(res: { setHeader(n: string, v: unknown): void }, t: string) {`,
-    `  res.setHeader("Set-Cookie", \`kf_node_session=\${t}; Path=/; HttpOnly\`);`,
+    '  res.setHeader("Set-Cookie", `kf_node_session=${t}; Path=/; HttpOnly`);',
     `  res.setHeader("Set-Cookie", ["kf_arr1_token=a; Path=/", "kf_arr2_token=b; Path=/"]);`,
     `  const h2 = new Headers([["Set-Cookie", "kf_tuple_session=1; Path=/"]]);`,
     `  document.cookie = [NAME, "=", t].join("");`,
@@ -2288,7 +2292,7 @@ describe("CSC-19 only a real comment hides a write", () => {
     ["a regex literal with /*", [`export const trim = (u: string) => u.replace(/\\/*$/, "");`, `export const save = (t: string) => localStorage.setItem("kf_a1_token", t);`]],
     ["a closed doc comment, then \"text/*\"", [`/* doc */`, `const H = { Accept: "text/*" };`, `export const save = (t: string) => localStorage.setItem("kf_a1_token", t);`]],
     ["a regex with // before the write on its line", [`export const save = (u: string, t: string) => /^https?:\\/\\//.test(u) && localStorage.setItem("kf_a1_token", t);`]],
-    ["a template line with http://", [`const msg = \`see`, `http://example.test \${1}\`; localStorage.setItem("kf_a1_token", t);`]],
+    ["a template line with http://", ['const msg = `see', 'http://example.test ${1}`; localStorage.setItem("kf_a1_token", t);']],
     ["JSX text with https://", [`export const P = ({ t }: { t: string }) => (`, `  <p>Visit https://example.test <button onClick={() => localStorage.setItem("kf_a1_token", t)} /></p>`, `);`]],
   ];
   for (const [name, lines] of cases) {
@@ -2359,7 +2363,7 @@ describe("CSC-21 more IndexedDB writes", () => {
 
 describe("CSC-22 a yoda Secure ternary", () => {
   it("is recorded as secure-on-https", () => {
-    const fixture = `export const w = (t: string) => { document.cookie = \`kf_yoda_token=\${t}; Path=/\${"https:" === location.protocol ? "; Secure" : ""}\`; };`;
+    const fixture = 'export const w = (t: string) => { document.cookie = `kf_yoda_token=${t}; Path=/${"https:" === location.protocol ? "; Secure" : ""}`; };';
     expect(scan("src/fixture-a4.ts", fixture).find((w) => w.key === "kf_yoda_token")?.attrs).toEqual(["path=/", "secure-on-https"]);
   });
 });
@@ -2794,8 +2798,8 @@ describe("CSC-38 cookie jar aliases and Set-Cookie header names", () => {
     `  jar.set("kf_rv_session", t);`,
     `  res["cookies"].set("kf_el_session", t);`,
     `  (await c()).set("kf_alias_session", t);`,
-    `  res.headers.append(SET_COOKIE, \`kf_const_session=\${t}\`);`,
-    `  res.headers.append("Set-" + "Cookie", \`kf_concat_session=\${t}\`);`,
+    '  res.headers.append(SET_COOKIE, `kf_const_session=${t}`);',
+    '  res.headers.append("Set-" + "Cookie", `kf_concat_session=${t}`);',
     `  const o = { [SET_COOKIE]: "kf_prop_session=1" };`,
     `  const h2 = new Headers([[SET_COOKIE, "kf_tuple_session=1"]]);`,
     `}`,
@@ -2829,7 +2833,7 @@ describe("CSC-39 a service-worker Cache put on a parameter", () => {
 
 describe("CSC-40 a key held in a const object or enum", () => {
   const fixture = [
-    `const K = { a: "kf_obj_token", b: \`kf_tpl_\${"x"}_secret\` };`,
+    'const K = { a: "kf_obj_token", b: `kf_tpl_${"x"}_secret` };',
     `enum E { A = "kf_enum_token", B = "kf_enum_plain" }`,
     `export function save(t: string) {`,
     `  localStorage.setItem(K.a, t);`,
@@ -3359,7 +3363,7 @@ describe("CSC-65 pins", () => {
   });
   it("a product over 64 candidates is unresolved (a credential write)", () => {
     const t = (n: number) => `(${Array.from({ length: n }, (_, i) => `x === ${i} ? "p${i}"`).join(" : ")} : "q")`;
-    const fixture = `localStorage.setItem(\`kf_\${${t(9)}}_\${${t(9)}}\`, v);`;
+    const fixture = 'localStorage.setItem(`kf_${' + t(9) + '}_${' + t(9) + '}`, v);';
     expect(credWrites("src/fixture-r12o.ts", fixture, "localStorage").length).toBe(1);
   });
 });

@@ -1,7 +1,7 @@
 /**
- * Derive (firstName, lastName) from a Supabase OAuth user_metadata payload.
+ * Derive display (firstName, lastName, fullName) from public profile metadata.
  */
-export function deriveOAuthName(meta: Record<string, unknown> | null | undefined): {
+export function deriveDisplayName(meta: Record<string, unknown> | null | undefined): {
   firstName: string;
   lastName: string;
   fullName: string;
@@ -24,3 +24,5 @@ export function deriveOAuthName(meta: Record<string, unknown> | null | undefined
   if (parts.length === 1) return { firstName: parts[0], lastName: "", fullName };
   return { firstName: parts[0], lastName: parts.slice(1).join(" "), fullName };
 }
+
+export const deriveOAuthName = deriveDisplayName;

@@ -1,7 +1,7 @@
 import { logNonFatalError } from '../../core/observability/non-fatal-error';
 import { Injectable, Logger, Inject, Optional, ServiceUnavailableException, HttpException } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { createHash, randomBytes, scryptSync } from 'crypto';
+import { randomBytes, scryptSync } from 'crypto';
 import OpenAI from 'openai';
 import {
   AiContractViolationError,
@@ -497,22 +497,29 @@ export class ModelGatewayService {
     Number(process.env.AI_STREAM_UPSTREAM_TIMEOUT_MS) || 120_000,
   );
   private static readonly MAX_POOLED_CLIENTS = 64;
-  private readonly pooledOpenAiClients = new Map<string, OpenAI>();
+  private pooledOpenAiClientSeq = 0;
+  private readonly pooledOpenAiClients = new Map<
+    number,
+    { apiKey: string; baseURL: string; timeoutMs: number; client: OpenAI }
+  >();
 
   private getOpenAiClient(
     apiKey: string,
     baseURL?: string,
     timeoutMs: number = ModelGatewayService.DEFAULT_UPSTREAM_TIMEOUT_MS,
   ): OpenAI {
-    const cacheKey = createHash('sha256')
-      .update(`${baseURL ?? 'openai-default'}::${timeoutMs}::${apiKey}`)
-      .digest('hex');
-    const existing = this.pooledOpenAiClients.get(cacheKey);
-    if (existing) {
-      // Refresh LRU position
-      this.pooledOpenAiClients.delete(cacheKey);
-      this.pooledOpenAiClients.set(cacheKey, existing);
-      return existing;
+    const normalizedBaseUrl = baseURL ?? 'openai-default';
+    for (const [entryId, entry] of this.pooledOpenAiClients) {
+      if (
+        entry.baseURL === normalizedBaseUrl &&
+        entry.timeoutMs === timeoutMs &&
+        entry.apiKey === apiKey
+      ) {
+        // Refresh LRU position
+        this.pooledOpenAiClients.delete(entryId);
+        this.pooledOpenAiClients.set(entryId, entry);
+        return entry.client;
+      }
     }
     const client = new OpenAI({
       apiKey,
@@ -524,7 +531,13 @@ export class ModelGatewayService {
       const oldestKey = this.pooledOpenAiClients.keys().next().value;
       if (oldestKey !== undefined) this.pooledOpenAiClients.delete(oldestKey);
     }
-    this.pooledOpenAiClients.set(cacheKey, client);
+    const entryId = ++this.pooledOpenAiClientSeq;
+    this.pooledOpenAiClients.set(entryId, {
+      apiKey,
+      baseURL: normalizedBaseUrl,
+      timeoutMs,
+      client,
+    });
     return client;
   }
 

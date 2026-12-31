@@ -13,6 +13,7 @@ import asyncio
 import io
 import json
 import os
+import re
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -121,8 +122,10 @@ class VoiceBridgeHandler(BaseHTTPRequestHandler):
             try:
                 data = json.loads(raw.decode("utf-8"))
                 text = str(data.get("text", "")).strip()[:1200]
-                voice = str(data.get("voice") or DEFAULT_TTS_VOICE)
-                rate = str(data.get("rate") or DEFAULT_TTS_RATE)
+                raw_voice = str(data.get("voice") or DEFAULT_TTS_VOICE)
+                voice = re.sub(r"[^A-Za-z0-9._-]", "", raw_voice)[:64] or DEFAULT_TTS_VOICE
+                raw_rate = str(data.get("rate") or DEFAULT_TTS_RATE)
+                rate = re.sub(r"[^0-9+%-]", "", raw_rate)[:12] or DEFAULT_TTS_RATE
                 if not text:
                     self._send_json(400, {"ok": False, "error": "Text is required"})
                     return

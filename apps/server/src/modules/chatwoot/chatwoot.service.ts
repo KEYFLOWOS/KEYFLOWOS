@@ -74,8 +74,17 @@ export class ChatwootService {
 
   async sendMessage(conversationId: number, content: string): Promise<void> {
     if (!this.isConfigured()) return;
-    const url = `${this.baseUrl}/api/v1/accounts/${this.accountId}/conversations/${conversationId}/messages`;
-    const res = await fetch(url, {
+    const numericConvId = Number(conversationId);
+    const safeAccountId = /^\d+$/.test(this.accountId ?? '') ? this.accountId! : null;
+    if (!Number.isSafeInteger(numericConvId) || numericConvId <= 0 || !safeAccountId) {
+      this.logger.warn('Chatwoot sendMessage rejected invalid accountId or conversationId');
+      return;
+    }
+    const target = new URL(
+      `/api/v1/accounts/${safeAccountId}/conversations/${numericConvId}/messages`,
+      this.baseUrl,
+    );
+    const res = await fetch(target.toString(), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', api_access_token: this.apiToken! },
       body: JSON.stringify({ content, message_type: 'outgoing' }),
@@ -124,16 +133,21 @@ export class ChatwootService {
       sender = payload.sender;
     }
 
-    if (!content || !conversationId) return { handled: false, reason: 'empty' };
+    const safeConversationId = Number(conversationId);
+    if (!content || !Number.isSafeInteger(safeConversationId) || safeConversationId <= 0) {
+      return { handled: false, reason: 'empty' };
+    }
 
     const businessId = this.businessId!;
-    const sessionId = `chatwoot-conv-${conversationId}`;
+    const sessionId = `chatwoot-conv-${safeConversationId}`;
     const stripFenceTags = (raw: string) =>
-      raw.replace(/<\/?untrusted_customer_message[^>]*>/gi, '[filtered]');
+      raw
+        .replace(/<\/?untrusted_customer_message\b[^<>]{0,120}>/gi, '[filtered]')
+        .replace(/<\/?untrusted_customer_message/gi, '[filtered]');
     const safeCustomer = stripFenceTags(String(sender?.name || sender?.email || 'the customer')).slice(0, 120);
     const safeContent = stripFenceTags(content).slice(0, 4_000);
 
-    this.logger.log(`Chatwoot conv ${conversationId}: inbound from ${safeCustomer} (${safeContent.length} chars)`);
+    this.logger.log(`Chatwoot conv ${safeConversationId}: inbound from ${safeCustomer} (${safeContent.length} chars)`);
 
     try {
       // Wave 3C (CaMeL prompt-injection fence): delimit external customer text as
@@ -161,12 +175,12 @@ export class ChatwootService {
       );
       const reply = (result?.reply ?? '').trim();
       if (reply) {
-        await this.sendMessage(conversationId, reply);
+        await this.sendMessage(safeConversationId, reply);
       }
       return { handled: true };
     } catch (err) {
-      this.logger.error(`KEY reply failed for conv ${conversationId}: ${(err as Error).message}`);
-      await this.sendMessage(conversationId, 'Thanks for reaching out — a teammate will follow up shortly.');
+      this.logger.error(`KEY reply failed for conv ${safeConversationId}: ${(err as Error).message}`);
+      await this.sendMessage(safeConversationId, 'Thanks for reaching out — a teammate will follow up shortly.');
       return { handled: true };
     }
   }
