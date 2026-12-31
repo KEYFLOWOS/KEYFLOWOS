@@ -38,6 +38,7 @@ export function FounderChamberAgentRoomTab({
   const [decisionNotes, setDecisionNotes] = useState<Record<string, string>>({});
   const [submittingId, setSubmittingId] = useState<string | null>(null);
   const [banner, setBanner] = useState<string | null>(null);
+  const [decisionFilter, setDecisionFilter] = useState<"room" | "work-ledger" | "all">("room");
 
   const [dispatchTo, setDispatchTo] = useState<string>("@server-builder");
   const [dispatchThread, setDispatchThread] = useState<string>("founder:direct-order");
@@ -171,7 +172,15 @@ export function FounderChamberAgentRoomTab({
     }
   };
 
-  const pendingDecisions = room?.decisions.filter((d) => d.status === "pending") ?? [];
+  const allPendingDecisions = room?.decisions.filter((d) => d.status === "pending") ?? [];
+  const pendingRoomDecisions = allPendingDecisions.filter((d) => (d.origin ?? "agent-room") === "agent-room");
+  const pendingLedgerDecisions = allPendingDecisions.filter((d) => d.origin === "work-ledger");
+  const visiblePendingDecisions =
+    decisionFilter === "room"
+      ? pendingRoomDecisions
+      : decisionFilter === "work-ledger"
+        ? pendingLedgerDecisions
+        : allPendingDecisions;
   const resolvedDecisions = room?.decisions.filter((d) => d.status === "resolved") ?? [];
 
   return (
@@ -246,18 +255,46 @@ export function FounderChamberAgentRoomTab({
             <div className="flex items-center justify-between">
               <h3 className="text-xs font-semibold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
                 <Sparkles className="h-3.5 w-3.5" />
-                <span>1-Tap Founder Decisions ({pendingDecisions.length})</span>
+                <span>1-Tap Founder Decisions ({allPendingDecisions.length})</span>
               </h3>
-              <span className="text-[10px] font-mono text-white/45">CaMeL · founder-ruling</span>
+              <span className="text-[10px] font-mono text-white/45">CaMeL · 4→1 Unified</span>
             </div>
 
-            {pendingDecisions.length === 0 ? (
+            {room.unifiedSources && (
+              <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-mono">
+                {(
+                  [
+                    { id: "room", label: `Room (${pendingRoomDecisions.length})` },
+                    { id: "work-ledger", label: `WORK-LEDGER (${pendingLedgerDecisions.length})` },
+                    { id: "all", label: `All (${allPendingDecisions.length})` },
+                  ] as const
+                ).map((pill) => (
+                  <button
+                    key={pill.id}
+                    type="button"
+                    onClick={() => setDecisionFilter(pill.id)}
+                    className={`rounded-full border px-2.5 py-1 transition-colors ${
+                      decisionFilter === pill.id
+                        ? "border-amber-400/60 bg-amber-500/20 text-amber-200"
+                        : "border-white/[0.1] bg-white/[0.03] text-white/60 hover:text-white"
+                    }`}
+                  >
+                    {pill.label}
+                  </button>
+                ))}
+                <span className="ml-auto text-white/40">
+                  #{room.unifiedSources.publicControlRoomIssue} · OS:{room.unifiedSources.osCyclesStatus}
+                </span>
+              </div>
+            )}
+
+            {visiblePendingDecisions.length === 0 ? (
               <div className="rounded-2xl border border-emerald-400/20 bg-emerald-500/[0.06] p-4 text-xs text-emerald-200 flex items-center gap-2">
                 <ShieldCheck className="h-4 w-4 text-emerald-300 shrink-0" />
-                <span>All clear — zero decisions waiting on you right now.</span>
+                <span>All clear — zero decisions waiting in this filter.</span>
               </div>
             ) : (
-              pendingDecisions.map((decision) => (
+              visiblePendingDecisions.slice(0, 12).map((decision) => (
                 <FounderDecisionCard
                   key={decision.id}
                   decision={decision}
