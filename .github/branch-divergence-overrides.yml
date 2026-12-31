@@ -56,3 +56,10 @@ overrides:
     reason: "Flagship Obsidian Void x Sovereign Aurora UI overhaul, 3D KEY center, local streaming voice/agent OS, and magic-link auth hardening (PR #1074); compacted cleanly onto main."
     owner: SaCH-PRO
     expires: 2027-01-15
+
+  - branch: feat/audit-waves-1-5-hardening
+    max_commits: 60
+    max_files: 650
+    reason: "16-Gene Critical Audit Waves 1-5 + R31 HttpOnly BFF/Nonce CSP stacked cleanly on Waves 5-18; merging into main in one verified PR."
+    owner: SaCH-PRO
+    expires: 2027-02-01

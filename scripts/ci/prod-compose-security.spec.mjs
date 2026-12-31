@@ -89,4 +89,16 @@ describe('Wave 2: Production Docker Compose RLS, Redis Auth & Kill-Switch Invari
     assert.match(envTemplateSrc, /^POSTGRES_APP_PASSWORD=/m, 'production.env.template must include POSTGRES_APP_PASSWORD');
     assert.match(envTemplateSrc, /^REDIS_PASSWORD=/m, 'production.env.template must include REDIS_PASSWORD');
   });
+
+  it('deploy.sh runs prisma migrate deploy as schema owner keyflow and web keeps least-privilege env with R31 Edge ADMIN_JWT_SECRET', () => {
+    const deploySh = fs.readFileSync(path.join(ROOT, 'scripts/deploy.sh'), 'utf8');
+    assert.match(
+      deploySh,
+      /postgresql:\/\/keyflow:.*prisma migrate deploy/,
+      'scripts/deploy.sh must run prisma migrate deploy with schema-owner keyflow credentials (keyflow_app is DML-only)',
+    );
+    const webBlock = serviceBlock('web');
+    assert.doesNotMatch(webBlock, /^\s+env_file:/m, 'web must NOT mount wholesale env_file: .env.production');
+    assert.match(webBlock, /ADMIN_JWT_SECRET:\s*\$\{ADMIN_JWT_SECRET:-}/, 'web should pass ADMIN_JWT_SECRET for R31 Edge HS256 verification');
+  });
 });

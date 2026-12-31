@@ -527,10 +527,15 @@ docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE" build $SERVICES \
 # --- migrate -----------------------------------------------------------------
 # Schema BEFORE traffic. Shipping code against a database that cannot serve it
 # is the one failure this ordering exists to prevent.
+#
+# Runtime `api` connects as non-owner NOBYPASSRLS `keyflow_app` (Wave 2 / Audit
+# Finding 3), which intentionally holds DML-only grants and cannot execute DDL.
+# Override DATABASE_URL for this one-shot migration invocation only so Prisma
+# connects as the schema owner (`keyflow`) with URL-encoded POSTGRES_PASSWORD.
 if [ -d packages/db/prisma/migrations ] && [ -n "$(ls -A packages/db/prisma/migrations 2>/dev/null)" ]; then
   say "Applying migrations"
   docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE" run --rm -T api \
-    pnpm --filter @keyflow/db exec prisma migrate deploy \
+    sh -c 'DATABASE_URL="postgresql://keyflow:$(node -e "process.stdout.write(encodeURIComponent(process.env.POSTGRES_PASSWORD || \"\"))")@db:5432/keyflow?schema=public" pnpm --filter @keyflow/db exec prisma migrate deploy' \
     || die "migrate deploy failed — NOTHING was deployed. Restore: psql < $BACKUP"
 fi
 
