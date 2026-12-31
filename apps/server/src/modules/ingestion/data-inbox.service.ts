@@ -11,6 +11,9 @@ import {
   type IosShortcutRecipe,
   type MobileShareFileInput,
   type ValidatedMobileShareFile,
+  buildAllTenantEmailDropAddresses,
+  EMAIL_DROP_DEFAULT_DOMAIN,
+  type TenantEmailDropAddress,
 } from '@keyflow/shared';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { IngestionOrchestrator } from './ingestion-orchestrator.service';
@@ -47,6 +50,13 @@ export interface MobileShareIntakeResult {
   filesAccepted: readonly ValidatedMobileShareFile[];
   parsedSlip: ReturnType<typeof parseBankTransferSlip> | null;
   parsedVCardCount: number;
+}
+
+export interface TenantEmailDropConfigResult {
+  configured: boolean;
+  domain: string;
+  addresses: readonly TenantEmailDropAddress[];
+  forwardingGuide: readonly string[];
 }
 
 @Injectable()
@@ -279,6 +289,37 @@ export class DataInboxService {
 
   getIosShortcutRecipe(businessId: string, apiBaseUrl: string): IosShortcutRecipe {
     return buildIosShortcutRecipe({ apiBaseUrl, businessId });
+  }
+
+  /**
+   * UH-05 — Returns cryptographically signed HMAC tenant drop addresses for
+   * general inbox, receipts, and bank statements. Fails closed (`configured: false`,
+   * empty addresses) when `EMAIL_DROP_HMAC_SECRET` / `INBOUND_WEBHOOK_SECRET` is unset.
+   */
+  getEmailDropAddresses(businessId: string): TenantEmailDropConfigResult {
+    const secret = (process.env.EMAIL_DROP_HMAC_SECRET || process.env.INBOUND_WEBHOOK_SECRET || '').trim();
+    const domain = (process.env.EMAIL_DROP_DOMAIN || EMAIL_DROP_DEFAULT_DOMAIN).trim().toLowerCase();
+    const forwardingGuide = [
+      'In Gmail or Outlook, create a filter matching bank alerts (e.g. Republic Bank, First Citizens, Scotiabank, RBC, Stripe, Wise) and auto-forward to your Statements drop address.',
+      'Forward supplier PDFs and purchase receipts to your Receipts drop address for magic-byte verified Data Inbox staging.',
+      'Every drop address is cryptographically bound to this workspace with a 96-bit HMAC signature; emails that fail DKIM/SPF checks are automatically quarantined for manual review.',
+    ];
+
+    if (!secret) {
+      return {
+        configured: false,
+        domain,
+        addresses: [],
+        forwardingGuide,
+      };
+    }
+
+    return {
+      configured: true,
+      domain,
+      addresses: buildAllTenantEmailDropAddresses({ businessId, secret, domain }),
+      forwardingGuide,
+    };
   }
 
   private async guardOwnership(businessId: string, itemId: string) {

@@ -18,3 +18,4 @@ export * from './sync-reconciler';
 export * from './entity-matcher';
 export * from './mobile-share';
 export * from './whatsapp-coexistence';
+export * from './email-drop';

@@ -18,6 +18,7 @@ export * from "./self-model";
 export * from "./living-memory";
 export * from "./harness";
 export * from "./governance";
+export { hmacSha256Hex } from "./deterministic";
 export * from "./agent-harness";
 export * from "./money";
 export * from "./module-vocabulary";
