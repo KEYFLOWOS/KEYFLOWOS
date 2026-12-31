@@ -136,7 +136,7 @@ class VoiceBridgeHandler(BaseHTTPRequestHandler):
                 self.send_response(200)
                 self.send_header("Content-Type", "audio/mpeg")
                 self.send_header("Content-Length", str(len(audio_bytes)))
-                self.send_header("X-Voice-Engine", f"edge-tts:{voice}")
+                self.send_header("X-Voice-Engine", "edge-tts")
                 self.send_header("X-Latency-Ms", str(int((time.perf_counter() - t0) * 1000)))
                 self.end_headers()
                 self.wfile.write(audio_bytes)

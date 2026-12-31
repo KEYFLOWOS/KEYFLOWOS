@@ -3127,7 +3127,7 @@ describe("CSC-55 line mapping and the nesting limit", () => {
     expect(scan("src/fixture-tcrlf.ts", fixture).find((w) => w.key === "kf_tc_token")?.line).toBe(3);
   });
 
-  const wrap = (code: string) => `eval(${JSON.stringify(code)})`;
+  const wrap = (code: string) => `eval("${code.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}")`;
   const base = 'localStorage.setItem("kf_lv_token", t)';
   it("a write nested three strings deep is found", () => {
     expect(keysOf(scan("src/fixture-lv3.ts", wrap(wrap(wrap(base)))))).toContain("localStorage:kf_lv_token");
