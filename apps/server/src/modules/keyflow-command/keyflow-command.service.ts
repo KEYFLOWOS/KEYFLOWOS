@@ -1,6 +1,6 @@
-import { Inject, Injectable, Logger } from '@nestjs/common';
+import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { CalendarService } from '../bookings/calendar.service';
+import { CALENDAR_PORT, type CalendarPort } from '../../core/ports/platform-ports';
 
 export type KeyflowEventKind =
   | 'booking'
@@ -34,7 +34,7 @@ export class KeyflowCommandService {
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
-    @Inject(CalendarService) private readonly calendar: CalendarService,
+    @Optional() @Inject(CALENDAR_PORT) private readonly calendar?: CalendarPort,
   ) {}
 
   /**
@@ -213,36 +213,38 @@ export class KeyflowCommandService {
       });
     }
 
-    try {
-      const googleEvents = await this.calendar.listCalendarEvents(
-        businessId,
-        timeMin.toISOString(),
-        timeMax.toISOString(),
-      );
-      for (const g of googleEvents) {
-        events.push({
-          id: `google-${g.id}`,
-          kind: 'google_event',
-          title: g.summary,
-          description: g.description,
-          start: g.start,
-          end: g.end,
-          allDay: g.allDay,
-          href: g.htmlLink,
-          refType: 'google_event',
-          refId: g.id,
-          color: '#34a853',
-          source: 'google',
-          meta: {
-            location: g.location,
-            organizer: g.organizer,
-            attendees: g.attendees ?? [],
+    if (this.calendar) {
+      try {
+        const googleEvents = await this.calendar.listCalendarEvents(
+          businessId,
+          timeMin.toISOString(),
+          timeMax.toISOString(),
+        );
+        for (const g of googleEvents) {
+          events.push({
+            id: `google-${g.id}`,
+            kind: 'google_event',
+            title: g.summary,
+            description: g.description,
+            start: g.start,
+            end: g.end,
             allDay: g.allDay,
-          },
-        });
+            href: g.htmlLink,
+            refType: 'google_event',
+            refId: g.id,
+            color: '#34a853',
+            source: 'google',
+            meta: {
+              location: g.location,
+              organizer: g.organizer,
+              attendees: g.attendees ?? [],
+              allDay: g.allDay,
+            },
+          });
+        }
+      } catch (err: any) {
+        this.logger.debug(`Google calendar unavailable: ${(err as Error).message}`);
       }
-    } catch (err: any) {
-      this.logger.debug(`Google calendar unavailable: ${(err as Error).message}`);
     }
 
     events.sort((a, b) => a.start.localeCompare(b.start));

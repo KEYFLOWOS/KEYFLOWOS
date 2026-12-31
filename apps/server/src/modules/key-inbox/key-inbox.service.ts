@@ -6,7 +6,7 @@ import { KeyInboxActionService } from './key-inbox-action.service';
 import { KeyInboxAnalysisService } from './key-inbox-analysis.service';
 import { KeyInboxTemporalEmitterService } from './key-inbox-temporal-emitter.service';
 import { KeyInboxReplySenderService } from './key-inbox-reply-sender.service';
-import { GenomeSignalService } from '../business-genome/key-genome/genome-signal.service';
+import { GENOME_SIGNAL_PORT, type GenomeSignalPort } from '../../core/ports/platform-ports';
 import { normalizeKeyInboxChannel } from './key-inbox.constants';
 import type { CreateInboxMessageInput, CreateInboxThreadInput, InboxAnalysis } from './key-inbox.types';
 
@@ -22,8 +22,8 @@ export class KeyInboxService {
     @Optional() @Inject(AI_USAGE_PORT) private readonly aiUsage: AiUsagePort | undefined,
     @Inject(KeyInboxReplySenderService) private readonly replySender: KeyInboxReplySenderService,
     @Optional()
-    @Inject(GenomeSignalService)
-    private readonly genomeSignalService?: GenomeSignalService,
+    @Inject(GENOME_SIGNAL_PORT)
+    private readonly genomeSignalService?: GenomeSignalPort,
   ) {}
 
   async upsertThread(input: CreateInboxThreadInput): Promise<KeyInboxThread> {
