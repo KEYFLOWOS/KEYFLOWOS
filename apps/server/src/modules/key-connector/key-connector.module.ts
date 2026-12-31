@@ -8,6 +8,8 @@ import { ProviderRegistryService } from './providers/provider-registry.service';
 import { HealthCheckService } from './health/health-check.service';
 import { SyncEngineService, SYNC_ENGINE_OPTIONS } from './sync/sync-engine.service';
 import { AiGatewayService } from './ai-gateway/ai-gateway.service';
+import { StandardWebhooksGraduationService } from './graduation/standard-webhooks-graduation.service';
+import { AppGraduationController } from './graduation/app-graduation.controller';
 
 /**
  * ── Key Connector Module ───────────────────────────────────────────────
@@ -37,7 +39,7 @@ import { AiGatewayService } from './ai-gateway/ai-gateway.service';
     // to call back into KeyConnector.
     // IntegrationHubModule,
   ],
-  controllers: [KeyConnectorController],
+  controllers: [KeyConnectorController, AppGraduationController],
   providers: [
     KeyConnectorService,
     ProviderRegistryService,
@@ -45,7 +47,8 @@ import { AiGatewayService } from './ai-gateway/ai-gateway.service';
     { provide: SYNC_ENGINE_OPTIONS, useValue: {} },
     SyncEngineService,
     AiGatewayService,
+    StandardWebhooksGraduationService,
   ],
-  exports: [KeyConnectorService],
+  exports: [KeyConnectorService, StandardWebhooksGraduationService],
 })
 export class KeyConnectorModule {}

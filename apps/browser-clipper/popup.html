@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KEYFLOW OS Sovereign Clipper</title>
+    <style>
+      body {
+        width: 340px;
+        margin: 0;
+        padding: 14px;
+        font-family: system-ui, -apple-system, sans-serif;
+        background: #0b0f17;
+        color: #f3f4f6;
+      }
+      h1 {
+        font-size: 14px;
+        margin: 0 0 6px;
+      }
+      p.sub {
+        font-size: 11px;
+        color: #9ca3af;
+        margin: 0 0 12px;
+      }
+      label {
+        display: block;
+        font-size: 11px;
+        color: #cbd5e1;
+        margin-bottom: 8px;
+      }
+      input,
+      textarea {
+        width: 100%;
+        box-sizing: border-box;
+        margin-top: 3px;
+        padding: 6px 8px;
+        border-radius: 6px;
+        border: 1px solid #334155;
+        background: #111827;
+        color: #f8fafc;
+        font-size: 12px;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      button {
+        flex: 1;
+        padding: 8px 10px;
+        border: 0;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        background: #f97316;
+        color: #0b0f17;
+      }
+      button.secondary {
+        background: #1e293b;
+        color: #e2e8f0;
+      }
+      #status {
+        margin-top: 10px;
+        font-size: 11px;
+        min-height: 16px;
+        color: #93c5fd;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>KEYFLOW OS Sovereign Clipper</h1>
+    <p class="sub">activeTab-only capture · zero background scraping</p>
+
+    <label>
+      KEYFLOW API Origin (HTTPS)
+      <input id="apiOrigin" type="url" placeholder="https://api.keyflowos.com" />
+    </label>
+    <label>
+      Business ID
+      <input id="businessId" type="text" placeholder="biz_..." />
+    </label>
+    <label>
+      Session Bearer Token (ephemeral, never persisted)
+      <input id="bearerToken" type="password" placeholder="Paste short-lived token" />
+    </label>
+    <label>
+      Captured Note / Selection
+      <textarea id="clipPreview" rows="4" placeholder="Click 'Clip Active Tab' to extract"></textarea>
+    </label>
+
+    <div class="row">
+      <button id="clipBtn" class="secondary" type="button">Clip Active Tab</button>
+      <button id="sendBtn" type="button">Send to Inbox</button>
+    </div>
+    <div id="status" role="status"></div>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
