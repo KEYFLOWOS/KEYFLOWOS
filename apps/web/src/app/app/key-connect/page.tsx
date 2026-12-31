@@ -26,6 +26,7 @@ import { ConnectorCredentialDialog } from "./components/connector-credential-dia
 import { BankingSection } from "./components/banking-section";
 import { ConnectorHealthSection } from "./components/connector-health-section";
 import { CoreChannelsSection } from "./components/core-channels-section";
+import { McpDirectoryCard } from "./components/mcp-directory-card";
 import { MobileShareCard } from "./components/mobile-share-card";
 import { ManageDrawer } from "./components/manage-drawer";
 import { DriveIntakeQueue } from "./components/drive/drive-intake-queue";
@@ -817,6 +818,7 @@ export default function KeyConnectPage() {
                 return renderGroupSection(group, items);
               })}
 
+              <McpDirectoryCard businessId={businessId} />
               <BankingSection businessId={businessId} />
               <ConnectorHealthSection businessId={businessId} />
             </div>
