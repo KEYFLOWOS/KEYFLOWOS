@@ -20,7 +20,7 @@
   "ratchetCeilings": {
     "maxMissingRoots": 0,
     "maxUnmappedServerModules": 0,
-    "maxZeroTestServerModules": 18,
+    "maxZeroTestServerModules": 7,
     "maxUncoveredRdGenes": 0
   },
   "genes": [
