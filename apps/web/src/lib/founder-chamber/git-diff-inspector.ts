@@ -78,7 +78,7 @@ async function probeUrl(id: string, label: string, url: string): Promise<Chamber
 
 export async function probeRuntimeSidecars(): Promise<ChamberSidecarProbe[]> {
   const apiBase = (process.env.NEXT_PUBLIC_API_BASE_URL || "http://127.0.0.1:3001").replace(/\/+$/, "");
-  const computeBase = (process.env.COMPUTE_ENGINE_URL || "http://127.0.0.1:8001").replace(/\/+$/, "");
+  const computeBase = (process.env.COMPUTE_ENGINE_URL || "http://127.0.0.1:8090").replace(/\/+$/, "");
   const ollamaBase = (process.env.OLLAMA_BASE_URL || "http://127.0.0.1:11434").replace(/\/+$/, "");
   const lmStudioBase = (process.env.LM_STUDIO_BASE_URL || "http://127.0.0.1:1234").replace(/\/+$/, "");
 

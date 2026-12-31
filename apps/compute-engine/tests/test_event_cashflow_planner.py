@@ -8,6 +8,7 @@ CI environment, and runs FastAPI TestClient auth/route proofs whenever fastapi i
 """
 from __future__ import annotations
 
+import asyncio
 import os
 import sys
 import unittest
@@ -341,12 +342,12 @@ class TestEventCashflowPlanner(unittest.TestCase):
                 ],
             )
             with self.assertRaises(HTTPException) as ctx_cyclic:
-                compute_app_module.plan_event_cashflow(cyclic_req)
+                asyncio.run(compute_app_module.plan_event_cashflow(cyclic_req))
             self.assertEqual(ctx_cyclic.exception.status_code, 400)
 
             # Acyclic valid request returns OPTIMAL plan with 0 LLM calls
             cyclic_req.components[0].depends_on = []
-            body = compute_app_module.plan_event_cashflow(cyclic_req)
+            body = asyncio.run(compute_app_module.plan_event_cashflow(cyclic_req))
             self.assertEqual(body["status"], "OPTIMAL")
             self.assertEqual(body["llm_calls"], 0)
             self.assertTrue(body["conservation_verified"])

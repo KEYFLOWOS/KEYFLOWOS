@@ -4,6 +4,7 @@ and Wave 2B FastAPI security/bounds hardening.
 Uses Python standard library `unittest` so solver proofs run in every CI environment,
 and executes FastAPI TestClient route/auth/bounds proofs whenever fastapi/httpx are installed.
 """
+import asyncio
 import math
 import os
 import sys
@@ -181,25 +182,49 @@ class TestComputeEngineSolvers(unittest.TestCase):
             simulate_operations_queue(QueueSimInput(math.inf, 1, 10.0, 10.0))
         with self.assertRaises(ValueError):
             simulate_operations_queue(QueueSimInput(60.0, 501, 10.0, 10.0))
+        with self.assertRaises(ValueError):
+            simulate_operations_queue(QueueSimInput(60.0, 2, 10.0, 10.0, replications=51))
+
+    def test_wave7_discrete_event_multi_replication_ci95_and_conservation(self):
+        """Law (2015) multi-replication Student-t 95% CI + INV-DES-01 aggregate conservation."""
+        sim = simulate_operations_queue(
+            QueueSimInput(
+                horizon_minutes=240.0,
+                servers=2,
+                arrival_rate_per_hour=10.0,
+                mean_service_minutes=12.0,
+                max_wait_patience_minutes=30.0,
+                seed=202612,
+                replications=10,
+            )
+        )
+        self.assertEqual(sim.replications, 10)
+        self.assertEqual(sim.arrivals, sim.served + sim.abandoned + sim.in_queue)
+        self.assertGreater(sim.arrivals, 0)
+        self.assertGreaterEqual(sim.avg_wait_ci95_half_width, 0.0)
+        self.assertGreaterEqual(sim.abandonment_rate_ci95_half_width, 0.0)
 
 
 @unittest.skipUnless(HAS_FASTAPI, "fastapi/pydantic not installed in stdlib-only runner")
-class TestComputeEngineHttpApi(unittest.TestCase):
+class TestComputeEngineAuthAndBounds(unittest.TestCase):
     def setUp(self):
         self._prev_secret = os.environ.get("COMPUTE_ENGINE_SECRET")
         self._prev_env = os.environ.get("COMPUTE_ENGINE_ENV")
+        self._prev_in_proc = os.environ.get("COMPUTE_ENGINE_IN_PROCESS")
         os.environ["COMPUTE_ENGINE_SECRET"] = "test-internal-secret-999"
         os.environ["COMPUTE_ENGINE_ENV"] = "production"
+        os.environ["COMPUTE_ENGINE_IN_PROCESS"] = "1"
 
     def tearDown(self):
-        if self._prev_secret is None:
-            os.environ.pop("COMPUTE_ENGINE_SECRET", None)
-        else:
-            os.environ["COMPUTE_ENGINE_SECRET"] = self._prev_secret
-        if self._prev_env is None:
-            os.environ.pop("COMPUTE_ENGINE_ENV", None)
-        else:
-            os.environ["COMPUTE_ENGINE_ENV"] = self._prev_env
+        for key, prev in (
+            ("COMPUTE_ENGINE_SECRET", self._prev_secret),
+            ("COMPUTE_ENGINE_ENV", self._prev_env),
+            ("COMPUTE_ENGINE_IN_PROCESS", self._prev_in_proc),
+        ):
+            if prev is None:
+                os.environ.pop(key, None)
+            else:
+                os.environ[key] = prev
 
     def test_health_open_and_internal_secret_fail_closed(self):
         health = compute_app_module.health()
@@ -220,10 +245,12 @@ class TestComputeEngineHttpApi(unittest.TestCase):
             compute_app_module.verify_internal_secret("anything")
         self.assertEqual(cm_unconf.exception.status_code, 503)
 
-        # Matching secret -> passes and route succeeds
+        # Matching secret -> passes and async route succeeds
         os.environ["COMPUTE_ENGINE_SECRET"] = "test-internal-secret-999"
         compute_app_module.verify_internal_secret("test-internal-secret-999")
-        res = compute_app_module.optimize_roster(compute_app_module.RosterRequest(workers=[], shifts=[]))
+        res = asyncio.run(
+            compute_app_module.optimize_roster(compute_app_module.RosterRequest(workers=[], shifts=[]))
+        )
         self.assertEqual(res["status"], "OPTIMAL")
 
     def test_dos_bounds_rejected_by_pydantic_dtos(self):
@@ -282,60 +309,80 @@ class TestComputeEngineHttpApi(unittest.TestCase):
                 self.fail("REQUIRE_NATIVE_SOLVERS=1: fastapi/pydantic must be installed")
             return
 
-        h = health()
-        self.assertEqual(h["status"], "ok")
-        if require_native:
-            self.assertEqual(h["engines"]["E04_roster"], "ortools_cpsat")
-            self.assertEqual(h["engines"]["E06_discrete_event"], "simpy")
+        prev_in_proc = os.environ.get("COMPUTE_ENGINE_IN_PROCESS")
+        os.environ["COMPUTE_ENGINE_IN_PROCESS"] = "1"
+        try:
+            h = health()
+            self.assertEqual(h["status"], "ok")
+            if require_native:
+                self.assertEqual(h["engines"]["E04_roster"], "ortools_cpsat")
+                self.assertEqual(h["engines"]["E06_discrete_event"], "simpy")
 
-        roster_out = optimize_roster(
-            RosterRequest(
-                workers=[
-                    WorkerDto(id="w1", skills=["triage"], max_shifts=1, hourly_cost=50),
-                ],
-                shifts=[
-                    ShiftDto(id="s1", required_skill="triage", required_count=1, slot_group="am"),
-                ],
+            roster_out = asyncio.run(
+                optimize_roster(
+                    RosterRequest(
+                        workers=[
+                            WorkerDto(id="w1", skills=["triage"], max_shifts=1, hourly_cost=50),
+                        ],
+                        shifts=[
+                            ShiftDto(id="s1", required_skill="triage", required_count=1, slot_group="am"),
+                        ],
+                    )
+                )
             )
-        )
-        self.assertEqual(roster_out["status"], "OPTIMAL")
-        self.assertEqual(roster_out["total_cost"], 50)
+            self.assertEqual(roster_out["status"], "OPTIMAL")
+            self.assertEqual(roster_out["total_cost"], 50)
 
-        # Negative control: mismatched travel_matrix dimensions fail DTO validation
-        with self.assertRaisesRegex(ValidationError, r"travel_matrix must be \(2x2\)"):
-            VrptwRequest(
+            # Negative control: mismatched travel_matrix dimensions fail DTO validation
+            with self.assertRaisesRegex(ValidationError, r"travel_matrix must be \(2x2\)"):
+                VrptwRequest(
+                    stops=[StopDto(id="a", demand=1, window_start=0, window_end=20)],
+                    travel_matrix=[[0]],
+                    vehicle_count=1,
+                    vehicle_capacity=5,
+                )
+
+            valid_vrptw = VrptwRequest(
                 stops=[StopDto(id="a", demand=1, window_start=0, window_end=20)],
-                travel_matrix=[[0]],
+                travel_matrix=[[0, 1], [1, 0]],
                 vehicle_count=1,
                 vehicle_capacity=5,
             )
+            # Solver validation failures are translated to HTTP 400
+            with patch("main.solve_vrptw", side_effect=ValueError("invalid solver input")):
+                with self.assertRaises(HTTPException) as ctx:
+                    asyncio.run(optimize_vrptw(valid_vrptw))
+            self.assertEqual(ctx.exception.status_code, 400)
 
-        valid_vrptw = VrptwRequest(
-            stops=[StopDto(id="a", demand=1, window_start=0, window_end=20)],
-            travel_matrix=[[0, 1], [1, 0]],
-            vehicle_count=1,
-            vehicle_capacity=5,
-        )
-        # Solver validation failures are translated to HTTP 400
-        with patch("main.solve_vrptw", side_effect=ValueError("invalid solver input")):
-            with self.assertRaises(HTTPException) as ctx:
-                optimize_vrptw(valid_vrptw)
-        self.assertEqual(ctx.exception.status_code, 400)
+            # Hard timeout translated to HTTP 504
+            with patch("main._run_in_solver_pool", side_effect=asyncio.TimeoutError()):
+                with self.assertRaises(HTTPException) as ctx_504:
+                    asyncio.run(optimize_vrptw(valid_vrptw))
+            self.assertEqual(ctx_504.exception.status_code, 504)
 
-        sim_out = simulate_queue(
-            QueueSimRequest(
-                horizon_minutes=120.0,
-                servers=2,
-                arrival_rate_per_hour=10.0,
-                mean_service_minutes=10.0,
-                max_wait_patience_minutes=30.0,
-                seed=42,
+            sim_out = asyncio.run(
+                simulate_queue(
+                    QueueSimRequest(
+                        horizon_minutes=120.0,
+                        servers=2,
+                        arrival_rate_per_hour=10.0,
+                        mean_service_minutes=10.0,
+                        max_wait_patience_minutes=30.0,
+                        seed=42,
+                        replications=5,
+                    )
+                )
             )
-        )
-        self.assertEqual(
-            sim_out["arrivals"],
-            sim_out["served"] + sim_out["abandoned"] + sim_out["in_queue"],
-        )
+            self.assertEqual(sim_out["replications"], 5)
+            self.assertEqual(
+                sim_out["arrivals"],
+                sim_out["served"] + sim_out["abandoned"] + sim_out["in_queue"],
+            )
+        finally:
+            if prev_in_proc is None:
+                os.environ.pop("COMPUTE_ENGINE_IN_PROCESS", None)
+            else:
+                os.environ["COMPUTE_ENGINE_IN_PROCESS"] = prev_in_proc
 
 
 if __name__ == "__main__":

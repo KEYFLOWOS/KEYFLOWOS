@@ -57,10 +57,18 @@ export function createSeededRng(seed: number): SeededRng {
   return { next, int, float, bool, pick, subset };
 }
 
-export interface PropertyCheckOptions {
+export interface PropertyCheckOptions<T = unknown> {
   readonly trials?: number;
   readonly seed?: number;
   readonly name?: string;
+  /**
+   * Optional custom shrinker yielding strictly simpler candidates for a failing sample
+   * (Claessen & Hughes ICFP 2000 / MacIver Hypothesis / fast-check minimization).
+   * When omitted, `shrinkStructurally` minimizes numbers, strings, arrays, and objects automatically.
+   */
+  shrink?: (sample: T) => Iterable<T>;
+  /** Maximum shrinking steps per falsified property (default 200; pass 0 to disable). */
+  readonly maxShrinkSteps?: number;
 }
 
 export interface PropertyCheckSummary {
@@ -70,19 +78,156 @@ export interface PropertyCheckSummary {
   readonly passed: true;
 }
 
+export class PropertyFalsifiedError<T = unknown> extends Error {
+  readonly propertyName: string;
+  readonly seed: number;
+  readonly trial: number;
+  readonly rawCounterexample: T;
+  readonly shrunkCounterexample: T;
+  shrinkSteps: number;
+
+  constructor(params: {
+    readonly propertyName: string;
+    readonly seed: number;
+    readonly trial: number;
+    readonly rawCounterexample: T;
+    readonly shrunkCounterexample: T;
+    shrinkSteps: number;
+    readonly failureDetail?: string;
+  }) {
+    const detailPart = params.failureDetail ? ` error="${params.failureDetail}"` : '';
+    const shrinkPart = params.shrinkSteps > 0 ? ` shrinkSteps=${params.shrinkSteps}` : '';
+    super(
+      `PROPERTY_FALSIFIED[${params.propertyName}] seed=${params.seed} trial=${params.trial}${detailPart}${shrinkPart} counterexample=${JSON.stringify(params.shrunkCounterexample)}`,
+    );
+    this.name = 'PropertyFalsifiedError';
+    this.propertyName = params.propertyName;
+    this.seed = params.seed;
+    this.trial = params.trial;
+    this.rawCounterexample = params.rawCounterexample;
+    this.shrunkCounterexample = params.shrunkCounterexample;
+    this.shrinkSteps = params.shrinkSteps;
+  }
+}
+
+/** Binary-search integer shrinker toward 0 (QuickCheck / fast-check semantics). */
+export function shrinkInteger(n: number): number[] {
+  if (!Number.isFinite(n) || n === 0) return [];
+  const out: number[] = [0];
+  if (n < 0) out.push(-n);
+  let diff = n;
+  while (Math.abs(diff) > 1) {
+    diff = diff > 0 ? Math.floor(diff / 2) : Math.ceil(diff / 2);
+    const candidate = n - diff;
+    if (candidate !== n && candidate !== 0 && !out.includes(candidate)) {
+      out.push(candidate);
+    }
+  }
+  const stepTowardZero = n > 0 ? n - 1 : n + 1;
+  if (stepTowardZero !== 0 && !out.includes(stepTowardZero)) {
+    out.push(stepTowardZero);
+  }
+  return out;
+}
+
+/** Shrinks arrays by halving, dropping individual items, and shrinking elements in place. */
+export function shrinkArray<T>(items: readonly T[], shrinkItem: (item: T) => Iterable<T> = shrinkStructurally): T[][] {
+  if (items.length === 0) return [];
+  const out: T[][] = [[]];
+  if (items.length > 1) {
+    const mid = Math.floor(items.length / 2);
+    out.push(items.slice(0, mid));
+    out.push(items.slice(mid));
+  }
+  for (let i = 0; i < items.length; i++) {
+    out.push([...items.slice(0, i), ...items.slice(i + 1)]);
+  }
+  for (let i = 0; i < items.length; i++) {
+    let perElem = 0;
+    for (const smaller of shrinkItem(items[i])) {
+      const next = items.slice();
+      next[i] = smaller;
+      out.push(next);
+      perElem += 1;
+      if (perElem >= 16) break;
+    }
+  }
+  return out;
+}
+
+/**
+ * Default zero-dependency structural shrinker for JSON-like values:
+ * numbers -> toward 0; strings -> shorter substrings; arrays -> bisection + element drop/shrink;
+ * plain objects -> per-field value shrink.
+ */
+export function shrinkStructurally<T>(value: T): T[] {
+  if (value === null || value === undefined || typeof value === 'boolean') {
+    return value === true ? ([false] as unknown as T[]) : [];
+  }
+  if (typeof value === 'number') {
+    if (!Number.isFinite(value) || value === 0) return [];
+    if (Number.isInteger(value)) return shrinkInteger(value) as unknown as T[];
+    const truncated = Math.trunc(value);
+    const out: number[] = [0];
+    if (truncated !== value && truncated !== 0) out.push(truncated);
+    out.push(value / 2);
+    return out as unknown as T[];
+  }
+  if (typeof value === 'string') {
+    if (value.length === 0) return [];
+    const out: string[] = [''];
+    if (value.length > 1) {
+      const mid = Math.floor(value.length / 2);
+      out.push(value.slice(0, mid), value.slice(mid));
+      out.push(value.slice(0, -1), value.slice(1));
+    }
+    return out as unknown as T[];
+  }
+  if (Array.isArray(value)) {
+    return shrinkArray(value) as unknown as T[];
+  }
+  if (typeof value === 'object') {
+    const record = value as Record<string, unknown>;
+    const out: Record<string, unknown>[] = [];
+    for (const key of Object.keys(record)) {
+      for (const smaller of shrinkStructurally(record[key])) {
+        out.push({ ...record, [key]: smaller });
+      }
+    }
+    return out as unknown as T[];
+  }
+  return [];
+}
+
+function evaluatePredicate<T>(
+  predicate: (sample: T, trialIndex: number) => boolean | void,
+  sample: T,
+  trialIndex: number,
+): { failed: boolean; detail?: string } {
+  try {
+    const outcome = predicate(sample, trialIndex);
+    return { failed: outcome === false };
+  } catch (err) {
+    return { failed: true, detail: err instanceof Error ? err.message : String(err) };
+  }
+}
+
 /**
  * Executes `trials` randomized deterministic test cases generated by `generator`
  * and verifies `predicate` holds for every single trial.
- * Throws a structured error containing exact seed, trial index, and counterexample on failure.
+ * On failure, shrinks the failing counterexample deterministically to a minimal
+ * reproducible witness and throws `PropertyFalsifiedError`.
  */
 export function checkProperty<T>(
   generator: (rng: SeededRng) => T,
   predicate: (sample: T, trialIndex: number) => boolean | void,
-  options: PropertyCheckOptions = {},
+  options: PropertyCheckOptions<T> = {},
 ): PropertyCheckSummary {
   const trials = options.trials ?? 500;
   const seed = options.seed ?? 20261213;
   const name = options.name ?? 'unnamed-property';
+  const maxShrinkSteps = options.maxShrinkSteps ?? 200;
+  const shrinker = options.shrink ?? shrinkStructurally;
 
   if (!Number.isInteger(trials) || trials < 1) {
     throw new Error(`checkProperty(${name}): trials must be a positive integer`);
@@ -91,19 +236,39 @@ export function checkProperty<T>(
   const rng = createSeededRng(seed);
   for (let i = 0; i < trials; i++) {
     const sample = generator(rng);
-    let outcome: boolean | void;
-    try {
-      outcome = predicate(sample, i);
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err);
-      throw new Error(
-        `PROPERTY_FALSIFIED[${name}] seed=${seed} trial=${i} error="${msg}" counterexample=${JSON.stringify(sample)}`,
-      );
-    }
-    if (outcome === false) {
-      throw new Error(
-        `PROPERTY_FALSIFIED[${name}] seed=${seed} trial=${i} counterexample=${JSON.stringify(sample)}`,
-      );
+    const initial = evaluatePredicate(predicate, sample, i);
+    if (initial.failed) {
+      let best = sample;
+      let bestDetail = initial.detail;
+      let shrinkSteps = 0;
+
+      if (maxShrinkSteps > 0) {
+        let improved = true;
+        while (improved && shrinkSteps < maxShrinkSteps) {
+          improved = false;
+          for (const candidate of shrinker(best)) {
+            if (shrinkSteps >= maxShrinkSteps) break;
+            const probe = evaluatePredicate(predicate, candidate, i);
+            if (probe.failed) {
+              best = candidate;
+              bestDetail = probe.detail;
+              shrinkSteps += 1;
+              improved = true;
+              break;
+            }
+          }
+        }
+      }
+
+      throw new PropertyFalsifiedError({
+        propertyName: name,
+        seed,
+        trial: i,
+        rawCounterexample: sample,
+        shrunkCounterexample: best,
+        shrinkSteps,
+        failureDetail: bestDetail,
+      });
     }
   }
 

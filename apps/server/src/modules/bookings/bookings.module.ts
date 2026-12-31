@@ -2,6 +2,8 @@ import { Global, Module } from '@nestjs/common';
 import { CALENDAR_PORT } from '../../core/ports/platform-ports';
 import { BookingsController } from './bookings.controller';
 import { BookingsAiController } from './bookings-ai.controller';
+import { BookingsComputeController } from './bookings-compute.controller';
+import { ComputeSidecarService } from '../../core/deterministic/compute-sidecar.service';
 import { BookingsService } from './bookings.service';
 import { BookingsAiService } from './bookings-ai.service';
 import { CalendarService } from './calendar.service';
@@ -22,8 +24,9 @@ import { DispatchSchemaService } from './dispatch-schema.service';
 @Global()
 @Module({
   imports: [CrmModule, PublicEventsModule, CommerceModule, SubscriptionsModule, NotificationsModule, TimelineModule],
-  controllers: [BookingsController, BookingsAiController],
+  controllers: [BookingsController, BookingsAiController, BookingsComputeController],
   providers: [
+    ComputeSidecarService,
     BookingsService,
     BookingsAiService,
     CalendarService,

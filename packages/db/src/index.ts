@@ -6,6 +6,7 @@ export {
   scopeTenantQueryArgs,
   tokenEncryptionKeySource,
   isProductionTokenEncryptionEnv,
+  assertProductionTokenEncryptionKey,
   decryptNestedRecord,
   ENCRYPTED_FIELDS,
   classifyStoredToken,

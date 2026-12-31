@@ -10,15 +10,28 @@ import {
   HttpStatus,
   Inject,
 } from '@nestjs/common';
+import { IsIn, IsOptional, IsString, MaxLength, MinLength } from 'class-validator';
 import { Response } from 'express';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
+import { CrmRateLimitGuard, CrmRateLimit } from '../../core/guards/crm-rate-limit.guard';
 import { VoiceService } from './voice.service';
 import { HiddenModuleWrites, HiddenModuleWritesExempt } from '../../core/auth/hidden-module-writes.decorator';
 
-interface TtsBody {
-  text: string;
+export class SynthesizeVoiceDto {
+  @IsString()
+  @MinLength(1)
+  @MaxLength(5000)
+  text!: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(128)
   voice?: string;
+
+  @IsOptional()
+  @IsString()
+  @IsIn(['openai', 'elevenlabs', 'browser'])
   provider?: string;
 }
 
@@ -43,10 +56,11 @@ export class VoiceController {
   @HiddenModuleWritesExempt("KEY chat's voice: it speaks KEY's reply to a member who may chat with KEY (KEY chat is every member's surface) and writes no row (SWP-CENSUS-HIDDEN review COR-HID-3)")
   @Post('businesses/:businessId/tts')
   @HttpCode(HttpStatus.OK)
-  @UseGuards(BusinessGuard)
+  @UseGuards(BusinessGuard, CrmRateLimitGuard)
+  @CrmRateLimit(30, 60_000)
   async synthesize(
     @Param('businessId') businessId: string,
-    @Body() body: TtsBody,
+    @Body() body: SynthesizeVoiceDto,
     @Res() res: Response,
   ) {
     const provider = body.provider || 'openai';

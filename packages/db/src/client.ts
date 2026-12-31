@@ -7,6 +7,7 @@ import { createTenantRlsDriverAdapterFactory, runWithRlsBypass } from "./rls-ada
 export {
   tokenEncryptionKeySource,
   isProductionTokenEncryptionEnv,
+  assertProductionTokenEncryptionKey,
   decryptNestedRecord,
   ENCRYPTED_FIELDS,
   classifyStoredToken,

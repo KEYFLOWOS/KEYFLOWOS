@@ -11,6 +11,7 @@ CP-SAT Staff Shift Rostering & VRPTW Vehicle Routing Solver:
 """
 from __future__ import annotations
 
+import os
 import time
 from dataclasses import dataclass
 from typing import Any, Dict, List, Optional, Set, Tuple
@@ -131,7 +132,10 @@ def _solve_roster_ortools(
     )
 
     solver = cp_model.CpSolver()
-    solver.parameters.max_time_in_seconds = max(0.05, float(max_seconds))
+    solver.parameters.max_time_in_seconds = max(0.05, min(float(max_seconds), 30.0))
+    # Prevent CPU oversubscription when running inside ProcessPoolExecutor workers
+    raw_workers = int(os.environ.get("COMPUTE_CP_SAT_WORKERS", "2") or "2")
+    solver.parameters.num_search_workers = max(1, min(raw_workers, 4))
     status_code = solver.Solve(model)
 
     if status_code == cp_model.INFEASIBLE:

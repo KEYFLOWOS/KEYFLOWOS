@@ -3,17 +3,27 @@
   "id": "RD-DOSSIER-017-VOICE-AGENT-AND-COMPUTE-SIDECAR",
   "title": "Full-Duplex LiveKit Voice Worker, Deterministic Python OR-Tools Compute Sidecar & Fail-Closed Sidecar Fallback (GENE-10)",
   "createdUtc": "2026-12-27T21:30:00Z",
-  "anchorCommit": "35c137779",
+  "anchorCommit": "e04464f58433",
   "evidenceTier": "T5",
   "l0Reality": {
-    "summary": "Live L0 audit at 35c137779 confirms full-duplex voice and deterministic optimization sidecars are live-wired and test-covered: apps/voice-agent (6/6 unit tests closed in Wave W03 commit 0c9c2c1af, pinned to livekit/livekit-server:v1.9.12 to avoid 1.13.x job-routing regressions, with AI_INTEGRATIONS_OPENAI_API_KEY env hygiene and lk.agent.state participant telemetry), apps/server/src/modules/livekit/livekit.service.ts (3 callers), apps/server/src/modules/voice/voice.service.ts (13 callers), and apps/server/src/modules/deterministic/deterministic.controller.ts (verified in Tier-1 sweep) paired with EVENT-ORCH-01/02 Python OR-Tools ComputeSidecarClient (#1064/#1070 merged).",
+    "summary": "Live L0 audit at e04464f58433 + Wave 7 hardens full-duplex voice, deterministic CCA engines, and Python compute sidecar end-to-end: apps/voice-agent (separated 8081 /healthz and 8082 LiveKit HTTP ports, @livekit/agents@^1.12.1, pinned livekit/livekit-server:v1.9.12), apps/compute-engine (FastAPI lifespan ProcessPoolExecutor, bounded CP-SAT num_search_workers, Law 2015 multi-replication Student-t 95% CI, HTTP 504 timeout enforcement, gating Python CI job running REQUIRE_NATIVE_SOLVERS=1 OR-Tools/SimPy + native Z3 SMT verifiers), live authenticated NestJS BookingsComputeController and FinanceComputeController callers, and packages/shared/src/deterministic (FIPS 180-4 SHA-256 + RFC 8785 JCS saga outbox hashing, QuickCheck/Hypothesis counterexample shrinking, ISO 4217 0/2/3-decimal minor units).",
     "checkedPaths": [
       "apps/voice-agent/src/main.ts",
+      "apps/voice-agent/src/ports.ts",
       "apps/voice-agent/src/voice-tools.ts",
       "apps/voice-agent/src/key-switch.ts",
+      "apps/compute-engine/main.py",
+      "apps/compute-engine/solvers/roster_vrp.py",
+      "apps/compute-engine/solvers/discrete_event_sim.py",
+      "apps/server/src/core/deterministic/compute-sidecar.service.ts",
+      "apps/server/src/modules/bookings/bookings-compute.controller.ts",
+      "apps/server/src/modules/finance/finance-compute.controller.ts",
       "apps/server/src/modules/livekit/livekit.service.ts",
       "apps/server/src/modules/voice/voice.service.ts",
       "apps/server/src/modules/deterministic/deterministic.controller.ts",
+      "packages/shared/src/deterministic/saga-outbox.ts",
+      "packages/shared/src/deterministic/property-runner.ts",
+      "packages/shared/src/deterministic/financial-ingestion/money-cents.ts",
       "infrastructure/livekit.yaml"
     ]
   },
@@ -44,6 +54,26 @@
       "identifier": "https://developers.google.com/optimization",
       "evidenceTier": 1,
       "license": "Apache-2.0",
+      "reviewDepth": "CODE_OR_SPEC_VERIFIED",
+      "reproducibilityStatus": "REPRODUCED_IN_CI",
+      "replicabilityStatus": "NOT_RUN"
+    },
+    {
+      "id": "VOI-S3",
+      "citation": "NIST FIPS PUB 180-4 (SHA-256) & IETF RFC 8785 (JSON Canonicalization Scheme — JCS) for collision-resistant deterministic outbox idempotency hashing",
+      "identifier": "https://www.rfc-editor.org/rfc/rfc8785",
+      "evidenceTier": 1,
+      "license": "IETF Trust Legal Provisions",
+      "reviewDepth": "NORMATIVE_SPEC_INSPECTED",
+      "reproducibilityStatus": "REPRODUCED_IN_CI",
+      "replicabilityStatus": "NOT_RUN"
+    },
+    {
+      "id": "VOI-S4",
+      "citation": "Claessen & Hughes (ICFP 2000) QuickCheck — Counterexample Shrinking for Property-Based Testing & Averill M. Law (2015) Simulation Modeling and Analysis (5th ed., Ch. 9) Multi-Replication Student-t 95% Confidence Intervals",
+      "identifier": "https://dl.acm.org/doi/10.1145/351240.351266",
+      "evidenceTier": 1,
+      "license": "Academic Reference",
       "reviewDepth": "CODE_OR_SPEC_VERIFIED",
       "reproducibilityStatus": "REPRODUCED_IN_CI",
       "replicabilityStatus": "NOT_RUN"
@@ -118,9 +148,18 @@
   ],
   "codePaths": [
     "apps/voice-agent/src/main.ts",
+    "apps/compute-engine/main.py",
+    "apps/compute-engine/solvers/roster_vrp.py",
+    "apps/compute-engine/solvers/discrete_event_sim.py",
+    "apps/server/src/core/deterministic/compute-sidecar.service.ts",
+    "apps/server/src/modules/bookings/bookings-compute.controller.ts",
+    "apps/server/src/modules/finance/finance-compute.controller.ts",
     "apps/server/src/modules/livekit/livekit.service.ts",
     "apps/server/src/modules/voice/voice.service.ts",
-    "apps/server/src/modules/deterministic/deterministic.controller.ts"
+    "apps/server/src/modules/deterministic/deterministic.controller.ts",
+    "packages/shared/src/deterministic/saga-outbox.ts",
+    "packages/shared/src/deterministic/property-runner.ts",
+    "packages/shared/src/deterministic/financial-ingestion/money-cents.ts"
   ],
   "ciGatePaths": [
     "scripts/ci/cca-enforcement.spec.mjs",

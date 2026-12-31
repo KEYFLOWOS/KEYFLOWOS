@@ -550,4 +550,29 @@ describe('AUDIT-P0-WAVE-1: Full 12-op Prisma coverage & { set } scalar encryptio
       expect(firstRow[field]).toBe(secret);
     }
   });
+
+  it('assertProductionTokenEncryptionKey fails fast in production when no key is set and allows valid keys (V1-72)', () => {
+    const savedRing = process.env.TOKEN_ENCRYPTION_KEY_RING;
+    try {
+      delete process.env.CONNECTOR_CREDENTIALS_KEY;
+      delete process.env.CREDENTIALS_ENCRYPTION_KEY;
+      delete process.env.JWT_SECRET;
+      delete process.env.TOKEN_ENCRYPTION_KEY_RING;
+
+      // Dev/test never throws
+      process.env.NODE_ENV = 'test';
+      expect(() => tokenEncryption.assertProductionTokenEncryptionKey()).not.toThrow();
+
+      // Production with zero keys throws [FATAL]
+      process.env.NODE_ENV = 'production';
+      expect(() => tokenEncryption.assertProductionTokenEncryptionKey()).toThrow(/\[FATAL\] Token encryption/);
+
+      // Production with dedicated CONNECTOR_CREDENTIALS_KEY passes cleanly
+      process.env.CONNECTOR_CREDENTIALS_KEY = 'a'.repeat(64);
+      expect(() => tokenEncryption.assertProductionTokenEncryptionKey()).not.toThrow();
+    } finally {
+      if (savedRing === undefined) delete process.env.TOKEN_ENCRYPTION_KEY_RING;
+      else process.env.TOKEN_ENCRYPTION_KEY_RING = savedRing;
+    }
+  });
 });

@@ -76,6 +76,7 @@ export class ElevenLabsVoiceProvider implements VoiceProvider {
           text: safe.length > 5000 ? safe.slice(0, 5000) : safe,
           model_id: 'eleven_monolingual_v1',
         }),
+        signal: AbortSignal.timeout(20_000),
       },
     );
 

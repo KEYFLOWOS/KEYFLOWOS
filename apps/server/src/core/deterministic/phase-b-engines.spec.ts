@@ -74,7 +74,7 @@ describe('Computational Capability Atlas — Phase B Engines (CCA-002 E02 & CCA-
           const h1 = canonicalJsonFingerprint({ a: obj.a, b: obj.b, c: obj.c });
           const h2 = canonicalJsonFingerprint({ c: obj.c, a: obj.a, b: obj.b });
           expect(h1).toBe(h2);
-          expect(h1).toHaveLength(16);
+          expect(h1).toMatch(/^[0-9a-f]{64}$/);
         },
         { trials: 500, seed: 202612, name: 'canonical-fingerprint-order-invariance' },
       );

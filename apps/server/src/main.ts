@@ -9,7 +9,7 @@ import { ensureValidServerEnv, assertNoDevAuthBypass, formatKeySafeModeBootLog }
 import { resolveProcessRole, shouldRunHttpServer } from './core/config/process-role';
 import { listenWithIpv4Fallback } from './listen-host';
 import { getReleaseVersion } from '@keyflow/shared/release-version';
-import { setTenantContextProvider } from '@keyflow/db';
+import { setTenantContextProvider, assertProductionTokenEncryptionKey } from '@keyflow/db';
 import { getCurrentBusinessId } from './core/tenant/tenant-context';
 
 function registerFatalProcessHandlers(): void {
@@ -35,6 +35,10 @@ async function bootstrap() {
   // boot in EVERY environment so they don't silently expect dev auto-login
   // and end up with a half-authenticated session instead.
   assertNoDevAuthBypass(process.env);
+
+  // RR-DB-CRYPTO-PROD-GUARD (V1-72; NIST SP 800-57): fail fast at boot in
+  // production when no real token encryption key is configured.
+  assertProductionTokenEncryptionKey();
 
   // RR-KEY-SAFE-MODE: log entry/exit with flag value on every boot.
   console.log(formatKeySafeModeBootLog(process.env));

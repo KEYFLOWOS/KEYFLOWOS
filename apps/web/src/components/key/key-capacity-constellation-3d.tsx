@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import * as THREE from "three";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { useDisposeThree } from "@/lib/key-avatar/three-gpu-hygiene";
+import { prefersReducedMotionCached, useDisposeThree } from "@/lib/key-avatar/three-gpu-hygiene";
 import { CameraControls, PerformanceMonitor } from "@react-three/drei";
 import { WebGLRecoveryHandler } from "@/components/ui/webgl-resilience";
 import { useOverlayLayer } from "@/components/ui/overlay-stack";
@@ -708,6 +708,7 @@ export function KeyCapacityConstellation3D({
                 className="pointer-events-none absolute inset-0 z-10 overflow-hidden"
               />
               <Canvas
+                frameloop={prefersReducedMotionCached() ? "demand" : "always"}
                 dpr={degraded ? 1 : [1, 1.25]}
                 camera={{ position: [0, 2.4, 11.2], fov: 46 }}
                 gl={{ alpha: true, antialias: !degraded, powerPreference: "high-performance" }}

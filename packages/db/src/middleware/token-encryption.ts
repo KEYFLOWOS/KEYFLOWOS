@@ -188,6 +188,28 @@ export function isProductionTokenEncryptionEnv(): boolean {
   return (process.env.NODE_ENV ?? '').trim().toLowerCase() === 'production';
 }
 
+/**
+ * Boot-time fail-fast guard (RR-DB-CRYPTO-PROD-GUARD, V1-72; NIST SP 800-57):
+ * Refuses server startup in production when no real token encryption key is configured
+ * (none of CONNECTOR_CREDENTIALS_KEY, CREDENTIALS_ENCRYPTION_KEY, JWT_SECRET, or a
+ * valid TOKEN_ENCRYPTION_KEY_RING). Emits an explicit key-separation warning if
+ * production falls back to JWT_SECRET instead of a dedicated data-encryption key.
+ */
+export function assertProductionTokenEncryptionKey(): void {
+  if (!isProductionTokenEncryptionEnv()) return;
+  const source = tokenEncryptionKeySource();
+  if (source === null) {
+    throw new Error(
+      `[FATAL] Token encryption requires a real key in ${KEY_ENV_CHAIN.join(', ')} (or a valid TOKEN_ENCRYPTION_KEY_RING) in production. Refusing to start.`,
+    );
+  }
+  if (source === 'JWT_SECRET') {
+    console.warn(
+      '[SECURITY WARN] Token encryption is falling back to JWT_SECRET; provision a dedicated CONNECTOR_CREDENTIALS_KEY or TOKEN_ENCRYPTION_KEY_RING per NIST SP 800-57 key separation.',
+    );
+  }
+}
+
 function getDerivedKey(): Buffer {
   const source = legacyTokenEncryptionKeySource();
   const secret = source ? process.env[source] : undefined;

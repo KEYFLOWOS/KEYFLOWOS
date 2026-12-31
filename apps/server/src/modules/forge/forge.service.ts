@@ -1,4 +1,4 @@
-import { createHash } from 'node:crypto';
+import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import {
   ForbiddenException,
   Inject,
@@ -8,6 +8,7 @@ import {
 } from '@nestjs/common';
 import {
   buildForgePromotionReceipt,
+  canonicalJsonSerialize,
   compileForgeBlueprint,
   evaluateForgeGateRun,
   evaluateForgeRepairBudget,
@@ -41,6 +42,36 @@ function asPlainObject(value: unknown): Record<string, unknown> {
   return value && typeof value === 'object' && !Array.isArray(value)
     ? (value as Record<string, unknown>)
     : {};
+}
+
+export function signForgePromotionReceipt(
+  receipt: ForgePromotionReceipt,
+  secret: string,
+): string {
+  const payload = canonicalJsonSerialize({
+    schema: receipt.schema,
+    moduleName: receipt.moduleName,
+    tableName: receipt.tableName,
+    mode: receipt.mode,
+    complianceMode: receipt.complianceMode,
+    commitSha: receipt.commitSha,
+    emittedAt: receipt.emittedAt,
+    gatesVerified: receipt.gatesVerified,
+    negativeControlsExecuted: receipt.negativeControlsExecuted,
+  });
+  return createHmac('sha256', secret).update(payload).digest('hex');
+}
+
+export function verifyForgePromotionReceipt(
+  receipt: ForgePromotionReceipt,
+  signatureHex: string,
+  secret: string,
+): boolean {
+  if (!secret || !/^[0-9a-f]{64}$/i.test(signatureHex)) return false;
+  const expected = signForgePromotionReceipt(receipt, secret);
+  const a = Buffer.from(expected, 'hex');
+  const b = Buffer.from(signatureHex.toLowerCase(), 'hex');
+  return a.length === b.length && timingSafeEqual(a, b);
 }
 
 /**
@@ -172,6 +203,7 @@ export class ForgeService {
     verdict: ForgeGateEvaluationResult;
     repairBudget: ForgeRepairDecision;
     promotionReceipt: ForgePromotionReceipt | null;
+    attestationSignature: string | null;
   }> {
     const compiled = await this.compile(businessId, blueprint);
 
@@ -205,6 +237,15 @@ export class ForgeService {
       verdict.admitted && validCommitSha && repairBudget.decision !== 'HALT_BUDGET_EXCEEDED'
         ? buildForgePromotionReceipt(compiled, verdict, validCommitSha)
         : null;
-    return { verdict, repairBudget, promotionReceipt };
+    const signingSecret = (
+      process.env.FORGE_RECEIPT_HMAC_SECRET ||
+      process.env.ADMIN_JWT_SECRET ||
+      ''
+    ).trim();
+    const attestationSignature =
+      promotionReceipt && signingSecret
+        ? signForgePromotionReceipt(promotionReceipt, signingSecret)
+        : null;
+    return { verdict, repairBudget, promotionReceipt, attestationSignature };
   }
 }
