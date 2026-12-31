@@ -1,5 +1,6 @@
 import { Inject, Injectable, Optional } from '@nestjs/common';
 import { OPEN_RECEIVABLE_STATUS_LIST } from '../commerce/commerce-stats.service';
+import { CASH_NET_PAYMENT_WHERE, balanceOfStoredRows } from '../commerce/invoice-workflow.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { CashPositionService, otherCurrencyCash, type OtherCurrencyCash } from './cash-position.service';
 import { normalizeCurrency } from './posting.service';
@@ -91,8 +92,8 @@ export class CashflowForecastService {
           dueDate: true,
           status: true,
           payments: {
-            where: { status: { in: ['SUCCESSFUL', 'REFUNDED'] } },
-            select: { amount: true },
+            where: { ...CASH_NET_PAYMENT_WHERE },
+            select: { amount: true, status: true },
           },
         },
       }),
@@ -128,11 +129,8 @@ export class CashflowForecastService {
       .filter((inv) => matchesHomeCurrency(inv.currency))
       .map((inv) => {
         const grossTotal = Number(inv.total ?? 0);
-        const payments = Array.isArray((inv as { payments?: Array<{ amount?: unknown }> }).payments)
-          ? (inv as { payments: Array<{ amount?: unknown }> }).payments
-          : [];
-        const netPaid = payments.reduce((sum, p) => sum + Number(p.amount ?? 0), 0);
-        const remainingAmount = Math.max(0, Math.round((grossTotal - netPaid) * 100) / 100);
+        const payments = Array.isArray(inv.payments) ? inv.payments : [];
+        const remainingAmount = balanceOfStoredRows(grossTotal, payments, inv.currency).remaining;
         const isPastDue = inv.dueDate != null && inv.dueDate.getTime() < now.getTime();
         const isOverdue = inv.status === 'OVERDUE' || isPastDue;
         const eventDate = inv.dueDate != null && inv.dueDate.getTime() >= now.getTime() ? inv.dueDate : now;

@@ -519,7 +519,6 @@ export default function LoginForm() {
             <button
               type="submit"
               disabled={loading || !hydrated}
-              data-hydrated={hydrated ? "1" : "0"}
               suppressHydrationWarning
               className="w-full py-3 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-[#f97316] to-[#ea580c] hover:brightness-110 disabled:opacity-50 transition-all flex items-center justify-center gap-2 shadow-[0_0_32px_-8px_rgba(249,115,22,0.55)]"
             >

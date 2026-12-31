@@ -211,10 +211,14 @@ export class OsService {
     });
     const pipelineValue = Number(pipelineValueAgg._sum.value ?? 0);
 
-    const moneyBase = cashBalance > 0 ? 75 : 35;
-    const overdueRatio = overdueInvoices > 0 ? Math.min(35, Math.round((overdueInvoices / Math.max(1, cashBalance + overdueInvoices)) * 35)) : 0;
-    const billsShortfallPenalty = billsDue > cashBalance ? 25 : billsDue > 0 ? 5 : 0;
-    const moneyBonus = cashBalance > billsDue && overdueInvoices === 0 ? 15 : 0;
+    const moneyBase = cashBalance > 0 ? 100 : 35;
+    const overdueRatio =
+      overdueInvoices > cashBalance * 0.1
+        ? Math.min(45, Math.round((overdueInvoices / Math.max(1, cashBalance + overdueInvoices)) * 45))
+        : 0;
+    const billsShortfallPenalty =
+      billsDue > cashBalance ? 35 : billsDue > cashBalance * 0.25 ? 10 : 0;
+    const moneyBonus = cashBalance > billsDue && overdueInvoices === 0 ? 10 : 0;
 
     const moneyHealth = this.computeHealthScore(moneyBase, -(overdueRatio + billsShortfallPenalty), moneyBonus);
     const timeHealth = this.computeHealthScore(100, -(overdueTasks * 10 + pendingBookings * 3), confirmedToday > 0 ? 5 : 0);

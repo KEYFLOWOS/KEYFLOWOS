@@ -5,7 +5,7 @@ export default async function KeyChatPage({
 }: {
   searchParams?: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const resolved = searchParams ? await searchParams : undefined;
+  const resolved = await searchParams;
   const qs = new URLSearchParams();
   if (resolved) {
     for (const [key, value] of Object.entries(resolved)) {

@@ -334,15 +334,24 @@ export class PaymentsService {
     @Optional() @Inject(StripeConnector) private readonly stripeConnector?: StripeConnector,
     // P253 (FU-STORE-GATE-SIDE-DOORS, D-297/D-315): direct store-module legacy gate for storefront_order checkouts.
     @Optional() @Inject(LegacyModulesService) private readonly legacyModules?: LegacyModulesService,
-    @Optional() @Inject(ModuleRef) private readonly moduleRef?: ModuleRef,
+    @Inject(ModuleRef) private readonly moduleRef?: ModuleRef,
   ) {}
 
   private get storeOrderService(): StoreOrderPort | undefined {
     if (this.injectedStoreOrderService) return this.injectedStoreOrderService;
     if (!this.moduleRef) return undefined;
     try {
-      return this.moduleRef.get<StoreOrderPort>(STORE_ORDER_PORT, { strict: false });
-    } catch {
+      const viaPort = this.moduleRef.get<StoreOrderPort>(STORE_ORDER_PORT, { strict: false });
+      if (viaPort) return viaPort;
+    } catch (err) {
+      void err; // Fall through to concrete class lookup for isolated TestingModules.
+    }
+    try {
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      const { StoreOrderService } = require('../site/store-order.service');
+      return this.moduleRef.get<StoreOrderPort>(StoreOrderService, { strict: false });
+    } catch (err) {
+      void err;
       return undefined;
     }
   }

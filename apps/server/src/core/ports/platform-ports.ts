@@ -15,6 +15,9 @@ export const IDENTITY_BOOTSTRAP_PORT = Symbol.for('KEYFLOWOS.PORT.IDENTITY_BOOTS
 export const GOOGLE_TOKEN_PORT = Symbol.for('KEYFLOWOS.PORT.GOOGLE_TOKEN');
 export const PROJECTS_PORT = Symbol.for('KEYFLOWOS.PORT.PROJECTS');
 export const COMMUNICATIONS_PORT = Symbol.for('KEYFLOWOS.PORT.COMMUNICATIONS');
+export const GENOME_SIGNAL_PORT = Symbol.for('KEYFLOWOS.PORT.GENOME_SIGNAL');
+export const APPROVAL_REQUEST_PORT = Symbol.for('KEYFLOWOS.PORT.APPROVAL_REQUEST');
+export const CALENDAR_PORT = Symbol.for('KEYFLOWOS.PORT.CALENDAR');
 
 export type EventSource = 'web' | 'mobile' | 'email' | 'whatsapp' | 'api' | 'worker' | 'ai';
 
@@ -201,4 +204,60 @@ export interface CommunicationsPort {
     templateId?: string;
     sender?: { id: string; role?: string } | null;
   }): Promise<unknown>;
+}
+
+export interface GenomeSignalPort {
+  createSignal(input: {
+    businessId: string;
+    sourceModule: string;
+    sourceEntityType: string;
+    sourceEntityId: string;
+    signalType: string;
+    section: string;
+    domain: string;
+    field: string;
+    proposedValue: unknown;
+    reason: string;
+    evidence?: Array<{
+      sourceModule: string;
+      sourceEntityType: string;
+      sourceEntityId: string;
+      summary: string;
+      evidenceStrength?: number;
+    }>;
+    confidence?: number;
+  }): Promise<unknown>;
+}
+
+export interface ApprovalRequestPort {
+  createRequest(input: {
+    businessId: string;
+    requestType: string;
+    requesterId: string;
+    title: string;
+    description?: string;
+    payload?: Record<string, unknown>;
+    steps: Array<{ stepOrder: number; approverId: string }>;
+  }): Promise<unknown>;
+}
+
+export interface CalendarPortEvent {
+  id: string;
+  summary: string;
+  description?: string;
+  start: string;
+  end: string;
+  allDay: boolean;
+  htmlLink?: string;
+  location?: string;
+  organizer?: string;
+  attendees?: string[];
+}
+
+export interface CalendarPort {
+  listCalendarEvents(
+    businessId: string,
+    timeMin: string,
+    timeMax: string,
+  ): Promise<CalendarPortEvent[]>;
 }

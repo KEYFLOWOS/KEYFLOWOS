@@ -13,15 +13,20 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { describe, it } from 'node:test';
+import { before, describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
 describe('Wave 2: Production Docker Compose RLS, Redis Auth & Kill-Switch Invariants', () => {
-  const composeSrc = fs.readFileSync(path.join(ROOT, 'docker-compose.production.yml'), 'utf8');
-  const envTemplateSrc = fs.readFileSync(path.join(ROOT, 'infrastructure/production.env.template'), 'utf8');
+  let composeSrc = '';
+  let envTemplateSrc = '';
   const initScriptPath = path.join(ROOT, 'infrastructure/postgres/01-init-rls-app-role.sh');
+
+  before(() => {
+    composeSrc = fs.readFileSync(path.join(ROOT, 'docker-compose.production.yml'), 'utf8');
+    envTemplateSrc = fs.readFileSync(path.join(ROOT, 'infrastructure/production.env.template'), 'utf8');
+  });
 
   function serviceBlock(name) {
     const lines = composeSrc.split(/\r?\n/);

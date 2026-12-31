@@ -1,4 +1,5 @@
-import { Module } from '@nestjs/common';
+import { Global, Module } from '@nestjs/common';
+import { CALENDAR_PORT } from '../../core/ports/platform-ports';
 import { BookingsController } from './bookings.controller';
 import { BookingsAiController } from './bookings-ai.controller';
 import { BookingsService } from './bookings.service';
@@ -18,6 +19,7 @@ import { BookingWaitlistListener } from './booking-waitlist.listener';
 import { BookingPaymentStatusListener } from './booking-payment-status.listener';
 import { DispatchSchemaService } from './dispatch-schema.service';
 
+@Global()
 @Module({
   imports: [CrmModule, PublicEventsModule, CommerceModule, SubscriptionsModule, NotificationsModule, TimelineModule],
   controllers: [BookingsController, BookingsAiController],
@@ -25,6 +27,7 @@ import { DispatchSchemaService } from './dispatch-schema.service';
     BookingsService,
     BookingsAiService,
     CalendarService,
+    { provide: CALENDAR_PORT, useExisting: CalendarService },
     BookingOptimizerService,
     PlanLimitGuard,
     BookingNoShowListener,
@@ -34,6 +37,6 @@ import { DispatchSchemaService } from './dispatch-schema.service';
     BookingPaymentStatusListener,
     DispatchSchemaService,
   ],
-  exports: [BookingsService, BookingsAiService, CalendarService, BookingOptimizerService, BookingWaitlistService, DispatchSchemaService],
+  exports: [BookingsService, BookingsAiService, CalendarService, CALENDAR_PORT, BookingOptimizerService, BookingWaitlistService, DispatchSchemaService],
 })
 export class BookingsModule {}

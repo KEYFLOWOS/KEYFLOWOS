@@ -75,6 +75,7 @@ import NewInvoicePage from "../commerce/invoices/new/page";
 import InvoiceDetailPage from "../commerce/invoices/[id]/page";
 import OnboardingPage from "../onboarding/page";
 import { NavigationContextProvider } from "@/lib/navigation-context";
+import { clearStoredBusinessId, clearStoredRefreshToken, getStoredRefreshToken, getStoredToken, setStoredToken } from "@/lib/workspace";
 import { AiContextProvider } from "@/contexts/ai-context";
 import { NotesProvider } from "@/components/keyflow/notes-context";
 import { GuideProvider } from "@/contexts/guide-context";
@@ -265,7 +266,7 @@ const writes = () => calls.filter((c) => c.method !== "GET").map((c) => key(c.me
 /** The signed-in owner, the business selected, and the routes every /app screen reads to confirm it. */
 function signedIn() {
   token = `r023-token-${++seq}`;
-  window.localStorage.setItem("kf_token", token);
+  setStoredToken(token);
   window.localStorage.setItem("kf_business_id", BIZ);
   routes[key("GET", P.myBusinesses)] = answer(J.myBusinesses);
   routes[key("GET", P.me)] = answer(J.me);
@@ -355,6 +356,8 @@ beforeEach(() => {
   nav.params = {};
   nav.searchParams = new URLSearchParams();
   for (const fn of Object.values(nav.router)) fn.mockReset();
+  clearStoredRefreshToken();
+  clearStoredBusinessId();
   window.localStorage.clear();
   vi.spyOn(console, "warn").mockImplementation(() => {});
   vi.spyOn(console, "error").mockImplementation(() => {});
@@ -440,7 +443,7 @@ describe("step 1 — sign in and select the business", () => {
     fireEvent.change(screen.getByPlaceholderText("Enter your password"), { target: { value: "correct horse battery staple" } });
     fireEvent.click(screen.getByRole("button", { name: /sign in/i }));
 
-    await waitFor(() => expect(nav.router.push).toHaveBeenCalledWith("/app"));
+    await waitFor(() => expect(nav.router.push).toHaveBeenCalledWith("/app/key/void"));
     expect(callsTo("POST", P.identityLogin)).toEqual([
       { method: "POST", path: P.identityLogin, body: { email: "r023_owner@test.local", password: "correct horse battery staple" }, auth: null },
     ]);
@@ -448,8 +451,9 @@ describe("step 1 — sign in and select the business", () => {
     const bootstrap = callsTo("POST", P.bootstrap);
     expect(bootstrap).toHaveLength(1);
     expect(bootstrap[0].auth).toBe(`Bearer ${login.accessToken}`);
-    expect(window.localStorage.getItem("kf_token")).toBe(login.accessToken);
-    expect(window.localStorage.getItem("kf_refresh_token")).toBe(login.refreshToken);
+    expect(getStoredToken()).toBe(login.accessToken);
+    expect(getStoredRefreshToken()).toBe(login.refreshToken);
+    expect(window.localStorage.getItem("kf_token")).toBeNull();
     expect(window.localStorage.getItem("kf_business_id")).toBe(BIZ);
     expect(nav.router.push).toHaveBeenCalledTimes(1);
   });

@@ -225,6 +225,8 @@ export const CANONICAL_MODULE_TOOLS: Readonly<
   },
   analytics: {},
   operations: {
+    // AUDIT-P0-WAVE-1: ApprovalController.list now requires operations:read, so approval_list is governed by operations:read.
+    approval_list: 'read',
     // P206 (FU-TODAY-APPROVALS-STAFF, D-298): ApprovalController.create moved from static
     // operations:write to per-requestType assertMayCreateApprovalRequest; approval_create_request
     // is no longer derived as a static operations:write tool.
