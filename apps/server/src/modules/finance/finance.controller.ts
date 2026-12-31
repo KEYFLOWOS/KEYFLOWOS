@@ -12,6 +12,7 @@ import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-sco
 import { IdempotencyInterceptor } from '../../core/interceptors/idempotency.interceptor';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import type { AuthenticatedUser } from '../../core/decorators/current-user.decorator';
+import { BankAutoMatchWindowDto } from '../../core/dto/common-action.dto';
 import { ReceivablesService } from './receivables.service';
 import {
   LedgerBalanceService,
@@ -1062,7 +1063,7 @@ export class FinanceController {
     @Param('businessId') businessId: string,
     @Param('accountId') accountId: string,
     @Req() req: any,
-    @Body() body?: { since?: string; until?: string },
+    @Body() body?: BankAutoMatchWindowDto,
   ) {
     await this.ensureAccess(req.user.id, businessId);
     return this.bankMatch.autoMatch(businessId, accountId, {

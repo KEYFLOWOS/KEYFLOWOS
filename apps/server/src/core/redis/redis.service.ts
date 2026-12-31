@@ -104,6 +104,35 @@ export class RedisService implements OnModuleDestroy {
     await this.set(key, JSON.stringify(value), ttlSeconds);
   }
 
+  /**
+   * Publish a message to a Redis Pub/Sub channel for multi-pod fanout.
+   * Returns 0 cleanly when running against a stub/in-memory Redis fallback.
+   */
+  async publish(channel: string, message: string): Promise<number> {
+    const client = this.redis as unknown as {
+      publish?: (ch: string, msg: string) => Promise<number>;
+    };
+    if (typeof client.publish !== 'function') {
+      return 0;
+    }
+    return client.publish(channel, message);
+  }
+
+  /**
+   * Create a dedicated duplicated Redis subscriber client for Pub/Sub channels
+   * (ioredis requires a separate connection once `subscribe()` enters subscriber mode).
+   * Returns `null` when running against an in-memory fallback without `duplicate()`.
+   */
+  createSubscriber(): IORedis | null {
+    const client = this.redis as unknown as {
+      duplicate?: () => IORedis;
+    };
+    if (typeof client.duplicate !== 'function') {
+      return null;
+    }
+    return client.duplicate();
+  }
+
   async onModuleDestroy() {
     this.logger.log('Disconnecting Redis client...');
     await this.redis.quit().catch((err: unknown) => {

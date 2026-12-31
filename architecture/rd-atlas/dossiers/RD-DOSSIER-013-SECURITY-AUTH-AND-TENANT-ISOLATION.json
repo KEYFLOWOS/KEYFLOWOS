@@ -3,17 +3,23 @@
   "id": "RD-DOSSIER-013-SECURITY-AUTH-AND-TENANT-ISOLATION",
   "title": "Defense-in-Depth Security: Dual-Stack Auth, PostgreSQL FORCE RLS Tenant Isolation, SSRF-Safe Webhooks & SHA-256 API Keys (GENE-11)",
   "createdUtc": "2026-12-27T21:10:00Z",
-  "anchorCommit": "35c137779",
+  "anchorCommit": "e04464f58433",
   "evidenceTier": "T5",
   "l0Reality": {
-    "summary": "Live L0 audit at 35c137779 confirms strong database-layer and boundary defenses alongside two tracked burn-down queues: (1) 346 tenant-scoped Prisma models with strict PostgreSQL FORCE RLS transaction binding (#1026 merged) and 0 acknowledged_unscoped debt; (2) Dual-stack Auth (Supabase JWT + HMAC admin fallback), fail-closed dev-bypass guard (KEYFLOW_DEV_AUTH_BYPASS=true exits fatally), SHA-256 hashed API keys (zero plaintext storage), SSRF-hardened webhook URL validation (blocks loopback/RFC1918/metadata IPs), and allowlisted Trash/Uploads endpoints hardened in Tier-1 sweep (14/14 passing); (3) Honest open burn-down items tracked in LIVE-BURNDOWN-AND-LEDGER.md: 117 auth.public_handlers and 20 tenant.skip_isolation_sites requiring monotonic review/shrink, plus RR-DB-CRYPTO-PROD-GUARD held on owner OQ-5.",
+    "summary": "Live L0 audit at e04464f58433 + Wave 8 hardens multi-tenant DB RLS pooling, multi-pod Redis auth/SSE fanout, BAN-006 strict DTO enforcement, and GDPR Art. 17 complete personal-table erasure: (1) packages/db/src/rls-adapter.ts adds request-scoped runWithRlsTransactionBatch (amortizing BEGIN + SET LOCAL + COMMIT once per tenant batch with mid-batch tenant-switch isolation) and packages/db/src/client.ts adds buildPgPoolConfig supporting PgBouncer transaction-pooling mode (PG_PGBOUNCER_MODE=transaction); (2) AdminAuthController enforces multi-pod atomic RFC 6238 §5.2 TOTP replay protection via Redis SET NX + monotonic high-water mark, and EventStreamService fans out tenant-scoped SSE events across pods via Redis Pub/Sub (kf:sse:events:v1) with origin deduplication; (3) All 31 remaining @Body() any and inline-object controller parameters eliminated across marketplace, community, admin-business, crm, finance, and presence with permanent AST gate ban006-typed-dto.spec.ts; (4) ContactPrivacyService extends GDPR Art. 17 transactional erasure across 21 additional personal, profiling, WhatsApp, email-campaign, customer-journey, and PortalAccess token tables.",
     "checkedPaths": [
+      "packages/db/src/rls-adapter.ts",
+      "packages/db/src/client.ts",
+      "apps/server/src/core/redis/redis.service.ts",
+      "apps/server/src/core/config/ban006-typed-dto.spec.ts",
+      "apps/server/src/modules/admin-auth/admin-auth.controller.ts",
+      "apps/server/src/modules/event-stream/event-stream.service.ts",
+      "apps/server/src/modules/crm/privacy/contact-privacy.service.ts",
+      "apps/server/src/modules/marketplace/marketplace.controller.ts",
+      "apps/server/src/modules/community/community.controller.ts",
       "apps/server/src/modules/identity/identity.service.ts",
       "apps/server/src/modules/webhooks/webhook-url.ts",
       "apps/server/src/modules/api-keys/api-keys.service.ts",
-      "apps/server/src/modules/trash/trash.controller.ts",
-      "apps/server/src/modules/uploads/uploads.service.ts",
-      "apps/server/src/modules/security-audit/security-audit.service.ts",
       "apps/server/src/core/prisma/prisma.service.ts"
     ]
   },
@@ -50,10 +56,20 @@
     },
     {
       "id": "SEC-S3",
-      "citation": "NIST SP 800-63B — Digital Identity Guidelines (Authentication, Phishing-Resistant WebAuthn/Passkeys & Secret Hashing)",
+      "citation": "NIST SP 800-63B — Digital Identity Guidelines & IETF RFC 6238 §5.2 TOTP Single-Use Anti-Replay Verification (Multi-Pod Redis SET NX)",
       "identifier": "https://pages.nist.gov/800-63-3/sp800-63b.html",
       "evidenceTier": 1,
       "license": "Public Domain (NIST)",
+      "reviewDepth": "NORMATIVE_SPEC_INSPECTED",
+      "reproducibilityStatus": "REPRODUCED_IN_CI",
+      "replicabilityStatus": "NOT_RUN"
+    },
+    {
+      "id": "SEC-S4",
+      "citation": "OWASP API Security Top 10 (2023) API3:2023 Broken Object Property Level Authorization (BOPLA) & EU GDPR Article 17 / Article 22 Right to Erasure",
+      "identifier": "https://owasp.org/API-Security/editions/2023/en/0xa3-broken-object-property-level-authorization/",
+      "evidenceTier": 1,
+      "license": "CC-BY-SA-4.0",
       "reviewDepth": "NORMATIVE_SPEC_INSPECTED",
       "reproducibilityStatus": "REPRODUCED_IN_CI",
       "replicabilityStatus": "NOT_RUN"
@@ -128,11 +144,17 @@
     }
   ],
   "codePaths": [
+    "packages/db/src/rls-adapter.ts",
+    "packages/db/src/client.ts",
+    "apps/server/src/core/redis/redis.service.ts",
+    "apps/server/src/modules/admin-auth/admin-auth.controller.ts",
+    "apps/server/src/modules/event-stream/event-stream.service.ts",
+    "apps/server/src/modules/crm/privacy/contact-privacy.service.ts",
+    "apps/server/src/modules/marketplace/marketplace.controller.ts",
+    "apps/server/src/modules/community/community.controller.ts",
     "apps/server/src/modules/identity/identity.service.ts",
     "apps/server/src/modules/webhooks/webhook-url.ts",
     "apps/server/src/modules/api-keys/api-keys.service.ts",
-    "apps/server/src/modules/trash/trash.controller.ts",
-    "apps/server/src/modules/uploads/uploads.service.ts",
     "apps/server/src/core/prisma/prisma.service.ts"
   ],
   "ciGatePaths": [

@@ -1,10 +1,13 @@
 import { Logger as __KfNfLogger } from '@nestjs/common';
 const __kfNfLogger = new __KfNfLogger('NonFatalError');
-import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
+import { randomUUID } from 'node:crypto';
+import { Inject, Injectable, Logger, OnModuleDestroy, OnModuleInit, Optional } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import { Subject, Observable, from } from 'rxjs';
 import { concatMap, filter, map } from 'rxjs/operators';
+import type IORedis from 'ioredis';
 import type { CanonicalModule } from '../../core/authority/module-vocabulary';
+import { RedisService } from '../../core/redis/redis.service';
 import { modulesFromIdentifiers } from '../ai/memory-classification';
 import type { ModuleSight } from '../key-cortex/key-cortex-prompt-context.service';
 import {
@@ -157,13 +160,99 @@ export function canReadStreamEvent(envelope: StreamEnvelope, sight: ModuleSight)
   return false;
 }
 
+export const SSE_REDIS_PUBSUB_CHANNEL = 'kf:sse:events:v1';
+
+interface RedisSseWireMessage {
+  originInstanceId: string;
+  envelope: StreamEnvelope;
+}
+
 @Injectable()
-export class EventStreamService implements OnModuleInit {
+export class EventStreamService implements OnModuleInit, OnModuleDestroy {
   private readonly logger = new Logger(EventStreamService.name);
+  private readonly instanceId = randomUUID();
   private streams = new Map<string, Set<Subject<StreamEnvelope>>>();
+  private subscriber: IORedis | null = null;
+
+  constructor(
+    @Optional()
+    @Inject(RedisService)
+    private readonly redis?: RedisService,
+  ) {}
 
   onModuleInit() {
     this.logger.log('EventStreamService initialized');
+    this.initRedisSubscriber();
+  }
+
+  async onModuleDestroy() {
+    if (this.subscriber) {
+      const sub = this.subscriber;
+      this.subscriber = null;
+      await sub.unsubscribe(SSE_REDIS_PUBSUB_CHANNEL).catch(() => undefined);
+      await sub.quit().catch(() => undefined);
+    }
+  }
+
+  private initRedisSubscriber(): void {
+    if (!this.redis) return;
+    try {
+      const sub = this.redis.createSubscriber();
+      if (!sub || typeof sub.subscribe !== 'function' || typeof sub.on !== 'function') {
+        return;
+      }
+      this.subscriber = sub;
+      sub.on('message', (channel: string, raw: string) => {
+        if (channel !== SSE_REDIS_PUBSUB_CHANNEL) return;
+        this.handleRemotePubSubMessage(raw);
+      });
+      sub.on('error', (err: unknown) => {
+        this.logger.warn(
+          `SSE Redis subscriber error (falling back to local delivery): ${err instanceof Error ? err.message : String(err)}`,
+        );
+      });
+      void sub.subscribe(SSE_REDIS_PUBSUB_CHANNEL).catch((err: unknown) => {
+        this.logger.warn(
+          `SSE Redis subscribe failed (local delivery active): ${err instanceof Error ? err.message : String(err)}`,
+        );
+      });
+    } catch (err: unknown) {
+      this.logger.warn(
+        `SSE Redis subscriber init skipped: ${err instanceof Error ? err.message : String(err)}`,
+      );
+    }
+  }
+
+  private handleRemotePubSubMessage(raw: string): void {
+    try {
+      const parsed = JSON.parse(raw) as Partial<RedisSseWireMessage>;
+      if (
+        !parsed ||
+        typeof parsed.originInstanceId !== 'string' ||
+        parsed.originInstanceId === this.instanceId ||
+        !parsed.envelope?.data?.businessId
+      ) {
+        return;
+      }
+      this.deliverLocal(parsed.envelope);
+    } catch (err: unknown) {
+      this.logger.warn(
+        `Malformed SSE Redis Pub/Sub frame dropped: ${err instanceof Error ? err.message : String(err)}`,
+      );
+    }
+  }
+
+  private deliverLocal(envelope: StreamEnvelope): void {
+    const set = this.streams.get(envelope.data.businessId);
+    if (!set || set.size === 0) return;
+
+    for (const subject of set) {
+      try {
+        subject.next(envelope);
+      } catch (err: unknown) {
+        this.logger.warn(`SSE broadcast failed: ${err instanceof Error ? err.message : String(err)}`);
+      }
+    }
   }
 
   subscribe(
@@ -240,9 +329,6 @@ export class EventStreamService implements OnModuleInit {
   }
 
   broadcast(businessId: string, type: string, payload: Record<string, unknown>): void {
-    const set = this.streams.get(businessId);
-    if (!set || set.size === 0) return;
-
     const envelope: StreamEnvelope = {
       data: {
         type,
@@ -252,12 +338,18 @@ export class EventStreamService implements OnModuleInit {
       },
     };
 
-    for (const subject of set) {
-      try {
-        subject.next(envelope);
-      } catch (err: any) {
-        this.logger.warn(`SSE broadcast failed: ${(err as Error).message}`);
-      }
+    this.deliverLocal(envelope);
+
+    if (this.redis) {
+      const frame: RedisSseWireMessage = {
+        originInstanceId: this.instanceId,
+        envelope,
+      };
+      void this.redis.publish(SSE_REDIS_PUBSUB_CHANNEL, JSON.stringify(frame)).catch((err: unknown) => {
+        this.logger.warn(
+          `SSE Redis publish failed (local delivery succeeded): ${err instanceof Error ? err.message : String(err)}`,
+        );
+      });
     }
   }
 

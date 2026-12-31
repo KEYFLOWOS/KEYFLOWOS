@@ -33,6 +33,83 @@ const STRING_ARG_TYPE = Object.freeze({ scalarType: 'string', arity: 'scalar' })
 
 const rlsBypassStorage = new AsyncLocalStorage<boolean>();
 
+interface RlsBatchState {
+  tx: DriverTransaction | null;
+  boundBusinessId: string | null;
+  aborted: boolean;
+  closed: boolean;
+  chain: Promise<unknown>;
+}
+
+const rlsBatchStorage = new AsyncLocalStorage<RlsBatchState>();
+
+/**
+ * Wave 8 (GENE-16 / AWS & CrunchyData Multi-Tenant RLS Pooling):
+ * Executes a tenant-scoped multi-query workflow inside a single lazily-opened
+ * transaction-local strict RLS scope (`BEGIN` + `set_config(..., is_local=true)`
+ * once, N queries on that connection, single `COMMIT` on exit), reducing
+ * per-query round-trips from 4N to N+3 while preserving fail-closed isolation:
+ *
+ *   - Operations on the shared transaction serialize through an internal queue
+ *     so a `skipTenantIsolation` clear/restore can never race another query.
+ *   - A mid-scope tenant switch never reuses the batch's bound transaction and
+ *     falls back to an isolated standalone strict RLS transaction.
+ *   - Any query or callback error rolls back and releases the connection cleanly.
+ *   - Nested `runWithRlsTransactionBatch` calls join the active outer batch.
+ */
+export async function runWithRlsTransactionBatch<T>(fn: () => Promise<T>): Promise<T> {
+  const existing = rlsBatchStorage.getStore();
+  if (existing && !existing.closed && !existing.aborted) {
+    return fn();
+  }
+
+  const state: RlsBatchState = {
+    tx: null,
+    boundBusinessId: null,
+    aborted: false,
+    closed: false,
+    chain: Promise.resolve(),
+  };
+
+  return rlsBatchStorage.run(state, async () => {
+    try {
+      const result = await fn();
+      await state.chain.catch(() => undefined);
+      if (state.tx && !state.aborted) {
+        const tx = state.tx;
+        state.tx = null;
+        state.closed = true;
+        try {
+          await tx.executeRaw(controlSql('COMMIT'));
+          await tx.commit();
+        } catch (commitErr) {
+          await safeRollbackAndRelease(tx).catch(() => undefined);
+          throw commitErr;
+        }
+      } else {
+        state.closed = true;
+      }
+      return result;
+    } catch (err) {
+      await state.chain.catch(() => undefined);
+      state.closed = true;
+      if (state.tx && !state.aborted) {
+        const tx = state.tx;
+        state.tx = null;
+        state.aborted = true;
+        await safeRollbackAndRelease(tx).catch(() => undefined);
+      }
+      throw err;
+    }
+  });
+}
+
+/** Returns true iff the current async frame is inside an active `runWithRlsTransactionBatch` scope. */
+export function isRlsTransactionBatchActive(): boolean {
+  const state = rlsBatchStorage.getStore();
+  return Boolean(state && !state.closed && !state.aborted);
+}
+
 /**
  * Internal-only helper used by `packages/db/src/client.ts` when an operation
  * carries `__skipTenantIsolation: true`. Never export from `packages/db/src/index.ts`.
@@ -203,6 +280,59 @@ export function createTenantRlsDriverAdapterFactory<TFactory extends DriverAdapt
       }
     }
 
+    function enqueueOnBatch<T>(
+      batch: RlsBatchState,
+      safeBusinessId: string,
+      exec: (tx: DriverTransaction) => Promise<T>,
+    ): Promise<T> {
+      const run = async (): Promise<T> => {
+        if (batch.aborted || batch.closed) {
+          throw new Error('Tenant RLS batch transaction is already closed or aborted');
+        }
+        if (!batch.tx) {
+          const opened = await inner.startTransaction();
+          try {
+            await opened.queryRaw(bindStrictRlsQuery(safeBusinessId));
+          } catch (bindErr) {
+            batch.aborted = true;
+            await safeRollbackAndRelease(opened).catch(() => undefined);
+            throw bindErr;
+          }
+          batch.tx = opened;
+          batch.boundBusinessId = safeBusinessId;
+        }
+        try {
+          return await exec(batch.tx);
+        } catch (err) {
+          batch.aborted = true;
+          const failedTx = batch.tx;
+          batch.tx = null;
+          await safeRollbackAndRelease(failedTx).catch(() => undefined);
+          throw err;
+        }
+      };
+
+      const next = batch.chain.then(run, run);
+      batch.chain = next.then(() => undefined, () => undefined);
+      return next;
+    }
+
+    async function runUnderStrictRls<T>(
+      safeBusinessId: string,
+      exec: (tx: DriverTransaction) => Promise<T>,
+    ): Promise<T> {
+      const batch = rlsBatchStorage.getStore();
+      if (
+        batch &&
+        !batch.closed &&
+        !batch.aborted &&
+        (batch.boundBusinessId === null || batch.boundBusinessId === safeBusinessId)
+      ) {
+        return enqueueOnBatch(batch, safeBusinessId, exec);
+      }
+      return runStandaloneUnderStrictRls(safeBusinessId, exec);
+    }
+
     const wrapped: DriverAdapter = {
       get provider() {
         return inner.provider;
@@ -215,14 +345,14 @@ export function createTenantRlsDriverAdapterFactory<TFactory extends DriverAdapt
         if (!safeBusinessId) {
           return inner.queryRaw(query);
         }
-        return runStandaloneUnderStrictRls(safeBusinessId, (tx) => tx.queryRaw(query));
+        return runUnderStrictRls(safeBusinessId, (tx) => tx.queryRaw(query));
       },
       async executeRaw(query: DriverSqlQuery) {
         const safeBusinessId = resolveActiveTenantId();
         if (!safeBusinessId) {
           return inner.executeRaw(query);
         }
-        return runStandaloneUnderStrictRls(safeBusinessId, (tx) => tx.executeRaw(query));
+        return runUnderStrictRls(safeBusinessId, (tx) => tx.executeRaw(query));
       },
       async startTransaction(isolationLevel?: string) {
         const safeBusinessId = resolveActiveTenantId();
