@@ -66,7 +66,7 @@ export interface PropertyCheckOptions<T = unknown> {
    * (Claessen & Hughes ICFP 2000 / MacIver Hypothesis / fast-check minimization).
    * When omitted, `shrinkStructurally` minimizes numbers, strings, arrays, and objects automatically.
    */
-  readonly shrink?: (sample: T) => Iterable<T>;
+  shrink?: (sample: T) => Iterable<T>;
   /** Maximum shrinking steps per falsified property (default 200; pass 0 to disable). */
   readonly maxShrinkSteps?: number;
 }
@@ -84,7 +84,7 @@ export class PropertyFalsifiedError<T = unknown> extends Error {
   readonly trial: number;
   readonly rawCounterexample: T;
   readonly shrunkCounterexample: T;
-  readonly shrinkSteps: number;
+  shrinkSteps: number;
 
   constructor(params: {
     readonly propertyName: string;
@@ -92,7 +92,7 @@ export class PropertyFalsifiedError<T = unknown> extends Error {
     readonly trial: number;
     readonly rawCounterexample: T;
     readonly shrunkCounterexample: T;
-    readonly shrinkSteps: number;
+    shrinkSteps: number;
     readonly failureDetail?: string;
   }) {
     const detailPart = params.failureDetail ? ` error="${params.failureDetail}"` : '';

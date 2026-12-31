@@ -17,7 +17,7 @@ export class FinanceComputeController {
   ) {}
 
   @Post('businesses/:businessId/plan/event-cashflow')
-  @RequireModuleScope('finance', 'read')
+  @RequireModuleScope('revenue', 'read')
   planEventCashflow(
     @Param('businessId') businessId: string,
     @Body() body: PlanEventCashflowDto,
