@@ -82,8 +82,10 @@ function parseLockfileVersions(lockContent: string, pkgName: string): string[] {
 const WAVE2_SINGLE_VERSION_FLOORS: ReadonlyArray<readonly [string, string]> = [
   ['multer', '2.5.0'],
   ['sharp', '0.35.5'],
-  ['@opentelemetry/propagator-jaeger', '2.9.0'],
 ];
+
+const JAEGER_PROPAGATOR_PKG = '@opentelemetry/propagator-jaeger';
+const JAEGER_PROPAGATOR_MIN = '2.9.0';
 
 describe('P305b+c (DEP-HIGH-TRIAGE Wave 2): multer 2.5+, sharp 0.35.5+, @opentelemetry/propagator-jaeger 2.9+', () => {
   const lockContent = readFileSync(LOCKFILE, 'utf8');
@@ -126,7 +128,7 @@ describe('P305b+c (DEP-HIGH-TRIAGE Wave 2): multer 2.5+, sharp 0.35.5+, @opentel
     ).toBe(true);
   });
 
-  it('unifies multer, sharp, and @opentelemetry/propagator-jaeger onto single patched lockfile versions', () => {
+  it('unifies multer and sharp onto single patched lockfile versions and ensures @opentelemetry/propagator-jaeger is removed or >= 2.9.0', () => {
     const violations: string[] = [];
     for (const [pkg, min] of WAVE2_SINGLE_VERSION_FLOORS) {
       const versions = parseLockfileVersions(lockContent, pkg);
@@ -137,6 +139,14 @@ describe('P305b+c (DEP-HIGH-TRIAGE Wave 2): multer 2.5+, sharp 0.35.5+, @opentel
       if (!atLeast(versions[0], min)) {
         violations.push(`${pkg}@${versions[0]} < ${min}`);
       }
+    }
+    const jaegerVersions = parseLockfileVersions(lockContent, JAEGER_PROPAGATOR_PKG);
+    if (jaegerVersions.length > 1) {
+      violations.push(
+        `${JAEGER_PROPAGATOR_PKG} expected 0 (removed in OTel v2) or 1 unified version, found [${jaegerVersions.join(', ')}]`,
+      );
+    } else if (jaegerVersions.length === 1 && !atLeast(jaegerVersions[0], JAEGER_PROPAGATOR_MIN)) {
+      violations.push(`${JAEGER_PROPAGATOR_PKG}@${jaegerVersions[0]} < ${JAEGER_PROPAGATOR_MIN}`);
     }
     expect(violations, 'Unpatched or split Wave 2 HIGH packages in pnpm-lock.yaml').toEqual([]);
   });
@@ -149,15 +159,32 @@ describe('P305b+c (DEP-HIGH-TRIAGE Wave 2): multer 2.5+, sharp 0.35.5+, @opentel
     expect(typeof middleware).toBe('function');
   });
 
-  it('JaegerPropagator (>= 2.9.0) handles malformed percent-encoded uber-trace-id headers without throwing', () => {
+  it('JaegerPropagator is either removed by OTel SDK v2 (>= 2.8.0) or >= 2.9.0 and safe against malformed uber-trace-id headers', () => {
     const lkReal = realpathSync(
       join(ROOT, 'apps', 'voice-agent', 'node_modules', '@livekit', 'agents', 'package.json'),
     );
     const lkReq = createRequire(lkReal);
     const sdkReal = realpathSync(lkReq.resolve('@opentelemetry/sdk-trace-node/package.json'));
+    const sdkPkg = readPkg(sdkReal);
     const sdkReq = createRequire(sdkReal);
-    const jaegerPkg = readPkg(sdkReq.resolve('@opentelemetry/propagator-jaeger/package.json'));
 
+    const jaegerVersions = parseLockfileVersions(lockContent, JAEGER_PROPAGATOR_PKG);
+    if (jaegerVersions.length === 0) {
+      // OTel JS SDK v2 dropped @opentelemetry/propagator-jaeger entirely; verify @livekit/agents
+      // uses OTel SDK v2 (>= 2.8.0) and @opentelemetry/core >= 2.8.0 so the vulnerable v1 tree is gone.
+      expect(
+        atLeast(sdkPkg.version ?? '', '2.8.0'),
+        `installed @opentelemetry/sdk-trace-node="${sdkPkg.version ?? ''}" must be >= 2.8.0 when ${JAEGER_PROPAGATOR_PKG} is absent`,
+      ).toBe(true);
+      const corePkg = readPkg(lkReq.resolve('@opentelemetry/core/package.json'));
+      expect(
+        atLeast(corePkg.version ?? '', '2.8.0'),
+        `installed @opentelemetry/core="${corePkg.version ?? ''}" must be >= 2.8.0`,
+      ).toBe(true);
+      return;
+    }
+
+    const jaegerPkg = readPkg(sdkReq.resolve('@opentelemetry/propagator-jaeger/package.json'));
     const { JaegerPropagator } = sdkReq('@opentelemetry/propagator-jaeger') as {
       JaegerPropagator: new () => {
         extract: (ctx: unknown, carrier: Record<string, string>, getter: unknown) => unknown;
@@ -175,8 +202,8 @@ describe('P305b+c (DEP-HIGH-TRIAGE Wave 2): multer 2.5+, sharp 0.35.5+, @opentel
       ).not.toThrow();
     }
     expect(
-      atLeast(jaegerPkg.version ?? '', '2.9.0'),
-      `installed @opentelemetry/propagator-jaeger="${jaegerPkg.version ?? ''}" must be >= 2.9.0`,
+      atLeast(jaegerPkg.version ?? '', JAEGER_PROPAGATOR_MIN),
+      `installed @opentelemetry/propagator-jaeger="${jaegerPkg.version ?? ''}" must be >= ${JAEGER_PROPAGATOR_MIN}`,
     ).toBe(true);
   });
 
