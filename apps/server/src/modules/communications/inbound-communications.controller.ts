@@ -40,8 +40,14 @@ export class InboundCommunicationsController {
       subject: body.subject,
       body: body.body,
       externalId: body.externalId,
+      messageId: body.messageId,
       senderName: body.senderName,
       receivedAt: body.receivedAt ? new Date(body.receivedAt) : undefined,
+      authenticationResults: body.authenticationResults,
+      dkim: body.dkim,
+      spf: body.spf,
+      dmarc: body.dmarc,
+      attachments: body.attachments,
     });
   }
 

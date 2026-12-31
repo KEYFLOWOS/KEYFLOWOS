@@ -91,7 +91,7 @@ export class IngestionOrchestrator {
     const connectorStatus = await this.getConnectorStatus(businessId, connectorType);
     const effectiveConnectorStatus =
       connectorStatus ??
-      (connectorType === 'mobile_share'
+      (connectorType === 'mobile_share' || connectorType === 'email_drop'
         ? { intakeEnabled: true, autoApproveThreshold: null }
         : null);
     if (!effectiveConnectorStatus || !effectiveConnectorStatus.intakeEnabled) {
@@ -114,7 +114,13 @@ export class IngestionOrchestrator {
       });
     }
 
+    const rawSpoofWarning =
+      input.rawPayload &&
+      typeof input.rawPayload === 'object' &&
+      (input.rawPayload as Record<string, unknown>).spoofWarning === true;
+
     if (
+      !rawSpoofWarning &&
       effectiveConnectorStatus.autoApproveThreshold != null &&
       current.status === 'reviewing' &&
       current.confidence != null &&
