@@ -8,6 +8,7 @@ import {
   voiceAgentEgressDisabled,
   type JobRequestLike,
 } from './key-switch.js';
+import { resolveVoiceAgentPorts } from './ports.js';
 import {
   MAX_VOICE_TRANSCRIPT_CHARS,
   MAX_VOICE_TURNS,
@@ -22,6 +23,23 @@ describe('W03 voice-agent LiveKit + OpenTelemetry runtime boot contract', () => 
     assert.equal(typeof cli.runApp, 'function');
     assert.equal(typeof voice.AgentSession, 'function');
     assert.equal(typeof openai.realtime.RealtimeModel, 'function');
+  });
+
+  it('keeps LiveKit WorkerOptions HTTP port distinct from VOICE_AGENT_HEALTH_PORT (prevents EADDRINUSE on 8081)', () => {
+    const defaults = resolveVoiceAgentPorts({});
+    assert.equal(defaults.healthPort, 8081);
+    assert.equal(defaults.workerHttpPort, 8082);
+    assert.notEqual(defaults.healthPort, defaults.workerHttpPort);
+
+    const collided = resolveVoiceAgentPorts({
+      VOICE_AGENT_HEALTH_PORT: '8081',
+      LIVEKIT_WORKER_HTTP_PORT: '8081',
+    });
+    assert.equal(collided.healthPort, 8081);
+    assert.equal(collided.workerHttpPort, 8082);
+
+    const opts = new WorkerOptions({ agent: __filename, port: defaults.workerHttpPort });
+    assert.equal(opts.port, 8082);
   });
 });
 

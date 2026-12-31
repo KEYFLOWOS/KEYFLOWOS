@@ -46,6 +46,7 @@ import { cli, defineAgent, JobContext, llm, voice, WorkerOptions } from '@liveki
 import * as openai from '@livekit/agents-plugin-openai';
 import { z } from 'zod';
 import { keyDisabled, KEY_DISABLED_JOB_NOTICE, screenJobRequest, voiceAgentEgressDisabled } from './key-switch';
+import { resolveVoiceAgentPorts } from './ports';
 import {
   checkBookings,
   checkInvoices,
@@ -61,7 +62,7 @@ import { VoiceTranscriptRecorder, type VoicePersistenceDbClient } from './transc
 
 const AGENT_NAME = 'key-voice-agent';
 const DEFAULT_MAX_CALL_DURATION_MS = 30 * 60 * 1000;
-const HEALTH_PORT = Number(process.env.VOICE_AGENT_HEALTH_PORT ?? 8081);
+const { healthPort: HEALTH_PORT, workerHttpPort: WORKER_HTTP_PORT } = resolveVoiceAgentPorts();
 const BOOT_TIME_MS = Date.now();
 let activeSessions = 0;
 
@@ -385,6 +386,9 @@ cli.runApp(
     wsURL: process.env.LIVEKIT_WS_URL ?? 'ws://localhost:7880',
     apiKey: process.env.LIVEKIT_API_KEY,
     apiSecret: process.env.LIVEKIT_API_SECRET,
+    // Keep LiveKit's internal HTTP server off VOICE_AGENT_HEALTH_PORT (8081)
+    // to prevent EADDRINUSE crashes on container boot.
+    port: WORKER_HTTP_PORT,
     // Windows: first-load of the native inference/rtc runtimes in the spawned
     // job process can take far longer than the default allowance.
     initializeProcessTimeout: 120_000,
