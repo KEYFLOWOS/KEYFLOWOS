@@ -160,6 +160,17 @@
       "preventiveInvariant": "Zero files under apps/web/src/components/founder-chamber/ may exceed 500 lines; every new UI surface must decompose into focused sub-components.",
       "guardFile": "scripts/ci/organism-dna-gate.spec.mjs",
       "guardId": "CULTURE-GATE-02-FOUNDER-CHAMBER-500LOC"
+    },
+    {
+      "id": "CULTURE-012",
+      "status": "ENFORCED",
+      "category": "dependency-override-runtime-boot",
+      "incident": "Production voice-agent container crash-looped on boot with `TypeError: Cannot read properties of undefined (reading 'AlwaysOn')` in `@opentelemetry/sdk-trace-base@1.30.1`.",
+      "rootCause": "Global pnpm override `\"@opentelemetry/core\": \"^2.8.0\"` (for CVE-2026-54285) forced OTel v2 under `@livekit/agents@1.5.5`'s OTel v1 `@opentelemetry/sdk-trace-base@1.30.1`, where `TracesSamplerValues` was removed; voice-agent unit tests never imported `@livekit/agents`.",
+      "solution": "Upgraded `@livekit/agents` and `@livekit/agents-plugin-openai` to `^1.12.1` (native OTel SDK v2) with peer `@livekit/rtc-node@^1.2.2`, switched voice-agent tsconfig to Node16 resolution, and added a runtime boot import test.",
+      "preventiveInvariant": "voice-agent test suite imports `@livekit/agents` and `@livekit/agents-plugin-openai` directly so any OTel or transitive runtime boot break fails CI immediately.",
+      "guardFile": "apps/voice-agent/src/voice-agent.spec.ts",
+      "guardId": "VOICE-AGENT-OTEL-SDK2-BOOT"
     }
   ],
   "sweepQueue": [

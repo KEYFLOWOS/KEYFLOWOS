@@ -12,7 +12,9 @@
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -154,5 +156,22 @@ describe('Wave A — Constitutional Governance Gate & Tamper-Protection Controls
       res.violations.some((v) => typeof v === 'string' && v.includes('GOV_DIFF_UNAVAILABLE')),
       `Expected string GOV_DIFF_UNAVAILABLE violation, got: ${JSON.stringify(res.violations)}`,
     );
+  });
+
+  it('positive control 8: base-copied verifier executed from os.tmpdir() resolves repo via cwd instead of failing with GOV_DIFF_UNAVAILABLE', () => {
+    const tmpVerifier = path.join(os.tmpdir(), `verify-governance-integrity-test-${process.pid}-${Date.now()}.mjs`);
+    fs.copyFileSync(path.join(ROOT, 'scripts', 'ci', 'verify-governance-integrity.mjs'), tmpVerifier);
+    try {
+      const stdout = execFileSync(
+        process.execPath,
+        [tmpVerifier, '--cwd', ROOT, '--base', 'HEAD', '--head', 'HEAD', '--branch', 'fix/tmp-verifier-test'],
+        { cwd: ROOT, encoding: 'utf8' },
+      );
+      const parsed = JSON.parse(stdout);
+      assert.equal(parsed.ok, true);
+      assert.deepEqual(parsed.violations, []);
+    } finally {
+      fs.rmSync(tmpVerifier, { force: true });
+    }
   });
 });

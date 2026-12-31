@@ -1,5 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import { cli, defineAgent, voice, WorkerOptions } from '@livekit/agents';
+import * as openai from '@livekit/agents-plugin-openai';
 import {
   keyDisabled,
   screenJobRequest,
@@ -12,6 +14,16 @@ import {
   VoiceTranscriptRecorder,
   type VoicePersistenceDbClient,
 } from './transcript-recorder.js';
+
+describe('W03 voice-agent LiveKit + OpenTelemetry runtime boot contract', () => {
+  it('loads @livekit/agents and @livekit/agents-plugin-openai cleanly under OTel SDK v2', () => {
+    assert.equal(typeof defineAgent, 'function');
+    assert.equal(typeof WorkerOptions, 'function');
+    assert.equal(typeof cli.runApp, 'function');
+    assert.equal(typeof voice.AgentSession, 'function');
+    assert.equal(typeof openai.realtime.RealtimeModel, 'function');
+  });
+});
 
 describe('W03 voice-agent kill-switch & egress guards (key-switch.ts)', () => {
   it('evaluates KEY_DISABLED and U05-R1 model egress switches case-insensitively', () => {
