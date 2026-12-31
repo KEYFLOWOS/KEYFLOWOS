@@ -1,4 +1,5 @@
-import { Module } from '@nestjs/common';
+import { Global, Module } from '@nestjs/common';
+import { CALENDAR_QUERY_PORT } from '../../core/ports/platform-ports';
 import { PrismaModule } from '../../core/prisma/prisma.module';
 import { BookingsModule } from '../bookings/bookings.module';
 import { TemporalFlowModule } from '../temporal-flow/temporal-flow.module';
@@ -23,6 +24,7 @@ import { CalendarConnectorListener } from './listeners/connector.listener';
 import { CalendarActionIntelligenceService } from './calendar-action-intelligence.service';
 import { GoogleCalendarTemporalSyncService } from './connectors/google-calendar-temporal-sync.service';
 
+@Global()
 @Module({
   imports: [PrismaModule, SubscriptionsModule, BookingsModule, TemporalFlowModule],
   controllers: [CalendarController],
@@ -31,6 +33,7 @@ import { GoogleCalendarTemporalSyncService } from './connectors/google-calendar-
     CalendarBackfillService,
     CalendarPermissionService,
     CalendarQueryService,
+    { provide: CALENDAR_QUERY_PORT, useExisting: CalendarQueryService },
     CalendarSyncService,
     CalendarSyncScheduler,
     CalendarConflictService,
@@ -51,6 +54,7 @@ import { GoogleCalendarTemporalSyncService } from './connectors/google-calendar-
     CalendarBackfillService,
     CalendarPermissionService,
     CalendarQueryService,
+    CALENDAR_QUERY_PORT,
     CalendarSyncService,
     CalendarConflictService,
     CalendarInsightService,

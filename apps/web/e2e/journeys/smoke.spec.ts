@@ -7,6 +7,7 @@ import {
   recordLoadTiming,
   expectTodayLoaded,
   settle,
+  untilStill,
 } from "./journey-helpers";
 
 /**
@@ -69,7 +70,7 @@ test.describe("journey harness smoke", () => {
       const sheet = page.getByRole("dialog", { name: "New event" });
       await expect(sheet).toBeVisible();
       // The sheet slides in; measure where it comes to rest.
-      await page.waitForTimeout(800);
+      await untilStill(sheet, "the New event sheet");
       const create = sheet.getByRole("button", { name: /^create$/i });
       const findings = await coveredButtonFindings([{ what: "the New event sheet's 'Create' button", locator: create }]);
       expect.soft(findings, "covered primary buttons on the New event sheet").toEqual([]);

@@ -4,7 +4,7 @@ import { buildHarnessEnvelopeV1, type HarnessEnvelopeV1 } from '@keyflow/shared'
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { EntityResolutionService } from '../../core/connectors/entity-resolution.service';
 import { AI_OVERSIGHT_PORT, type AiOversightPort } from '../../core/ports/ai-governance-and-messaging.port';
-import { DriveIntakeOrchestrator, DriveIntakePlan } from '../commerce/drive-intake-orchestrator.service';
+import { DRIVE_INTAKE_PORT, type DriveIntakePort } from '../../core/ports/platform-ports';
 import { KeyInboxService } from '../key-inbox/key-inbox.service';
 import { KeyInboxActionExecutorService, ActionExecutionResult } from '../key-inbox/key-inbox-action-executor.service';
 import { InboxSuggestedAction } from '../key-inbox/key-inbox.types';
@@ -29,7 +29,7 @@ export class IngestionOrchestrator {
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(EntityResolutionService) private readonly entityResolution: EntityResolutionService,
     @Inject(AI_OVERSIGHT_PORT) private readonly governance: AiOversightPort,
-    @Inject(DriveIntakeOrchestrator) private readonly driveOrchestrator: DriveIntakeOrchestrator,
+    @Inject(DRIVE_INTAKE_PORT) private readonly driveOrchestrator: DriveIntakePort,
     @Inject(KeyInboxService) private readonly keyInbox: KeyInboxService,
     @Inject(KeyInboxActionExecutorService) private readonly keyInboxActionExecutor: KeyInboxActionExecutorService,
   ) {}
@@ -189,7 +189,7 @@ export class IngestionOrchestrator {
           item.businessId,
           legacy.id,
           userId,
-          item.proposedActions as unknown as DriveIntakePlan,
+          item.proposedActions,
         ) as any;
       } else if (this.isMessageSource(item.sourceType)) {
         results = {

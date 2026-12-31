@@ -51,7 +51,7 @@ import { PublicRateLimitGuard, PublicRateLimit } from '../../core/guards/public-
 import { HoneypotGuard, Honeypot } from '../../core/guards/honeypot.guard';
 import { sanitize, sanitizeObject } from '../../core/utils/sanitize';
 import { Public } from '../../core/auth/public.decorator';
-import { LeadFormsService } from '../lead-forms/lead-forms.service';
+import { LEAD_FORMS_PORT, type LeadFormsPort } from '../../core/ports/platform-ports';
 
 /** The member a request acts for, as AuthMiddleware attaches it (read by the revenue-read checks below). */
 function requestActor(req: Request): { id?: string; role?: string } | undefined {
@@ -73,7 +73,7 @@ export class SiteController {
     @Optional() @Inject(BrandSiteSetupService) private readonly brandSiteSetup?: BrandSiteSetupService,
     @Optional() @Inject(CustomDomainService) private readonly customDomains?: CustomDomainService,
     @Optional() @Inject(ExternalWebsiteImporterService) private readonly websiteImporter?: ExternalWebsiteImporterService,
-    @Optional() @Inject(LeadFormsService) private readonly leadFormsService?: LeadFormsService,
+    @Optional() @Inject(LEAD_FORMS_PORT) private readonly leadFormsService?: LeadFormsPort,
   ) {}
 
   @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)

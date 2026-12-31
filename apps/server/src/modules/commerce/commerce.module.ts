@@ -1,5 +1,6 @@
 import { Global, Module, forwardRef } from '@nestjs/common';
 import { COMMERCE_INVOICE_PORT, GMAIL_PORT } from '../../core/ports/commerce-structure-ports';
+import { DRIVE_INTAKE_PORT } from '../../core/ports/platform-ports';
 import { CommerceController } from './commerce.controller';
 import { AccountingController } from './accounting.controller';
 import { CommerceAiController } from './commerce-ai.controller';
@@ -140,6 +141,7 @@ import type { NotificationsModule as NotificationsModuleType } from '../notifica
     PlanLimitGuard,
     DocumentTemplateService,
     DriveIntakeOrchestrator,
+    { provide: DRIVE_INTAKE_PORT, useExisting: DriveIntakeOrchestrator },
     DriveIntakeListener,
   ],
   exports: [
@@ -166,6 +168,7 @@ import type { NotificationsModule as NotificationsModuleType } from '../notifica
     TimeCostService,
     DocumentTemplateService,
     DriveIntakeOrchestrator,
+    DRIVE_INTAKE_PORT,
     ReadyToSendService,
   ],
 })

@@ -7,7 +7,6 @@ import { NotificationsModule } from '../notifications/notifications.module';
 import { CrmModule } from '../crm/crm.module';
 import { CommerceModule } from '../commerce/commerce.module';
 import { CatalogModule } from '../catalog/catalog.module';
-import { LeadFormsModule } from '../lead-forms/lead-forms.module';
 import { FinanceModule } from '../finance/finance.module';
 import { PublicEventsModule } from '../public-events/public-events.module';
 import { SubscriptionsModule } from '../subscriptions/subscriptions.module';
@@ -40,7 +39,6 @@ import { ExternalWebsiteImporterService } from './external-website-importer.serv
     CrmModule,
     CommerceModule,
     CatalogModule,
-    LeadFormsModule,
     FinanceModule,
     forwardRef(() => PublicEventsModule),
   ],

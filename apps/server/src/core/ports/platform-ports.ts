@@ -18,6 +18,12 @@ export const COMMUNICATIONS_PORT = Symbol.for('KEYFLOWOS.PORT.COMMUNICATIONS');
 export const GENOME_SIGNAL_PORT = Symbol.for('KEYFLOWOS.PORT.GENOME_SIGNAL');
 export const APPROVAL_REQUEST_PORT = Symbol.for('KEYFLOWOS.PORT.APPROVAL_REQUEST');
 export const CALENDAR_PORT = Symbol.for('KEYFLOWOS.PORT.CALENDAR');
+export const DELEGATION_LOOP_PORT = Symbol.for('KEYFLOWOS.PORT.DELEGATION_LOOP');
+export const AUTOPILOT_PORT = Symbol.for('KEYFLOWOS.PORT.AUTOPILOT');
+export const EMAIL_MARKETING_PORT = Symbol.for('KEYFLOWOS.PORT.EMAIL_MARKETING');
+export const CALENDAR_QUERY_PORT = Symbol.for('KEYFLOWOS.PORT.CALENDAR_QUERY');
+export const LEAD_FORMS_PORT = Symbol.for('KEYFLOWOS.PORT.LEAD_FORMS');
+export const DRIVE_INTAKE_PORT = Symbol.for('KEYFLOWOS.PORT.DRIVE_INTAKE');
 
 export type EventSource = 'web' | 'mobile' | 'email' | 'whatsapp' | 'api' | 'worker' | 'ai';
 
@@ -224,6 +230,7 @@ export interface GenomeSignalPort {
       sourceEntityId: string;
       summary: string;
       evidenceStrength?: number;
+      occurredAt?: string;
     }>;
     confidence?: number;
   }): Promise<unknown>;
@@ -235,10 +242,21 @@ export interface ApprovalRequestPort {
     requestType: string;
     requesterId: string;
     title: string;
-    description?: string;
+    description?: string | null;
     payload?: Record<string, unknown>;
+    threshold?: number;
     steps: Array<{ stepOrder: number; approverId: string }>;
-  }): Promise<unknown>;
+  }): Promise<{ id: string; status: string } & Record<string, unknown>>;
+  listForBusiness(
+    businessId: string,
+    options?: { status?: string; requestType?: string; limit?: number; offset?: number },
+  ): Promise<{ items: unknown[]; total: number }>;
+  decideStep(input: {
+    approvalRequestId: string;
+    approverId: string;
+    decision: 'approve' | 'reject';
+    comment?: string | null;
+  }): Promise<{ status?: string } | null | undefined>;
 }
 
 export interface CalendarPortEvent {
@@ -260,4 +278,103 @@ export interface CalendarPort {
     timeMin: string,
     timeMax: string,
   ): Promise<CalendarPortEvent[]>;
+}
+
+export interface DelegationLoopPort {
+  ensureLoopsForBusiness(businessId: string): Promise<unknown>;
+  getLoops(businessId: string): Promise<Array<{ id: string; loopType: string } & Record<string, unknown>>>;
+  runLoop(
+    businessId: string,
+    loopId: string,
+  ): Promise<{ runId: string; status: string; itemsMatched: number; actionsCreated: number }>;
+}
+
+export interface AutopilotPort {
+  createTask(input: {
+    businessId: string;
+    title: string;
+    description?: string;
+    category: string;
+    priority?: string;
+    autoExecutable?: boolean;
+    requiresApproval?: boolean;
+    approvalData?: Record<string, unknown>;
+    scheduledFor?: Date;
+    dueDate?: Date;
+    relatedType?: string;
+    relatedId?: string;
+    aiContext?: Record<string, unknown>;
+  }): Promise<unknown>;
+}
+
+export interface EmailMarketingPort {
+  createCampaign(input: {
+    businessId: string;
+    name: string;
+    subject: string;
+    body: string;
+    segmentFilter?: unknown;
+    scheduledAt?: string;
+  }): Promise<{ id: string } & Record<string, unknown>>;
+  updateCampaign(input: {
+    businessId: string;
+    id: string;
+    name?: string;
+    subject?: string;
+    body?: string;
+    segmentFilter?: unknown;
+    scheduledAt?: string;
+  }): Promise<{ id: string; name: string } & Record<string, unknown>>;
+  sendCampaign(
+    businessId: string,
+    id: string,
+  ): Promise<{
+    sent: number;
+    gmailDelivered: number;
+    gmailFailed: number;
+    suppressed: number;
+    warning?: string;
+  } & Record<string, unknown>>;
+  queueCampaign(
+    businessId: string,
+    id: string,
+    scheduledAt: string,
+  ): Promise<{ id: string; name: string; status: string; scheduledAt: unknown } & Record<string, unknown>>;
+}
+
+export interface CalendarQueryPort {
+  createManualEvent(
+    businessId: string,
+    userId: string,
+    body: {
+      title: string;
+      description?: string | null;
+      type: string;
+      module?: string;
+      startAt: string;
+      endAt?: string | null;
+      allDay?: boolean;
+      timezone?: string | null;
+      priority?: 'LOW' | 'NORMAL' | 'HIGH' | 'URGENT';
+      visibility?: 'PRIVATE' | 'TEAM' | 'PUBLIC';
+      color?: string | null;
+      contactId?: string | null;
+    },
+  ): Promise<{ id: string; title: string; startAt: unknown } & Record<string, unknown>>;
+}
+
+export interface LeadFormsPort {
+  getPublicForm(formId: string): Promise<unknown>;
+}
+
+export interface DriveIntakePort {
+  assertApproverMayRunPlan(businessId: string, userId: string): Promise<unknown>;
+  executePlan(
+    businessId: string,
+    intakeId: string,
+    userId: string,
+    plan: unknown,
+  ): Promise<unknown>;
+  buildPlan(businessId: string, intakeId: string): Promise<unknown>;
+  createApprovalItem(businessId: string, plan: unknown): Promise<unknown>;
 }

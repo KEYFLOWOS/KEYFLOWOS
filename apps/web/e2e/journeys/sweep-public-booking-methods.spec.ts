@@ -70,7 +70,6 @@ async function openCart(page: Page): Promise<Locator> {
     for (const close of [() => page.keyboard.press("Escape"), () => page.mouse.click(5, 5)]) {
       if (await door.click({ trial: true, timeout: 3_000 }).then(() => true).catch(() => false)) break;
       await close();
-      await page.waitForTimeout(500);
     }
     await door.click();
   }

@@ -205,9 +205,9 @@ async function menuNames(page: Page): Promise<string[]> {
   const more = page.getByRole("button", { name: /^(more|menu|open menu|open navigation)$/i }).filter({ visible: true });
   if (await more.count()) {
     await more.first().click();
-    await page.waitForTimeout(600);
-    for (const n of await names()) seen.add(n);
     const drawer = page.getByRole("dialog").filter({ visible: true });
+    await drawer.first().waitFor({ state: "visible", timeout: 2_000 }).catch(() => {});
+    for (const n of await names()) seen.add(n);
     if (await drawer.count()) for (const n of await drawer.getByRole("link").filter({ visible: true }).allInnerTexts()) seen.add(n.replace(/\s+/g, " ").trim());
     await page.keyboard.press("Escape");
   }
@@ -304,8 +304,13 @@ test.describe("journey J: work with my team safely", () => {
     await pickRole(form, /^admin/i);
     expect((await sendInvite(page, owner, admin)).status).toBe(201);
     await test.step("after an Admin invite the invite form's role control shows the default again", async () => {
-      await page.waitForTimeout(500);
-      expect.soft(await roleShown(await inviteForm(page)), "the invite form's role after the Admin invite (BUG-115: still Admin)").toBe(defaultRole);
+      await expect
+        .configure({ soft: true })
+        .poll(() => inviteForm(page).then(roleShown), {
+          timeout: 5_000,
+          message: "the invite form's role after the Admin invite (BUG-115: still Admin)",
+        })
+        .toBe(defaultRole);
     });
     await test.step("the next invite, role untouched, is not an Admin", async () => {
       expect((await sendInvite(page, owner, next)).status).toBe(201);
@@ -498,8 +503,15 @@ test.describe("journey J: work with my team safely", () => {
       const accountMenu = page.getByRole("button", { name: /user menu|account menu|my account|avatar|^me$/i }).filter({ visible: true });
       const name = /my (account|profile)/i;
       const mine = () => page.getByRole("menuitem", { name }).or(page.getByRole("link", { name })).or(page.getByRole("button", { name })).filter({ visible: true });
-      if (await accountMenu.count()) await accountMenu.first().click({ timeout: 20_000 });
-      await page.waitForTimeout(500);
+      if (await accountMenu.count()) {
+        await accountMenu.first().click({ timeout: 20_000 });
+        await mine()
+          .or(page.getByRole("dialog", { name: /navigation/i }))
+          .filter({ visible: true })
+          .first()
+          .waitFor({ state: "visible", timeout: 2_000 })
+          .catch(() => {});
+      }
       const navOpen = await page.getByRole("dialog", { name: /navigation/i }).filter({ visible: true }).count();
       if (!(await mine().count()) && !navOpen) {
         const drawer = page.getByRole("button", { name: /^(open navigation menu|menu|more)$/i }).filter({ visible: true });

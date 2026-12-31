@@ -15,7 +15,6 @@ import { DealVelocityService } from './deal-velocity.service';
 import { DealHealthService } from './deal-health.service';
 import { DealIntelligenceSchedulerService } from './deal-intelligence-scheduler.service';
 import { WonLostReasonService } from './won-lost-reason.service';
-import { AutopilotModule } from '../autopilot/autopilot.module';
 import { forwardRef } from '@nestjs/common';
 import { CrmAccountsController } from './crm-accounts.controller';
 import { CrmAccountsService } from './crm-accounts.service';
@@ -69,7 +68,7 @@ import { EvidenceModule } from '../evidence/evidence.module';
 import { TaskAssignmentModule } from '../task-assignments/task-assignment.module';
 
 @Module({
-  imports: [SubscriptionsModule, forwardRef(() => AiModule), ConnectorModule, WhatsAppModule, TimelineModule, EvidenceModule, TaskAssignmentModule, forwardRef(() => AutopilotModule)],
+  imports: [SubscriptionsModule, forwardRef(() => AiModule), ConnectorModule, WhatsAppModule, TimelineModule, EvidenceModule, TaskAssignmentModule],
   controllers: [
     CrmController,
     CrmCustomFieldsController,

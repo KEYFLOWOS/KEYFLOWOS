@@ -2,7 +2,7 @@ import { Inject, Injectable, Logger, OnModuleDestroy, OnModuleInit } from '@nest
 import { OnEvent } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { runForTenant } from '../../core/tenant/tenant-context';
-import { AutopilotService } from '../autopilot/autopilot.service';
+import { AUTOPILOT_PORT, type AutopilotPort } from '../../core/ports/platform-ports';
 import { DealHealthService } from './deal-health.service';
 import { DealVelocityService } from './deal-velocity.service';
 import { schedulersDisabled } from '../../core/config/env';
@@ -37,7 +37,7 @@ export class DealIntelligenceSchedulerService implements OnModuleInit, OnModuleD
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(DealHealthService) private readonly health: DealHealthService,
     @Inject(DealVelocityService) private readonly velocity: DealVelocityService,
-    @Inject(AutopilotService) private readonly autopilot: AutopilotService,
+    @Inject(AUTOPILOT_PORT) private readonly autopilot: AutopilotPort,
   ) {
     const env = Number(process.env.DEAL_INTEL_SCHEDULER_HOUR_UTC ?? '');
     this.targetHourUtc = Number.isFinite(env) && env >= 0 && env < 24 ? Math.floor(env) : DEFAULT_TARGET_HOUR_UTC;
