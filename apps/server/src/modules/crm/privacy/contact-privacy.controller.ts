@@ -27,6 +27,10 @@ import { ForgetContactDto, UpdatePrivacySettingsDto } from './dto/contact-privac
 import { ContactAuditService } from './contact-audit.service';
 import { ContactPrivacyService } from './contact-privacy.service';
 import { Public } from '../../../core/auth/public.decorator';
+import {
+  PublicRateLimit,
+  PublicRateLimitGuard,
+} from '../../../core/guards/public-rate-limit.guard';
 
 function clientMeta(req: Request) {
   const ip =
@@ -122,8 +126,10 @@ export class ContactPrivacyController {
     });
   }
 
-  // Public download — token in URL acts as auth.
+  // Public download — token in URL acts as auth, protected by PublicRateLimitGuard.
   @Public('Cryptographic export-token verified GDPR download')
+  @UseGuards(PublicRateLimitGuard)
+  @PublicRateLimit(30, 60_000)
   @Get('contact-exports/:token/download')
   async download(
     @Param('token') token: string,

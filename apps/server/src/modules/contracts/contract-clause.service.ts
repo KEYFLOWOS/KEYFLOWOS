@@ -3,7 +3,7 @@ import { Injectable, Logger, NotFoundException, BadRequestException } from '@nes
 import { ModuleRef } from '@nestjs/core';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { DocumentParsingService } from '../ingestion/document-parsing.service';
-import { AiUsageService } from '../ai/ai-usage.service';
+import { AI_USAGE_PORT, type AiUsagePort } from '../../core/ports/ai-usage.port';
 import { isIP } from 'node:net';
 import {
   CheckedAddress,
@@ -341,8 +341,15 @@ export class ContractClauseService {
   private getDocling() {
     return this.moduleRef.get(DocumentParsingService, { strict: false });
   }
-  private getAiUsage() {
-    return this.moduleRef.get(AiUsageService, { strict: false });
+  private async resolveAiUsage(): Promise<AiUsagePort> {
+    try {
+      const viaPort = this.moduleRef.get<AiUsagePort>(AI_USAGE_PORT, { strict: false });
+      if (viaPort) return viaPort;
+    } catch (err) {
+      void err; // Fall through to concrete class lookup for isolated ModuleRef test harnesses.
+    }
+    const { AiUsageService } = await import('../ai/ai-usage.service');
+    return this.moduleRef.get<AiUsagePort>(AiUsageService, { strict: false });
   }
 
   async extractClauses(
@@ -370,7 +377,8 @@ export class ContractClauseService {
     }
 
     const prompt = this.buildClausePrompt(text.slice(0, 14000), contract.title ?? filename);
-    const response = await this.getAiUsage().trackAndComplete(
+    const aiUsage = await this.resolveAiUsage();
+    const response = await aiUsage.trackAndComplete(
       businessId,
       undefined,
       'contract_clause_extract',

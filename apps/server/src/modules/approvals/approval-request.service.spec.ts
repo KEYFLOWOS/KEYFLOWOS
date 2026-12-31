@@ -97,6 +97,15 @@ function createMockPrisma() {
               store.approvalSteps.set(args.where.id, updated);
               return updated;
             },
+            updateMany: async (args: any) => {
+              const existing = store.approvalSteps.get(args.where.id);
+              if (!existing || (args.where.status && existing.status !== args.where.status)) {
+                return { count: 0 };
+              }
+              const updated = { ...existing, ...args.data };
+              store.approvalSteps.set(args.where.id, updated);
+              return { count: 1 };
+            },
           },
           approvalRequest: {
             update: async (args: any) => {
@@ -105,6 +114,19 @@ function createMockPrisma() {
               const updated = { ...existing, ...args.data };
               store.approvalRequests.set(args.where.id, updated);
               return updated;
+            },
+            updateMany: async (args: any) => {
+              const existing = store.approvalRequests.get(args.where.id);
+              if (
+                !existing ||
+                (args.where.status && existing.status !== args.where.status) ||
+                (args.where.currentStep !== undefined && existing.currentStep !== args.where.currentStep)
+              ) {
+                return { count: 0 };
+              }
+              const updated = { ...existing, ...args.data };
+              store.approvalRequests.set(args.where.id, updated);
+              return { count: 1 };
             },
           },
         };
@@ -412,5 +434,31 @@ describe('ApprovalRequestService', () => {
     await expect(svc.assertMayCreateApprovalRequest('biz_1', 'staff_exp', 'unknown_type')).rejects.toThrow(
       'requires operations:write',
     );
+  });
+
+  it('rejects concurrent TOCTOU double-decide with ConflictException when atomic CAS updateMany matches 0 rows (Wave 3B)', async () => {
+    const prisma = createMockPrisma();
+    const emitter = createMockEmitter();
+    const svc = new ApprovalRequestService(prisma as any, emitter as any);
+
+    const created = await svc.createRequest({
+      businessId: 'biz_1',
+      requesterId: 'user_1',
+      requestType: 'expense',
+      title: 'Concurrent payout',
+      steps: [{ stepOrder: 0, approverId: 'manager_1' }],
+    });
+
+    // Simulate two concurrent callers passing the initial read simultaneously before either commits.
+    const [r1, r2] = await Promise.allSettled([
+      svc.decideStep({ approvalRequestId: created.id, approverId: 'manager_1', decision: 'approve' }),
+      svc.decideStep({ approvalRequestId: created.id, approverId: 'manager_1', decision: 'approve' }),
+    ]);
+
+    const fulfilled = [r1, r2].filter((r) => r.status === 'fulfilled');
+    const rejected = [r1, r2].filter((r) => r.status === 'rejected') as PromiseRejectedResult[];
+    expect(fulfilled).toHaveLength(1);
+    expect(rejected).toHaveLength(1);
+    expect(rejected[0].reason.message).toMatch(/already decided/i);
   });
 });

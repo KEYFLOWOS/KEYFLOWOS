@@ -12,6 +12,7 @@ const AI_SUGGEST_URL = process.env.NEXT_PUBLIC_AI_SUGGEST_URL;
 
 import { fetchWithRetry, providerUnavailableCode, type ProviderUnavailableCode } from "./fetch-with-retry";
 import { refreshAccessToken } from "./workspace";
+import { getInMemoryAccessToken, getInMemoryAdminToken } from "./auth/session-memory";
 import { unsendableRequest } from "./api/_defaults";
 import { flightRecorder } from "./telemetry/flight-recorder";
 import { checkAndEmitUndoForDeletePath } from "./telemetry/ai-draft-diff";
@@ -121,20 +122,41 @@ function buildHeaders(initHeaders?: HeadersInit) {
 function getAuthHeaders(): Record<string, string> {
   if (typeof window === "undefined") return {};
   // Admin tokens take precedence on admin routes; regular tokens are the default.
-  const adminToken = window.localStorage?.getItem("kf_admin_token");
-  const userToken = window.localStorage?.getItem("kf_token");
+  // R31: read from in-memory session store first (falling back to legacy localStorage
+  // for unit-test harnesses); browser persistence lives in server-set HttpOnly cookies.
+  const adminToken = getInMemoryAdminToken() ?? window.localStorage?.getItem("kf_admin_token");
+  const userToken = getInMemoryAccessToken() ?? window.localStorage?.getItem("kf_token");
   const token = adminToken ?? userToken;
   return token ? { Authorization: `Bearer ${token}` } : {};
 }
 
 const DEFAULT_TIMEOUT_MS = 30_000;
 
+/**
+ * Public unauthenticated storefront/customer-link API paths must NOT send
+ * cross-origin cookies (`credentials: "include"`): doing so leaks a logged-in
+ * founder's session cookie to public endpoints and violates CORS whenever an
+ * endpoint or edge cache answers with `Access-Control-Allow-Origin: *`.
+ */
+const PUBLIC_API_PATH_RE = /(?:^|\/)public\/|^\/identity\/businesses\/slug\//;
+
+function isPublicUnauthenticatedApiUrl(url: string): boolean {
+  const withoutOrigin = url.replace(/^https?:\/\/[^/]+/i, "");
+  const pathname = withoutOrigin.split(/[?#]/, 1)[0] ?? "";
+  return PUBLIC_API_PATH_RE.test(pathname);
+}
+
 function fetchWithTimeout(
   url: string,
   init: RequestInit,
   timeoutMs = DEFAULT_TIMEOUT_MS,
 ): Promise<Response> {
-  return fetchWithRetry(url, init, { timeoutMs, retries: 3 });
+  const defaultCredentials: RequestCredentials = isPublicUnauthenticatedApiUrl(url) ? "same-origin" : "include";
+  return fetchWithRetry(
+    url,
+    { credentials: init.credentials ?? defaultCredentials, ...init },
+    { timeoutMs, retries: 3 },
+  );
 }
 
 /**
@@ -277,6 +299,7 @@ export async function apiPostOnce<T>({ path, body, authorization, signal }: {
   try {
     const res = await fetch(`${API_BASE}${path}`, {
       method: "POST",
+      credentials: "include",
       headers: { "Content-Type": "application/json", Authorization: authorization },
       body: JSON.stringify(body),
       signal,

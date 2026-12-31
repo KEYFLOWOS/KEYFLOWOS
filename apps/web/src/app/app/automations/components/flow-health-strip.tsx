@@ -67,7 +67,7 @@ export function FlowHealthStrip({ stats }: FlowHealthStripProps) {
   ];
 
   return (
-    <div className="grid grid-cols-4 sm:grid-cols-7 gap-px rounded-xl overflow-hidden border border-border/40 bg-border/40">
+    <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-px rounded-xl overflow-hidden border border-border/40 bg-border/40">
       {metrics.map((m) => (
         <div
           key={m.label}

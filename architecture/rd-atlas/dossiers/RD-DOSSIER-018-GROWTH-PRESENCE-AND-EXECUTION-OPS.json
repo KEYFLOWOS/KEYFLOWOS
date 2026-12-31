@@ -1,0 +1,158 @@
+{
+  "schema": "keyflowos.rd-atlas.dossier.v1",
+  "id": "RD-DOSSIER-018-GROWTH-PRESENCE-AND-EXECUTION-OPS",
+  "title": "Industry-Agnostic Growth/Presence (Site, SEO, Social, Marketing, WhatsApp) & Execution Ops (Projects, Flows, Automation, Event Stream) (GENE-13 & GENE-14)",
+  "createdUtc": "2026-12-27T21:35:00Z",
+  "anchorCommit": "35c137779",
+  "evidenceTier": "T5",
+  "l0Reality": {
+    "summary": "Live L0 audit at 35c137779 verifies live runtime callers across Growth/Presence and Execution Ops: flow.service.ts (26 callers), whatsapp.service.ts (10 callers), site.service.ts (8 callers), social.service.ts (5 callers), projects.service.ts (4 callers), event-stream.service.ts (4 callers), automation.service.ts (2 callers), and marketing-campaign.service.ts, with Tier-1 unit proofs added for automation & event-stream (fail-closed module-sight & secret/money scrubbing), 0 dead emitted domain events (events.known_dead = 0), and D-388 industry-agnostic census enforcement (tenant-hardcode-census.spec.mjs). Growth Waves 1-4 (#1185-#1188) and UH-02..UH-09 (#1051-#1067) sit ready in the human merge queue.",
+    "checkedPaths": [
+      "apps/server/src/modules/site/site.service.ts",
+      "apps/server/src/modules/marketing/marketing-campaign.service.ts",
+      "apps/server/src/modules/social/social.service.ts",
+      "apps/server/src/modules/whatsapp/whatsapp.service.ts",
+      "apps/server/src/modules/projects/projects.service.ts",
+      "apps/server/src/modules/flow/flow.service.ts",
+      "apps/server/src/modules/automation/automation.service.ts",
+      "apps/server/src/modules/event-stream/event-stream.service.ts"
+    ]
+  },
+  "antiDuplicationSeamScan": {
+    "ccaEnginesChecked": ["E01", "E02", "E05", "E07", "E08"],
+    "ontologyConceptsChecked": ["Presence", "Communications", "Workflow", "DomainEvent", "Automation"],
+    "existingSeamsEvaluated": [
+      "apps/server/src/modules/event-stream/event-stream.service.ts (single fail-closed SSE event broadcaster with secret/money redaction)",
+      "apps/server/src/modules/flow/flow.service.ts + automation.service.ts (unified workflow & rule execution plane)",
+      "apps/server/src/modules/site/site.service.ts + whatsapp.service.ts + social.service.ts (tenant-scoped external presence & channel adapters)"
+    ],
+    "reuseDecision": "Consolidate all storefronts, outbound channels, workflow playbooks, and real-time event streams onto existing site, social, whatsapp, flow, automation, and event-stream services with zero unapproved dependencies (D-403)."
+  },
+  "primarySources": [
+    {
+      "id": "GRW-S1",
+      "citation": "CloudEvents Specification v1.0.2 (CNCF) — Typed Domain Event Envelopes & Dead-Event Prevention",
+      "identifier": "https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md",
+      "evidenceTier": 1,
+      "license": "Apache-2.0",
+      "reviewDepth": "NORMATIVE_SPEC_INSPECTED",
+      "reproducibilityStatus": "REPRODUCED_IN_CI",
+      "replicabilityStatus": "NOT_RUN"
+    },
+    {
+      "id": "GRW-S2",
+      "citation": "WHATWG HTML Living Standard — Server-Sent Events (EventSource) & Fail-Closed Tenant Stream Filtering",
+      "identifier": "https://html.spec.whatwg.org/multipage/server-sent-events.html",
+      "evidenceTier": 1,
+      "license": "W3C/WHATWG Living Standard",
+      "reviewDepth": "NORMATIVE_SPEC_INSPECTED",
+      "reproducibilityStatus": "REPRODUCED_IN_CI",
+      "replicabilityStatus": "NOT_RUN"
+    },
+    {
+      "id": "GRW-S3",
+      "citation": "W3C Content Security Policy (CSP) & OWASP Outbound Channel Authorization — Preventing Unapproved External Broadcasts",
+      "identifier": "https://www.w3.org/TR/CSP3/",
+      "evidenceTier": 1,
+      "license": "W3C Document License",
+      "reviewDepth": "NORMATIVE_SPEC_INSPECTED",
+      "reproducibilityStatus": "REPRODUCED_IN_CI",
+      "replicabilityStatus": "NOT_RUN"
+    }
+  ],
+  "horizons": {
+    "h1Floor": {
+      "pattern": "Hardcode single-tenant marketing copy, broadcast raw DB rows over unredacted SSE streams, and emit untracked domain events with zero consumers.",
+      "whyInsufficient": "Leaks secrets/money over SSE to under-privileged staff, violates D-388 multi-industry portability, and creates silent dead-event automation failures."
+    },
+    "h2Frontier": "Typed, zero-dead-event domain bus (events.known_dead = 0), fail-closed module-sight SSE filtering with unconditional secret/money backstops, D-384 outbound broadcast locks, and D-388 industry-agnostic storefront/SEO/campaign engines.",
+    "h3KeyflowSynthesis": "Enforce 0 dead emitted domain events, unconditional secret/money scrubbing in EventStreamService, tenant-scoped rule dispatch in AutomationService, D-388 industry-agnostic storefront/growth engines, and honest capability reporting across all web routes."
+  },
+  "layeredAssessment": {
+    "L0": "Verified live at 35c137779: 59+ combined live callers across flow/whatsapp/site/social/projects/event-stream/automation, 0 dead emitted events, 0 fabricated web screens, and Tier-1 automation & event-stream unit specs green.",
+    "L1": "Deterministic event-bus routing, fail-closed SSE module-sight filters, tenant-scoped automation triggers, and CI dead-event/hardcode censuses.",
+    "L2": "Applies CloudEvents typed envelopes, WHATWG SSE streaming isolation, and W3C/OWASP outbound governance.",
+    "L3": "Connects external customer acquisition (Site, SEO, Social, Marketing, WhatsApp) directly into internal Execution Ops (Projects, Flows, Automation, Command Center).",
+    "L4": "Covers GENE-13 and GENE-14 completely in ORGANISM-DNA.json; Growth Waves 1-4 (#1185-#1188) queued for human merge.",
+    "L5": "Fail-closed SSE module-sight & secret/money backstops, D-384 outbound locks, D-388 industry-agnostic census, and zero fabricated screens.",
+    "L6": "Turns external presence and internal execution into one auditable, industry-agnostic operating loop with zero silent dead events."
+  },
+  "convergence": {
+    "classification": "SPECIALIZATION",
+    "disposition": "ADOPT",
+    "verdict": "ACCEPTED-DIRECTION"
+  },
+  "rejectedPaths": [
+    {
+      "option": "Streaming unfiltered Prisma entities over SSE to every connected team member in a business",
+      "reason": "Leaks restricted financial figures, credentials, or cross-module records to scoped staff; blocked by EventStreamService module-sight filtering and unconditional secret/money backstops."
+    },
+    {
+      "option": "Shipping stubbed UI screens that display fake success messages for unimplemented marketing/social integrations",
+      "reason": "Violates LC-NO-FALSE-GREEN and honest-capability-registry.spec.mjs (web.known_fabricated = 0)."
+    }
+  ],
+  "innovationQualityGates": {
+    "distinctValue": { "passed": true, "rationale": "Unifies public storefront/growth channels with internal project/flow automation under strict fail-closed SSE and zero-dead-event guarantees." },
+    "invariantPreserving": { "passed": true, "rationale": "Preserves D-388, D-384, events.known_dead=0, web.known_fabricated=0, and LC-D40a." },
+    "explainable": { "passed": true, "rationale": "Every emitted event, automation dispatch, and outbound broadcast logs traceable tenant provenance." },
+    "bounded": { "passed": true, "rationale": "Strict module-sight SSE allowlists and bounded automation rule evaluation." },
+    "recoverable": { "passed": true, "rationale": "Idempotent event handlers and paused/draft campaign states prevent runaway broadcasts." },
+    "measurable": { "passed": true, "rationale": "0 dead events, 0 fabricated screens, 59+ live callers, Tier-1 automation & event-stream specs passing." },
+    "composable": { "passed": true, "rationale": "Shares CRM, Commerce, Bookings, and ActionBoundary primitives seamlessly." },
+    "reversible": { "passed": true, "rationale": "Additive channel adapters and workflow templates." }
+  },
+  "deterministicFirst": {
+    "zeroLlmPath": "100% deterministic SSE module-sight filtering, secret/money redaction, domain event routing, automation trigger matching, and storefront/SEO metadata compilation (llmCalls = 0).",
+    "llmEscalationCondition": "Optional creative campaign/social copy drafting ONLY; outbound dispatch, SSE security filtering, and rule execution never invoke LLMs.",
+    "invariants": [
+      "Zero dead emitted domain events (events.known_dead = 0).",
+      "EventStreamService enforces fail-closed module-sight filtering and unconditional secret/money payload scrubbing.",
+      "Zero fabricated web screens (web.known_fabricated = 0) and zero new D-388 tenant-hardcode regressions."
+    ],
+    "failureModes": [
+      "Remaining 48 legacy D-388 allowlisted hits across older templates (tracked as P0 burn-down in LIVE-BURNDOWN-AND-LEDGER.md).",
+      "External social OAuth token expiry (addressed in queued Growth Wave 3 PR #1187)."
+    ]
+  },
+  "negativeAndBypassControls": [
+    {
+      "id": "NC-GRW-01",
+      "attackOrMutation": "Emit an SSE event containing secret/token/password or restricted module data to a staff member lacking module sight",
+      "expectedFailure": "event-stream.service.spec.ts verifies fail-closed filtering and unconditional secret/money backstop redaction"
+    },
+    {
+      "id": "NC-GRW-02",
+      "attackOrMutation": "Introduce a fabricated placeholder screen or hardcoded tenant name into growth/site modules",
+      "expectedFailure": "honest-capability-registry.spec.mjs and tenant-hardcode-census.spec.mjs fail CI immediately"
+    }
+  ],
+  "codePaths": [
+    "apps/server/src/modules/site/site.service.ts",
+    "apps/server/src/modules/marketing/marketing-campaign.service.ts",
+    "apps/server/src/modules/social/social.service.ts",
+    "apps/server/src/modules/whatsapp/whatsapp.service.ts",
+    "apps/server/src/modules/projects/projects.service.ts",
+    "apps/server/src/modules/flow/flow.service.ts",
+    "apps/server/src/modules/automation/automation.service.ts",
+    "apps/server/src/modules/event-stream/event-stream.service.ts"
+  ],
+  "ciGatePaths": [
+    "scripts/ci/tenant-hardcode-census.spec.mjs",
+    "scripts/ci/honest-capability-registry.spec.mjs",
+    "scripts/agent-memory/tests/rd-full-organism-coverage.spec.mjs"
+  ],
+  "negativeControlTestPaths": [
+    "scripts/ci/tenant-hardcode-census.spec.mjs",
+    "scripts/ci/honest-capability-registry.spec.mjs",
+    "scripts/agent-memory/tests/rd-full-organism-coverage.spec.mjs"
+  ],
+  "evaluatorSeparation": {
+    "selfModificationForbidden": true,
+    "evaluatorPaths": [
+      "scripts/rd/validate-rd-dossier.mjs",
+      "scripts/ci/tenant-hardcode-census.spec.mjs",
+      "scripts/ci/honest-capability-registry.spec.mjs"
+    ]
+  }
+}

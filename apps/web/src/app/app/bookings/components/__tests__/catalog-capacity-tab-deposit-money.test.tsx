@@ -21,7 +21,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import type { ComponentType } from "react";
 import { render, screen, cleanup, fireEvent, within } from "@testing-library/react";
-import { percentOf as serverPercentOf } from "../../../../../../../server/src/modules/commerce/money";
+import { percentOf as serverPercentOf } from "@keyflow/shared";
 
 const api = vi.hoisted(() => ({ apiPatch: vi.fn() }));
 

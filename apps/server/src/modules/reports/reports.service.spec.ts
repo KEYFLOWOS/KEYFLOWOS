@@ -117,5 +117,19 @@ describe('ReportsService (Audit Finding 5 — zero silent 1,000-row truncation)'
     expect(report.metrics.expenses.count).toBe(1320);
     expect(report.metrics.expenses.total).toBe(42000.75);
     expect(report.metrics.expenses.topVendors).toEqual([{ vendor: 'Big Supplier', total: 25000.5 }]);
+
+    // 4. Wave 3B (D-13 single-currency conservation): every DB aggregate/groupBy scopes strictly to business currency
+    expect(invoiceGroupBy).toHaveBeenCalledWith(
+      expect.objectContaining({ where: expect.objectContaining({ currency: 'TTD' }) }),
+    );
+    expect(prismaClient.invoice.aggregate).toHaveBeenCalledWith(
+      expect.objectContaining({ where: expect.objectContaining({ currency: 'TTD' }) }),
+    );
+    expect(prismaClient.expense.aggregate).toHaveBeenCalledWith(
+      expect.objectContaining({ where: expect.objectContaining({ currency: 'TTD' }) }),
+    );
+    expect(prismaClient.expense.groupBy).toHaveBeenCalledWith(
+      expect.objectContaining({ where: expect.objectContaining({ currency: 'TTD' }) }),
+    );
   });
 });

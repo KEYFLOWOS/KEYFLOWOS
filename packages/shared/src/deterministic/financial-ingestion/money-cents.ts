@@ -67,30 +67,49 @@ export function parseMoneyToCents(
   let s = trimmed;
   let sign = 1;
 
-  // Accounting parentheses e.g. "(1,250.75)" or "(TT$50.00)"
+  // Strip trailing ISO currency code or CR/DR indicator first so formats like
+  // "(100.00) DR" or "100.00 DR" normalize cleanly before parentheses/sign parsing.
+  let hasDebitSuffix = false;
+  s = s.trimEnd().replace(/(?:TTD|USD|GBP|EUR|CAD|JMD|BBD|XCD|CR|DR)$/i, (match) => {
+    const token = match.toUpperCase();
+    if (token === 'DR') hasDebitSuffix = true;
+    return '';
+  }).trimEnd();
+
+  // Accounting parentheses e.g. "(1,250.75)", "(TT$50.00)", or "(100.00) DR"
+  let hasParensNeg = false;
   if (s.startsWith('(') && s.endsWith(')')) {
+    hasParensNeg = true;
     sign *= -1;
     s = s.slice(1, -1).trim();
   }
 
-  // Strip common ISO currency codes and currency symbols (prefix or suffix).
+  // Strip common ISO currency codes and currency symbols (prefix or trailing inside parens).
   s = s.replace(/^(?:TT\$|US\$|CA\$|AU\$|EC\$|JM\$|BB\$|TTD|USD|GBP|EUR|CAD|JMD|BBD|XCD|[$£€])/i, '').trimStart();
   s = s.trimEnd().replace(/(?:TTD|USD|GBP|EUR|CAD|JMD|BBD|XCD|CR|DR)$/i, (match) => {
     const token = match.toUpperCase();
-    if (token === 'DR') sign *= -1;
+    if (token === 'DR') hasDebitSuffix = true;
     return '';
   }).trimEnd();
 
   // Leading or trailing sign
+  let hasExplicitMinus = hasParensNeg;
   if (s.startsWith('-')) {
+    hasExplicitMinus = true;
     sign *= -1;
     s = s.slice(1).trim();
   } else if (s.startsWith('+')) {
     s = s.slice(1).trim();
   }
   if (s.endsWith('-')) {
+    hasExplicitMinus = true;
     sign *= -1;
     s = s.slice(0, -1).trim();
+  }
+  // Apply DR suffix as negative without double-negating an already negative amount
+  // (e.g. "-100.00 DR" -> -10000, "(100.00) DR" -> -10000).
+  if (hasDebitSuffix && !hasExplicitMinus && sign > 0) {
+    sign = -1;
   }
 
   // Re-strip currency code or symbol if it appeared after the minus sign (e.g. "-TT$120.50", "-USD 64305.68")

@@ -4,7 +4,7 @@ import { Inject, Injectable, Logger, OnModuleDestroy, OnModuleInit } from '@nest
 import { PrismaService } from '../prisma/prisma.service';
 import { ConnectorRegistryService } from './connector-registry.service';
 import { ConnectorActivityService } from './connector-activity.service';
-import { NotificationsService } from '../../modules/notifications/notifications.service';
+import { NOTIFICATIONS_PORT, type NotificationsPort } from '../ports/platform-ports';
 import { ConnectorType, ConnectorStatus } from './connector.interface';
 import { safeInterval } from '../scheduling/safe-interval';
 import { schedulersDisabled } from '../config/env';
@@ -47,7 +47,7 @@ export class ConnectorHealthMonitorService implements OnModuleInit, OnModuleDest
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(ConnectorRegistryService) private readonly registry: ConnectorRegistryService,
     @Inject(ConnectorActivityService) private readonly activity: ConnectorActivityService,
-    @Inject(NotificationsService) private readonly notifications: NotificationsService,
+    @Inject(NOTIFICATIONS_PORT) private readonly notifications: NotificationsPort,
   ) {}
 
   onModuleInit() {

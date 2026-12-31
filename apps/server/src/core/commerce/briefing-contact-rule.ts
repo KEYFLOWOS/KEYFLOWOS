@@ -1,8 +1,8 @@
 import type { Prisma } from '@prisma/client';
 import type { PrismaService } from '../prisma/prisma.service';
-import { visibilityClause } from '../../modules/crm/crm-permissions.helper';
-import { contactWhereBase } from '../../modules/crm/crm.helpers';
-import type { TimelineViewer } from '../../modules/timeline/timeline-visibility';
+import { visibilityClause } from '../crm/crm-permissions.helper';
+import { contactWhereBase } from '../crm/crm.helpers';
+import type { TimelineViewer } from '../timeline/timeline-viewer.types';
 
 /**
  * W7-BRIEFINGS-REST (review SEC-W6BS-1; owner ruling D-63, as W5/W6 applied it to the morning and

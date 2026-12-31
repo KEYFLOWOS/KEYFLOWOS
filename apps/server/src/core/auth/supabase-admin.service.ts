@@ -43,8 +43,17 @@ export class SupabaseAdminService {
   }
 
   private getUrl(): string | null {
-    const v = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || '').trim();
-    return v.length > 0 ? v : null;
+    const raw = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || '').trim();
+    if (!raw) return null;
+    try {
+      const parsed = new URL(raw);
+      if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+        return parsed.origin;
+      }
+    } catch {
+      // Preserve trimmed value if a non-URL test stub is supplied.
+    }
+    return raw.replace(/\/+$/, '');
   }
 
   private getServiceRoleKey(): string | null {
@@ -313,6 +322,28 @@ export class SupabaseAdminService {
       // from success by design; surfacing it would leak whether the address
       // exists.
       this.logger.warn(`sendRecoveryEmail failed: ${error.message}`);
+    }
+  }
+
+  /**
+   * Ask Supabase to email a passwordless sign-in magic link to an EXISTING account.
+   *
+   * `shouldCreateUser: false` prevents login-surface magic-link requests from
+   * silently provisioning phantom accounts for typos or enumeration probes.
+   * Returns void deliberately — errors are logged, never thrown, so callers
+   * cannot tell a registered email from an unregistered one.
+   */
+  async sendMagicLinkEmail(email: string, redirectTo: string): Promise<void> {
+    const client = this.getClient();
+    const { error } = await client.auth.signInWithOtp({
+      email: email.trim().toLowerCase(),
+      options: {
+        emailRedirectTo: redirectTo,
+        shouldCreateUser: false,
+      },
+    });
+    if (error) {
+      this.logger.warn(`sendMagicLinkEmail failed: ${error.message}`);
     }
   }
 

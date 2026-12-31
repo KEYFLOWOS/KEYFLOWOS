@@ -138,6 +138,8 @@ export const LEDGERS = [
   { name: 'tests.lock_probe_mixed_files', file: 'apps/server/src/core/config/pg-lock-probe-census.spec.ts', constant: 'MIXED_PROBE_ALLOW_LIST', kind: 'record-keys', direction: 'shrink' },
   { name: 'tests.lock_probe_mixed_statements', file: 'apps/server/src/core/config/pg-lock-probe-census.spec.ts', constant: 'MIXED_PROBE_ALLOW_LIST', kind: 'record-sum', direction: 'shrink' },
   { name: 'tests.lock_probe_hand_written_files', file: 'apps/server/src/core/config/pg-lock-probe-census.spec.ts', constant: 'HAND_WRITTEN_PROBE_FILES', kind: 'strings', direction: 'shrink' },
+  // AUDIT-P0-WAVE-1: shrink-only allowlist of public Next.js App Router API routes.
+  { name: 'web.next_api_public_allowlist', file: 'apps/web/src/app/api/__tests__/next-api-auth-surface.test.ts', constant: 'PUBLIC_NEXT_API_ALLOWLIST', kind: 'object-keys', direction: 'shrink' },
   { name: 'tests.lock_probe_prisma_sql_regexes', file: 'apps/server/src/core/config/pg-lock-probe-census.spec.ts', constant: 'PRISMA_SQL_REGEX_ALLOW_LIST', kind: 'object-keys', direction: 'shrink' },
   { name: 'tests.lock_probe_race_budget_short', file: 'apps/server/src/core/config/pg-lock-probe-census.spec.ts', constant: 'RACE_BUDGET_ALLOW_LIST', kind: 'object-keys', direction: 'shrink' },
   // STATUS-RECORDED-DELIVERY part 1 (RND-STATUS-ID-ALIAS P2.6): packets guard G-ALIAS-5 may find named but not
@@ -183,6 +185,8 @@ export const LEDGERS = [
   { name: 'web.lib_client_importers', file: 'apps/web/src/__tests__/lib-client-importers.census.test.ts', constant: 'LIB_CLIENT_IMPORTERS_ALLOWLIST', kind: 'strings', direction: 'shrink' },
   // RR-MODEL-SELECTION-ONE-SEAM: shrink-only provider model-id literal allowlist outside canonical gateway seam.
   { name: 'ai.model_id_literal_allowlist', file: 'apps/server/src/modules/ai/model-id-census.spec.ts', constant: 'MODEL_ID_LITERAL_ALLOWLIST', kind: 'strings', direction: 'shrink' },
+  // DNA-GATE-03: shrink-only zero-test server module ceiling in architecture/ORGANISM-DNA.json.
+  { name: 'dna.zero_test_server_modules', file: 'architecture/ORGANISM-DNA.json', property: 'ratchetCeilings.maxZeroTestServerModules', kind: 'json-number', direction: 'shrink' },
 ];
 
 // Count data rows of the single markdown table whose header line matches.

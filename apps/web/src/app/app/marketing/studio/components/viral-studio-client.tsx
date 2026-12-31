@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { apiGet, apiPostSimple } from "@/lib/api";
+import { formatCurrencyShort } from "@/lib/currency";
 import { getStoredBusinessId } from "@/lib/workspace";
 
 interface DailyPromptCard {
@@ -591,7 +592,7 @@ export function ViralStudioClient() {
           <div className="rounded-xl border border-border/40 bg-card p-4 space-y-2.5">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5 text-violet-400" />
-              Thompson Bandit Hook Leaderboard (TT$ Weighted)
+              Thompson Bandit Hook Leaderboard (Revenue Weighted)
             </h3>
             <div className="space-y-2">
               {arms.slice(0, 5).map((arm) => (
@@ -610,7 +611,7 @@ export function ViralStudioClient() {
                       {Math.round(arm.posteriorMean * 100)}% score
                     </div>
                     <div className="text-[10px] text-muted-foreground">
-                      TT${arm.cumulativeRevenueTtd.toLocaleString()}
+                      {formatCurrencyShort(arm.cumulativeRevenueTtd, "USD")}
                     </div>
                   </div>
                 </div>

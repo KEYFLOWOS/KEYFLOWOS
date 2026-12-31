@@ -1,9 +1,10 @@
-import { Inject, Injectable, Logger, OnApplicationBootstrap } from '@nestjs/common';
+import { Inject, Injectable, Logger, OnApplicationBootstrap, Optional } from '@nestjs/common';
+import { ModuleRef } from '@nestjs/core';
 import { randomBytes } from 'crypto';
 import { PrismaService } from '../prisma/prisma.service';
 import { SupabaseAdminService } from '../../core/auth/supabase-admin.service';
-import { IdentityService } from '../../modules/identity/identity.service';
-import { DOCUMENT_CATEGORIES, DOCUMENT_TYPES } from '../../modules/documents/document-taxonomy';
+import { IDENTITY_BOOTSTRAP_PORT, type IdentityBootstrapPort } from '../ports/platform-ports';
+import { DOCUMENT_CATEGORIES, DOCUMENT_TYPES } from '../documents/document-taxonomy';
 
 /** The configured super admin email (trimmed), or null when SUPER_ADMIN_EMAIL is unset or blank. */
 export function superAdminEmailFrom(env: NodeJS.ProcessEnv): string | null {
@@ -33,7 +34,8 @@ export class SeedService implements OnApplicationBootstrap {
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(SupabaseAdminService) private readonly supabaseAdmin: SupabaseAdminService,
-    @Inject(IdentityService) private readonly identity: IdentityService,
+    @Optional() @Inject(IDENTITY_BOOTSTRAP_PORT) private readonly identity?: IdentityBootstrapPort,
+    @Inject(ModuleRef) private readonly moduleRef?: ModuleRef,
   ) {}
 
   async onApplicationBootstrap() {
@@ -167,7 +169,14 @@ export class SeedService implements OnApplicationBootstrap {
         this.logger.log(`Created dev user in Supabase auth (id=${supabaseUserId})`);
       }
       // Bootstrap Prisma User + Business + Membership
-      const { user, business } = await this.identity.bootstrapUser({
+      const identity =
+        this.identity ??
+        this.moduleRef?.get<IdentityBootstrapPort>(IDENTITY_BOOTSTRAP_PORT, { strict: false });
+      if (!identity) {
+        this.logger.warn('Identity bootstrap port unavailable; skipping dev user bootstrap');
+        return;
+      }
+      const { user, business } = await identity.bootstrapUser({
         userId: supabaseUserId,
         email: DEV_EMAIL,
         name: 'Dev User',

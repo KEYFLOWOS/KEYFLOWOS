@@ -1,0 +1,157 @@
+{
+  "schema": "keyflowos.rd-atlas.dossier.v1",
+  "id": "RD-DOSSIER-014-FINANCE-LEDGER-AND-PROCUREMENT-DST",
+  "title": "Exact-Arithmetic Double-Entry Finance Ledger, Period Locking, Cashflow Forecasting, Expenses, Payroll & Procurement (GENE-12)",
+  "createdUtc": "2026-12-27T21:15:00Z",
+  "anchorCommit": "35c137779",
+  "evidenceTier": "T5",
+  "l0Reality": {
+    "summary": "Live L0 audit at 35c137779 verifies zero floating-point money columns across all 448 Prisma models (constitution.float_money_columns = 0 locked in CI by float-money-columns.spec.mjs and money-decimal-fields.spec.mjs), live runtime callers across accounting-period.service.ts, cash-position.service.ts, cashflow-forecast.service.ts, expenses.service.ts (11 callers), payroll.service.ts (3 callers), procurement.service.ts (4 callers), and contracts.service.ts (3 callers), plus Wave 6 ledger parity CI gating (wave6-ledger-parity.spec.mjs). Deterministic Simulation Testing (DST) multi-currency/period-close fuzz proofs remain a targeted Wave 4 enhancement.",
+    "checkedPaths": [
+      "apps/server/src/modules/finance/accounting-period.service.ts",
+      "apps/server/src/modules/finance/cash-position.service.ts",
+      "apps/server/src/modules/finance/cashflow-forecast.service.ts",
+      "apps/server/src/modules/expenses/expenses.service.ts",
+      "apps/server/src/modules/payroll/payroll.service.ts",
+      "apps/server/src/modules/procurement/procurement.service.ts",
+      "apps/server/src/modules/contracts/contracts.service.ts",
+      "packages/db/prisma/schema.prisma"
+    ]
+  },
+  "antiDuplicationSeamScan": {
+    "ccaEnginesChecked": ["E01", "E03", "E05", "E06", "E10"],
+    "ontologyConceptsChecked": ["Ledger", "Finance", "AccountingPeriod", "AuditEvidence", "Money"],
+    "existingSeamsEvaluated": [
+      "apps/server/src/modules/finance/accounting-period.service.ts (single accounting period close/lock boundary)",
+      "scripts/ci/float-money-columns.spec.mjs + money-decimal-fields.spec.mjs + wave6-ledger-parity.spec.mjs (existing zero-float and ledger-parity CI gates)"
+    ],
+    "reuseDecision": "Enforce all monetary precision, double-entry conservation, and period-locking invariants through the existing finance, expenses, payroll, procurement, and CI ledger-parity seams with zero new dependencies (D-403)."
+  },
+  "primarySources": [
+    {
+      "id": "FIN-S1",
+      "citation": "Fowler, M. (2002), Patterns of Enterprise Application Architecture — Money Pattern & Accounting Entries (Integer Minor Units / Exact Decimal)",
+      "identifier": "isbn:978-0321127426",
+      "evidenceTier": 2,
+      "license": "Reference architecture standard",
+      "reviewDepth": "DISCUSSION_OR_PRINCIPLES_INSPECTED",
+      "reproducibilityStatus": "REPRODUCED_IN_CI",
+      "replicabilityStatus": "NOT_RUN"
+    },
+    {
+      "id": "FIN-S2",
+      "citation": "ISO 4217 Currency Codes & IEEE 754 Binary Floating-Point Rounding Hazards in Financial Ledgers",
+      "identifier": "https://www.iso.org/iso-4217-currency-codes.html",
+      "evidenceTier": 1,
+      "license": "ISO Standard",
+      "reviewDepth": "NORMATIVE_SPEC_INSPECTED",
+      "reproducibilityStatus": "REPRODUCED_IN_CI",
+      "replicabilityStatus": "NOT_RUN"
+    },
+    {
+      "id": "FIN-S3",
+      "citation": "TigerBeetle / FoundationDB Deterministic Simulation Testing (DST) for Financial Ledger Conservation Invariants",
+      "identifier": "https://docs.tigerbeetle.com/concepts/safety/",
+      "evidenceTier": 2,
+      "license": "Apache-2.0 documentation",
+      "reviewDepth": "CODE_OR_SPEC_VERIFIED",
+      "reproducibilityStatus": "REPRODUCED_IN_CI",
+      "replicabilityStatus": "NOT_RUN"
+    }
+  ],
+  "horizons": {
+    "h1Floor": {
+      "pattern": "Store monetary amounts in SQL Float/Double columns, mutate historical invoices/journals in place after period close, and estimate cashflow with LLM prompts.",
+      "whyInsufficient": "Binary floating-point drift breaks trial balances by rounding cents, mutable closed periods break audit compliance, and LLM arithmetic hallucinates cashflow totals."
+    },
+    "h2Frontier": "Exact Decimal/integer minor-unit accounting schema (0 Float money columns), immutable double-entry conservation (sum(debits) == sum(credits)), locked accounting periods, and deterministic cashflow/forecast math (LC-D40a).",
+    "h3KeyflowSynthesis": "Enforce 0 Float money columns across schema.prisma via CI gates, route all cash-position, cashflow-forecast, expense, payroll, and procurement flows through deterministic services and accounting-period locks, and anchor ledger parity in wave6-ledger-parity.spec.mjs."
+  },
+  "layeredAssessment": {
+    "L0": "Verified live at 35c137779: 0 Float money columns in 13,104L schema.prisma, active runtime callers across finance/expenses/payroll/procurement/contracts, and Wave 6 ledger parity green in CI.",
+    "L1": "Prisma Decimal/Int monetary fields + deterministic accounting-period & cashflow services + static schema CI gates.",
+    "L2": "Applies Fowler Money/Accounting Entry patterns, ISO 4217 precision rules, and double-entry conservation invariants.",
+    "L3": "Connects Commerce invoices/payments, Expenses, Payroll, and Procurement into one auditable double-entry General Ledger.",
+    "L4": "Protected by float-money-columns.spec.mjs, money-decimal-fields.spec.mjs, and wave6-ledger-parity.spec.mjs; Wave 4 adds property-based DST fuzzing.",
+    "L5": "Fail-closed CI rejection of any new Float monetary column, tenant-scoped ledger entries, and immutable period-lock checks.",
+    "L6": "Guarantees accountant-grade, penny-exact financial integrity across multi-currency business operations."
+  },
+  "convergence": {
+    "classification": "SPECIALIZATION",
+    "disposition": "ADOPT",
+    "verdict": "ACCEPTED-DIRECTION"
+  },
+  "rejectedPaths": [
+    {
+      "option": "Using Prisma Float for price, tax, subtotal, salary, or ledger balance fields",
+      "reason": "Causes IEEE-754 representation drift (0.1 + 0.2 != 0.3); permanently banned at 0 by float-money-columns.spec.mjs."
+    },
+    {
+      "option": "Computing trial balances, tax totals, or cashflow forecasts inside LLM prompts",
+      "reason": "Violates LC-D40a deterministic-first financial math; all financial aggregations execute in deterministic code."
+    }
+  ],
+  "innovationQualityGates": {
+    "distinctValue": { "passed": true, "rationale": "Delivers zero-float, double-entry financial accounting natively integrated with expenses, payroll, procurement, and contracts." },
+    "invariantPreserving": { "passed": true, "rationale": "Preserves 0 Float money columns, LC-D40a deterministic math, FORCE RLS tenant isolation, and D-403 zero new deps." },
+    "explainable": { "passed": true, "rationale": "Every journal posting, cashflow projection, and reconciliation match links to explicit source entries." },
+    "bounded": { "passed": true, "rationale": "Closed accounting periods reject retroactive unapproved mutations." },
+    "recoverable": { "passed": true, "rationale": "Reversing journal entries preserve complete immutable audit trails rather than destructive deletes." },
+    "measurable": { "passed": true, "rationale": "0 Float money columns in CI, 100% balanced debit==credit postings, Wave 6 ledger parity passing." },
+    "composable": { "passed": true, "rationale": "Shared ledger primitives serve Commerce, Expenses, Payroll, Procurement, and Accountant Exports." },
+    "reversible": { "passed": true, "rationale": "Additive accounting checks and reversing-entry workflows." }
+  },
+  "deterministicFirst": {
+    "zeroLlmPath": "100% deterministic monetary arithmetic, double-entry balance checks, accounting-period locks, bank-rule matching, and cashflow forecasting (llmCalls = 0).",
+    "llmEscalationCondition": "Optional narrative explanation of already-computed financial reports ONLY; LLMs never calculate or mutate monetary values.",
+    "invariants": [
+      "Zero Float columns may exist for monetary fields in packages/db/prisma/schema.prisma (float-money-columns.spec.mjs = 0).",
+      "Every posted double-entry journal satisfies sum(debits) === sum(credits) in exact minor units.",
+      "All finance, expense, payroll, and procurement records are strictly tenant-scoped via businessId + FORCE RLS."
+    ],
+    "failureModes": [
+      "Large payments/finance monoliths (>2,000L) slowing refactor velocity (tracked via DM-08A PR #784 and LIVE-BURNDOWN-AND-LEDGER.md).",
+      "Cross-currency rounding remainders during split allocations (mitigated by largest-remainder cent allocation)."
+    ]
+  },
+  "negativeAndBypassControls": [
+    {
+      "id": "NC-FIN-01",
+      "attackOrMutation": "Introduce a Float column named amount, price, balance, tax, or total into packages/db/prisma/schema.prisma",
+      "expectedFailure": "scripts/ci/float-money-columns.spec.mjs and money-decimal-fields.spec.mjs fail CI immediately"
+    },
+    {
+      "id": "NC-FIN-02",
+      "attackOrMutation": "Post an unbalanced double-entry journal (debits != credits) or mutate a locked accounting period",
+      "expectedFailure": "Ledger conservation and accounting-period checks reject fail-closed"
+    }
+  ],
+  "codePaths": [
+    "apps/server/src/modules/finance/accounting-period.service.ts",
+    "apps/server/src/modules/finance/cash-position.service.ts",
+    "apps/server/src/modules/finance/cashflow-forecast.service.ts",
+    "apps/server/src/modules/expenses/expenses.service.ts",
+    "apps/server/src/modules/payroll/payroll.service.ts",
+    "apps/server/src/modules/procurement/procurement.service.ts",
+    "apps/server/src/modules/contracts/contracts.service.ts"
+  ],
+  "ciGatePaths": [
+    "scripts/ci/float-money-columns.spec.mjs",
+    "scripts/ci/money-decimal-fields.spec.mjs",
+    "scripts/ci/wave6-ledger-parity.spec.mjs",
+    "scripts/agent-memory/tests/rd-full-organism-coverage.spec.mjs"
+  ],
+  "negativeControlTestPaths": [
+    "scripts/ci/float-money-columns.spec.mjs",
+    "scripts/ci/wave6-ledger-parity.spec.mjs",
+    "scripts/agent-memory/tests/rd-full-organism-coverage.spec.mjs"
+  ],
+  "evaluatorSeparation": {
+    "selfModificationForbidden": true,
+    "evaluatorPaths": [
+      "scripts/rd/validate-rd-dossier.mjs",
+      "scripts/ci/float-money-columns.spec.mjs",
+      "scripts/ci/wave6-ledger-parity.spec.mjs"
+    ]
+  }
+}

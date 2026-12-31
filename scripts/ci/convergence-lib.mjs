@@ -28,6 +28,19 @@ export const ALLOWED_STREAMS = Object.freeze([
   'key-runtime',
 ]);
 
+/**
+ * Allows unbounded horizontal ingestion from any number of devices, agents, MCP servers,
+ * webhooks, voice rooms, services, workers, or external connectors without code edits,
+ * while still rejecting malformed or spoofed stream identifiers fail-closed.
+ */
+export const DYNAMIC_STREAM_RE =
+  /^(?:device|agent|mcp|webhook|voice|service|worker|session|external):[a-z0-9][a-z0-9._-]{1,62}$/;
+
+export function isValidStreamId(sourceStream) {
+  const s = String(sourceStream ?? '');
+  return ALLOWED_STREAMS.includes(s) || DYNAMIC_STREAM_RE.test(s);
+}
+
 export const ALLOWED_EVENT_KINDS = Object.freeze([
   'CODE_PACKET',
   'RD_FINDING',
@@ -163,7 +176,7 @@ export function compareEvents(a, b) {
  */
 export function buildStreamEvent(input, nowMs = Date.now()) {
   const sourceStream = String(input.sourceStream ?? '');
-  if (!ALLOWED_STREAMS.includes(sourceStream)) {
+  if (!isValidStreamId(sourceStream)) {
     throw new Error(`INVALID_STREAM: ${sourceStream}`);
   }
   const kind = String(input.kind ?? '');

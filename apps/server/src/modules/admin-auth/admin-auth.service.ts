@@ -64,11 +64,16 @@ export class AdminAuthService {
 
     const dbUser = await this.prisma.client.user.findFirst({
       where: { email: { equals: getAdminEmail(), mode: 'insensitive' } },
-      select: { id: true, email: true, role: true },
+      select: { id: true, email: true, role: true, deletedAt: true, bannedAt: true },
     });
 
     if (!dbUser) {
       this.logger.warn(`Admin email ${getAdminEmail()} validated but no Prisma user found`);
+      return null;
+    }
+
+    if (dbUser.deletedAt || dbUser.bannedAt || dbUser.role !== 'SUPER_ADMIN') {
+      this.logger.warn(`Admin login refused for user ${dbUser.id}: account deleted, banned, or not SUPER_ADMIN`);
       return null;
     }
 

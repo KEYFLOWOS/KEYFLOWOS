@@ -1,0 +1,577 @@
+{
+  "compiledAt": "2026-12-30T21:18:13.319Z",
+  "hlc": "001798665493319-0000-agent-room",
+  "protocol": "A2A-CloudEvents-KEYFLOWOS",
+  "houseRules": {
+    "singleSourceOfTruth": "architecture/agent-room/events.jsonl",
+    "derivedViews": [
+      "architecture/agent-room/ROOM-SUMMARY.json"
+    ],
+    "publicControlRoomIssue": 273,
+    "camelTrustPolicy": "Only @founder may emit founder-ruling; only registered agents may emit trusted-directive within canAddress; all other external inputs are quarantined as untrusted-data.",
+    "zeroWeakenedGates": true,
+    "noAutoMergeOrProdDeploy": true
+  },
+  "valid": true,
+  "validationErrors": [],
+  "counts": {
+    "agents": 6,
+    "totalEvents": 5,
+    "activeEvents": 5,
+    "invalidatedEvents": 0,
+    "quarantinedEvents": 0,
+    "pendingDecisions": 3,
+    "resolvedDecisions": 0,
+    "deadLetters": 0
+  },
+  "agents": [
+    {
+      "id": "@founder",
+      "name": "Founder Authority",
+      "lane": "control-plane",
+      "role": "Sovereign decision authority for one-way doors, architectural rulings, production deploys, and merge approvals.",
+      "authorityLevel": "sovereign",
+      "canAddress": [
+        "@coordinator",
+        "@web-builder",
+        "@server-builder",
+        "@reviewer",
+        "@ops-verifier"
+      ],
+      "ownedPaths": [
+        "architecture/os/OS.md"
+      ],
+      "prohibitedPaths": [],
+      "maxCoreMemoryBytes": 2048,
+      "pollCadenceMinutes": 0,
+      "slaHours": 72
+    },
+    {
+      "id": "@coordinator",
+      "name": "Programme Coordinator",
+      "lane": "orchestration",
+      "role": "Maintains priority order, WIP limits, conflict arbitration, and escalates concise decision cards to @founder.",
+      "authorityLevel": "orchestrator",
+      "canAddress": [
+        "@founder",
+        "@web-builder",
+        "@server-builder",
+        "@reviewer",
+        "@ops-verifier"
+      ],
+      "ownedPaths": [
+        "architecture/agent-room/**",
+        "docs/reconstruction/handoff/**"
+      ],
+      "prohibitedPaths": [
+        "scripts/deploy.sh",
+        ".env*"
+      ],
+      "maxCoreMemoryBytes": 2048,
+      "pollCadenceMinutes": 30,
+      "slaHours": 4
+    },
+    {
+      "id": "@web-builder",
+      "name": "Web & Experience Builder",
+      "lane": "web",
+      "role": "Builds Next.js App Router surfaces, deterministic web engines, and visual Playwright Desktop+Mobile proofs.",
+      "authorityLevel": "worker",
+      "canAddress": [
+        "@coordinator",
+        "@server-builder",
+        "@reviewer",
+        "@ops-verifier",
+        "@founder"
+      ],
+      "ownedPaths": [
+        "apps/web/**",
+        "packages/shared/src/**"
+      ],
+      "prohibitedPaths": [
+        "scripts/deploy.sh",
+        ".github/workflows/**",
+        ".env*"
+      ],
+      "maxCoreMemoryBytes": 2048,
+      "pollCadenceMinutes": 30,
+      "slaHours": 4
+    },
+    {
+      "id": "@server-builder",
+      "name": "Server & Data Builder",
+      "lane": "server",
+      "role": "Builds NestJS modules, Prisma schemas, hexagonal DI ports, security guards, and integration proofs.",
+      "authorityLevel": "worker",
+      "canAddress": [
+        "@coordinator",
+        "@web-builder",
+        "@reviewer",
+        "@ops-verifier",
+        "@founder"
+      ],
+      "ownedPaths": [
+        "apps/server/**",
+        "packages/db/**",
+        "packages/shared/src/**"
+      ],
+      "prohibitedPaths": [
+        "scripts/deploy.sh",
+        ".github/workflows/**",
+        ".env*"
+      ],
+      "maxCoreMemoryBytes": 2048,
+      "pollCadenceMinutes": 30,
+      "slaHours": 4
+    },
+    {
+      "id": "@reviewer",
+      "name": "Adversarial Two-Lens Reviewer",
+      "lane": "review",
+      "role": "Performs independent correctness and security reviews; never authors the patch it reviews.",
+      "authorityLevel": "verifier",
+      "canAddress": [
+        "@coordinator",
+        "@web-builder",
+        "@server-builder",
+        "@founder"
+      ],
+      "ownedPaths": [
+        ".agent-control/**"
+      ],
+      "prohibitedPaths": [
+        "apps/**",
+        "packages/**",
+        "scripts/deploy.sh"
+      ],
+      "maxCoreMemoryBytes": 2048,
+      "pollCadenceMinutes": 30,
+      "slaHours": 4
+    },
+    {
+      "id": "@ops-verifier",
+      "name": "Triad & Gate Verifier",
+      "lane": "ops",
+      "role": "Runs Awareness Triad, Organism DNA, CI ratchets, and read-only health probes; emits derived telemetry.",
+      "authorityLevel": "verifier",
+      "canAddress": [
+        "@coordinator",
+        "@web-builder",
+        "@server-builder",
+        "@reviewer",
+        "@founder"
+      ],
+      "ownedPaths": [
+        "architecture/self-model/**",
+        "architecture/os/state/**"
+      ],
+      "prohibitedPaths": [
+        "apps/**",
+        "packages/db/prisma/**",
+        "scripts/deploy.sh"
+      ],
+      "maxCoreMemoryBytes": 2048,
+      "pollCadenceMinutes": 60,
+      "slaHours": 6
+    }
+  ],
+  "roleInboxes": {
+    "@founder": [
+      {
+        "id": "msg_founder_dec_001",
+        "hlc": "001798661201000-0000-coordinator",
+        "timestamp": "2026-12-30T20:06:41.000Z",
+        "from": "@coordinator",
+        "type": "founder.decision.requested",
+        "threadId": "dec:private-room-transport",
+        "state": "input-required",
+        "summary": "Choose private transport for sensitive inter-agent briefs to permanently eliminate manual clipboard and Drive relays.",
+        "claimCheck": null,
+        "ageHours": 1.2,
+        "slaBreached": false
+      },
+      {
+        "id": "msg_founder_dec_002",
+        "hlc": "001798661202000-0000-coordinator",
+        "timestamp": "2026-12-30T20:06:42.000Z",
+        "from": "@coordinator",
+        "type": "founder.decision.requested",
+        "threadId": "dec:merge-stack-waves-1-16",
+        "state": "input-required",
+        "summary": "Confirm sequential merge strategy for the verified 17-PR modular stack (#1074 through #1231).",
+        "claimCheck": null,
+        "ageHours": 1.2,
+        "slaBreached": false
+      },
+      {
+        "id": "msg_founder_dec_003",
+        "hlc": "001798661203000-0000-coordinator",
+        "timestamp": "2026-12-30T20:06:43.000Z",
+        "from": "@coordinator",
+        "type": "founder.decision.requested",
+        "threadId": "dec:symmetric-poller-schedule",
+        "state": "input-required",
+        "summary": "Approve symmetric 30-minute $0 check-in poller across @server-builder and @web-builder so neither lane stalls waiting for manual prompts.",
+        "claimCheck": null,
+        "ageHours": 1.2,
+        "slaBreached": false
+      }
+    ],
+    "@coordinator": [],
+    "@web-builder": [],
+    "@server-builder": [
+      {
+        "id": "msg_handoff_001",
+        "hlc": "001798661204000-0000-web-builder",
+        "timestamp": "2026-12-30T20:06:44.000Z",
+        "from": "@web-builder",
+        "type": "agent.handoff.requested",
+        "threadId": "pkt:V1-QUICK-SALE-SERVER",
+        "state": "submitted",
+        "summary": "Web Waves 14-16 green (PRs #1228, #1229, #1231); server lane ready to pick up V1-QUICK-SALE-SERVER and V1-FU-REPORTS-ZONED-RANGE-SERVER once prioritized.",
+        "claimCheck": null,
+        "ageHours": 1.2,
+        "slaBreached": false
+      }
+    ],
+    "@reviewer": [
+      {
+        "id": "msg_handoff_001",
+        "hlc": "001798661204000-0000-web-builder",
+        "timestamp": "2026-12-30T20:06:44.000Z",
+        "from": "@web-builder",
+        "type": "agent.handoff.requested",
+        "threadId": "pkt:V1-QUICK-SALE-SERVER",
+        "state": "submitted",
+        "summary": "Web Waves 14-16 green (PRs #1228, #1229, #1231); server lane ready to pick up V1-QUICK-SALE-SERVER and V1-FU-REPORTS-ZONED-RANGE-SERVER once prioritized.",
+        "claimCheck": null,
+        "ageHours": 1.2,
+        "slaBreached": false
+      }
+    ],
+    "@ops-verifier": []
+  },
+  "deadLetters": [],
+  "decisions": [
+    {
+      "id": "DEC-PRIVATE-ROOM-TRANSPORT",
+      "eventId": "msg_founder_dec_001",
+      "threadId": "dec:private-room-transport",
+      "hlc": "001798661201000-0000-coordinator",
+      "timestamp": "2026-12-30T20:06:41.000Z",
+      "from": "@coordinator",
+      "title": "Private Inter-Agent Brief Transport",
+      "question": "Which private channel should carry sensitive cross-agent briefs (replacing manual clipboard/Drive copy-paste)?",
+      "blastRadius": "Unblocks automated @web-builder <-> @server-builder handoffs for private security briefs without leaking to the public repo.",
+      "recommendedOptionId": "private-git",
+      "notifyRoles": [
+        "@coordinator",
+        "@server-builder",
+        "@web-builder"
+      ],
+      "options": [
+        {
+          "id": "private-git",
+          "label": "Private Companion GitHub Repo (Recommended)",
+          "detail": "KEYFLOWOS/ops-room with append-only JSONL + signed SHAs; native to Claude Web, Antigravity PC, and Actions."
+        },
+        {
+          "id": "hybrid-gdrive",
+          "label": "Hybrid Room + Google Drive Claim-Check",
+          "detail": "Keep canonical JSONL envelopes in Git and store phone-readable briefs in a dedicated gdrive folder verified by SHA-256."
+        },
+        {
+          "id": "local-only",
+          "label": "Stay Local-Only For Now",
+          "detail": "Keep private briefs strictly on the Founder PC until v1 merges complete."
+        }
+      ],
+      "status": "pending",
+      "resolution": null
+    },
+    {
+      "id": "DEC-MERGE-STACK-WAVE-16",
+      "eventId": "msg_founder_dec_002",
+      "threadId": "dec:merge-stack-waves-1-16",
+      "hlc": "001798661202000-0000-coordinator",
+      "timestamp": "2026-12-30T20:06:42.000Z",
+      "from": "@coordinator",
+      "title": "Approve 17-PR Stack Merge Strategy",
+      "question": "How should we land the verified 17-PR stack (#1074 -> #1213..#1231) onto main?",
+      "blastRadius": "Lands Flagship Home/Auth, Waves 1-8 Business OS, Awareness Triad, 0 layer violations, and top hotspot decompositions.",
+      "recommendedOptionId": "sequential-bottom-up",
+      "notifyRoles": [
+        "@coordinator",
+        "@reviewer"
+      ],
+      "options": [
+        {
+          "id": "sequential-bottom-up",
+          "label": "Sequential Bottom-Up (#1074 first) (Recommended)",
+          "detail": "Merge #1074 first after resolving its CI branch divergence, then cascade #1213 -> #1231 one by one."
+        },
+        {
+          "id": "batch-rebase",
+          "label": "Consolidate into 3 Milestone PRs",
+          "detail": "Group into Auth/UI, Business OS, and Architecture/Triad PRs to shrink merge-queue wall-clock time."
+        },
+        {
+          "id": "hold-for-audit",
+          "label": "Hold Queue Pending Live Phone QA",
+          "detail": "Keep all PRs open while testing live on local :5005 preview first."
+        }
+      ],
+      "status": "pending",
+      "resolution": null
+    },
+    {
+      "id": "DEC-SYMMETRIC-POLL-SCHEDULE",
+      "eventId": "msg_founder_dec_003",
+      "threadId": "dec:symmetric-poller-schedule",
+      "hlc": "001798661203000-0000-coordinator",
+      "timestamp": "2026-12-30T20:06:43.000Z",
+      "from": "@coordinator",
+      "title": "Symmetric Zero-Cost Agent Check-In Rhythm",
+      "question": "Enable automated 30-minute check-ins via scripts/agent-room/poll.mjs ($0 no-op when inbox empty)?",
+      "blastRadius": "Fixes the one-sided wakeup leak where Antigravity slept while Claude polled #273; LLM wakes only when unread work exists.",
+      "recommendedOptionId": "enable-30m",
+      "notifyRoles": [
+        "@coordinator",
+        "@server-builder",
+        "@web-builder",
+        "@ops-verifier"
+      ],
+      "options": [
+        {
+          "id": "enable-30m",
+          "label": "Enable 30-Min Zero-Cost Poll (Recommended)",
+          "detail": "Runs 50ms deterministic inbox check; wakes agent only when unread addressed messages or SLA alerts exist."
+        },
+        {
+          "id": "manual-trigger",
+          "label": "Keep Manual Wakeup Only",
+          "detail": "Run poll.mjs only when you explicitly start a session."
+        }
+      ],
+      "status": "pending",
+      "resolution": null
+    }
+  ],
+  "coreMemoryByRole": {
+    "@founder": {
+      "bytes": 830,
+      "budgetBytes": 2048,
+      "snapshot": {
+        "role": "@founder",
+        "lane": "control-plane",
+        "unreadCount": 3,
+        "deadLetterCount": 0,
+        "pendingFounderDecisions": 3,
+        "inbox": [
+          {
+            "id": "msg_founder_dec_001",
+            "from": "@coordinator",
+            "thread": "dec:private-room-transport",
+            "state": "input-required",
+            "summary": "Choose private transport for sensitive inter-agent briefs to permanently eliminate manual clipboard and Drive relays."
+          },
+          {
+            "id": "msg_founder_dec_002",
+            "from": "@coordinator",
+            "thread": "dec:merge-stack-waves-1-16",
+            "state": "input-required",
+            "summary": "Confirm sequential merge strategy for the verified 17-PR modular stack (#1074 through #1231)."
+          },
+          {
+            "id": "msg_founder_dec_003",
+            "from": "@coordinator",
+            "thread": "dec:symmetric-poller-schedule",
+            "state": "input-required",
+            "summary": "Approve symmetric 30-minute $0 check-in poller across @server-builder and @web-builder so neither lane stalls waiting fo"
+          }
+        ]
+      }
+    },
+    "@coordinator": {
+      "bytes": 121,
+      "budgetBytes": 2048,
+      "snapshot": {
+        "role": "@coordinator",
+        "lane": "orchestration",
+        "unreadCount": 0,
+        "deadLetterCount": 0,
+        "pendingFounderDecisions": 3,
+        "inbox": []
+      }
+    },
+    "@web-builder": {
+      "bytes": 111,
+      "budgetBytes": 2048,
+      "snapshot": {
+        "role": "@web-builder",
+        "lane": "web",
+        "unreadCount": 0,
+        "deadLetterCount": 0,
+        "pendingFounderDecisions": 3,
+        "inbox": []
+      }
+    },
+    "@server-builder": {
+      "bytes": 352,
+      "budgetBytes": 2048,
+      "snapshot": {
+        "role": "@server-builder",
+        "lane": "server",
+        "unreadCount": 1,
+        "deadLetterCount": 0,
+        "pendingFounderDecisions": 3,
+        "inbox": [
+          {
+            "id": "msg_handoff_001",
+            "from": "@web-builder",
+            "thread": "pkt:V1-QUICK-SALE-SERVER",
+            "state": "submitted",
+            "summary": "Web Waves 14-16 green (PRs #1228, #1229, #1231); server lane ready to pick up V1-QUICK-SALE-SERVER and V1-FU-REPORTS-ZON"
+          }
+        ]
+      }
+    },
+    "@reviewer": {
+      "bytes": 346,
+      "budgetBytes": 2048,
+      "snapshot": {
+        "role": "@reviewer",
+        "lane": "review",
+        "unreadCount": 1,
+        "deadLetterCount": 0,
+        "pendingFounderDecisions": 3,
+        "inbox": [
+          {
+            "id": "msg_handoff_001",
+            "from": "@web-builder",
+            "thread": "pkt:V1-QUICK-SALE-SERVER",
+            "state": "submitted",
+            "summary": "Web Waves 14-16 green (PRs #1228, #1229, #1231); server lane ready to pick up V1-QUICK-SALE-SERVER and V1-FU-REPORTS-ZON"
+          }
+        ]
+      }
+    },
+    "@ops-verifier": {
+      "bytes": 112,
+      "budgetBytes": 2048,
+      "snapshot": {
+        "role": "@ops-verifier",
+        "lane": "ops",
+        "unreadCount": 0,
+        "deadLetterCount": 0,
+        "pendingFounderDecisions": 3,
+        "inbox": []
+      }
+    }
+  },
+  "recentMessages": [
+    {
+      "id": "msg_handoff_001",
+      "hlc": "001798661204000-0000-web-builder",
+      "timestamp": "2026-12-30T20:06:44.000Z",
+      "traceparent": "00-a1b2c3d4e5f60718293a4b5c6d7e8f90-5566778899aabbcc-01",
+      "type": "agent.handoff.requested",
+      "from": "@web-builder",
+      "to": [
+        "@server-builder",
+        "@reviewer"
+      ],
+      "threadId": "pkt:V1-QUICK-SALE-SERVER",
+      "inReplyTo": null,
+      "state": "submitted",
+      "visibility": "public",
+      "trustCapability": "trusted-directive",
+      "quarantined": false,
+      "claimCheck": null,
+      "requiresFounder": false,
+      "summary": "Web Waves 14-16 green (PRs #1228, #1229, #1231); server lane ready to pick up V1-QUICK-SALE-SERVER and V1-FU-REPORTS-ZONED-RANGE-SERVER once prioritized."
+    },
+    {
+      "id": "msg_founder_dec_003",
+      "hlc": "001798661203000-0000-coordinator",
+      "timestamp": "2026-12-30T20:06:43.000Z",
+      "traceparent": "00-a1b2c3d4e5f60718293a4b5c6d7e8f90-445566778899aabb-01",
+      "type": "founder.decision.requested",
+      "from": "@coordinator",
+      "to": [
+        "@founder"
+      ],
+      "threadId": "dec:symmetric-poller-schedule",
+      "inReplyTo": null,
+      "state": "input-required",
+      "visibility": "public",
+      "trustCapability": "trusted-directive",
+      "quarantined": false,
+      "claimCheck": null,
+      "requiresFounder": true,
+      "summary": "Approve symmetric 30-minute $0 check-in poller across @server-builder and @web-builder so neither lane stalls waiting for manual prompts."
+    },
+    {
+      "id": "msg_founder_dec_002",
+      "hlc": "001798661202000-0000-coordinator",
+      "timestamp": "2026-12-30T20:06:42.000Z",
+      "traceparent": "00-a1b2c3d4e5f60718293a4b5c6d7e8f90-33445566778899aa-01",
+      "type": "founder.decision.requested",
+      "from": "@coordinator",
+      "to": [
+        "@founder"
+      ],
+      "threadId": "dec:merge-stack-waves-1-16",
+      "inReplyTo": null,
+      "state": "input-required",
+      "visibility": "public",
+      "trustCapability": "trusted-directive",
+      "quarantined": false,
+      "claimCheck": null,
+      "requiresFounder": true,
+      "summary": "Confirm sequential merge strategy for the verified 17-PR modular stack (#1074 through #1231)."
+    },
+    {
+      "id": "msg_founder_dec_001",
+      "hlc": "001798661201000-0000-coordinator",
+      "timestamp": "2026-12-30T20:06:41.000Z",
+      "traceparent": "00-a1b2c3d4e5f60718293a4b5c6d7e8f90-2233445566778899-01",
+      "type": "founder.decision.requested",
+      "from": "@coordinator",
+      "to": [
+        "@founder"
+      ],
+      "threadId": "dec:private-room-transport",
+      "inReplyTo": null,
+      "state": "input-required",
+      "visibility": "public",
+      "trustCapability": "trusted-directive",
+      "quarantined": false,
+      "claimCheck": null,
+      "requiresFounder": true,
+      "summary": "Choose private transport for sensitive inter-agent briefs to permanently eliminate manual clipboard and Drive relays."
+    },
+    {
+      "id": "msg_room_bootstrap_001",
+      "hlc": "001798661200000-0000-coordinator",
+      "timestamp": "2026-12-30T20:06:40.000Z",
+      "traceparent": "00-a1b2c3d4e5f60718293a4b5c6d7e8f90-1122334455667788-01",
+      "type": "agent.status.announced",
+      "from": "@ops-verifier",
+      "to": [
+        "@coordinator",
+        "@web-builder",
+        "@server-builder"
+      ],
+      "threadId": "arch:wave-16-zero-violations",
+      "inReplyTo": null,
+      "state": "completed",
+      "visibility": "public",
+      "trustCapability": "trusted-directive",
+      "quarantined": false,
+      "claimCheck": null,
+      "requiresFounder": false,
+      "summary": "Wave 16 (PR #1231) achieved 0 spatial layer violations across 6,264 files (11,939 edges) with Self=100%, Spatial=100%, Temporal=100%."
+    }
+  ]
+}

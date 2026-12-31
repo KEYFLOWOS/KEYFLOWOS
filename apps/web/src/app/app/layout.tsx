@@ -45,12 +45,17 @@ const FounderFlightRecorder = dynamic(
   () => import("@/components/functional/founder-flight-recorder").then((m) => m.FounderFlightRecorder),
   { ssr: false },
 );
+const KeyFloatingOrbWidget = dynamic(
+  () => import("@/components/key/key-floating-orb-widget").then((m) => m.KeyFloatingOrbWidget),
+  { ssr: false },
+);
 
 function AppLayoutInner({ children }: { children: React.ReactNode }) {
   const layout = useAppLayout();
   const cachedBusiness = getCachedBusiness();
   const businessIndustry = cachedBusiness?.archetype || cachedBusiness?.industry || null;
   const isOnboardingRoute = layout.pathname.startsWith("/app/onboarding");
+  const isVoidRoute = layout.pathname === "/app/key/void" || layout.pathname.startsWith("/app/key/void/");
   // GenomeProvider supplies genome data; useGenomeGate gates the app on
   // ONBOARDING completion only. A user who has NOT finished onboarding is
   // redirected there; an incomplete Business Genome is never a redirect — do
@@ -82,14 +87,28 @@ function AppLayoutInner({ children }: { children: React.ReactNode }) {
         below. overflow-hidden alone stops the wheel, not a script (scrollIntoView still scrolled it), so where the
         engine has it the root is overflow-clip, which no scroll can move; hidden stays for engines without clip. */}
     <div className="h-dvh bg-background text-foreground overflow-hidden supports-[overflow:clip]:overflow-clip relative">
-      {/* Subtle static mesh gradient background (avoids continuous full-viewport GPU repaint) */}
+      {/* Obsidian Void × Sovereign Aurora static atmosphere (zero continuous full-viewport GPU repaint) */}
       <div
-        className="absolute inset-0 pointer-events-none opacity-40"
+        className="absolute inset-0 pointer-events-none overflow-hidden"
         aria-hidden="true"
-        style={{
-          background: "radial-gradient(ellipse at 20% 30%, hsl(var(--kf-accent1) / 0.04) 0%, transparent 50%), radial-gradient(ellipse at 80% 70%, hsl(var(--kf-accent2) / 0.03) 0%, transparent 50%), radial-gradient(ellipse at 50% 50%, hsl(var(--kf-violet-accent) / 0.02) 0%, transparent 60%)",
-        }}
-      />
+      >
+        <div
+          className="hidden dark:block absolute -top-40 right-[-10%] h-[520px] w-[660px] rounded-full opacity-80 blur-3xl"
+          style={{
+            background:
+              "radial-gradient(ellipse 68% 48% at 55% 42%, rgba(20, 184, 166, 0.16) 0%, rgba(13, 148, 136, 0.06) 46%, transparent 74%)",
+            transform: "rotate(-16deg)",
+          }}
+        />
+        <div
+          className="hidden dark:block absolute -bottom-44 left-[-12%] h-[540px] w-[700px] rounded-full opacity-80 blur-3xl"
+          style={{
+            background:
+              "radial-gradient(ellipse 70% 46% at 46% 52%, rgba(249, 115, 22, 0.15) 0%, rgba(234, 88, 12, 0.06) 46%, transparent 74%)",
+            transform: "rotate(-12deg)",
+          }}
+        />
+      </div>
       <div className="flex h-full relative">
         {!isOnboardingRoute && (
           <DesktopSidebar
@@ -135,7 +154,7 @@ function AppLayoutInner({ children }: { children: React.ReactNode }) {
           )}
           {/* SWP-REMOVED-MEMBER-NOTICE: a member who lost access to a business is told so, by name, until they dismiss it. */}
           <RemovedBusinessNotice />
-          {!isOnboardingRoute && (
+          {!isOnboardingRoute && !isVoidRoute && (
             <div className="px-3 md:px-6 pt-1">
               <OriginAwareBreadcrumbs />
             </div>
@@ -147,7 +166,13 @@ function AppLayoutInner({ children }: { children: React.ReactNode }) {
               page content (relative): an absolutely positioned element with no positioned parent, such as an sr-only
               line, is laid out and clipped in here, not against the shell, where it grew the shell root's scroll. */}
           <div data-scroll-root="app" className="relative flex-1 min-h-0 overflow-y-auto p-3 sm:p-4 md:p-6 pb-[calc(7rem+env(safe-area-inset-bottom))] md:pb-6">
-            <PageTransition>{children}</PageTransition>
+            {isVoidRoute ? (
+              <div key={layout.pathname} className="absolute inset-0 z-10 flex flex-col overflow-hidden bg-background">
+                {children}
+              </div>
+            ) : (
+              <PageTransition>{children}</PageTransition>
+            )}
           </div>
         </main>
       </div>
@@ -173,7 +198,7 @@ function AppLayoutInner({ children }: { children: React.ReactNode }) {
         />
       )}
 
-      {!isOnboardingRoute && (
+      {!isOnboardingRoute && !isVoidRoute && (
         <MobileBottomNavV2
           pathname={layout.pathname}
           mobileDrawerOpen={layout.mobileDrawerOpen}
@@ -193,6 +218,7 @@ function AppLayoutInner({ children }: { children: React.ReactNode }) {
 
       <PlanLimitDialog planLimit={layout.planLimitHit} onClose={layout.clearPlanLimit} />
       {!isOnboardingRoute && <KeyAgent currentModule={layout.copilotModule} />}
+      {!isOnboardingRoute && !isVoidRoute && <KeyFloatingOrbWidget />}
       <KeyboardShortcutsHelp />
       <FounderFlightRecorder />
       <CelebrationListener />

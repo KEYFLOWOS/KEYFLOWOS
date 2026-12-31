@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 export default function AppIndexPage() {
   const router = useRouter();
   useEffect(() => {
-    router.replace("/app/command-center");
+    router.replace("/app/key/void");
   }, [router]);
   return null;
 }

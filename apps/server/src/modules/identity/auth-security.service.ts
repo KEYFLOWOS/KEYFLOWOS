@@ -13,6 +13,7 @@ export type AuthEvent =
   // most security-relevant thing an account can do — left no trace here.
   | 'password_reset_requested'
   | 'password_reset_completed'
+  | 'magic_link_requested'
   // Only FAILURES are recorded. A successful refresh happens once an hour per
   // session and would bury the ledger in routine noise; a failed one is the
   // interesting event — an expired, already-rotated, or revoked token being
@@ -108,6 +109,8 @@ export class AuthSecurityService {
     // address in an hour is not something a real person does.
     FORGOT_IP: { scope: 'forgot:ip', limit: 8, windowMs: 60 * 60_000 },
     FORGOT_EMAIL: { scope: 'forgot:email', limit: 4, windowMs: 60 * 60_000 },
+    MAGIC_LINK_IP: { scope: 'magic_link:ip', limit: 8, windowMs: 60 * 60_000 },
+    MAGIC_LINK_EMAIL: { scope: 'magic_link:email', limit: 4, windowMs: 60 * 60_000 },
     // The completion step is limited too, so a stolen recovery link cannot be
     // used to grind the password policy for an accepted value.
     RESET_IP: { scope: 'reset:ip', limit: 10, windowMs: 60 * 60_000 },

@@ -1,7 +1,13 @@
 import { Logger as __KfNfLogger } from '@nestjs/common';
-import { Logger } from '@nestjs/common';
 import { PrismaService } from '../../../core/prisma/prisma.service';
-import { LEVEL_RANK, memberModuleLevel, rankOf, type CanonicalModule } from '../../../core/authority/module-vocabulary';
+import { type CanonicalModule } from '../../../core/authority/module-vocabulary';
+import {
+  cognitionMemoryLogger,
+  NO_MODULE_SIGHT,
+  moduleSightOf,
+  readersModuleSight,
+  type ModuleSight,
+} from '../../../core/authority/reader-module-sight';
 import { UnifiedMemoryRetrievalService } from '../unified-memory-retrieval.service';
 import { GENOME_ROW_METADATA_KEY } from '../unified-memory.types';
 import { DOCUMENT_EXTRACTION_CATEGORY } from '../../ai/ai-memory.service';
@@ -10,7 +16,7 @@ import { isMoneyMemoryEvent } from '../../business-genome/key-genome/genome-fina
 import { CortexSession } from '../key-cortex.types';
 
 const __kfNfLogger = new __KfNfLogger('NonFatalError');
-export const cognitionMemoryLogger = new Logger('ReadersOwnCognitionMemory');
+export { cognitionMemoryLogger, NO_MODULE_SIGHT, moduleSightOf, readersModuleSight, type ModuleSight };
 
 
 /** How many memory fragments a cortex chat prompt carries. */
@@ -380,59 +386,6 @@ export function modulesNamedBy(...values: unknown[]): CanonicalModule[] {
     for (const word of wordsOf(value)) for (const module of WORD_MODULES.get(word) ?? []) modules.add(module);
   }
   return [...modules];
-}
-
-
-/** W1F-PERCEPTION-MODULE-SCOPE: whether a reader may read a module (at least 'read'). */
-export type ModuleSight = (module: CanonicalModule) => boolean;
-
-/** No member, no module (as KEY's standing context gives a turn with no member no figure, PR195-KEY-GATES). */
-export const NO_MODULE_SIGHT: ModuleSight = () => false;
-
-/**
- * W1F-PERCEPTION-MODULE-SCOPE review (SEC-W1FPMS-2, COR-W1FPMS-2): the sight of a turn whose modules were resolved
- * elsewhere (a staff position's, JobRolePolicyService.perceptionForPosition): exactly the modules named.
- */
-export function moduleSightOf(modules: readonly string[]): ModuleSight {
-  const named = new Set(modules);
-  return (module) => named.has(module);
-}
-
-
-/**
- * W1F-PERCEPTION-MODULE-SCOPE (review SEC-W11FPS-3; D-71/D-146, D-57): the modules `reader` may read in `businessId`,
- * read as ModuleScopeGuard reads a membership (memberModuleLevel: its explicit permissionScopes, an array included,
- * else its role's defaults; an OWNER membership with an explicit map is bound by it, D-140). Membership is the rule
- * (D-104), as for KEY's standing context (keyContextSight): no reader, no membership (a SUPER_ADMIN who is no member,
- * a removed member), no client to read with, or a read that fails: no module (fail closed).
- */
-export async function readersModuleSight(
-  prisma: PrismaService | undefined,
-  businessId: string,
-  reader: string | null,
-  logger: Pick<Logger, 'warn'> = cognitionMemoryLogger,
-  logTag = 'promptMemory',
-): Promise<ModuleSight> {
-  if (!reader) return NO_MODULE_SIGHT;
-  if (!prisma) {
-    // MEM-DOC-EXTRACTION-SIGHT orchestrator review (COR-MDX-2): a service built without its database client reads no
-    // membership, so its reader sees no module (fail closed). Said loudly: it is a wiring fault, not a member's scope.
-    logger.warn(`[${logTag}][${businessId}] no database client: no membership read, the reader sees no module (wiring fault)`);
-    return NO_MODULE_SIGHT;
-  }
-  try {
-    const membership = await prisma.client.membership.findUnique({
-      where: { userId_businessId: { userId: reader, businessId } },
-      select: { role: true, permissionScopes: true },
-    });
-    if (!membership) return NO_MODULE_SIGHT;
-    return (module) => rankOf(memberModuleLevel(membership, module)) >= LEVEL_RANK.read;
-  } catch (err: unknown) {
-    logger.warn(
-      `[${logTag}][${businessId}] module scope read failed, no module's events read: ${err instanceof Error ? err.message : String(err)}`,
-    );
-    return NO_MODULE_SIGHT;
-  }
 }
 
 

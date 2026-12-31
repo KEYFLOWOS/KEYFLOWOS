@@ -4,7 +4,6 @@ import {
   BadRequestException,
   NotFoundException,
 } from '@nestjs/common';
-import { createHash } from 'crypto';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { RedisService } from '../../core/redis/redis.service';
 import { keyDisabledRefusal } from '../ai/model-gateway.service';
@@ -21,6 +20,7 @@ import {
   verifyAuthorizationGrant,
 } from '../../core/ai/model-authorization-policy';
 import { UnifiedMemoryWriterService } from './unified-memory-writer.service';
+import { storeDocumentBufferOrInlineRef } from './key-cortex-document-storage.helper';
 import OpenAI from 'openai';
 
 // ---------------------------------------------------------------------------
@@ -1279,15 +1279,7 @@ Respond in this exact shape:
     file: { buffer: Buffer; originalname: string; mimetype: string },
     businessId: string,
   ): Promise<string> {
-    const safeName = file.originalname.replace(/[^a-zA-Z0-9.-]/g, '_').slice(0, 120) || 'document';
-    const digest = createHash('sha256').update(file.buffer).digest('hex');
-    const ref = `inline-indexed://sha256/${businessId}/${digest}/${safeName}`;
-
-    this.logger.debug(
-      `Document indexed inline (no external object-storage bucket attached): ${ref} (${file.buffer.length} bytes)`,
-    );
-
-    return ref;
+    return storeDocumentBufferOrInlineRef(file, businessId, this.logger);
   }
 
   // ========================================================================

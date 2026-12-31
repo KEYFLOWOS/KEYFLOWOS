@@ -1,4 +1,5 @@
-import { Body, Controller, Delete, Get, Header, Inject, Param, Patch, Post, Query, Res, UseGuards, UseInterceptors } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Header, Inject, Optional, Param, Patch, Post, Query, Res, ServiceUnavailableException, UseGuards, UseInterceptors } from '@nestjs/common';
+import { ModuleRef } from '@nestjs/core';
 import { ExpensesService } from './expenses.service';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
@@ -7,7 +8,7 @@ import { BusinessMemberGuard } from '../../core/auth/business-member.guard';
 import { TeamAuditInterceptor, AuditAction } from '../../core/interceptors/team-audit.interceptor';
 import { IdempotencyInterceptor } from '../../core/interceptors/idempotency.interceptor';
 import { Response } from 'express';
-import { DocumentIntelligenceService } from '../ai/document-intelligence.service';
+import { DOCUMENT_INTELLIGENCE_PORT, type DocumentIntelligencePort } from '../../core/ports/document-intelligence.port';
 import { CreateExpenseCategoryDto, CreateExpenseDto, ScanExpenseReceiptDto, UpdateExpenseDto, UpsertExpenseBudgetDto } from './dto/expenses.dto';
 import { PlanLimitGuard, RequirePlanLimit } from '../subscriptions/plan-limit.guard';
 
@@ -15,8 +16,29 @@ import { PlanLimitGuard, RequirePlanLimit } from '../subscriptions/plan-limit.gu
 export class ExpensesController {
   constructor(
     @Inject(ExpensesService) private readonly expenses: ExpensesService,
-    @Inject(DocumentIntelligenceService) private readonly docIntel: DocumentIntelligenceService,
+    @Optional() @Inject(DOCUMENT_INTELLIGENCE_PORT) private readonly docIntel?: DocumentIntelligencePort,
+    @Inject(ModuleRef) private readonly moduleRef?: ModuleRef,
   ) {}
+
+  private async resolveDocIntel(): Promise<DocumentIntelligencePort> {
+    if (this.docIntel) return this.docIntel;
+    if (this.moduleRef) {
+      try {
+        const viaPort = this.moduleRef.get<DocumentIntelligencePort>(DOCUMENT_INTELLIGENCE_PORT, { strict: false });
+        if (viaPort) return viaPort;
+      } catch (err) {
+        void err;
+      }
+      try {
+        const { DocumentIntelligenceService } = await import('../ai/document-intelligence.service');
+        const viaClass = this.moduleRef.get<DocumentIntelligencePort>(DocumentIntelligenceService, { strict: false });
+        if (viaClass) return viaClass;
+      } catch (err) {
+        void err;
+      }
+    }
+    throw new ServiceUnavailableException('Document intelligence service is unavailable');
+  }
 
   @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
   @RequireModuleScope('expenses', 'read')
@@ -268,7 +290,8 @@ export class ExpensesController {
     @Param('businessId') businessId: string,
     @Body() body: ScanExpenseReceiptDto,
   ) {
-    const result = await this.docIntel.extractFromDocument({
+    const docIntel = await this.resolveDocIntel();
+    const result = await docIntel.extractFromDocument({
       businessId,
       source: 'expense_receipt_upload',
       mimeType: 'image/jpeg',

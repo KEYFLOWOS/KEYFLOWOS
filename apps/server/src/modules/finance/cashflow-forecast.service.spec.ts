@@ -163,4 +163,42 @@ describe('CashflowForecastService — FU-SERVER-CASHFLOW-FORECAST-CURRENCY', () 
     expect(result.recommendations.find((r) => r.title === 'Collect overdue invoices')).toBeUndefined();
     expect(result.projectedClosingCash).toBe(1_000);
   });
+
+  it('Wave 3B: subtracts collected payments on PARTIALLY_PAID invoices (never double-counts openingCash) and expands MONTHLY recurring expenses across the horizon', async () => {
+    const in5Days = new Date(Date.now() + 5 * 24 * 3600 * 1000);
+    const { service } = makeHarness({
+      currency: 'USD',
+      openingCash: 2_000,
+      invoices: [
+        {
+          id: 'inv_partial',
+          total: 1_000,
+          currency: 'USD',
+          dueDate: in5Days,
+          status: 'PARTIALLY_PAID',
+          payments: [{ amount: 750, status: 'SUCCESSFUL' }],
+        } as any,
+      ],
+      recurringExpenses: [
+        {
+          amount: 100,
+          currency: 'USD',
+          nextRunDate: in5Days,
+          frequency: 'MONTHLY',
+          vendor: 'Rent Co',
+          description: 'Office Rent',
+        } as any,
+      ],
+    });
+
+    const result = await service.forecast('biz_1', 70);
+
+    // Only remaining $250 is projected as inflow, NOT the gross $1,000
+    expect(result.inflows).toHaveLength(1);
+    expect(result.inflows[0].amount).toBe(250);
+
+    // Monthly bill starting at day +5 repeats ~3 times within a 70-day horizon (+5, +35, +65)
+    expect(result.outflows.length).toBeGreaterThanOrEqual(2);
+    expect(result.outflows.every((o) => o.amount === 100)).toBe(true);
+  });
 });

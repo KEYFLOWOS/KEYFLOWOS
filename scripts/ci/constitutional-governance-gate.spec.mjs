@@ -19,6 +19,7 @@ import {
   REQUIRED_CODEOWNERS_PATTERNS,
   detectGovernanceMutations,
   isGovernanceProtectedPath,
+  runRepoGovernanceCheck,
   verifyUniversalBranchPolicy,
   verifyWorkflowIntegrityAgainstBase,
 } from './verify-governance-integrity.mjs';
@@ -139,5 +140,19 @@ describe('Wave A — Constitutional Governance Gate & Tamper-Protection Controls
     });
     assert.equal(res.ok, true);
     assert.equal(res.independentApproverCount, 1);
+  });
+
+  it('negative control 7: runRepoGovernanceCheck fails closed with GOV_DIFF_UNAVAILABLE when git diff cannot resolve baseRef', () => {
+    const res = runRepoGovernanceCheck({
+      cwd: ROOT,
+      baseRef: 'nonexistent-ref-0000000000000000',
+      headRef: 'HEAD',
+      branchName: 'feat/test-fail-closed',
+    });
+    assert.equal(res.ok, false);
+    assert.ok(
+      res.violations.some((v) => typeof v === 'string' && v.includes('GOV_DIFF_UNAVAILABLE')),
+      `Expected string GOV_DIFF_UNAVAILABLE violation, got: ${JSON.stringify(res.violations)}`,
+    );
   });
 });

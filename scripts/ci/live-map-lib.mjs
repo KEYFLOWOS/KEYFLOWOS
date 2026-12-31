@@ -835,7 +835,7 @@ export function buildCodebaseAccounting(compiledMap) {
     monoliths: compiledMap.summary.monoliths,
     topMonoliths: compiledMap.topMonoliths,
     rdAtlas: {
-      taxonomyDivisionsTotal: rd.taxonomyDivisionsTotal,
+      taxonomyDivisionsTotal: rd.taxonomyDivisionsTotal ?? rd.taxonomyDivisions,
       taxonomyResearchQueue: rd.taxonomyResearchQueue,
       multiLensItems: rd.multiLensItems,
     },

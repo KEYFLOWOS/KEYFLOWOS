@@ -131,7 +131,10 @@ export class RiscService {
   private readonly logger = new Logger(RiscService.name);
   private discoveryCache: CachedDiscovery | null = null;
   private jwksCache: CachedJwks | null = null;
+  private lastForcedJwksRefreshAt = 0;
   private readonly cacheTtlMs = 5 * 60_000;
+  private readonly forcedRefreshCooldownMs = 10_000;
+  private readonly fetchTimeoutMs = 10_000;
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
@@ -287,7 +290,15 @@ export class RiscService {
       throw new Error('RISC token missing kid header');
     }
 
-    const publicKey = jwks.keys.get(kid);
+    let publicKey = jwks.keys.get(kid);
+    if (!publicKey && Date.now() - this.lastForcedJwksRefreshAt >= this.forcedRefreshCooldownMs) {
+      // Handle Google JWKS key rotation immediately instead of rejecting valid
+      // RISC revocation events until the 5-minute cache TTL expires (throttled
+      // to at most once per 10s so bogus kids cannot flood Google's JWKS URL).
+      this.lastForcedJwksRefreshAt = Date.now();
+      const refreshed = await this.getJwks(discovery.jwks_uri, true);
+      publicKey = refreshed.keys.get(kid);
+    }
     if (!publicKey) {
       throw new Error(`RISC signing key ${kid} not found`);
     }
@@ -320,7 +331,7 @@ export class RiscService {
       return this.discoveryCache.document;
     }
 
-    const res = await fetch(RISC_CONFIG_URL);
+    const res = await fetch(RISC_CONFIG_URL, { signal: AbortSignal.timeout(this.fetchTimeoutMs) });
     if (!res.ok) {
       throw new Error(`RISC discovery request failed: ${res.status}`);
     }
@@ -332,12 +343,12 @@ export class RiscService {
     return document;
   }
 
-  private async getJwks(uri: string): Promise<CachedJwks> {
-    if (this.jwksCache && Date.now() - this.jwksCache.fetchedAt < this.cacheTtlMs) {
+  private async getJwks(uri: string, forceRefresh = false): Promise<CachedJwks> {
+    if (!forceRefresh && this.jwksCache && Date.now() - this.jwksCache.fetchedAt < this.cacheTtlMs) {
       return this.jwksCache;
     }
 
-    const res = await fetch(uri);
+    const res = await fetch(uri, { signal: AbortSignal.timeout(this.fetchTimeoutMs) });
     if (!res.ok) {
       throw new Error(`Google certs request failed: ${res.status}`);
     }

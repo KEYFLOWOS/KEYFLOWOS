@@ -78,3 +78,7 @@ apps/web/e2e/lint-probe-*/
 
 # FU-REPO-UNTRACK-BUILD-JUNK: local brainstorm server runtime state (.server.pid / .server-stopped).
 .superpowers/
+
+# Local KEY interaction journal logs (never commit)
+.keyflow-logs/
+apps/web/.keyflow-logs/

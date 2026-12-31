@@ -27,6 +27,7 @@ import Link from "next/link";
 import { AlertTriangle, CheckCircle2, Circle, Loader2, MessageCircle, RefreshCw } from "lucide-react";
 import { InstallAppStep } from "@/components/install-app-step";
 import { DraftReminder } from "@/components/key/paste-message-box";
+import { KpiMetricTile, StatusPill, type StatusPillTone } from "@/components/ui/obsidian-primitives";
 import { formatCurrency } from "@/lib/currency";
 import {
   decideApprovalRequest,
@@ -69,15 +70,31 @@ function Customer({ name, contactId }: { name: string | null; contactId: string 
   );
 }
 
-function Block({ title, children, testId }: { title: string; children: ReactNode; testId: string }) {
+function Block({
+  title,
+  children,
+  testId,
+  auroraHairline = false,
+}: {
+  title: string;
+  children: ReactNode;
+  testId: string;
+  auroraHairline?: boolean;
+}) {
   const id = useId();
   return (
     <section
       aria-labelledby={id}
       data-testid={testId}
-      className="rounded-2xl border border-border/60 bg-card/60 p-4 space-y-3 min-w-0"
+      className="relative overflow-hidden rounded-2xl border border-border/70 dark:border-white/[0.08] bg-card/80 dark:bg-[#08090c]/90 backdrop-blur-xl p-4 sm:p-5 space-y-3.5 min-w-0 shadow-sm dark:shadow-[0_20px_50px_-24px_rgba(0,0,0,0.9)]"
     >
-      <h2 id={id} className="font-display text-base font-semibold text-foreground">
+      {auroraHairline && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-orange-400/55 to-teal-400/45"
+        />
+      )}
+      <h2 id={id} className="font-display text-base font-semibold tracking-tight text-foreground">
         {title}
       </h2>
       {children}
@@ -86,13 +103,13 @@ function Block({ title, children, testId }: { title: string; children: ReactNode
 }
 
 function SubHeading({ children }: { children: ReactNode }) {
-  return <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground pt-1">{children}</h3>;
+  return <h3 className="text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-muted-foreground pt-1">{children}</h3>;
 }
 
 const buttonClass =
-  "inline-flex items-center justify-center gap-1.5 rounded-lg min-h-[44px] sm:min-h-0 px-3.5 py-2 sm:px-3 sm:py-1.5 text-xs font-medium transition-colors focus-ring disabled:opacity-50";
-const primaryButton = `${buttonClass} bg-primary text-primary-foreground hover:bg-primary/90`;
-const quietButton = `${buttonClass} border border-border/60 bg-background hover:bg-muted`;
+  "inline-flex items-center justify-center gap-1.5 rounded-xl min-h-[44px] sm:min-h-0 px-3.5 py-2 sm:px-3.5 sm:py-1.5 text-xs font-semibold transition-all focus-ring disabled:opacity-50 active:scale-[0.98]";
+const primaryButton = `${buttonClass} bg-gradient-to-r from-[#f97316] to-[#ea580c] text-white hover:brightness-110 shadow-[0_0_24px_-6px_rgba(249,115,22,0.5)]`;
+const quietButton = `${buttonClass} border border-border/70 dark:border-white/[0.1] bg-background/80 dark:bg-white/[0.03] text-foreground hover:bg-muted dark:hover:bg-white/[0.07]`;
 
 type Act = { label: string; primary: boolean; run: () => Promise<{ error: string | null }> };
 
@@ -143,6 +160,17 @@ function NeedsYouRow({ item, businessId, onDone }: { item: TodayNeedsYouItem; bu
                   ? "Denied"
                   : null;
 
+  const phaseTone: StatusPillTone =
+    understanding?.phase === "AWAITING_CONFIRMATION" || understanding?.phase === "AWAITING_APPROVAL"
+      ? "amber"
+      : understanding?.phase === "BLOCKED" || understanding?.phase === "DENIED"
+        ? "rose"
+        : understanding?.phase === "VERIFIED"
+          ? "emerald"
+          : understanding?.phase === "CLEARED"
+            ? "teal"
+            : "neutral";
+
   const run = async (act: Act) => {
     if (busy) return;
     setBusy(act.label);
@@ -157,17 +185,13 @@ function NeedsYouRow({ item, businessId, onDone }: { item: TodayNeedsYouItem; bu
   };
 
   return (
-    <li className="rounded-xl border border-border/50 bg-background/60 p-3 space-y-2">
+    <li className="rounded-xl border border-border/60 dark:border-white/[0.08] bg-background/70 dark:bg-white/[0.025] p-3.5 space-y-2.5 transition-colors hover:border-border dark:hover:border-white/[0.14]">
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-2">
           <Link href={item.href} className="text-sm font-medium text-foreground hover:underline focus-ring rounded break-words">
             {item.title}
           </Link>
-          {phaseLabel && (
-            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-muted text-foreground">
-              {phaseLabel}
-            </span>
-          )}
+          {phaseLabel && <StatusPill label={phaseLabel} tone={phaseTone} />}
         </div>
         <p className="text-xs text-muted-foreground break-words">
           {item.summary}
@@ -231,7 +255,8 @@ function NeedsYou({ data, businessId, keyDisabled, onRefresh }: { data: TodayAgg
   );
 }
 
-const rowClass = "flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl border border-border/50 bg-background/60 px-3 py-2 text-sm";
+const rowClass =
+  "flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 rounded-xl border border-border/60 dark:border-white/[0.08] bg-background/70 dark:bg-white/[0.025] px-3.5 py-2.5 text-sm transition-colors hover:border-border dark:hover:border-white/[0.13]";
 
 function TodayList({ data, businessId, keyDisabled }: { data: TodayAggregate; businessId: string; keyDisabled: boolean }) {
   const { bookings, invoices, acceptedQuotes, tasks, orders, reminders } = data.today;
@@ -248,8 +273,9 @@ function TodayList({ data, businessId, keyDisabled }: { data: TodayAggregate; bu
           <ul className="space-y-1.5">
             {bookings.map((b) => (
               <li key={b.id} className={rowClass}>
-                <span className="min-w-0">
-                  <span className="text-muted-foreground mr-2">{timeIn(b.startTime, zone)}</span>
+                <span className="min-w-0 inline-flex items-center gap-2">
+                  <span aria-hidden="true" className="h-2 w-2 rounded-full bg-teal-400 shadow-[0_0_8px_rgba(45,212,191,0.75)] shrink-0" />
+                  <span className="font-mono text-xs text-muted-foreground tabular-nums">{timeIn(b.startTime, zone)}</span>
                   <Link href="/app/bookings" className="font-medium hover:underline focus-ring rounded">
                     {b.serviceName ?? "Booking"}
                   </Link>
@@ -392,25 +418,21 @@ function PulseFigures({ pulse }: { pulse: TodayPulse }) {
       </p>
     );
   }
-  const figures: Array<{ label: string; value: string; sub?: string }> = [
-    { label: "Cash", value: formatCurrency(pulse.cash, pulse.cashCurrency || c) },
-    { label: "Owed to you", value: formatCurrency(pulse.owedToYou, c), sub: `${pulse.owedCount} invoice${pulse.owedCount === 1 ? "" : "s"}` },
+  const figures: Array<{ label: string; value: string; sub?: string; tone?: "default" | "amber" | "teal" }> = [
+    { label: "Cash", value: formatCurrency(pulse.cash, pulse.cashCurrency || c), tone: "teal" },
+    { label: "Owed to you", value: formatCurrency(pulse.owedToYou, c), sub: `${pulse.owedCount} invoice${pulse.owedCount === 1 ? "" : "s"}`, tone: pulse.owedToYou > 0 ? "amber" : "default" },
     { label: "You owe", value: formatCurrency(pulse.youOwe, c), sub: `${pulse.youOweCount} bill${pulse.youOweCount === 1 ? "" : "s"}` },
     { label: "This month's profit", value: formatCurrency(pulse.monthProfit, c) },
     { label: "Safe to spend", value: formatCurrency(pulse.safeToSpend, c) },
   ];
   return (
     <>
-      <dl className="grid grid-cols-2 gap-2">
+      <dl className="grid grid-cols-2 gap-2.5">
         {figures.map((f) => (
-          <div key={f.label} className="rounded-xl border border-border/50 bg-background/60 px-3 py-2">
-            <dt className="text-xs text-muted-foreground">{f.label}</dt>
-            <dd className="text-sm font-semibold text-foreground">{f.value}</dd>
-            {f.sub && <dd className="text-[11px] text-muted-foreground">{f.sub}</dd>}
-          </div>
+          <KpiMetricTile key={f.label} label={f.label} value={f.value} sub={f.sub} tone={f.tone} />
         ))}
       </dl>
-      <Link href="/app/finance" className="text-xs font-medium text-primary hover:underline focus-ring rounded">
+      <Link href="/app/finance" className="inline-flex items-center text-xs font-medium text-primary hover:underline focus-ring rounded pt-0.5">
         Open Money
       </Link>
     </>
@@ -513,7 +535,7 @@ export function TodayBlocks({ businessId, data, loading, error, keyDisabled, bus
       )}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
         <div className="space-y-4 min-w-0">
-          <Block title="Needs you" testId="today-block-needs-you">
+          <Block title="Needs you" testId="today-block-needs-you" auroraHairline>
             {data ? <NeedsYou data={data} businessId={businessId} keyDisabled={keyDisabled} onRefresh={onRefresh} /> : waiting ? pending : null}
             {needsYouExtra}
           </Block>
@@ -524,7 +546,7 @@ export function TodayBlocks({ businessId, data, loading, error, keyDisabled, bus
         </div>
         <div className="space-y-4 min-w-0">
           {data && data.pulseStatus === "OK" && (
-            <Block title="Pulse" testId="today-block-pulse">
+            <Block title="Pulse" testId="today-block-pulse" auroraHairline>
               {data.pulse ? (
                 <PulseFigures pulse={data.pulse} />
               ) : (

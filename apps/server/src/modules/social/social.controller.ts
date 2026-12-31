@@ -566,8 +566,10 @@ export class SocialController {
         break;
       }
       case 'TIKTOK': {
-        authUrl = `https://www.tiktok.com/v2/auth/authorize/?client_key=${creds.clientId}&response_type=code&scope=user.info.basic,video.publish,video.upload&redirect_uri=${encodeURIComponent(redirectUri)}&state=${stateToken}`;
-        await this.connections.storeOAuthSession(stateToken, { platform: platformUpper, businessId });
+        const codeVerifier = randomBytes(32).toString('base64url');
+        const codeChallenge = createHash('sha256').update(codeVerifier).digest('base64url');
+        authUrl = `https://www.tiktok.com/v2/auth/authorize/?client_key=${creds.clientId}&response_type=code&scope=user.info.basic,video.publish,video.upload&redirect_uri=${encodeURIComponent(redirectUri)}&code_challenge=${codeChallenge}&code_challenge_method=S256&state=${stateToken}`;
+        await this.connections.storeOAuthSession(stateToken, { codeVerifier, platform: platformUpper, businessId });
         break;
       }
       default:
@@ -789,16 +791,21 @@ export class SocialController {
           return { success: true, connection };
         }
         case 'TIKTOK': {
+          const tiktokParams: Record<string, string> = {
+            client_key: creds.clientId,
+            client_secret: creds.clientSecret,
+            code: body.code,
+            grant_type: 'authorization_code',
+            redirect_uri: redirectUri,
+          };
+          if (codeVerifier) {
+            tiktokParams.code_verifier = codeVerifier;
+          }
           const tokenRes = await fetch('https://open.tiktokapis.com/v2/oauth/token/', {
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: new URLSearchParams({
-              client_key: creds.clientId,
-              client_secret: creds.clientSecret,
-              code: body.code,
-              grant_type: 'authorization_code',
-              redirect_uri: redirectUri,
-            }).toString(),
+            body: new URLSearchParams(tiktokParams).toString(),
+            signal: AbortSignal.timeout(15_000),
           });
           tokenData = (await tokenRes.json()) as OAuthTokenResponse;
 
@@ -808,6 +815,7 @@ export class SocialController {
 
           const profileRes = await fetch('https://open.tiktokapis.com/v2/user/info/?fields=open_id,display_name,avatar_url', {
             headers: { 'Authorization': `Bearer ${tokenData.access_token}` },
+            signal: AbortSignal.timeout(15_000),
           });
           const profileData = (await profileRes.json()) as TikTokProfileResponse;
           const tiktokUser = profileData?.data?.user;

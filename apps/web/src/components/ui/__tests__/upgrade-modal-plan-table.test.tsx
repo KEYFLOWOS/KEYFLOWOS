@@ -18,7 +18,7 @@ import { describe, it, expect, afterEach } from "vitest";
 import { render, screen, cleanup, within } from "@testing-library/react";
 import { UpgradeModal } from "../upgrade-modal";
 import { UpgradePrompt } from "../upgrade-prompt";
-import { PLANS } from "../../../../../server/src/modules/subscriptions/plans";
+import { PLANS } from "@keyflow/shared";
 import { forbiddenPlanCopyIn } from "@/test/plan-copy";
 
 afterEach(cleanup);

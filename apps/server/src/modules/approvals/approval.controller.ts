@@ -67,13 +67,15 @@ export class ApprovalController {
       title: body.title,
       description: body.description,
       payload: body.payload,
-      threshold: body.threshold,
+      // Security: never trust client-supplied auto-approval thresholds; derive thresholds exclusively from server policy.
+      threshold: undefined,
       steps: body.steps,
       allowAutoApprove: canDecide,
     });
   }
 
   @Get('businesses/:businessId/approvals')
+  @RequireModuleScope('operations', 'read')
   @RateLimit(60, 60_000)
   async list(
     @Param('businessId') businessId: string,
@@ -98,6 +100,7 @@ export class ApprovalController {
    * the order.
    */
   @Get('businesses/:businessId/approvals/pending-for-me')
+  @RequireModuleScope('operations', 'read')
   @RateLimit(60, 60_000)
   async pendingForMe(
     @Param('businessId') businessId: string,
@@ -123,6 +126,7 @@ export class ApprovalController {
   }
 
   @Get('businesses/:businessId/approvals/:approvalId')
+  @RequireModuleScope('operations', 'read')
   @RateLimit(60, 60_000)
   async getById(
     @Param('businessId') businessId: string,

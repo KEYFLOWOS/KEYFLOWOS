@@ -87,6 +87,8 @@ export const EXEMPT = Object.freeze({
     'LC-D41 Wave 31 (EG-020) gate spec enforcing scripts/ci/action-boundary-baseline.json (already measured by constitution.unmigrated_mutating_flow_tools in ledger-sizes.mjs).',
   'scripts/ci/ci-misc-hardening.spec.mjs':
     'P300 hardening spec embedding a synthetic *_ALLOWLIST fixture string in its negative control.',
+  'scripts/ci/compile-burndown-ledger.mjs':
+    'SE-09 read-only burn-down compiler aggregating existing ledgers from architecture/ORGANISM-DNA.json and ENFORCEMENT-AND-RD-LEDGER.json (not declaring a new debt ledger).',
   'scripts/ci/constitution-ratchets.spec.mjs':
     'LC-D41 gate spec enforcing scripts/ci/constitution-ratchet-baselines.json (already measured by constitution.* in ledger-sizes.mjs).',
   'scripts/agent-memory/tests/e2e-determinism-gate.spec.mjs':
@@ -107,6 +109,8 @@ export const EXEMPT = Object.freeze({
     'LC-D56 (ARCH-DAG-02) gate spec enforcing scripts/ci/module-dag-baseline.json (already measured by arch.scc_max_size, arch.bidirectional_pairs, and arch.forward_ref_count in ledger-sizes.mjs).',
   'scripts/ci/off-http-tenant-context.spec.mjs':
     'LC-D41 Wave 14 gate spec enforcing scripts/ci/off-http-tenant-context-baseline.json (already measured by constitution.off_http_unscoped_prisma in ledger-sizes.mjs).',
+  'scripts/ci/organism-dna-gate.spec.mjs':
+    'DNA-GATE-03 gate spec enforcing architecture/ORGANISM-DNA.json (measured by dna.zero_test_server_modules in ledger-sizes.mjs).',
   'scripts/ci/playwright-spec-census.mjs':
     'P287 Playwright census enforcing scripts/ci/playwright-spec-exemptions.json (already measured by ci.playwright_spec_exemptions in ledger-sizes.mjs).',
   'scripts/ci/playwright-spec-census.spec.mjs':

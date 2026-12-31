@@ -199,6 +199,32 @@ describe('ApprovalController', () => {
         ['resolveBatch', 'biz_1', ['item_1'], 'rejected', 'manager_1'],
       ]);
     });
+
+    it('AUDIT-P0-WAVE-1: strips client-supplied body.threshold to prevent self-auto-approve bypass and protects list/getById with operations:read scope', async () => {
+      const { calls, controller } = tracked();
+      await controller.create(
+        'biz_1',
+        {
+          requestType: 'expense',
+          title: 'High-value transfer',
+          payload: { amount: 500000 },
+          threshold: 999999999,
+          steps: [{ stepOrder: 0, approverId: 'manager_1' }],
+        } as any,
+        { user: { id: 'requester_1' } } as any,
+      );
+
+      expect(calls).toHaveLength(1);
+      expect(calls[0][0]).toBe('createRequest');
+      expect((calls[0][1] as Record<string, unknown>).threshold).toBeUndefined();
+
+      const listScope = Reflect.getMetadata('module_scope', ApprovalController.prototype.list);
+      const pendingScope = Reflect.getMetadata('module_scope', ApprovalController.prototype.pendingForMe);
+      const getByIdScope = Reflect.getMetadata('module_scope', ApprovalController.prototype.getById);
+      expect(listScope).toEqual({ module: 'operations', minLevel: 'read' });
+      expect(pendingScope).toEqual({ module: 'operations', minLevel: 'read' });
+      expect(getByIdScope).toEqual({ module: 'operations', minLevel: 'read' });
+    });
   });
 });
 

@@ -1417,9 +1417,21 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
     write: (tx: PrismaTx) => Promise<T>,
     beforeCheck?: (tx: PrismaTx) => Promise<void>,
   ): Promise<T> {
-    const key = `${SLOT_LOCK_NAMESPACE}${slot.businessId}:${slot.staffId || slot.serviceId}`;
+    // Wave 3B (split-key race defense): lock BOTH service and staff calendars in deterministic
+    // lexicographical order so an unassigned booking (staffId=null) and a staff-assigned booking
+    // for the same service serialize cleanly with zero deadlock risk.
+    const lockKeys = Array.from(
+      new Set(
+        [
+          slot.serviceId ? `${SLOT_LOCK_NAMESPACE}${slot.businessId}:${slot.serviceId}` : null,
+          slot.staffId ? `${SLOT_LOCK_NAMESPACE}${slot.businessId}:${slot.staffId}` : null,
+        ].filter((k): k is string => Boolean(k)),
+      ),
+    ).sort();
     return this.prisma.client.$transaction(async (tx) => {
-      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${key}))`;
+      for (const key of lockKeys) {
+        await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${key}))`;
+      }
       if (beforeCheck) {
         await beforeCheck(tx);
       }

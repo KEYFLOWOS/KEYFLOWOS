@@ -360,16 +360,25 @@ const nextConfig: NextConfig = {
       "style-src 'self' 'unsafe-inline'",
       extraImgSources ? `img-src 'self' data: blob: https: ${extraImgSources}` : "img-src 'self' data: blob: https:",
       "font-src 'self' data: https:",
+      "media-src 'self' blob: https:",
+      "worker-src 'self' blob:",
       extraConnectSources
         ? `connect-src 'self' https: wss: ${extraConnectSources}`
         : "connect-src 'self' https: wss:",
       "frame-src 'self' https:",
+      ...(isProd && !allowLoopbackHttp ? ["upgrade-insecure-requests"] : []),
     ];
     const buildCsp = (frameAncestors: string) =>
       [...baseCspDirectives, `frame-ancestors ${frameAncestors}`].join("; ");
 
     const securityHeaders = [
       { key: "X-Content-Type-Options", value: "nosniff" },
+      { key: "X-DNS-Prefetch-Control", value: "off" },
+      { key: "X-Permitted-Cross-Domain-Policies", value: "none" },
+      { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+      ...(isProd
+        ? [{ key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" }]
+        : []),
       { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
       { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
       { key: "Content-Security-Policy", value: buildCsp("'none'") },

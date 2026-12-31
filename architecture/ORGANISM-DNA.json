@@ -1,0 +1,475 @@
+{
+  "schema": "keyflowos.organism-dna.v1",
+  "version": "2.0.0",
+  "updatedAt": "2026-12-27T15:55:00-04:00",
+  "canonicalSources": [
+    "architecture/CANONICAL-STATE.md",
+    "architecture/ENFORCEMENT-AND-RD-LEDGER.json",
+    "architecture/MISTAKE-AND-DRIFT-LEDGER.json",
+    "packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json",
+    "architecture/cca/CCA-REGISTRY.json",
+    "architecture/DEMONOLITHIZATION-PLAN.json"
+  ],
+  "evolutionPolicy": {
+    "deterministicFirst": true,
+    "zeroPaperGreen": true,
+    "requireHumanApprovalForMutations": true,
+    "noProductionDeployByAgents": true,
+    "cultureAsCodeEnforced": true
+  },
+  "ratchetCeilings": {
+    "maxMissingRoots": 0,
+    "maxUnmappedServerModules": 0,
+    "maxZeroTestServerModules": 18,
+    "maxUncoveredRdGenes": 0
+  },
+  "genes": [
+    {
+      "id": "GENE-01-CONSTITUTION",
+      "name": "Living Constitution & Enforcement Ratchets",
+      "strand": "governance",
+      "color": "#f43f5e",
+      "rdDossiers": [
+        "RD-DOSSIER-001-RD-GATE",
+        "RD-DOSSIER-002-LIVING-CONVERGENCE",
+        "RD-DOSSIER-006-UNIFIED-LIVING-CONSTITUTION-SOT",
+        "RD-DOSSIER-009-SELF-GOVERNING-CODE-ENGINES",
+        "RD-DOSSIER-010-CONSTITUTIONAL-CONVERGENCE-ENGINE"
+      ],
+      "purpose": "Single source of constitutional invariants (563 clauses), zero-paper-green CI ratchets, Culture-As-Code immune memory, and structural fitness baselines.",
+      "ownedPaths": [
+        "packages/shared/constitution",
+        "scripts/ci",
+        "architecture"
+      ],
+      "invariants": [
+        "0 json-only paper-green clauses",
+        "0 registry-only unwired runtime files",
+        "No weakening of CI ratchets or negative controls"
+      ],
+      "maxFileLines": 1500,
+      "allowCycles": false
+    },
+    {
+      "id": "GENE-02-DETERMINISTIC-ENGINES",
+      "name": "10 Deterministic Capability Engines (E01-E10)",
+      "strand": "computation",
+      "color": "#38bdf8",
+      "rdDossiers": [
+        "RD-DOSSIER-004-ULTIMATE-HARNESS",
+        "RD-DOSSIER-009-SELF-GOVERNING-CODE-ENGINES"
+      ],
+      "purpose": "Zero-AI state machines, outbox/sagas, policy-as-code, exact integer-cent math, forecasting, Monte Carlo, impact graphs, and Z3 formal proofs.",
+      "ownedPaths": [
+        "packages/shared/src/deterministic",
+        "apps/server/src/core/deterministic",
+        "apps/server/src/modules/capabilities",
+        "apps/server/src/modules/deterministic"
+      ],
+      "invariants": [
+        "100% reproducible zero-AI math",
+        "15/15 CCA capabilities proven with negative controls",
+        "Zero float money columns"
+      ],
+      "maxFileLines": 1000,
+      "allowCycles": false
+    },
+    {
+      "id": "GENE-03-INTELLIGENCE-CORTEX",
+      "name": "KEY Intelligence & Unified Cortex",
+      "strand": "cognition",
+      "color": "#a855f7",
+      "rdDossiers": [
+        "RD-DOSSIER-002-LIVING-CONVERGENCE",
+        "RD-DOSSIER-012-KEY-CORTEX-AND-BUSINESS-GENOME"
+      ],
+      "purpose": "KEY Cortex consciousness pipeline, flow orchestrator, model gateway, local mesh provider, autopilot, and bounded reasoning.",
+      "ownedPaths": [
+        "apps/server/src/modules/ai",
+        "apps/server/src/modules/key-cortex",
+        "apps/server/src/modules/autopilot",
+        "apps/server/src/modules/intelligence",
+        "apps/server/src/modules/growth-intelligence",
+        "apps/server/src/modules/keyflow-command",
+        "apps/server/src/modules/command"
+      ],
+      "invariants": [
+        "LC-D40a deterministic-first routing before LLM escalation",
+        "All model egress respects kill-switches"
+      ],
+      "maxFileLines": 2000,
+      "allowCycles": false
+    },
+    {
+      "id": "GENE-04-GENOME-GENESIS",
+      "name": "Business Genome & Genesis Intake",
+      "strand": "identity",
+      "color": "#14b8a6",
+      "rdDossiers": [
+        "RD-DOSSIER-012-KEY-CORTEX-AND-BUSINESS-GENOME"
+      ],
+      "purpose": "Three-pillar Business Genome DNA per tenant, Genesis onboarding intake, blueprint readiness scoring, and compliance blueprints.",
+      "ownedPaths": [
+        "apps/server/src/modules/business-genome",
+        "apps/server/src/modules/business-genesis",
+        "apps/server/src/modules/blueprint",
+        "apps/server/src/modules/onboarding-concierge",
+        "apps/web/src/app/app/genome",
+        "apps/web/src/app/app/onboarding"
+      ],
+      "invariants": [
+        "Three-pillar Business Genome minimum enforced",
+        "saveStep('complete') rejected; only markOnboardingComplete closes onboarding"
+      ],
+      "maxFileLines": 1500,
+      "allowCycles": false
+    },
+    {
+      "id": "GENE-05-COMMERCE-CRM-BOOKINGS",
+      "name": "Core Business OS (Commerce, CRM, Bookings, Marketplace)",
+      "strand": "operations",
+      "color": "#f97316",
+      "rdDossiers": [
+        "RD-DOSSIER-015-COMMERCE-CRM-AND-BOOKINGS-ENGINE"
+      ],
+      "purpose": "Tenant-isolated multi-industry commerce, invoicing, CRM, marketplace, catalog, Shopify, and bookings execution.",
+      "ownedPaths": [
+        "apps/server/src/modules/commerce",
+        "apps/server/src/modules/payments",
+        "apps/server/src/modules/crm",
+        "apps/server/src/modules/bookings",
+        "apps/server/src/modules/marketplace",
+        "apps/server/src/modules/catalog",
+        "apps/server/src/modules/shopify",
+        "apps/server/src/modules/calendar",
+        "apps/server/src/modules/events",
+        "apps/server/src/modules/public-events",
+        "packages/db/prisma"
+      ],
+      "invariants": [
+        "Strict businessId tenant isolation on all queries",
+        "Exact integer-cent financial conservation"
+      ],
+      "maxFileLines": 2000,
+      "allowCycles": false
+    },
+    {
+      "id": "GENE-06-TEMPORAL-AUTONOMY-GOV",
+      "name": "Temporal Flow, Autonomy, Approvals & Governance",
+      "strand": "governance",
+      "color": "#34d399",
+      "rdDossiers": [
+        "RD-DOSSIER-016-TEMPORAL-FLOW-AUTONOMY-AND-GOVERNANCE"
+      ],
+      "purpose": "Temporal scheduling, evening sweep, bounded autonomy approval gates, evidence, RISC, security audit, and tenant-scoped risk governance.",
+      "ownedPaths": [
+        "apps/server/src/modules/temporal",
+        "apps/server/src/modules/temporal-flow",
+        "apps/server/src/modules/timeline",
+        "apps/server/src/modules/time-tracking",
+        "apps/server/src/modules/key-autonomy",
+        "apps/server/src/modules/governance",
+        "apps/server/src/modules/approvals",
+        "apps/server/src/modules/evidence",
+        "apps/server/src/modules/risc",
+        "apps/server/src/modules/security-audit"
+      ],
+      "invariants": [
+        "Fail-closed NotFoundException on cross-tenant risk mutations",
+        "High/Critical autonomy actions require explicit human approval"
+      ],
+      "maxFileLines": 1500,
+      "allowCycles": false
+    },
+    {
+      "id": "GENE-07-SPATIAL-UI-WARDROBE",
+      "name": "Spatial 3D/5D KEY Wardrobe, Forge & OS UI",
+      "strand": "interface",
+      "color": "#fbbf24",
+      "rdDossiers": [
+        "RD-DOSSIER-011-SPATIAL-WARDROBE-AND-UI-ENGINE"
+      ],
+      "purpose": "6-slot composable KEY wardrobe, zero-SSRF Spatial .GLB Forge, 360° Constellation, and OS-wide UI Builder.",
+      "ownedPaths": [
+        "apps/web/src/lib/key-avatar",
+        "apps/web/src/components/key-studio",
+        "apps/web/src/components/ui/key-wardrobe-scene.tsx",
+        "apps/web/src/components/ui/key-hologram-3d.tsx",
+        "apps/web/src/lib/ui-preferences",
+        "apps/server/src/modules/forge"
+      ],
+      "invariants": [
+        "60fps mobile budget (1-draw-call instancing, capped DPR)",
+        "Zero-SSRF glTF 2.0 binary validation on all forged/uploaded .glb meshes"
+      ],
+      "maxFileLines": 2500,
+      "allowCycles": false
+    },
+    {
+      "id": "GENE-08-SOVEREIGN-MESH",
+      "name": "Sovereign Multi-Device & Multi-Model Mesh (KEY-MESH)",
+      "strand": "orchestration",
+      "color": "#22d3ee",
+      "rdDossiers": [
+        "RD-DOSSIER-005-FEDERATED-INFERENCE-FABRIC"
+      ],
+      "purpose": "4-tier self-reading router (Deterministic -> Local Ollama/LM Studio -> Cloud), MCP/connectors, device sync, and bidirectional SSE state/forge sync.",
+      "ownedPaths": [
+        "apps/web/src/lib/key-mesh",
+        "apps/web/src/app/api/key-mesh",
+        "apps/server/src/modules/ai/local-mesh-provider.service.ts",
+        "apps/server/src/modules/device",
+        "apps/server/src/modules/connect",
+        "apps/server/src/modules/key-connector",
+        "apps/server/src/modules/integration-hub",
+        "apps/server/src/modules/mcp",
+        "apps/server/src/modules/mcp-governance",
+        "apps/server/src/modules/system-convergence",
+        "apps/server/src/modules/realtime"
+      ],
+      "invariants": [
+        "Self-reading RAM/CPU protection sheds cleanly to Tier 0 Deterministic",
+        "Disk-persistent state and cross-device Forge manifest sync"
+      ],
+      "maxFileLines": 1000,
+      "allowCycles": false
+    },
+    {
+      "id": "GENE-09-FOUNDER-ORGANISM",
+      "name": "Private 4D Self-Aware Founder Code Chamber",
+      "strand": "metacognition",
+      "color": "#ec4899",
+      "rdDossiers": [
+        "RD-DOSSIER-007-FOUNDER-SELF-EVOLUTION-STUDIO",
+        "RD-DOSSIER-009-SELF-GOVERNING-CODE-ENGINES"
+      ],
+      "purpose": "Dual-lock private 3D/4D spatial organism with Tarjan SCC, Lakos levelization, Tornhill churn, live SSE ripples, and governed proofs.",
+      "ownedPaths": [
+        "apps/web/src/lib/founder-chamber",
+        "apps/web/src/components/founder-chamber",
+        "apps/web/src/app/founder-chamber",
+        "apps/web/src/app/api/founder-chamber"
+      ],
+      "invariants": [
+        "Dual-Lock fail-closed 403 to all non-Founder requests",
+        "Strict path-traversal and .env/secret file jail"
+      ],
+      "maxFileLines": 1200,
+      "allowCycles": false
+    },
+    {
+      "id": "GENE-10-VOICE-COMPUTE",
+      "name": "Full-Duplex Voice Agent & Python Compute Sidecar",
+      "strand": "sidecars",
+      "color": "#eab308",
+      "rdDossiers": [
+        "RD-DOSSIER-017-VOICE-AGENT-AND-COMPUTE-SIDECAR"
+      ],
+      "purpose": "LiveKit v1.9.12 + OpenAI Realtime voice worker with egress kill-switches, phone/voice bridges, and OR-Tools/SimPy optimization sidecar.",
+      "ownedPaths": [
+        "apps/voice-agent",
+        "apps/compute-engine",
+        "apps/server/src/modules/livekit",
+        "apps/server/src/modules/phone-voice",
+        "apps/server/src/modules/voice"
+      ],
+      "invariants": [
+        "Strict kill-switch job rejection when KEY_DISABLED or SPEECH_MODELS_DISABLED",
+        "Idempotent AiUsageLog metering per voice session"
+      ],
+      "maxFileLines": 1000,
+      "allowCycles": false
+    },
+    {
+      "id": "GENE-11-SERVER-CORE-SECURITY",
+      "name": "Server Core, Identity, Admin, Webhooks & Security Gates",
+      "strand": "security",
+      "color": "#ef4444",
+      "rdDossiers": [
+        "RD-DOSSIER-013-SECURITY-AUTH-AND-TENANT-ISOLATION"
+      ],
+      "purpose": "Core NestJS infrastructure, dual-stack auth/identity, admin platform, API keys, webhooks (SSRF-guarded), uploads, trash, feature flags, and event streams.",
+      "ownedPaths": [
+        "apps/server/src/core",
+        "apps/server/src/modules/identity",
+        "apps/server/src/modules/admin-auth",
+        "apps/server/src/modules/admin-platform",
+        "apps/server/src/modules/admin-analytics",
+        "apps/server/src/modules/api-keys",
+        "apps/server/src/modules/keystore",
+        "apps/server/src/modules/webhooks",
+        "apps/server/src/modules/uploads",
+        "apps/server/src/modules/trash",
+        "apps/server/src/modules/feature-flags",
+        "apps/server/src/modules/event-stream",
+        "apps/server/src/modules/diagnostics",
+        "apps/server/src/modules/os",
+        "apps/server/src/modules/business-events",
+        "apps/server/src/modules/activity"
+      ],
+      "invariants": [
+        "Outbound webhook URLs pass SSRF public-address checks before creation and delivery",
+        "API keys stored as SHA-256 hashes only; never plaintext",
+        "SSE event-stream enforces per-tenant module sight fail-closed"
+      ],
+      "maxFileLines": 1500,
+      "allowCycles": false
+    },
+    {
+      "id": "GENE-12-FINANCE-PROCUREMENT",
+      "name": "Finance, Ledger, Expenses, Payroll, Procurement & Contracts",
+      "strand": "finance",
+      "color": "#10b981",
+      "rdDossiers": [
+        "RD-DOSSIER-014-FINANCE-LEDGER-AND-PROCUREMENT-DST"
+      ],
+      "purpose": "Double-entry ledger, expenses, payroll, retainers, contracts, change orders, procurement, suppliers, subscriptions, and business assets.",
+      "ownedPaths": [
+        "apps/server/src/modules/finance",
+        "apps/server/src/modules/expenses",
+        "apps/server/src/modules/payroll",
+        "apps/server/src/modules/retainers",
+        "apps/server/src/modules/contracts",
+        "apps/server/src/modules/change-orders",
+        "apps/server/src/modules/procurement",
+        "apps/server/src/modules/supplier",
+        "apps/server/src/modules/subscriptions",
+        "apps/server/src/modules/assets",
+        "apps/server/src/modules/business-assets",
+        "apps/server/src/modules/reports"
+      ],
+      "invariants": [
+        "Zero float money columns across all financial modules",
+        "Strict tenant scoping on every ledger, payroll, and procurement mutation"
+      ],
+      "maxFileLines": 1800,
+      "allowCycles": false
+    },
+    {
+      "id": "GENE-13-GROWTH-COMMS-PRESENCE",
+      "name": "Presence, Site, Marketing, Social, SEO & Communications",
+      "strand": "growth",
+      "color": "#06b6d4",
+      "rdDossiers": [
+        "RD-DOSSIER-018-GROWTH-PRESENCE-AND-EXECUTION-OPS"
+      ],
+      "purpose": "Storefront & site presence, marketing, email marketing, social, SEO, conversion, lead forms, WhatsApp, Slack, Chatwoot, notifications, portal, and community.",
+      "ownedPaths": [
+        "apps/server/src/modules/site",
+        "apps/server/src/modules/marketing",
+        "apps/server/src/modules/email-marketing",
+        "apps/server/src/modules/social",
+        "apps/server/src/modules/seo",
+        "apps/server/src/modules/conversion",
+        "apps/server/src/modules/lead-forms",
+        "apps/server/src/modules/content",
+        "apps/server/src/modules/content-ops",
+        "apps/server/src/modules/communications",
+        "apps/server/src/modules/whatsapp",
+        "apps/server/src/modules/notifications",
+        "apps/server/src/modules/push-notifications",
+        "apps/server/src/modules/chatwoot",
+        "apps/server/src/modules/slack",
+        "apps/server/src/modules/google-drive",
+        "apps/server/src/modules/portal",
+        "apps/server/src/modules/helpdesk",
+        "apps/server/src/modules/community",
+        "apps/server/src/modules/education",
+        "apps/server/src/modules/analytics",
+        "apps/server/src/modules/product-analytics"
+      ],
+      "invariants": [
+        "Outbound communications enforce DNC and consent guards",
+        "Public storefront routes never leak cross-tenant PII"
+      ],
+      "maxFileLines": 1800,
+      "allowCycles": false
+    },
+    {
+      "id": "GENE-14-WORK-OPS-FLOWS",
+      "name": "Projects, Flows, Automation, Inbox & Continental Ops",
+      "strand": "execution",
+      "color": "#8b5cf6",
+      "rdDossiers": [
+        "RD-DOSSIER-004-ULTIMATE-HARNESS",
+        "RD-DOSSIER-018-GROWTH-PRESENCE-AND-EXECUTION-OPS"
+      ],
+      "purpose": "Projects, task assignments, call tasks, flow & automation rules, key-inbox, ingestion, documents, SOPs, templates, people-flow, and continental operations.",
+      "ownedPaths": [
+        "apps/server/src/modules/projects",
+        "apps/server/src/modules/task-assignments",
+        "apps/server/src/modules/call-tasks",
+        "apps/server/src/modules/actions",
+        "apps/server/src/modules/automation",
+        "apps/server/src/modules/flow",
+        "apps/server/src/modules/flow-signal",
+        "apps/server/src/modules/momentum",
+        "apps/server/src/modules/key-inbox",
+        "apps/server/src/modules/business-command-center",
+        "apps/server/src/modules/ingestion",
+        "apps/server/src/modules/documents",
+        "apps/server/src/modules/templates",
+        "apps/server/src/modules/sop",
+        "apps/server/src/modules/structure",
+        "apps/server/src/modules/people-flow",
+        "apps/server/src/modules/staff-performance",
+        "apps/server/src/modules/gamification",
+        "apps/server/src/modules/continental-ops"
+      ],
+      "invariants": [
+        "Every automated action respects tenant scope and audit logging"
+      ],
+      "maxFileLines": 1500,
+      "allowCycles": false
+    },
+    {
+      "id": "GENE-15-WEB-APP-SHELL",
+      "name": "Next.js 16 App Router, Components, Libs & Hooks",
+      "strand": "interface",
+      "color": "#f59e0b",
+      "rdDossiers": [
+        "RD-DOSSIER-011-SPATIAL-WARDROBE-AND-UI-ENGINE"
+      ],
+      "purpose": "All 224 Next.js App Router pages, shared UI components, client API libraries, custom hooks, middleware, and E2E harnesses.",
+      "ownedPaths": [
+        "apps/web/src/app",
+        "apps/web/src/components",
+        "apps/web/src/lib",
+        "apps/web/src/hooks",
+        "apps/web/e2e"
+      ],
+      "invariants": [
+        "No Next.js App Router API route imports from a 'use client' module",
+        "No non-Next named exports in Next.js 16 page.tsx route files"
+      ],
+      "maxFileLines": 2500,
+      "allowCycles": false
+    },
+    {
+      "id": "GENE-16-SHARED-PACKAGES-SCRIPTS",
+      "name": "Shared Packages (@keyflow/*) & Automation Tooling",
+      "strand": "foundation",
+      "color": "#64748b",
+      "rdDossiers": [
+        "RD-DOSSIER-003-MERGE-QUEUE-SPECULATIVE-CI",
+        "RD-DOSSIER-008-BOTTLENECK-OS-ENGINE",
+        "RD-DOSSIER-009-SELF-GOVERNING-CODE-ENGINES",
+        "RD-DOSSIER-010-CONSTITUTIONAL-CONVERGENCE-ENGINE"
+      ],
+      "purpose": "Workspace packages (@keyflow/shared, @keyflow/db, @keyflow/ui, @keyflow/api) and repository operational/orchestration scripts.",
+      "ownedPaths": [
+        "packages/shared",
+        "packages/db",
+        "packages/ui",
+        "packages/api",
+        "scripts"
+      ],
+      "invariants": [
+        "Zero unapproved npm dependencies (D-403)",
+        "Exact Node 22.x pin from .nvmrc across all scripts and workflows"
+      ],
+      "maxFileLines": 1500,
+      "allowCycles": false
+    }
+  ]
+}

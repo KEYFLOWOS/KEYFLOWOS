@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   Lightbulb,
@@ -64,19 +65,27 @@ export function GenomeActionFeed({ compact }: ActionFeedProps) {
   const businessId = getStoredBusinessId();
   const [recommendations, setRecommendations] = useState<GenomeRecommendationData[]>([]);
   const [governance, setGovernance] = useState<KeyGenomeGovernanceSummary | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loadedKey, setLoadedKey] = useState<string | null>(null);
   const [processing, setProcessing] = useState<Record<string, boolean>>({});
+  const currentKey = businessId ? `${businessId}:${compact ? "c" : "f"}` : null;
+  const loading = Boolean(currentKey && loadedKey !== currentKey);
 
   useEffect(() => {
     if (!businessId) return;
-    Promise.all([
+    let cancelled = false;
+    const key = `${businessId}:${compact ? "c" : "f"}`;
+    void Promise.all([
       getGenomeRecommendations(businessId, { status: "ACTIVE", limit: compact ? 3 : 10 }),
       getKeyGenomeGovernanceSummary(businessId),
     ]).then(([recs, gov]) => {
+      if (cancelled) return;
       setRecommendations(recs.data ?? []);
       setGovernance(gov.data ?? null);
-      setLoading(false);
+      setLoadedKey(key);
     });
+    return () => {
+      cancelled = true;
+    };
   }, [businessId, compact]);
 
   const handleAccept = async (id: string) => {
@@ -277,12 +286,20 @@ function GovernanceItemCard({ item, index }: { item: KeyGenomeGovernanceItem; in
       </div>
       {item.actions.length > 0 && (
         <div className="flex items-center gap-2 mt-3">
-          {item.actions.slice(0, 2).map((action) => (
-            <Button key={action.actionType} size="sm" variant="outline" className="h-7 text-xs">
-              {action.label}
-              {action.href && <ArrowRight className="w-3 h-3 ml-1" />}
-            </Button>
-          ))}
+          {item.actions.slice(0, 2).map((action) =>
+            action.href ? (
+              <Link key={action.actionType} href={action.href}>
+                <Button size="sm" variant="outline" className="h-7 text-xs">
+                  {action.label}
+                  <ArrowRight className="w-3 h-3 ml-1" />
+                </Button>
+              </Link>
+            ) : (
+              <Button key={action.actionType} size="sm" variant="outline" className="h-7 text-xs" disabled>
+                {action.label}
+              </Button>
+            ),
+          )}
         </div>
       )}
     </motion.div>

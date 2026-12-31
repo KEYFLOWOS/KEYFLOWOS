@@ -1,9 +1,9 @@
 {
-  "schema": "keyflowos.mistake-and-drift-ledger.v1",
-  "version": "1.0.0",
-  "updatedAt": "2026-12-27T15:40:00-04:00",
+  "schema": "keyflowos.mistake-and-drift-ledger.v2",
+  "version": "2.0.0",
+  "updatedAt": "2026-12-27T15:55:00-04:00",
   "policy": {
-    "purpose": "Accumulate mistakes, DNA drift, CI flakes, and structural violations across layers, then resolve them in a single compacted Audit -> Fix -> Prove sweep PR instead of flooding the Merge Queue with micro-PRs.",
+    "purpose": "Culture-As-Code Anti-Repeat Immune Memory: every real bug, merge conflict, runtime crash, or blind spot is permanently recorded with an executable preventive guard so we never repeat the same mistake or flood the Merge Queue with micro-PRs.",
     "sweepCadence": "daily-or-on-threshold",
     "batchThreshold": 5,
     "wipCapMaxOpenPrs": 6,
@@ -37,6 +37,149 @@
       "detectedAt": "2026-12-27",
       "summary": "Parallel PRs collide on ai.module.ts, client.ts, and ENFORCEMENT-AND-RD-LEDGER.json.",
       "remediation": "Merge PR #771 (DM-09A client.ts shatter) and split ai.module.ts into domain sub-modules in next sweep."
+    }
+  ],
+  "cultureLessons": [
+    {
+      "id": "CULTURE-001",
+      "status": "ENFORCED",
+      "category": "rsc-boundary",
+      "incident": "/api/key-mesh/orchestrate returned HTTP 500 because server API route imported helper from a 'use client' module (key-avatar-config.ts).",
+      "rootCause": "Next.js App Router forbids executing functions imported from 'use client' files inside server route handlers.",
+      "solution": "Keep server API routes 100% pure using non-client domain modules and return patches for client-side merge.",
+      "preventiveInvariant": "Zero files under apps/web/src/app/api/**/route.ts may import from client-only modules (key-avatar-config, ui-presentation-store).",
+      "guardFile": "scripts/ci/organism-dna-gate.spec.mjs",
+      "guardId": "CULTURE-GATE-02-NO-CLIENT-IN-API"
+    },
+    {
+      "id": "CULTURE-002",
+      "status": "ENFORCED",
+      "category": "nextjs-16-build",
+      "incident": "Production `next build --webpack` failed TypeScript check on 4 page.tsx files exporting test helpers (deriveOAuthName, parseRecoveryHash, KeyWorkerPageContent, TEST_BUSINESS_ID).",
+      "rootCause": "Next.js 16 strict route typing rejects any named export in page.tsx outside framework exports (default, metadata, viewport, etc.).",
+      "solution": "Extract pure helpers and components into sibling non-page modules and import them in both page.tsx and tests.",
+      "preventiveInvariant": "Guarded page.tsx files never re-introduce non-Next named helper exports.",
+      "guardFile": "scripts/ci/organism-dna-gate.spec.mjs",
+      "guardId": "CULTURE-GATE-02-PAGE-EXPORTS"
+    },
+    {
+      "id": "CULTURE-003",
+      "status": "ENFORCED",
+      "category": "security-fail-closed",
+      "incident": "/api/founder-chamber/diff briefly imported non-existent verifyFounderChamberAccess instead of authorizeFounderRequest.",
+      "rootCause": "New Founder Chamber route was authored without checking the canonical gate export or running a full production build.",
+      "solution": "Standardize every protected /api/founder-chamber/* route on authorizeFounderRequest (403 fail-closed) and run next build before claiming green.",
+      "preventiveInvariant": "100% of protected apps/web/src/app/api/founder-chamber/*/route.ts files import and enforce authorizeFounderRequest.",
+      "guardFile": "scripts/ci/organism-dna-gate.spec.mjs",
+      "guardId": "CULTURE-GATE-02-FOUNDER-GATE"
+    },
+    {
+      "id": "CULTURE-004",
+      "status": "ENFORCED",
+      "category": "performance-redos",
+      "incident": "Full-repo scanner timed out (30s+) because regex `(?:import|export)[\\s\\S]*?from` catastrophically backtracked on 15,876-line client.ts.",
+      "rootCause": "Unbounded dot-all lazy quantifiers `[\\s\\S]*?` degrade to O(N^2) on large files without matching terminators.",
+      "solution": "Replaced with strictly linear-time O(N) `/\\bfrom\\s+[\"'`]([^\"'\\r\\n]+)[\"'`]/g`, cutting scan time 24x (30s -> 1.2s).",
+      "preventiveInvariant": "Zero catastrophic `[\\s\\S]*?` regex patterns in apps/web/src/lib/founder-chamber/ scanners.",
+      "guardFile": "scripts/ci/organism-dna-gate.spec.mjs",
+      "guardId": "CULTURE-GATE-02-LINEAR-REGEX"
+    },
+    {
+      "id": "CULTURE-005",
+      "status": "ENFORCED",
+      "category": "node-lifecycle",
+      "incident": "Vitest hung on exit because recursive fs.watch() handles in evolution-engine.ts kept the Node.js event loop referenced.",
+      "rootCause": "Long-lived fs.FSWatcher handles prevent graceful exit in test runners unless unreferenced.",
+      "solution": "Call w.unref() on every background fs.FSWatcher handle immediately after creation.",
+      "preventiveInvariant": "evolution-engine.ts always invokes `.unref()` on fs.watch handles.",
+      "guardFile": "scripts/ci/organism-dna-gate.spec.mjs",
+      "guardId": "CULTURE-GATE-02-WATCHER-UNREF"
+    },
+    {
+      "id": "CULTURE-006",
+      "status": "ENFORCED",
+      "category": "env-and-security",
+      "incident": "Founder Chamber passkey failed in production `next start` mode until KEYFLOW_FOUNDER_CHAMBER_KEY was explicitly passed, and Ollama watchdog probed shadowed port :4747 instead of :11434.",
+      "rootCause": "Production mode intentionally refuses auto-generated temp passkeys, and shell-inherited OLLAMA_BASE_URL shadowed the default.",
+      "solution": "Always inject explicit KEYFLOW_FOUNDER_CHAMBER_KEY, OLLAMA_BASE_URL=http://127.0.0.1:11434, and COMPUTE_ENGINE_URL=http://127.0.0.1:8090 on local prod start and verify live HTTPS.",
+      "preventiveInvariant": "Founder Gate unit proofs enforce fail-closed behavior and secret-file path jail.",
+      "guardFile": "apps/web/src/lib/founder-chamber/__tests__/founder-chamber.test.ts",
+      "guardId": "FOUNDER-GATE-FAIL-CLOSED"
+    },
+    {
+      "id": "CULTURE-007",
+      "status": "ENFORCED",
+      "category": "merge-queue-throughput",
+      "incident": "25 CLEAN PRs sat idle while ORCH-03 was manual-only and 12 CLEAN PRs carried stale needs-conflict-resolution labels.",
+      "rootCause": "No scheduled cron on ORCH-03 and no automatic label cleanup on ORCH-02 when PRs became CLEAN.",
+      "solution": "Scheduled ORCH-03 (*/30 * * * *) + auto-clear stale conflict labels in ORCH-02 (PR #1189) + batch Mistake Ledger sweeps.",
+      "preventiveInvariant": "ORCH-02/ORCH-03 adversarial proofs enforce overlap veto, WIP brake, and least-privilege pins.",
+      "guardFile": "scripts/agent-memory/tests/orch-03-autonomous-train.spec.mjs",
+      "guardId": "NC-W4-WORKFLOW-PINS"
+    },
+    {
+      "id": "CULTURE-008",
+      "status": "ENFORCED",
+      "category": "hub-file-conflict",
+      "incident": "PR #1074 conflicted with origin/main on apps/server/src/modules/ai/ai.module.ts when both branches registered a new AI provider.",
+      "rootCause": "Central hub module files (ai.module.ts, client.ts, ENFORCEMENT-AND-RD-LEDGER.json) act as merge-conflict magnets.",
+      "solution": "Preserved both LocalMeshProviderService and FederatedInferenceAdapter; queued hub-file splits (PR #771 client.ts, DM-08/09) and batch ledger updates.",
+      "preventiveInvariant": "All 112 server modules are tracked in ORGANISM-DNA.json with shrink-only coverage and drift governance.",
+      "guardFile": "scripts/ci/organism-dna-gate.spec.mjs",
+      "guardId": "DNA-GATE-02-FULL-COVERAGE"
+    },
+    {
+      "id": "CULTURE-009",
+      "status": "ENFORCED",
+      "category": "zero-test-blind-spots",
+      "incident": "Deep whole-codebase scan exposed 26 NestJS server modules (including webhooks, api-keys, uploads, trash) and apps/voice-agent with 0 automated tests.",
+      "rootCause": "Feature modules were added without a monotonic CI ratchet bounding zero-test modules.",
+      "solution": "Closed voice-agent (6/6), temporal (3/3), and Tier-1 Security Sweep (8 modules: 26 -> 18) and locked a shrink-only CI ceiling at <= 18.",
+      "preventiveInvariant": "Zero-test server modules may NEVER exceed ratchetCeilings.maxZeroTestServerModules (18) and can only shrink.",
+      "guardFile": "scripts/ci/organism-dna-gate.spec.mjs",
+      "guardId": "DNA-GATE-03-ZERO-TEST-RATCHET"
+    },
+    {
+      "id": "CULTURE-010",
+      "status": "ENFORCED",
+      "category": "webgl-and-mobile-ux",
+      "incident": "3D Studio & Constellation initially ran at 69-367ms / 160MB RAM with silent clicks and /app/site 404s; wardrobe shaders crashed on missing singularity config.",
+      "rootCause": "Uninstanced draw calls, uncapped mobile DPR, Drei HTML portals, unguarded shader props, and dead route links.",
+      "solution": "Collapsed 140 star-motes into 1 InstancedMesh, capped mobile DPR 1.25, fixed all 4 shader factories & /app/presence route, verified 23.5ms/13.4MB via Playwright E2E.",
+      "preventiveInvariant": "Wardrobe invariants, shader configs, and Spatial Forge zero-SSRF binary validation are locked by automated Vitest proofs.",
+      "guardFile": "apps/web/src/lib/key-avatar/__tests__/key-avatar-invariants.test.ts",
+      "guardId": "KEY-AVATAR-INVARIANTS"
+    },
+    {
+      "id": "CULTURE-011",
+      "status": "ENFORCED",
+      "category": "anti-monolith-500-loc",
+      "incident": "Founder Chamber UI shell grew to 1,276L (then 805L) instead of decomposing tabs into focused components under 500 lines.",
+      "rootCause": "SE-05 (PR #1170 <= 500 LOC lock) was still open on GitHub, and ORGANISM-DNA.json had loose 1,200-2,500L ceilings on UI components.",
+      "solution": "Decomposed Founder Chamber UI into 5 focused components all strictly <= 500L and added a permanent <= 500L guard in organism-dna-gate.spec.mjs.",
+      "preventiveInvariant": "Zero files under apps/web/src/components/founder-chamber/ may exceed 500 lines; every new UI surface must decompose into focused sub-components.",
+      "guardFile": "scripts/ci/organism-dna-gate.spec.mjs",
+      "guardId": "CULTURE-GATE-02-FOUNDER-CHAMBER-500LOC"
+    }
+  ],
+  "sweepQueue": [
+    {
+      "id": "SWEEP-02-ZERO-TEST-REMAINING",
+      "layer": "server-core-and-ai",
+      "status": "QUEUED",
+      "summary": "Eliminate remaining 18 zero-test server modules (seo, analytics, supplier, momentum, procurement, keyflow-command, people-flow, gamification, retainers, portal, templates, voice, staff-performance, os, admin-analytics, chatwoot, slack, sop) in one compacted Sweep 2 PR and shrink ratchet 18 -> 0."
+    },
+    {
+      "id": "SWEEP-03-MONOLITH-CONVERGENCE",
+      "layer": "server-core-and-ai",
+      "status": "QUEUED",
+      "summary": "Merge PR #771 (client.ts 15,876L -> 342L) & PR #784 (payments.service.ts), then execute DM-08/DM-09 splits on flow-orchestrator (9,943L), flow-tool-registry (8,283L), commerce.service (7,137L), and schema.prisma (13,105L)."
+    },
+    {
+      "id": "SWEEP-04-ANY-TYPING-REDUCTION",
+      "layer": "server-core-and-ai",
+      "status": "QUEUED",
+      "summary": "Shrink 1,145 explicit `: any` annotations monotonically across top server & web modules."
     }
   ]
 }

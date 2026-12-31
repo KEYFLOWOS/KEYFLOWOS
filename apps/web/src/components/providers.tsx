@@ -6,10 +6,12 @@ import { Toaster } from "sonner";
 import { ThemeProvider } from "@/components/theme-provider";
 import { ThemeColorsProvider } from "@/lib/theme-context";
 import { PWAInstallPrompt } from "@/components/pwa-install-prompt";
+import { UiPresentationBridge } from "@/components/ui-presentation-bridge";
 import { useSuppressTurbopackHmrFactoryError } from "@/components/dev-hmr-error-suppressor";
 import { ComposeProvider } from "@/components/email/compose-context";
+import { KeyOmnipresentCoBuilder } from "@/components/founder-cobuild/key-omnipresent-cobuilder";
 
-export function Providers({ children }: { children: ReactNode }) {
+export function Providers({ children, nonce }: { children: ReactNode; nonce?: string }) {
   // Dev-only: suppress the recurring Turbopack jsx-dev-runtime HMR
   // factory-drop overlay error. The page renders correctly; only the
   // overlay is showing a stale internal-state warning. Real errors
@@ -19,9 +21,10 @@ export function Providers({ children }: { children: ReactNode }) {
 
   return (
     <MotionConfig reducedMotion="user">
-      <ThemeProvider>
+      <ThemeProvider nonce={nonce}>
         <ThemeColorsProvider>
           <PWAInstallPrompt />
+          <UiPresentationBridge />
           <Toaster
             theme="system"
             position="top-right"
@@ -41,6 +44,7 @@ export function Providers({ children }: { children: ReactNode }) {
           />
           <ComposeProvider>
             {children}
+            <KeyOmnipresentCoBuilder />
           </ComposeProvider>
         </ThemeColorsProvider>
       </ThemeProvider>

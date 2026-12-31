@@ -6248,7 +6248,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'high',
     riskTier: 3 as RiskTier,
-    manualEquivalentRoute: '/app/key/chat',
+    manualEquivalentRoute: '/app/key/void',
     changedEntities: [],
     parameters: {
       type: 'object',

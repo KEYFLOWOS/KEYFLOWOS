@@ -9,6 +9,7 @@
  */
 
 import { tokenSubject } from "./token-subject";
+import { getInMemoryAccessToken, getInMemoryAdminToken } from "./auth/session-memory";
 
 export const PENDING_WRITE_KEY_PREFIX = "kf_pending_write:";
 export const PENDING_WRITE_TTL_MS = 10 * 60 * 1000;
@@ -116,9 +117,9 @@ function currentMemberId(): string | null {
   if (typeof window === "undefined") return null;
   try {
     // Admin sessions use a separate credential and never record/read member pending writes.
-    const adminToken = window.localStorage?.getItem("kf_admin_token");
+    const adminToken = getInMemoryAdminToken() ?? window.localStorage?.getItem("kf_admin_token");
     if (adminToken) return null;
-    const token = window.localStorage?.getItem("kf_token");
+    const token = getInMemoryAccessToken() ?? window.localStorage?.getItem("kf_token");
     const sub = tokenSubject(token);
     if (!sub || !SAFE_MEMBER_ID_RE.test(sub)) return null;
     return sub;

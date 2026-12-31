@@ -11,7 +11,7 @@ const ALLOWED_CONTENT_TYPES = new Set([
   'image/png',
   'image/gif',
   'image/webp',
-  'image/svg+xml',
+  // Security: image/svg+xml intentionally excluded to prevent stored XSS on inline asset delivery.
   'application/pdf',
   'text/csv',
   'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',

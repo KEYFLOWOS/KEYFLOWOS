@@ -106,7 +106,7 @@ const PURGE_RETAINED_BASIS_DETAIL =
  */
 const PURGE_NOT_SWEPT =
   'Records of other modules that reference the contact id and are not counted under erased or retained ' +
-  '(for example messaging, campaigns, deals and journeys) are not swept by this purge. Business events are ' +
+  '(for example campaigns, deals and journeys) are not swept by this purge. Business events are ' +
   'swept when their subject is the contact, their route named it (routeContactId), or, for a contact ' +
   'subject or a CRM note, task or contact-child route, the server response snapshot names it at the top level ' +
   '(contactId, fromContactId, toContactId, targetContactId); so are the KEY cortex bus copies of such events. ' +
@@ -1118,6 +1118,53 @@ export class ContactPrivacyService implements OnModuleInit, OnModuleDestroy {
     const relationships = await tx.contactRelationship.deleteMany({
       where: { businessId, OR: [{ fromContactId: { in: ids } }, { toContactId: { in: ids } }] },
     });
+    // Wave 3C (GDPR Art. 17 extended sweep): also erase/scrub PII in sequence enrollments,
+    // consent records, booking waitlists, call logs, outbound deliveries, and inbox threads/messages.
+    const sequenceEnrollments = await tx.crmSequenceEnrollment.deleteMany({
+      where: { contactId: { in: ids } },
+    });
+    const consentRecords = await tx.consentRecord.deleteMany({
+      where: byContact,
+    });
+    const waitlistEntries = await tx.bookingWaitlistEntry.deleteMany({
+      where: byContact,
+    });
+    const callLogsScrubbed = await tx.callLog.updateMany({
+      where: byContact,
+      data: { contactId: null, notes: null, script: null, recordingUrl: null },
+    });
+    const outboundDeliveriesScrubbed = await tx.outboundDelivery.updateMany({
+      where: { contactId: { in: ids } },
+      data: { contactId: null, recipientEmail: null, recipientPhone: null },
+    });
+    const inboxThreads = await tx.keyInboxThread.findMany({
+      where: byContact,
+      select: { id: true },
+    });
+    const inboxThreadIds = inboxThreads.map((t) => t.id);
+    const inboxMessagesScrubbed = inboxThreadIds.length > 0
+      ? await tx.keyInboxMessage.updateMany({
+          where: { businessId, threadId: { in: inboxThreadIds } },
+          data: {
+            senderName: null,
+            senderHandle: null,
+            senderEmail: null,
+            senderPhone: null,
+            contentText: '[erased per GDPR Art. 17]',
+            contentHtml: null,
+          },
+        })
+      : { count: 0 };
+    const inboxThreadsScrubbed = inboxThreadIds.length > 0
+      ? await tx.keyInboxThread.updateMany({
+          where: { businessId, id: { in: inboxThreadIds } },
+          data: { contactId: null, subject: '[erased]' },
+        })
+      : { count: 0 };
+    const leadFormSubmissionsScrubbed = await tx.leadFormSubmission.updateMany({
+      where: byContact,
+      data: { contactId: null, data: {}, ipAddress: null },
+    });
 
     // 5. Scrub the audit trails: keep the entries (tamper-evident compliance
     //    evidence), anchored by each contact's hash only and carrying no
@@ -1243,6 +1290,14 @@ export class ContactPrivacyService implements OnModuleInit, OnModuleDestroy {
             crmActivities: crmActivities.count,
             crmTasks: crmTasks.count,
             relationships: relationships.count,
+            sequenceEnrollments: sequenceEnrollments.count,
+            consentRecords: consentRecords.count,
+            waitlistEntries: waitlistEntries.count,
+            callLogsScrubbed: callLogsScrubbed.count,
+            outboundDeliveriesScrubbed: outboundDeliveriesScrubbed.count,
+            inboxThreadsScrubbed: inboxThreadsScrubbed.count,
+            inboxMessagesScrubbed: inboxMessagesScrubbed.count,
+            leadFormSubmissionsScrubbed: leadFormSubmissionsScrubbed.count,
             auditEntriesScrubbed,
             businessEventsScrubbed,
           },

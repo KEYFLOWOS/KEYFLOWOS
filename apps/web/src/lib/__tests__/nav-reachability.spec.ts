@@ -84,8 +84,11 @@ const ORPHANED_BY_DESIGN: Record<string, Reason> = {
   // /app/work/projects). Each still renders a page behind its next.config redirect.
   "/app/accounting":                     'deliberately-unlinked',
   "/app/blueprint":                      'deliberately-unlinked',
+  "/app/brand-setup":                    'detail-route-of:/app/key/void',
   "/app/briefing":                       'deliberately-unlinked',
+  "/app/business-ops":                   'detail-route-of:/app/key/void',
   "/app/calendar":                       'deliberately-unlinked',
+  "/app/ceo-ops":                        'detail-route-of:/app/key/void',
   "/app/continental-ops/delivery-notes": 'todo-connect',
   "/app/continental-ops/goods-receipts": 'todo-connect',
   "/app/continental-ops/receipts":       'todo-connect',
@@ -108,6 +111,7 @@ const ORPHANED_BY_DESIGN: Record<string, Reason> = {
   "/app/inbox":                          'deliberately-unlinked',
   "/app/inbox/intake":                   'todo-connect',
   "/app/keyflow-command":                'deliberately-unlinked',
+  "/app/launch-os":                      'detail-route-of:/app/key/void',
   // NAV-A1: /app/notifications forwards on mount (to /app/settings/notifications). NAV-A2: /app/money and
   // /app/settings are real indexes now, so the pages under them (money/actions, money/revenue, settings/conversion,
   // settings/profile) are counted through their prefixes and need no entry here.

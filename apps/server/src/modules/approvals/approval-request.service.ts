@@ -1,4 +1,4 @@
-import { Injectable, Inject, Optional, NotFoundException, BadRequestException, ForbiddenException, Logger, forwardRef } from '@nestjs/common';
+import { Injectable, Inject, Optional, NotFoundException, BadRequestException, ConflictException, ForbiddenException, Logger, forwardRef } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { Prisma, type ApprovalRequest } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -342,38 +342,55 @@ export class ApprovalRequestService {
     );
 
     await this.prisma.client.$transaction(async (tx) => {
-      await tx.approvalStep.update({
-        where: { id: currentStep.id },
-        data: {
-          status: input.decision === 'approve' ? 'approved' : 'rejected',
-          decision: input.decision,
-          decidedAt: new Date(),
-          comment: input.comment,
-        },
-      });
+      const stepData = {
+        status: input.decision === 'approve' ? 'approved' : 'rejected',
+        decision: input.decision,
+        decidedAt: new Date(),
+        comment: input.comment,
+      };
+      // Atomic CAS guard closes TOCTOU double-approval / concurrent approve+reject races.
+      if (typeof tx.approvalStep.updateMany === 'function') {
+        const claimed = await tx.approvalStep.updateMany({
+          where: { id: currentStep.id, status: currentStep.status },
+          data: stepData,
+        });
+        if (claimed.count !== 1) {
+          throw new ConflictException('Approval step was already decided by a concurrent request');
+        }
+      } else {
+        await tx.approvalStep.update({
+          where: { id: currentStep.id },
+          data: stepData,
+        });
+      }
 
-      if (input.decision === 'reject') {
-        await tx.approvalRequest.update({
-          where: { id: request.id },
-          data: {
-            status: 'rejected',
-            resolvedAt: new Date(),
-            resolution: 'rejected',
-          },
+      const requestData =
+        input.decision === 'reject'
+          ? {
+              status: 'rejected',
+              resolvedAt: new Date(),
+              resolution: 'rejected',
+            }
+          : nextStep
+            ? { currentStep: nextStep.stepOrder }
+            : {
+                status: 'approved',
+                resolvedAt: new Date(),
+                resolution: 'approved',
+              };
+
+      if (typeof tx.approvalRequest.updateMany === 'function') {
+        const updatedReq = await tx.approvalRequest.updateMany({
+          where: { id: request.id, status: 'pending', currentStep: request.currentStep },
+          data: requestData,
         });
-      } else if (nextStep) {
-        await tx.approvalRequest.update({
-          where: { id: request.id },
-          data: { currentStep: nextStep.stepOrder },
-        });
+        if (updatedReq.count !== 1) {
+          throw new ConflictException('Approval request state changed concurrently');
+        }
       } else {
         await tx.approvalRequest.update({
           where: { id: request.id },
-          data: {
-            status: 'approved',
-            resolvedAt: new Date(),
-            resolution: 'approved',
-          },
+          data: requestData,
         });
       }
     });

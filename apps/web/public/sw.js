@@ -61,15 +61,29 @@ function openDB() {
   });
 }
 
+const SENSITIVE_SYNC_HEADERS = new Set([
+  'authorization',
+  'cookie',
+  'x-founder-session',
+  'x-api-key',
+]);
+
 async function enqueue(request) {
   const db = await openDB();
   const tx = db.transaction(DB_STORE, 'readwrite');
   const store = tx.objectStore(DB_STORE);
 
+  // R31 (closes CSC-05 / CSC-10 follow-up): NEVER store Authorization, Cookie,
+  // or API-key credentials at rest in IndexedDB. Replay authenticates via the
+  // browser's HttpOnly session cookies (`credentials: 'include'`).
+  const strippedHeaders = Array.from(request.headers.entries()).filter(
+    ([name]) => !SENSITIVE_SYNC_HEADERS.has(String(name).toLowerCase()),
+  );
+
   const entry = {
     url: request.url,
     method: request.method,
-    headers: Array.from(request.headers.entries()),
+    safeHeaders: strippedHeaders,
     body: null,
     timestamp: Date.now(),
   };
@@ -349,11 +363,12 @@ async function processQueue() {
 
   for (const item of items) {
     try {
-      const headers = new Headers(item.headers);
+      const reqHeaders = new Headers(item.safeHeaders ?? item.headers ?? []);
       const response = await fetch(item.url, {
         method: item.method,
-        headers,
+        headers: reqHeaders,
         body: item.body,
+        credentials: 'include',
       });
 
       /* Remove on success or client error (4xx means the request itself is bad) */

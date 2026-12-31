@@ -379,6 +379,7 @@ export async function bootstrapIdentity(input: {
   try {
     const res = await fetchWithAuthRetry(`${API_BASE}/identity/bootstrap`, {
       method: "POST",
+      credentials: "include",
       headers: {
         "Content-Type": "application/json",
         ...getAuthHeaders(),
@@ -457,6 +458,7 @@ export async function identityLogin(input: {
   try {
     const res = await fetch(`${API_BASE}/identity/login`, {
       method: "POST",
+      credentials: "include",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(input),
     });

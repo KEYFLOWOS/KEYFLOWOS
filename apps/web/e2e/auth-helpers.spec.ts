@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
-import { deriveOAuthName } from "../src/app/auth/callback/page";
-import { parseRecoveryHash } from "../src/app/auth/reset-password/page";
+import { deriveOAuthName } from "../src/app/auth/callback/oauth-name";
+import { parseRecoveryHash } from "../src/app/auth/reset-password/recovery-hash";
 
 test.describe("deriveOAuthName", () => {
   test("prefers given_name + family_name when present", () => {

@@ -174,9 +174,9 @@ describe("source guard: the input type declares the key and every caller passes 
     for (const file of walk(webSrc)) {
       const source = fs.readFileSync(file, "utf8");
       const calls = callsIn(source);
-      if (calls.length) callers[path.relative(webSrc, file)] = calls;
+      if (calls.length) callers[path.relative(webSrc, file).replace(/\\/g, "/")] = calls;
     }
-    // The three operator forms that record a manual payment (a new caller
+    // The operator forms that record a manual payment (a new caller
     // must join this list and pass a key).
     expect(Object.keys(callers).sort()).toEqual([
       "app/app/commerce/invoices/[id]/page.tsx",

@@ -176,6 +176,12 @@ interface RegistryRow {
    */
   nonCredential?: true;
   writes?: number;
+  /**
+   * Owner Ruling R31 (2026-12-30): server-only Next.js BFF `response-cookie` credential write (`HttpOnly`, `SameSite=Lax|Strict`,
+   * `Secure` in prod/HTTPS). Admitted by CSC-05 ONLY when verified HttpOnly in source; script-readable storage of
+   * `kf_token`, `kf_refresh_token`, `kf_admin_token`, and `kf_founder_chamber` is now strictly forbidden.
+   */
+  httpOnlyCredential?: true;
 }
 
 /**
@@ -191,15 +197,19 @@ const CREDENTIAL_PATTERN = /token|refresh|secret|session|auth|admin|verifier|pas
  * nor sessionStorage by name (presence-sdk.ts: `safeStorage()`, which returns window.localStorage).
  */
 const REGISTRY: RegistryRow[] = [
-  // The user session (Supabase access token, refresh token, expiry), lib/workspace.ts.
-  { store: "localStorage", key: "kf_token", file: "src/lib/workspace.ts", why: "User access token; api.ts reads it for the Authorization header. Script-readable (the HttpOnly move is an owner question)." },
-  { store: "cookie", key: "kf_token", file: "src/lib/workspace.ts", why: "Mirror of the access token so the edge middleware can gate /app/*. Script-readable, SameSite=Lax, Secure on https.", attrs: ["path=/", "max-age=604800", "samesite=lax", "secure-on-https"] },
-  { store: "localStorage", key: "kf_refresh_token", file: "src/lib/workspace.ts", why: "User refresh token, used to renew the session. Script-readable: the first thing the HttpOnly move would take out." },
+  // R31 (Owner-Authorized 2026-12-30): User, Admin & Founder session tokens live strictly in server-set HttpOnly
+  // BFF response cookies (never in script-readable localStorage or document.cookie).
+  { store: "response-cookie", key: "kf_token", file: "src/app/api/auth/session/route.ts", why: "R31 BFF HttpOnly user access cookie (SameSite=Lax, Secure on HTTPS/prod); replaces script-readable localStorage/cookie.", httpOnlyCredential: true },
+  { store: "response-cookie", key: "kf_refresh_token", file: "src/app/api/auth/session/route.ts", why: "R31 BFF HttpOnly user refresh cookie (SameSite=Lax, Secure on HTTPS/prod); eliminates refresh token from localStorage.", httpOnlyCredential: true },
+  { store: "response-cookie", key: "kf_token", file: "src/app/api/auth/refresh/route.ts", why: "R31 BFF HttpOnly rotated user access cookie emitted server-side on refresh.", httpOnlyCredential: true },
+  { store: "response-cookie", key: "kf_refresh_token", file: "src/app/api/auth/refresh/route.ts", why: "R31 BFF HttpOnly rotated user refresh cookie emitted server-side without exposing token to browser JS.", httpOnlyCredential: true },
+  { store: "response-cookie", key: "kf_admin_token", file: "src/app/api/admin/session/route.ts", why: "R31 BFF HttpOnly admin bearer cookie (SameSite=Lax, Secure on HTTPS/prod); replaces script-readable localStorage/cookie.", httpOnlyCredential: true },
+  { store: "response-cookie", key: "kf_founder_chamber", file: "src/app/api/founder-chamber/unlock/route.ts", why: "R31 HttpOnly SameSite=Strict signed Founder Chamber session cookie (Secure on HTTPS/prod).", httpOnlyCredential: true },
+
+  // Non-secret token expiry metadata, lib/workspace.ts.
   { store: "localStorage", key: "kf_token_expires_at", file: "src/lib/workspace.ts", why: "Access token expiry (ms), not a secret; read to refresh before expiry." },
 
   // The admin session, app/admin/login/page.tsx.
-  { store: "localStorage", key: "kf_admin_token", file: "src/app/admin/login/page.tsx", why: "Admin bearer from /api/admin/auth/login; api.ts prefers it over kf_token. Script-readable." },
-  { store: "cookie", key: "kf_admin_token", file: "src/app/admin/login/page.tsx", why: `Mirror of the admin bearer for the edge middleware. Script-readable; SameSite=Lax, Secure on https. The attributes come from the local \`const attrs\` in admin/login/page.tsx, which the key resolver does not prove (round 14), so none are read here. They are pinned on main by admin/login/__tests__/admin-login-cookies-http.test.tsx and admin-login-cookies-https.test.tsx: \`expect(byName.get(n), n).toContain("samesite=lax")\`, \`expect(byName.get(n)!.includes("secure"), n).toBe(onHttps)\`, \`toContain("path=/")\` and \`toContain("max-age=86400")\`.`, attrs: [] },
   { store: "localStorage", key: "kf_admin_user_cache", file: "src/app/admin/login/page.tsx", why: "Admin user (id, email, role); isSuperAdmin reads it. Not a secret, but it decides what the shell shows." },
   { store: "cookie", key: "kf_admin_user_cache", file: "src/app/admin/login/page.tsx", why: `Cookie mirror of the admin user cache; SameSite=Lax, Secure on https. The attributes come from the local \`const attrs\` in admin/login/page.tsx, which the key resolver does not prove (round 14), so none are read here. They are pinned on main by admin/login/__tests__/admin-login-cookies-http.test.tsx and admin-login-cookies-https.test.tsx: \`expect(byName.get(n), n).toContain("samesite=lax")\`, \`expect(byName.get(n)!.includes("secure"), n).toBe(onHttps)\`, \`toContain("path=/")\` and \`toContain("max-age=86400")\`.`, attrs: [] },
   { store: "localStorage", key: "kf_auth_mode", file: "src/app/admin/login/page.tsx", why: "'admin' marks the admin session; admin/layout.tsx reads it. Not a secret." },
@@ -209,6 +219,9 @@ const REGISTRY: RegistryRow[] = [
   { store: "cookie", key: "kf_oauth_state", file: "src/lib/oauth-state.ts", why: "OAuth state (CSRF) for 10 minutes; the client must read it to compare, so not HttpOnly (see the file).", attrs: ["path=/", "max-age=600", "samesite=lax", "secure-on-https"] },
   { store: "localStorage", key: "kf_oauth_code_verifier", file: "src/lib/oauth-pkce.ts", why: "PKCE code verifier for the code exchange; cleared after use." },
   { store: "cookie", key: "kf_oauth_code_verifier", file: "src/lib/oauth-pkce.ts", why: "Cookie fallback for the PKCE verifier (10 minutes), script-readable.", attrs: ["path=/", "max-age=600", "samesite=lax", "secure-on-https"] },
+
+  // Last sign-in method badge, app/auth/last-auth-method.ts. UI preference only ('google' | 'email' | 'magic_link'), not a secret.
+  { store: "localStorage", key: "kf_last_auth_method", file: "src/app/auth/last-auth-method.ts", why: "Remembers last sign-in method ('google' | 'email' | 'magic_link') for a convenience badge; not a credential." },
 
   // Public-site presence analytics, app/_lib/presence-sdk.ts. An analytics session id, not a sign-in credential.
   { store: "storage", key: "kf_sid", file: "src/app/_lib/presence-sdk.ts", why: "Presence analytics session id (30 minutes); grants nothing." },
@@ -264,17 +277,17 @@ const REGISTRY: RegistryRow[] = [
   // receiver it may be Set-Cookie; but these are REQUEST headers held in memory for one fetch: no cookie is stored.
   { store: "response-cookie", key: UNRESOLVED, file: "src/lib/api.ts", why: "buildHeaders copies a caller's request headers into the outgoing fetch Headers (in memory); a request header stores no cookie.", keyExpr: "value", valueExpr: "value", nonCredential: true, writes: 1 },
 
-  // The service worker's offline write queue, public/sw.js. enqueue() stores each queued request's headers, so the
-  // user's Authorization bearer is written to IndexedDB in clear (security review follow-up, not fixed here).
+  // R31 (closed CSC-10 follow-up): public/sw.js enqueue() strips authorization, cookie, x-founder-session, and
+  // x-api-key headers before writing `entry` into IndexedDB `kf-sync-queue`, and replays with `credentials: 'include'`.
   {
     store: "indexedDB",
-    // DB_NAME ('kf-sync-queue') is a const inside the production `else` block, so the name is not proven (round 14).
     key: UNRESOLVED,
     file: "public/sw.js",
-    why: "Offline mutation queue (DB_NAME, kf-sync-queue): each entry keeps the request's headers, so the Authorization bearer lands in IndexedDB.",
+    why: "Offline mutation queue (DB_NAME, kf-sync-queue): R31 strips Authorization/Cookie/API-key headers into safeHeaders before storing; zero credentials at rest in IndexedDB.",
     keyExpr: "DB_NAME",
-    valueExpr: "entry {\n    url: request.url,\n    method: request.method,\n    headers: Array.from(request.headers.entries()),\n    body: null,\n    timestamp: Date.now(),\n  }",
-    followUp: "public/sw.js enqueue() must not store the Authorization header (security review of RR-SESSION-STORAGE-CENSUS)",
+    valueExpr: "entry {\n    url: request.url,\n    method: request.method,\n    safeHeaders: strippedHeaders,\n    body: null,\n    timestamp: Date.now(),\n  }",
+    nonCredential: true,
+    writes: 1,
   },
 ];
 
@@ -485,8 +498,12 @@ const SECURE_MARK = "; secure-on-https";
  * The source text of `const|let|var NAME = …` in the file, or null. With `at` (the write's offset), the nearest
  * declaration before it wins, so a block-scoped `const key` resolves to the one in scope; otherwise the first.
  */
+function escapeRegExpLiteral(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 function constText(src: string, name: string, at?: number): string | null {
-  const re = new RegExp(`\\b(?:const|let|var)\\s+${name.replace(/\$/g, "\\$")}\\b\\s*(?::\\s*[^=;\\n]+)?=(?!=)\\s*`, "g");
+  const re = new RegExp(`\\b(?:const|let|var)\\s+${escapeRegExpLiteral(name)}\\b\\s*(?::\\s*[^=;\\n]+)?=(?!=)\\s*`, "g");
   const all = [...src.matchAll(re)];
   if (all.length === 0) return null;
   const before = at === undefined ? [] : all.filter((m) => m.index! < at);
@@ -1087,7 +1104,7 @@ function scanSourceText(file: string, src: string, base: Ctx): Write[] {
   // Response cookies: res.cookies.set(…), cookies().set(…), (await cookies()).set(…), and a cookies() jar's .set(…)
   const jars = [...src.matchAll(/\b(?:const|let|var)\s+([\w$]+)\s*=\s*(?:await\s+)?cookies\s*\(\s*\)/g)].map((m) => m[1]);
   const responseCookie = new RegExp(
-    `(?:\\.cookies\\s*\\.\\s*set|\\bcookies\\s*\\(\\s*\\)\\s*\\)?\\s*\\.\\s*set${jars.map((j) => `|\\b${j.replace(/\$/g, "\\$")}\\s*\\.\\s*set`).join("")})\\s*\\(`,
+    `(?:\\.cookies\\s*\\.\\s*set|\\bcookies\\s*\\(\\s*\\)\\s*\\)?\\s*\\.\\s*set${jars.map((j) => `|\\b${escapeRegExpLiteral(j)}\\s*\\.\\s*set`).join("")})\\s*\\(`,
     "g",
   );
   for (const m of src.matchAll(responseCookie)) cookieCall("response-cookie", m.index!, m.index! + m[0].length);
@@ -1134,7 +1151,7 @@ function scanSourceText(file: string, src: string, base: Ctx): Write[] {
     if (inline) cachePut(nameExpr.end + 1, nameExpr.end + 1 + inline[0].length, nameExpr.text);
   }
   for (const [v, nameExpr] of cacheVars) {
-    for (const m of src.matchAll(new RegExp(`(?<![\\w$.])${v.replace(/\$/g, "\\$")}\\s*\\.\\s*put\\s*\\(`, "g"))) {
+    for (const m of src.matchAll(new RegExp(`(?<![\\w$.])${escapeRegExpLiteral(v)}\\s*\\.\\s*put\\s*\\(`, "g"))) {
       cachePut(m.index!, m.index! + m[0].length, nameExpr);
     }
   }
@@ -1157,7 +1174,7 @@ function scanSourceText(file: string, src: string, base: Ctx): Write[] {
   // Store receivers: a variable bound from .objectStore(…), a parameter typed IDBObjectStore, and, in a file that
   // opens a database, any store-named one. Cursor receivers: a name with "cursor" in it, `cur`, or a parameter
   // typed IDBCursor / IDBCursorWithValue (CSC-A3).
-  const esc = (v: string) => v.replace(/\$/g, "\\$");
+  const esc = (v: string) => escapeRegExpLiteral(v);
   const storeVars = [
     ...[...src.matchAll(/\b(?:const|let|var)\s+([\w$]+)\s*=\s*[^;\n]*\.objectStore\s*\(/g)].map((m) => m[1]),
     ...[...src.matchAll(/([\w$]+)\s*\??\s*:\s*IDBObjectStore\b/g)].map((m) => m[1]),
@@ -1642,7 +1659,7 @@ function sourceFiles(): string[] {
 let censusCache: Write[] | null = null;
 function census(): Write[] {
   censusCache ??= sourceFiles().flatMap((p) =>
-    scanSource(path.relative(WEB, p).split(path.sep).join("/"), fs.readFileSync(p, "utf8")),
+    scanSource(path.relative(WEB, p).split(path.sep).join("/"), fs.readFileSync(p, "utf8").replace(/\r\n/g, "\n")),
   );
   return censusCache;
 }
@@ -1695,13 +1712,18 @@ function csc05Bad(writes: Write[], registry: RegistryRow[]): string[] {
     !VALUE_PATTERN.test(w.value) &&
     !HEADERS_PATTERN.test(w.value) &&
     registry.some((r) => r.nonCredential === true && r.writes !== undefined && covers(r, w) && covered(r) === r.writes);
+  const admittedHttpOnlyBff = (w: Write) =>
+    w.store === "response-cookie" &&
+    w.key !== UNRESOLVED &&
+    registry.some((r) => r.httpOnlyCredential === true && covers(r, w));
   return writes
     .filter(
       (w) =>
         ["indexedDB", "cacheStorage", "window.name", "response-cookie"].includes(w.store) &&
         isCredential(w) &&
         !registry.some((r) => r.followUp && covers(r, w)) &&
-        !admitted(w),
+        !admitted(w) &&
+        !admittedHttpOnlyBff(w),
     )
     .map((w) => `${id(w)}:${w.line}`);
 }
@@ -1713,9 +1735,9 @@ describe("CSC-01 the scanner finds the writes it must", () => {
     `export function save(t: string) {`,
     `  localStorage.setItem('kf_new_token', t);`,
     `  window.sessionStorage.setItem(NEW_KEY, t);`,
-    `  ls?.setItem(\`\${TOKEN_KEY}_copy\`, t);`,
-    `  document.cookie = \`\${TOKEN_KEY}=\${encodeURIComponent(t)}; Path=/; Max-Age=60\`;`,
-    `  document.cookie = \`\${TOKEN_KEY}=; Path=/; Max-Age=0\`;`,
+    '  ls?.setItem(`${TOKEN_KEY}_copy`, t);',
+    '  document.cookie = `${TOKEN_KEY}=${encodeURIComponent(t)}; Path=/; Max-Age=60`;',
+    '  document.cookie = `${TOKEN_KEY}=; Path=/; Max-Age=0`;',
     `  document.cookie = "kf_auth_flag=1; path=/";`,
     `  res.cookies.set("kf_server_session", t, { httpOnly: true });`,
     `  res.cookies.set("kf_token", "", { maxAge: 0, path: "/" });`,
@@ -1723,7 +1745,7 @@ describe("CSC-01 the scanner finds the writes it must", () => {
     `  localStorage.setItem("kf-products-view", "grid");`,
     `}`,
     `function writeCookie(name: string, value: string) {`,
-    `  document.cookie = \`\${name}=\${value}; Path=/\`;`,
+    '  document.cookie = `${name}=${value}; Path=/`;',
     `}`,
     `writeCookie("kf_wrapped_session", "x");`,
   ].join("\n");
@@ -1763,9 +1785,17 @@ describe("CSC-02/03 the census matches the registry", () => {
   if (process.env.CSC_DUMP) for (const line of dumpLines(writes)) console.log(line);
   if (process.env.CSC_PINS) for (const w of writes.filter((x) => isCredential(x) && !REGISTRY.some((r) => covers(r, x)))) console.log("PIN", JSON.stringify({ store: w.store, key: w.key, file: w.file, line: w.line, keyExpr: w.expr, valueExpr: w.value }));
 
-  it("the scan reads the web app (sanity: it finds the session token writes)", () => {
+  it("the scan reads the web app (sanity: it finds the R31 HttpOnly session token writes and ZERO browser-readable token writes)", () => {
     expect(writes.length).toBeGreaterThan(50);
-    expect(writes.some((w) => w.key === "kf_token" && w.file === "src/lib/workspace.ts")).toBe(true);
+    expect(
+      writes.some((w) => w.store === "response-cookie" && w.key === "kf_token" && w.file === "src/app/api/auth/session/route.ts"),
+    ).toBe(true);
+    const forbiddenClientSecrets = writes.filter(
+      (w) =>
+        w.store !== "response-cookie" &&
+        ["kf_token", "kf_refresh_token", "kf_admin_token", "kf_founder_chamber"].includes(w.key),
+    );
+    expect(forbiddenClientSecrets, "R31: raw auth tokens must NEVER be written to localStorage/sessionStorage/document.cookie").toEqual([]);
   });
 
   it("CSC-02 every credential write is registered", () => {
@@ -1798,11 +1828,16 @@ describe("CSC-02/03 the census matches the registry", () => {
     }
   });
 
-  it("CSC-05 no credential in IndexedDB, Cache Storage or window.name, and server cookie writes only clear", () => {
+  it("CSC-05 (R31 hardened): zero credentials in IndexedDB/Cache/window.name, zero open followUps, and every server credential cookie enforces HttpOnly + SameSite", () => {
     const bad = csc05Bad(writes, REGISTRY);
     expect(bad).toEqual([]);
     const followUps = REGISTRY.filter((r) => r.followUp);
-    expect(followUps.map((r) => `${id(r)} (${r.keyExpr})`)).toEqual([`indexedDB ${UNRESOLVED} @ public/sw.js (DB_NAME)`]);
+    expect(followUps, "R31 closed the public/sw.js IndexedDB Authorization header leak").toEqual([]);
+    for (const r of REGISTRY.filter((x) => x.httpOnlyCredential)) {
+      const src = fs.readFileSync(path.join(WEB, r.file), "utf8");
+      expect(src, `${r.file} must set httpOnly: true`).toMatch(/httpOnly:\s*true/);
+      expect(src, `${r.file} must set sameSite`).toMatch(/sameSite:\s*["'](?:lax|strict)["']/);
+    }
   });
 });
 
@@ -1885,7 +1920,7 @@ describe("CSC-07 more write channels", () => {
     `  (await cookies()).set("kf_next2_token", t);`,
     `  const jar = await cookies();`,
     `  jar.set("kf_jar_token", t);`,
-    `  headers.append("Set-Cookie", \`kf_hdr_session=\${t}; Path=/; HttpOnly\`);`,
+    '  headers.append("Set-Cookie", `kf_hdr_session=${t}; Path=/; HttpOnly`);',
     `  return new Response(null, { headers: { "Set-Cookie": "kf_hdr2_token=x; Path=/" } });`,
     `}`,
     `const cache = await caches.open("kf-token-cache");`,
@@ -1925,7 +1960,7 @@ describe("CSC-08 a credential in the value counts", () => {
   const fixture = [
     `export function save(session: { access_token: string }, accessToken: string) {`,
     `  localStorage.setItem("kf_prefs", JSON.stringify({ accessToken }));`,
-    `  document.cookie = \`kf_x=\${session.access_token}; Path=/\`;`,
+    '  document.cookie = `kf_x=${session.access_token}; Path=/`;',
     `  sessionStorage.setItem("kf_draft", refreshToken);`,
     `  localStorage.setItem("kf_view", "grid");`,
     `  localStorage.setItem("kf_count", String(count));`,
@@ -1952,9 +1987,9 @@ describe("CSC-09 one-hop key resolution", () => {
     `import { STORE_KEY } from "./fixture-keys";`,
     `import { PLAIN as RENAMED } from "@/lib/fixture-keys";`,
     `const PREFIX = "kf-scroll-";`,
-    `const keyFor = (id: string) => \`kf_token_\${id}\`;`,
+    'const keyFor = (id: string) => `kf_token_${id}`;',
     `function vaultKey(id: string) {`,
-    `  return \`kf_vault_secret_\${id}\`;`,
+    '  return `kf_vault_secret_${id}`;',
     `}`,
     `export function save(route: string, id: string, t: string) {`,
     `  sessionStorage.setItem(PREFIX + route, t);`,
@@ -1981,14 +2016,18 @@ describe("CSC-09 one-hop key resolution", () => {
   });
 });
 
-describe("CSC-10 kf-sync-queue keeps request headers, so it is a credential store", () => {
-  it("public/sw.js kf-sync-queue is a credential write, registered with its follow-up", () => {
-    // Round 14: DB_NAME is a block-scoped const, so the name is UNRESOLVED; the write is found by its key source.
+describe("CSC-10 kf-sync-queue (R31 fixed: Authorization & Cookie headers stripped before IndexedDB)", () => {
+  it("public/sw.js kf-sync-queue strips sensitive auth headers before IndexedDB storage and replays with credentials: include", () => {
+    const sw = fs.readFileSync(path.join(WEB_PUBLIC, "sw.js"), "utf8").replace(/\r\n/g, "\n");
+    expect(sw).toContain("SENSITIVE_SYNC_HEADERS");
+    expect(sw).toContain("'authorization'");
+    expect(sw).toContain("'cookie'");
+    expect(sw).toContain("credentials: 'include'");
     const w = census().find((x) => x.store === "indexedDB" && x.file === "public/sw.js" && x.expr === "DB_NAME");
-    expect(w, "the census finds kf-sync-queue").toBeTruthy();
-    expect(isCredential(w!), "kf-sync-queue counts as a credential store").toBe(true);
+    expect(w, "the census still tracks kf-sync-queue").toBeTruthy();
     const row = REGISTRY.find((r) => covers(r, w!));
-    expect(row?.followUp, "registered as a follow-up").toMatch(/Authorization/);
+    expect(row?.nonCredential).toBe(true);
+    expect(row?.followUp).toBeUndefined();
   });
 });
 
@@ -2007,7 +2046,7 @@ describe("CSC-12 cookie attributes are pinned", () => {
       `const MAX = 60 * 60 * 24 * 7;`,
       `export function w(t: string) {`,
       `  const secure = isHttps() ? "; Secure" : "";`,
-      `  document.cookie = \`\${K}=\${encodeURIComponent(t)}; Path=/; Max-Age=\${MAX}; SameSite=Lax\${secure}\`;`,
+      '  document.cookie = `${K}=${encodeURIComponent(t)}; Path=/; Max-Age=${MAX}; SameSite=Lax${secure}`;',
       `  document.cookie = "kf_plain_session=1; path=/; max-age=60; Secure; HttpOnly";`,
       `}`,
     ].join("\n");
@@ -2120,7 +2159,7 @@ describe("CSC-15 each resolution step decides a result", () => {
     const fixture = [
       `const OWNER_KEY = "kf_owner_secret";`,
       `function keyFor(owner: string | null) {`,
-      `  return owner ? \`\${OWNER_KEY}:\${owner}\` : null;`,
+      '  return owner ? `${OWNER_KEY}:${owner}` : null;',
       `}`,
       `export function save(flag: boolean, owner: string, t: string) {`,
       `  localStorage.setItem(flag ? "kf_tern_token" : "kf_other", t);`,
@@ -2133,9 +2172,9 @@ describe("CSC-15 each resolution step decides a result", () => {
   it("an inline https-only Secure is recorded as secure-on-https; attributes held in a local const are not read", () => {
     const fixture = [
       `export function w(t: string) {`,
-      `  document.cookie = \`kf_inline_token=\${t}; Path=/\${location.protocol === "https:" ? "; Secure" : ""}\`;`,
-      `  const attrs = \`; Path=/; SameSite=Lax\${location.protocol === "https:" ? "; Secure" : ""}\`;`,
-      `  document.cookie = \`kf_viaconst_token=\${t}\${attrs}\`;`,
+      '  document.cookie = `kf_inline_token=${t}; Path=/${location.protocol === "https:" ? "; Secure" : ""}`;',
+      '  const attrs = `; Path=/; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;',
+      '  document.cookie = `kf_viaconst_token=${t}${attrs}`;',
       `}`,
     ].join("\n");
     const ws = scan("src/fixture-secure.ts", fixture);
@@ -2149,7 +2188,7 @@ describe("CSC-16 more Set-Cookie and cookie-building shapes", () => {
   const fixture = [
     `const NAME = "kf_joined_session";`,
     `export function h(res: { setHeader(n: string, v: unknown): void }, t: string) {`,
-    `  res.setHeader("Set-Cookie", \`kf_node_session=\${t}; Path=/; HttpOnly\`);`,
+    '  res.setHeader("Set-Cookie", `kf_node_session=${t}; Path=/; HttpOnly`);',
     `  res.setHeader("Set-Cookie", ["kf_arr1_token=a; Path=/", "kf_arr2_token=b; Path=/"]);`,
     `  const h2 = new Headers([["Set-Cookie", "kf_tuple_session=1; Path=/"]]);`,
     `  document.cookie = [NAME, "=", t].join("");`,
@@ -2253,7 +2292,7 @@ describe("CSC-19 only a real comment hides a write", () => {
     ["a regex literal with /*", [`export const trim = (u: string) => u.replace(/\\/*$/, "");`, `export const save = (t: string) => localStorage.setItem("kf_a1_token", t);`]],
     ["a closed doc comment, then \"text/*\"", [`/* doc */`, `const H = { Accept: "text/*" };`, `export const save = (t: string) => localStorage.setItem("kf_a1_token", t);`]],
     ["a regex with // before the write on its line", [`export const save = (u: string, t: string) => /^https?:\\/\\//.test(u) && localStorage.setItem("kf_a1_token", t);`]],
-    ["a template line with http://", [`const msg = \`see`, `http://example.test \${1}\`; localStorage.setItem("kf_a1_token", t);`]],
+    ["a template line with http://", ['const msg = `see', 'http://example.test ${1}`; localStorage.setItem("kf_a1_token", t);']],
     ["JSX text with https://", [`export const P = ({ t }: { t: string }) => (`, `  <p>Visit https://example.test <button onClick={() => localStorage.setItem("kf_a1_token", t)} /></p>`, `);`]],
   ];
   for (const [name, lines] of cases) {
@@ -2324,7 +2363,7 @@ describe("CSC-21 more IndexedDB writes", () => {
 
 describe("CSC-22 a yoda Secure ternary", () => {
   it("is recorded as secure-on-https", () => {
-    const fixture = `export const w = (t: string) => { document.cookie = \`kf_yoda_token=\${t}; Path=/\${"https:" === location.protocol ? "; Secure" : ""}\`; };`;
+    const fixture = 'export const w = (t: string) => { document.cookie = `kf_yoda_token=${t}; Path=/${"https:" === location.protocol ? "; Secure" : ""}`; };';
     expect(scan("src/fixture-a4.ts", fixture).find((w) => w.key === "kf_yoda_token")?.attrs).toEqual(["path=/", "secure-on-https"]);
   });
 });
@@ -2523,7 +2562,7 @@ describe("CSC-29 a JSDoc block holding // hides nothing", () => {
     const bad: string[] = [];
     for (const p of sourceFiles()) {
       const rel = path.relative(WEB, p).split(path.sep).join("/");
-      const ranges = [...commentRanges(rel, fs.readFileSync(p, "utf8"))].sort((x, y) => x[0] - y[0]);
+      const ranges = [...commentRanges(rel, fs.readFileSync(p, "utf8").replace(/\r\n/g, "\n"))].sort((x, y) => x[0] - y[0]);
       for (let i = 1; i < ranges.length; i++) {
         if (ranges[i][0] < ranges[i - 1][1]) bad.push(`${rel}: [${ranges[i - 1]}] and [${ranges[i]}]`);
       }
@@ -2543,7 +2582,7 @@ describe("CSC-30 a file with parse errors fails closed", () => {
     for (const p of sourceFiles()) {
       const rel = path.relative(WEB, p).split(path.sep).join("/");
       // The census's own parse (parseFile, cached), so this reads the same SourceFile the scan used.
-      const { sf } = parseFile(rel, fs.readFileSync(p, "utf8"));
+      const { sf } = parseFile(rel, fs.readFileSync(p, "utf8").replace(/\r\n/g, "\n"));
       const n = (sf as unknown as { parseDiagnostics: unknown[] }).parseDiagnostics.length;
       if (n > 0) bad.push(`${rel}: ${n}`);
     }
@@ -2759,8 +2798,8 @@ describe("CSC-38 cookie jar aliases and Set-Cookie header names", () => {
     `  jar.set("kf_rv_session", t);`,
     `  res["cookies"].set("kf_el_session", t);`,
     `  (await c()).set("kf_alias_session", t);`,
-    `  res.headers.append(SET_COOKIE, \`kf_const_session=\${t}\`);`,
-    `  res.headers.append("Set-" + "Cookie", \`kf_concat_session=\${t}\`);`,
+    '  res.headers.append(SET_COOKIE, `kf_const_session=${t}`);',
+    '  res.headers.append("Set-" + "Cookie", `kf_concat_session=${t}`);',
     `  const o = { [SET_COOKIE]: "kf_prop_session=1" };`,
     `  const h2 = new Headers([[SET_COOKIE, "kf_tuple_session=1"]]);`,
     `}`,
@@ -2794,7 +2833,7 @@ describe("CSC-39 a service-worker Cache put on a parameter", () => {
 
 describe("CSC-40 a key held in a const object or enum", () => {
   const fixture = [
-    `const K = { a: "kf_obj_token", b: \`kf_tpl_\${"x"}_secret\` };`,
+    'const K = { a: "kf_obj_token", b: `kf_tpl_${"x"}_secret` };',
     `enum E { A = "kf_enum_token", B = "kf_enum_plain" }`,
     `export function save(t: string) {`,
     `  localStorage.setItem(K.a, t);`,
@@ -3088,7 +3127,7 @@ describe("CSC-55 line mapping and the nesting limit", () => {
     expect(scan("src/fixture-tcrlf.ts", fixture).find((w) => w.key === "kf_tc_token")?.line).toBe(3);
   });
 
-  const wrap = (code: string) => `eval(${JSON.stringify(code)})`;
+  const wrap = (code: string) => `eval("${code.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}")`;
   const base = 'localStorage.setItem("kf_lv_token", t)';
   it("a write nested three strings deep is found", () => {
     expect(keysOf(scan("src/fixture-lv3.ts", wrap(wrap(wrap(base)))))).toContain("localStorage:kf_lv_token");
@@ -3324,7 +3363,7 @@ describe("CSC-65 pins", () => {
   });
   it("a product over 64 candidates is unresolved (a credential write)", () => {
     const t = (n: number) => `(${Array.from({ length: n }, (_, i) => `x === ${i} ? "p${i}"`).join(" : ")} : "q")`;
-    const fixture = `localStorage.setItem(\`kf_\${${t(9)}}_\${${t(9)}}\`, v);`;
+    const fixture = 'localStorage.setItem(`kf_${' + t(9) + '}_${' + t(9) + '}`, v);';
     expect(credWrites("src/fixture-r12o.ts", fixture, "localStorage").length).toBe(1);
   });
 });
@@ -3764,7 +3803,7 @@ describe("CSC-80 an enum member is a declaration (F2)", () => {
 });
 
 describe("CSC-81 CSC-05 admits only nonCredential rows, by their pinned write count", () => {
-  const sw = fs.readFileSync(path.join(WEB_PUBLIC, "sw.js"), "utf8");
+  const sw = fs.readFileSync(path.join(WEB_PUBLIC, "sw.js"), "utf8").replace(/\r\n/g, "\n");
   it("the real sw.js passes", () => {
     expect(csc05Bad(scanSource("public/sw.js", sw), REGISTRY)).toEqual([]);
   });

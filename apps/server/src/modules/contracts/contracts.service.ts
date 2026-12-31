@@ -1,11 +1,19 @@
-import { Injectable, Inject, Logger, NotFoundException, BadRequestException, forwardRef } from '@nestjs/common';
+import { Injectable, Inject, Logger, NotFoundException, BadRequestException, Optional, ServiceUnavailableException } from '@nestjs/common';
+import { ModuleRef } from '@nestjs/core';
 import { OnEvent } from '@nestjs/event-emitter';
 import type { ContractStatus, ContractAlertType, Prisma } from '@prisma/client';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { WORK_OBLIGATION_SETTLED, type ObligationSettledPayload } from '@keyflow/shared';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { runForTenant } from '../../core/tenant/tenant-context';
-import { DocumentIntelligenceService, DocumentExtractionResult, documentExtractionFailed, DocumentExtractionFailedError } from '../ai/document-intelligence.service';
+import {
+  DOCUMENT_INTELLIGENCE_PORT,
+  type DocumentExtractionRequest,
+  type DocumentIntelligencePort,
+  type DocumentExtractionResult,
+  documentExtractionFailed,
+  DocumentExtractionFailedError,
+} from '../../core/ports/document-intelligence.port';
 import type { CreateContractDto } from './dto/create-contract.dto';
 import type { UpdateContractDto } from './dto/update-contract.dto';
 import type { ExtractContractTermsDto } from './dto/extract-contract-terms.dto';
@@ -35,9 +43,30 @@ export class ContractsService {
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
-    @Inject(forwardRef(() => DocumentIntelligenceService)) private readonly docIntel: DocumentIntelligenceService,
+    @Optional() @Inject(DOCUMENT_INTELLIGENCE_PORT) private readonly docIntel: DocumentIntelligencePort | undefined,
     @Inject(EventEmitter2) private readonly events: EventEmitter2,
+    @Inject(ModuleRef) private readonly moduleRef?: ModuleRef,
   ) {}
+
+  private async resolveDocIntel(): Promise<DocumentIntelligencePort> {
+    if (this.docIntel) return this.docIntel;
+    if (this.moduleRef) {
+      try {
+        const viaPort = this.moduleRef.get<DocumentIntelligencePort>(DOCUMENT_INTELLIGENCE_PORT, { strict: false });
+        if (viaPort) return viaPort;
+      } catch (err) {
+        void err;
+      }
+      try {
+        const { DocumentIntelligenceService } = await import('../ai/document-intelligence.service');
+        const viaClass = this.moduleRef.get<DocumentIntelligencePort>(DocumentIntelligenceService, { strict: false });
+        if (viaClass) return viaClass;
+      } catch (err) {
+        void err;
+      }
+    }
+    throw new ServiceUnavailableException('Document intelligence service is unavailable');
+  }
 
   async listContracts(businessId: string, filters: ContractListFilters = {}) {
     const take = Math.min(filters.limit ?? 50, 200);
@@ -326,7 +355,8 @@ export class ContractsService {
     const contract = await this.getContract(businessId, contractId);
 
     const request = await this.buildExtractionRequest(businessId, dto);
-    const result = await this.docIntel.extractFromDocument(request);
+    const docIntel = await this.resolveDocIntel();
+    const result = await docIntel.extractFromDocument(request);
 
     if (result.documentType !== 'contract' || !result.contractData) {
       // W11-DISPATCH-REFUSAL-FINAL review SEC2-1 (D-134): the same 400 either way, as the route answers
@@ -345,7 +375,7 @@ export class ContractsService {
   private async buildExtractionRequest(
     businessId: string,
     dto: ExtractContractTermsDto,
-  ): Promise<Parameters<DocumentIntelligenceService['extractFromDocument']>[0]> {
+  ): Promise<DocumentExtractionRequest> {
     if (dto.url || dto.base64Content) {
       if (!dto.mimeType || !dto.filename) {
         throw new BadRequestException('mimeType and filename are required when providing raw document content');

@@ -18,6 +18,7 @@
   "scripts": {
     "build": "tsc --project tsconfig.json",
     "typecheck": "tsc --noEmit",
+    "test": "node --test src/deterministic/__tests__/*.spec.mjs",
     "lint": "eslint src --ext .ts"
   }
 }

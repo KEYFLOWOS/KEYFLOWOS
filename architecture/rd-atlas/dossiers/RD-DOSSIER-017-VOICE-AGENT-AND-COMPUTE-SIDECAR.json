@@ -1,0 +1,142 @@
+{
+  "schema": "keyflowos.rd-atlas.dossier.v1",
+  "id": "RD-DOSSIER-017-VOICE-AGENT-AND-COMPUTE-SIDECAR",
+  "title": "Full-Duplex LiveKit Voice Worker, Deterministic Python OR-Tools Compute Sidecar & Fail-Closed Sidecar Fallback (GENE-10)",
+  "createdUtc": "2026-12-27T21:30:00Z",
+  "anchorCommit": "35c137779",
+  "evidenceTier": "T5",
+  "l0Reality": {
+    "summary": "Live L0 audit at 35c137779 confirms full-duplex voice and deterministic optimization sidecars are live-wired and test-covered: apps/voice-agent (6/6 unit tests closed in Wave W03 commit 0c9c2c1af, pinned to livekit/livekit-server:v1.9.12 to avoid 1.13.x job-routing regressions, with AI_INTEGRATIONS_OPENAI_API_KEY env hygiene and lk.agent.state participant telemetry), apps/server/src/modules/livekit/livekit.service.ts (3 callers), apps/server/src/modules/voice/voice.service.ts (13 callers), and apps/server/src/modules/deterministic/deterministic.controller.ts (verified in Tier-1 sweep) paired with EVENT-ORCH-01/02 Python OR-Tools ComputeSidecarClient (#1064/#1070 merged).",
+    "checkedPaths": [
+      "apps/voice-agent/src/main.ts",
+      "apps/voice-agent/src/voice-tools.ts",
+      "apps/voice-agent/src/key-switch.ts",
+      "apps/server/src/modules/livekit/livekit.service.ts",
+      "apps/server/src/modules/voice/voice.service.ts",
+      "apps/server/src/modules/deterministic/deterministic.controller.ts",
+      "infrastructure/livekit.yaml"
+    ]
+  },
+  "antiDuplicationSeamScan": {
+    "ccaEnginesChecked": ["E04", "E05", "E06", "E08", "E09"],
+    "ontologyConceptsChecked": ["VoiceSession", "ComputeSidecar", "Optimization", "Governance", "Observability"],
+    "existingSeamsEvaluated": [
+      "apps/server/src/modules/livekit/livekit.service.ts (canonical LiveKit token minting, room lifecycle & agent dispatch)",
+      "apps/voice-agent/src/voice-tools.ts (single bounded voice tool bridge calling NestJS server endpoints)",
+      "apps/server/src/modules/deterministic/deterministic.controller.ts (canonical HTTP gateway to zero-AI CCA/OR-Tools engines)"
+    ],
+    "reuseDecision": "Route all real-time voice transport through LiveKit (v1.9.12 pinned) and all numerical optimization/LP/CP-SAT solves through the deterministic compute sidecar and deterministic controller with zero new npm dependencies (D-403)."
+  },
+  "primarySources": [
+    {
+      "id": "VOI-S1",
+      "citation": "IETF RFC 8825 — Overview: Real-Time Protocols for Browser-Based Applications (WebRTC Full-Duplex Media & ICE/DTLS-SRTP)",
+      "identifier": "https://www.rfc-editor.org/rfc/rfc8825",
+      "evidenceTier": 1,
+      "license": "IETF Trust Legal Provisions",
+      "reviewDepth": "NORMATIVE_SPEC_INSPECTED",
+      "reproducibilityStatus": "REPRODUCED_IN_CI",
+      "replicabilityStatus": "NOT_RUN"
+    },
+    {
+      "id": "VOI-S2",
+      "citation": "Google OR-Tools CP-SAT & Linear Programming Reference — Deterministic Constraint Optimization (E04)",
+      "identifier": "https://developers.google.com/optimization",
+      "evidenceTier": 1,
+      "license": "Apache-2.0",
+      "reviewDepth": "CODE_OR_SPEC_VERIFIED",
+      "reproducibilityStatus": "REPRODUCED_IN_CI",
+      "replicabilityStatus": "NOT_RUN"
+    }
+  ],
+  "horizons": {
+    "h1Floor": {
+      "pattern": "Float Docker tags to :latest for realtime WebRTC media servers, rely on unstructured LLM arithmetic for event cashflow/scheduling optimization, and leave voice-agent workers with 0% test coverage.",
+      "whyInsufficient": "Floating livekit-server:latest broke agents-js job routing (v1.13.x regression), LLM arithmetic fails constraint optimization, and untested voice workers silently fail under stale OPENAI_API_KEY env shadowing."
+    },
+    "h2Frontier": "Version-pinned WebRTC SFU (livekit-server:v1.9.12) with explicit agent-state telemetry (lk.agent.state), strict server-side tool authorization, and a bounded Python OR-Tools deterministic compute sidecar with graceful timeout fallback.",
+    "h3KeyflowSynthesis": "Pin LiveKit infrastructure & env-key precedence in apps/voice-agent, route voice tool invocations through authenticated server APIs, execute numerical optimization in the Python OR-Tools sidecar (:8090) & deterministic controller, and verify both with automated CI & unit suites."
+  },
+  "layeredAssessment": {
+    "L0": "Verified live at 35c137779: 16 combined live server callers on livekit/voice, 6/6 apps/voice-agent tests passing, deterministic.controller.spec.ts passing, and local compute-engine healthy on :8090.",
+    "L1": "Pinned LiveKit v1.9.12 + Node voice worker + NestJS LiveKit/Voice modules + FastAPI/OR-Tools Python compute sidecar.",
+    "L2": "Applies RFC 8825 WebRTC real-time media transport and Google OR-Tools CP-SAT/LP constraint optimization.",
+    "L3": "Connects hands-free mobile/desktop voice directly into KEY Chat, KEY Avatar voice-state animations, and exact E04/E06 business math.",
+    "L4": "Tracked under GENE-10 in ORGANISM-DNA.json; EVENT-ORCH-01/02 (#1064/#1070) and Wave W03 voice tests already merged/committed.",
+    "L5": "Enforces pinned image version (no :latest float), scoped JWT room tokens, authenticated voice tool execution, and bounded HTTP timeouts on compute sidecar calls.",
+    "L6": "Delivers sub-second conversational voice and mathematically optimal scheduling/cashflow solving without floating-tag outages or LLM math hallucinations."
+  },
+  "convergence": {
+    "classification": "SPECIALIZATION",
+    "disposition": "ADOPT",
+    "verdict": "ACCEPTED-DIRECTION"
+  },
+  "rejectedPaths": [
+    {
+      "option": "Floating livekit/livekit-server to :latest in docker-compose",
+      "reason": "v1.13.x broke agent job routing to agents-js 1.5.5; pinned permanently to v1.9.12."
+    },
+    {
+      "option": "Granting apps/voice-agent direct unauthenticated Prisma database writes",
+      "reason": "Bypasses NestJS guards, FORCE RLS, and ActionBoundary; voice-agent tools MUST call governed server endpoints."
+    }
+  ],
+  "innovationQualityGates": {
+    "distinctValue": { "passed": true, "rationale": "Pairs real-time full-duplex WebRTC voice with exact OR-Tools mathematical optimization on one governed control plane." },
+    "invariantPreserving": { "passed": true, "rationale": "Preserves LC-D40a (OR-Tools deterministic math), D-403 (zero new deps), and pinned runtime versions." },
+    "explainable": { "passed": true, "rationale": "Voice sessions persist transcripts and lk.agent.state transitions; OR-Tools emits exact constraint feasibility & objective values." },
+    "bounded": { "passed": true, "rationale": "Explicit HTTP timeouts, solver time limits, and room token TTLs bound resource consumption." },
+    "recoverable": { "passed": true, "rationale": "Sidecar unavailability degrades honestly via deterministic fallback / explicit error status without crashing core API." },
+    "measurable": { "passed": true, "rationale": "6/6 apps/voice-agent tests passing, deterministic controller tests passing, 16 live server callers." },
+    "composable": { "passed": true, "rationale": "Drives KEY 3D Avatar voice states and serves Commerce/Finance/Bookings optimization queries." },
+    "reversible": { "passed": true, "rationale": "Isolated sidecar containers cleanly toggleable without impacting core transactional DB." }
+  },
+  "deterministicFirst": {
+    "zeroLlmPath": "100% deterministic LiveKit room/token signing, participant state propagation, and Python OR-Tools / CCA E04-E06 optimization solves (llmCalls = 0 for math and routing).",
+    "llmEscalationCondition": "OpenAI Realtime (gpt-realtime) audio streaming ONLY during active user-initiated voice sessions.",
+    "invariants": [
+      "LiveKit server image remains pinned at v1.9.12 (never floating :latest).",
+      "apps/voice-agent contains zero direct PrismaClient imports (must invoke governed server APIs).",
+      "Deterministic compute endpoints execute with zero LLM calls and bounded timeout fallbacks."
+    ],
+    "failureModes": [
+      "User-level stale OPENAI_API_KEY env var shadowing AI_INTEGRATIONS_OPENAI_API_KEY (mitigated by explicit override in apps/voice-agent).",
+      "Python compute sidecar unreachable in constrained local environments (mitigated by fail-honest health probe and deterministic TypeScript fallback)."
+    ]
+  },
+  "negativeAndBypassControls": [
+    {
+      "id": "NC-VOI-01",
+      "attackOrMutation": "Float docker-compose LiveKit image to :latest or import PrismaClient directly inside apps/voice-agent/src/",
+      "expectedFailure": "scripts/agent-memory/tests/rd-full-organism-coverage.spec.mjs fails CI immediately"
+    },
+    {
+      "id": "NC-VOI-02",
+      "attackOrMutation": "Invoke deterministic optimization endpoints with LLM_DISABLED=1",
+      "expectedFailure": "Deterministic engines execute cleanly with 0 LLM calls; any hidden LLM call fails closed"
+    }
+  ],
+  "codePaths": [
+    "apps/voice-agent/src/main.ts",
+    "apps/server/src/modules/livekit/livekit.service.ts",
+    "apps/server/src/modules/voice/voice.service.ts",
+    "apps/server/src/modules/deterministic/deterministic.controller.ts"
+  ],
+  "ciGatePaths": [
+    "scripts/ci/cca-enforcement.spec.mjs",
+    "scripts/ci/phase4-deterministic-engines.spec.mjs",
+    "scripts/agent-memory/tests/rd-full-organism-coverage.spec.mjs"
+  ],
+  "negativeControlTestPaths": [
+    "scripts/ci/phase4-deterministic-engines.spec.mjs",
+    "scripts/agent-memory/tests/rd-full-organism-coverage.spec.mjs"
+  ],
+  "evaluatorSeparation": {
+    "selfModificationForbidden": true,
+    "evaluatorPaths": [
+      "scripts/rd/validate-rd-dossier.mjs",
+      "scripts/ci/cca-enforcement.spec.mjs",
+      "scripts/agent-memory/tests/rd-full-organism-coverage.spec.mjs"
+    ]
+  }
+}

@@ -12,7 +12,8 @@ import {
   KeyChatHistory,
   KeyChatModeTabs,
 } from "@/components/key/chat";
-import { PanelLeft, PanelRight, Bot, ArrowRight } from "lucide-react";
+import { PanelLeft, PanelRight, ArrowRight } from "lucide-react";
+import { KeyHologramEntity } from "@/components/ui/key-hologram-entity";
 import { useSwipeTabs } from "@/hooks/use-swipe-tabs";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui-v2/button";
@@ -65,10 +66,10 @@ function ApprovalsRail() {
             <Link
               key={item.id}
               href="/app/approvals"
-              className="block rounded-xl border border-border/40 bg-surface-muted p-2.5 transition-colors hover:bg-muted"
+              className="block rounded-xl border border-border/60 dark:border-white/[0.08] bg-surface-muted dark:bg-white/[0.03] p-3 transition-colors hover:border-orange-500/35 hover:bg-muted dark:hover:bg-white/[0.06]"
             >
               <p className="truncate text-xs font-medium text-foreground">{item.title}</p>
-              <p className="text-[10px] text-muted-foreground">
+              <p className="mt-0.5 font-mono text-[10px] text-muted-foreground">
                 Tier {item.riskTier} · {item.toolName.replace(/_/g, " ")}
               </p>
             </Link>
@@ -179,21 +180,19 @@ export function KeyFullChatShellV2() {
   });
 
   return (
-    <div className="relative flex h-[calc(100dvh-7.5rem)] md:h-[calc(100dvh-4rem)] w-full overflow-hidden bg-background">
+    <div className="relative flex h-[calc(100dvh-7.5rem)] md:h-[calc(100dvh-4rem)] w-full overflow-hidden rounded-2xl border border-border/60 dark:border-white/[0.08] bg-background dark:bg-[#050608]/90 backdrop-blur-xl">
       {/* Left Sidebar */}
       <Surface
         variant="glass"
         className={cn(
-          "shrink-0 border-r border-border/50 flex flex-col transition-transform duration-base absolute lg:relative z-20 h-full",
+          "shrink-0 rounded-none border-y-0 border-l-0 border-r border-border/60 dark:border-white/[0.07] dark:bg-[#06070a]/95 flex flex-col transition-transform duration-base absolute lg:relative z-20 h-full",
           showHistory ? "w-64" : "w-0 overflow-hidden border-r-0",
         )}
       >
-        <div className="p-3 border-b border-border/50">
-          <div className="flex items-center gap-2 rounded-xl bg-surface-elevated px-3 py-2 shadow-sm">
-            <div className="flex h-6 w-6 items-center justify-center rounded-md bg-gradient-to-br from-primary to-secondary">
-              <Bot className="h-3 w-3 text-white" />
-            </div>
-            <span className="text-sm font-medium">Chat History</span>
+        <div className="p-3 border-b border-border/60 dark:border-white/[0.07]">
+          <div className="flex items-center gap-2.5 rounded-xl bg-surface-elevated dark:bg-white/[0.04] border border-border/50 dark:border-white/[0.07] px-3 py-2">
+            <KeyHologramEntity size={22} state="idle" mood="amber" interactive={false} />
+            <span className="text-xs font-semibold tracking-wide text-foreground">Chat History</span>
           </div>
         </div>
 
@@ -204,7 +203,11 @@ export function KeyFullChatShellV2() {
 
       {/* Center Chat */}
       <div className="flex-1 flex flex-col min-w-0">
-        <Surface variant="elevated" className="rounded-none border-x-0 border-t-0 px-3 py-3 md:px-4">
+        <Surface variant="elevated" className="relative rounded-none border-x-0 border-t-0 dark:border-white/[0.07] dark:bg-[#07080b]/90 px-3 py-2.5 md:px-4">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-orange-400/50 to-teal-400/45"
+          />
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2 min-w-0">
               <Button
@@ -214,19 +217,24 @@ export function KeyFullChatShellV2() {
                 onClick={() => setShowHistory((s) => !s)}
                 aria-label="Toggle sidebar"
               />
-              <div className="flex items-center gap-2 min-w-0">
-                <div className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-secondary shadow-md">
-                  <Bot className="h-4 w-4 text-white" />
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="relative flex h-9 w-9 shrink-0 items-center justify-center">
+                  <KeyHologramEntity
+                    size={32}
+                    state={isLoading ? "thinking" : "idle"}
+                    mood={isLoading ? "teal" : "amber"}
+                    interactive={false}
+                  />
                   {isLoading && (
-                    <span className="absolute -right-0.5 -top-0.5 flex h-2.5 w-2.5">
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-violet opacity-75" />
-                      <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-violet" />
+                    <span className="absolute right-0 top-0 flex h-2.5 w-2.5">
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal-400 opacity-75" />
+                      <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-teal-400" />
                     </span>
                   )}
                 </div>
                 <div className="min-w-0">
-                  <h2 className="font-display text-sm font-semibold text-foreground">KEY</h2>
-                  <p className="text-[10px] text-muted-foreground truncate">
+                  <h2 className="font-display text-sm font-semibold tracking-wide text-foreground">KEY</h2>
+                  <p className="text-[11px] text-muted-foreground truncate">
                     {isLoading ? "Thinking..." : "Ready to help"}
                   </p>
                 </div>
@@ -263,11 +271,11 @@ export function KeyFullChatShellV2() {
         <KeyChatInput onSend={sendMessage} onStop={stop} />
       </div>
 
-      {/* Right Context Rail */}
+      {/* Right Split-Canvas Context & Approvals Rail */}
       <Surface
         variant="glass"
         className={cn(
-          "shrink-0 border-l border-border/50 flex flex-col absolute right-0 top-0 h-full z-20 transition-all duration-base bg-background/95 backdrop-blur-sm lg:relative lg:bg-transparent lg:backdrop-blur-none",
+          "shrink-0 rounded-none border-y-0 border-r-0 border-l border-border/60 dark:border-white/[0.08] flex flex-col absolute right-0 top-0 h-full z-20 transition-all duration-base bg-background/95 dark:bg-[#07080b]/95 backdrop-blur-xl lg:relative",
           showRightRail ? "w-72" : "w-0 overflow-hidden border-l-0",
         )}
       >

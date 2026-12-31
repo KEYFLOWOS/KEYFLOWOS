@@ -2,8 +2,9 @@
 
 import { useCallback, useState } from "react";
 import { motion } from "framer-motion";
-import { User, Copy, Check, RotateCcw, Sparkles, Flag, Paperclip } from "lucide-react";
+import { User, Copy, Check, RotateCcw, Flag, Paperclip } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { KeyHologramEntity } from "@/components/ui/key-hologram-entity";
 import { KeyMessageVoice } from "./use-key-voice-queue";
 import type { KeyChatMessage } from "./types";
 
@@ -64,13 +65,13 @@ export function KeyMessageBubble({
           <div
             className={cn(
               "w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 mt-1",
-              isUser ? "bg-primary/10" : "bg-gradient-to-br from-violet-500/20 to-primary/20",
+              isUser ? "bg-primary/15 border border-primary/25" : "bg-transparent",
             )}
           >
             {isUser ? (
               <User className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
             ) : (
-              <Sparkles className="w-3.5 h-3.5 text-violet-500" aria-hidden="true" />
+              <KeyHologramEntity size={26} state={isStreaming ? "thinking" : "idle"} mood="amber" interactive={false} />
             )}
           </div>
         )}
@@ -81,8 +82,8 @@ export function KeyMessageBubble({
             className={cn(
               "relative px-3.5 py-2.5 text-sm leading-relaxed rounded-2xl border",
               isUser
-                ? "rounded-tr-sm bg-primary text-primary-foreground border-primary"
-                : "rounded-tl-sm bg-card border-border shadow-sm",
+                ? "rounded-tr-sm bg-gradient-to-r from-[#f97316] to-[#ea580c] text-white border-orange-500/40 shadow-[0_8px_24px_-10px_rgba(249,115,22,0.5)]"
+                : "rounded-tl-sm bg-card dark:bg-[#090b10]/95 border-border/70 dark:border-white/[0.09] shadow-sm",
             )}
           >
             {attachmentChips.length > 0 && (

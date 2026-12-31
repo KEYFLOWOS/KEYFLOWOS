@@ -8,6 +8,7 @@ import {
   clearAdminSession,
   setStoredRefreshToken,
   setStoredTokenExpiry,
+  syncHttpOnlySession,
   setStoredBusinessId,
   getStoredBusinessId,
   restoreBusinessChoice,
@@ -15,43 +16,8 @@ import {
 import { apiPatch } from "@/lib/api";
 import { clearOAuthState } from "@/lib/oauth-state";
 import { getCodeVerifier, clearCodeVerifier } from "@/lib/oauth-pkce";
-
-/**
- * Derive (firstName, lastName) from a Supabase OAuth user_metadata payload.
- *
- * Google supplies first-class `given_name` / `family_name` fields that we
- * always prefer when present. When only `full_name` / `name` is available
- * (some IdPs / older accounts) we fall back to a naive whitespace split
- * with the first token as the first name and the rest joined as the last.
- *
- * Extracted as a pure helper so the OAuth-callback page stays a thin
- * controller around it AND so we can unit-test the edge cases (multi-word
- * surnames, missing fields, mononyms, leading/trailing whitespace) without
- * spinning up a browser.
- */
-export function deriveOAuthName(meta: Record<string, unknown> | null | undefined): {
-  firstName: string;
-  lastName: string;
-  fullName: string;
-} {
-  const m = (meta ?? {}) as Record<string, unknown>;
-  const given = typeof m.given_name === "string" ? m.given_name.trim() : "";
-  const family = typeof m.family_name === "string" ? m.family_name.trim() : "";
-  const fullRaw =
-    (typeof m.full_name === "string" && m.full_name.trim()) ||
-    (typeof m.name === "string" && m.name.trim()) ||
-    "";
-  const fullName = fullRaw || [given, family].filter(Boolean).join(" ");
-
-  if (given || family) {
-    return { firstName: given, lastName: family, fullName };
-  }
-
-  const parts = fullName.split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return { firstName: "", lastName: "", fullName };
-  if (parts.length === 1) return { firstName: parts[0], lastName: "", fullName };
-  return { firstName: parts[0], lastName: parts.slice(1).join(" "), fullName };
-}
+import { normalizeSupabaseUrl } from "../supabase-url";
+import { deriveDisplayName } from "./oauth-name";
 
 type CallbackErrorKind = "generic" | "account_email_conflict" | "owner_membership_required";
 
@@ -99,13 +65,17 @@ function AuthCallbackInner() {
           if (!codeVerifier) {
             throw new Error("Missing PKCE verifier. Please try signing in again.");
           }
+          const supabaseBase = normalizeSupabaseUrl(process.env.NEXT_PUBLIC_SUPABASE_URL);
+          if (!supabaseBase) {
+            throw new Error("Failed to exchange OAuth code");
+          }
           const tokenRes = await fetch(
-            `${process.env.NEXT_PUBLIC_SUPABASE_URL}/auth/v1/token?grant_type=pkce`,
+            `${supabaseBase}/auth/v1/token?grant_type=pkce`,
             {
               method: "POST",
               headers: {
                 "Content-Type": "application/json",
-                apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "",
+                apikey: (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "").trim(),
               },
               body: JSON.stringify({ auth_code: authCode, code_verifier: codeVerifier }),
             },
@@ -136,6 +106,10 @@ function AuthCallbackInner() {
         if (refreshToken) {
           setStoredRefreshToken(refreshToken);
         }
+        void syncHttpOnlySession({
+          accessToken,
+          refreshToken,
+        });
         if (expiresAt || expiresIn) {
           const ms = expiresAt
             ? Date.parse(expiresAt)
@@ -152,12 +126,16 @@ function AuthCallbackInner() {
           ? window.localStorage.getItem("kf_referral_code") || undefined
           : undefined;
 
+        const supabaseUserBase = normalizeSupabaseUrl(process.env.NEXT_PUBLIC_SUPABASE_URL);
+        if (!supabaseUserBase) {
+          throw new Error("Failed to get user info");
+        }
         const userInfoRes = await fetch(
-          `${process.env.NEXT_PUBLIC_SUPABASE_URL}/auth/v1/user`,
+          `${supabaseUserBase}/auth/v1/user`,
           {
             headers: {
               Authorization: `Bearer ${accessToken}`,
-              apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "",
+              apikey: (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "").trim(),
             },
           }
         );
@@ -169,7 +147,7 @@ function AuthCallbackInner() {
         const userInfo = await userInfoRes.json();
         const email = userInfo.email;
         const avatarUrl = userInfo.user_metadata?.avatar_url || userInfo.user_metadata?.picture || "";
-        const { firstName, lastName, fullName } = deriveOAuthName(userInfo.user_metadata);
+        const { firstName, lastName, fullName } = deriveDisplayName(userInfo.user_metadata);
         const identities = Array.isArray(userInfo.identities) ? userInfo.identities : [];
 
         if (email) {
@@ -236,6 +214,7 @@ function AuthCallbackInner() {
           throw new Error("Could not create workspace. Please try again.");
         }
 
+        router.refresh();
         router.push(bootstrap.data.isNewBusiness ? "/app/onboarding" : "/app");
       } catch (err) {
         const message = err instanceof Error ? err.message : "Authentication failed";
