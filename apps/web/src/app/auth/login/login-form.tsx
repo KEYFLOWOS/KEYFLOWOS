@@ -208,7 +208,7 @@ export default function LoginForm() {
       if (result.data.refreshToken) {
         setStoredRefreshToken(result.data.refreshToken);
       }
-      void syncHttpOnlySession({
+      await syncHttpOnlySession({
         accessToken: result.data.accessToken,
         refreshToken: result.data.refreshToken,
       });

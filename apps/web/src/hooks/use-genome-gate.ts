@@ -13,6 +13,8 @@ const ALLOWED_PATHS = [
   "/app/help",
   "/app/key-connect",
   "/app/onboarding",
+  "/app/brand-setup",
+  "/app/key/void",
   "/logout",
 ];
 

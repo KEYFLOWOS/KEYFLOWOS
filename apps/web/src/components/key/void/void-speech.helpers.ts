@@ -32,13 +32,14 @@ export const INITIAL_TURNS: LyricTurn[] = [
   {
     id: "welcome-1",
     role: "key",
-    text: "I’m KEY. Talk to me or type anything — I’ll fill forms live, adapt if you interrupt, or take you straight to any tool in KEYFLOWOS.",
+    text: "I’m KEY. Talk to me or type anything — I’ll set up your brand, logo, socials & website, fill forms live, answer your real numbers, or open any tool in KEYFLOWOS.",
     tier: "code",
     latencyMs: 0.4,
     portalLinks: [
-      { label: "Today", href: "/app/command-center", tone: "amber" },
+      { label: "Setup Brand & Socials", href: "/app/brand-setup", tone: "amber" },
       { label: "Store & Website", href: "/app/store", tone: "teal" },
-      { label: "Money", href: "/app/money", tone: "amber" },
+      { label: "Money & Runway", href: "/app/ceo-ops", tone: "amber" },
+      { label: "Launch Scoreboard", href: "/app/launch-os", tone: "teal" },
     ],
     timestamp: Date.now(),
   },

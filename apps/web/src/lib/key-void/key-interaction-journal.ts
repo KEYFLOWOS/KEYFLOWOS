@@ -338,9 +338,19 @@ export function logInteractionToServer(entry: {
   actionExecuted?: LoggedActionRecord | null;
 }): void {
   if (typeof window === "undefined" || typeof fetch !== "function") return;
+  let token: string | null = null;
+  try {
+    token = window.localStorage.getItem("kf_token");
+  } catch {
+    token = null;
+  }
   void fetch("/api/key/void-journal", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    credentials: "include",
+    headers: {
+      "Content-Type": "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
     keepalive: true,
     body: JSON.stringify({
       ...entry,

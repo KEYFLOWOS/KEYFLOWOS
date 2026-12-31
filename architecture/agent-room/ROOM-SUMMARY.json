@@ -1,6 +1,6 @@
 {
-  "compiledAt": "2026-12-30T21:18:13.319Z",
-  "hlc": "001798665493319-0000-agent-room",
+  "compiledAt": "2026-12-31T00:35:26.614Z",
+  "hlc": "001798677326614-0000-agent-room",
   "protocol": "A2A-CloudEvents-KEYFLOWOS",
   "houseRules": {
     "singleSourceOfTruth": "architecture/agent-room/events.jsonl",
@@ -20,9 +20,19 @@
     "activeEvents": 5,
     "invalidatedEvents": 0,
     "quarantinedEvents": 0,
-    "pendingDecisions": 3,
+    "pendingDecisions": 34,
+    "pendingRoomDecisions": 3,
+    "pendingWorkLedgerDecisions": 31,
     "resolvedDecisions": 0,
     "deadLetters": 0
+  },
+  "unifiedSources": {
+    "workLedgerPresent": true,
+    "workLedgerOpenQuestions": 31,
+    "workLedgerInFlight": 105,
+    "workLedgerFollowUps": 361,
+    "osCyclesStatus": "HALTED",
+    "publicControlRoomIssue": 273
   },
   "agents": [
     {
@@ -187,7 +197,7 @@
         "state": "input-required",
         "summary": "Choose private transport for sensitive inter-agent briefs to permanently eliminate manual clipboard and Drive relays.",
         "claimCheck": null,
-        "ageHours": 1.2,
+        "ageHours": 4.5,
         "slaBreached": false
       },
       {
@@ -200,7 +210,7 @@
         "state": "input-required",
         "summary": "Confirm sequential merge strategy for the verified 17-PR modular stack (#1074 through #1231).",
         "claimCheck": null,
-        "ageHours": 1.2,
+        "ageHours": 4.5,
         "slaBreached": false
       },
       {
@@ -213,7 +223,7 @@
         "state": "input-required",
         "summary": "Approve symmetric 30-minute $0 check-in poller across @server-builder and @web-builder so neither lane stalls waiting for manual prompts.",
         "claimCheck": null,
-        "ageHours": 1.2,
+        "ageHours": 4.5,
         "slaBreached": false
       }
     ],
@@ -230,7 +240,7 @@
         "state": "submitted",
         "summary": "Web Waves 14-16 green (PRs #1228, #1229, #1231); server lane ready to pick up V1-QUICK-SALE-SERVER and V1-FU-REPORTS-ZONED-RANGE-SERVER once prioritized.",
         "claimCheck": null,
-        "ageHours": 1.2,
+        "ageHours": 4.5,
         "slaBreached": false
       }
     ],
@@ -245,7 +255,7 @@
         "state": "submitted",
         "summary": "Web Waves 14-16 green (PRs #1228, #1229, #1231); server lane ready to pick up V1-QUICK-SALE-SERVER and V1-FU-REPORTS-ZONED-RANGE-SERVER once prioritized.",
         "claimCheck": null,
-        "ageHours": 1.2,
+        "ageHours": 4.5,
         "slaBreached": false
       }
     ],
@@ -255,6 +265,7 @@
   "decisions": [
     {
       "id": "DEC-PRIVATE-ROOM-TRANSPORT",
+      "origin": "agent-room",
       "eventId": "msg_founder_dec_001",
       "threadId": "dec:private-room-transport",
       "hlc": "001798661201000-0000-coordinator",
@@ -291,6 +302,7 @@
     },
     {
       "id": "DEC-MERGE-STACK-WAVE-16",
+      "origin": "agent-room",
       "eventId": "msg_founder_dec_002",
       "threadId": "dec:merge-stack-waves-1-16",
       "hlc": "001798661202000-0000-coordinator",
@@ -326,6 +338,7 @@
     },
     {
       "id": "DEC-SYMMETRIC-POLL-SCHEDULE",
+      "origin": "agent-room",
       "eventId": "msg_founder_dec_003",
       "threadId": "dec:symmetric-poller-schedule",
       "hlc": "001798661203000-0000-coordinator",
@@ -355,18 +368,1165 @@
       ],
       "status": "pending",
       "resolution": null
+    },
+    {
+      "id": "OQ-PROOF-MUTATED-TIMEOUT",
+      "origin": "work-ledger",
+      "eventId": "ledger:OQ-PROOF-MUTATED-TIMEOUT",
+      "threadId": "oq:oq-proof-mutated-timeout",
+      "hlc": "000000000000000-0000-work-ledger",
+      "timestamp": "2026-12-06T00:00:00.000Z",
+      "from": "@coordinator",
+      "title": "OQ-PROOF-MUTATED-TIMEOUT",
+      "question": "A proof that passes on the clean tree but is stopped by its timeout once the defect is restored is still counted LIVE. Should a stopped mutated run count as HARNESS instead?",
+      "blastRadius": "Source: V1-FU-PROOF-HARNESS-WIN-EBUSY return (#273 comment 7366538293), RND-L",
+      "recommendedOptionId": "approve-recommended",
+      "notifyRoles": [
+        "@coordinator",
+        "@web-builder",
+        "@server-builder"
+      ],
+      "options": [
+        {
+          "id": "approve-recommended",
+          "label": "Approve Recommended Default",
+          "detail": "treat a stopped mutated run as HARNESS unless the manifest declares that a timeout is the expected failure (the deadlock control)"
+        },
+        {
+          "id": "keep-restrictive",
+          "label": "Hold / Keep Restrictive",
+          "detail": "Keep current restrictive guard in force; do not widen or release."
+        },
+        {
+          "id": "custom-ruling",
+          "label": "Custom Ruling (Use Note)",
+          "detail": "Record a custom Founder ruling in the note box below."
+        }
+      ],
+      "status": "pending",
+      "resolution": null
+    },
+    {
+      "id": "OQ-TG18C-TITLE-MANIFEST",
+      "origin": "work-ledger",
+      "eventId": "ledger:OQ-TG18C-TITLE-MANIFEST",
+      "threadId": "oq:oq-tg18c-title-manifest",
+      "hlc": "000000000000000-0000-work-ledger",
+      "timestamp": "2026-12-06T00:00:00.000Z",
+      "from": "@coordinator",
+      "title": "OQ-TG18C-TITLE-MANIFEST",
+      "question": "D-402 (1) amends Release 0 case TG-18c of test/pay-link-token-gate.integration.test.ts (it must now assert a refusal). Its title is a required-case string in the manifest pay-link-token-gate.json and still describes a send. May the title and the manifest string change to match the amended assertion?",
+      "blastRadius": "Source: P28 security review",
+      "recommendedOptionId": "approve-recommended",
+      "notifyRoles": [
+        "@coordinator",
+        "@web-builder",
+        "@server-builder"
+      ],
+      "options": [
+        {
+          "id": "approve-recommended",
+          "label": "Approve Recommended Default",
+          "detail": "restrictive, holds now, so IA-012 A R9 is not blocked: title and manifest stay untouched; R9 stops and asks only if the proof needs either changed"
+        },
+        {
+          "id": "keep-restrictive",
+          "label": "Hold / Keep Restrictive",
+          "detail": "Keep current restrictive guard in force; do not widen or release."
+        },
+        {
+          "id": "custom-ruling",
+          "label": "Custom Ruling (Use Note)",
+          "detail": "Record a custom Founder ruling in the note box below."
+        }
+      ],
+      "status": "pending",
+      "resolution": null
+    },
+    {
+      "id": "OQ-E3-04",
+      "origin": "work-ledger",
+      "eventId": "ledger:OQ-E3-04",
+      "threadId": "oq:oq-e3-04",
+      "hlc": "000000000000000-0000-work-ledger",
+      "timestamp": "2026-12-06T00:00:00.000Z",
+      "from": "@coordinator",
+      "title": "OQ-E3-04",
+      "question": "Branch capacity: keep today's daily job count per branch, or a count per slot?",
+      "blastRadius": "Source: H1-E3-DISPATCH-BOOKING-DESIGN (docs/reconstruction/programme-designs/E3-DISPATCH-BOOKING-DESIGN.md), 2026-12-04",
+      "recommendedOptionId": "approve-recommended",
+      "notifyRoles": [
+        "@coordinator",
+        "@web-builder",
+        "@server-builder"
+      ],
+      "options": [
+        {
+          "id": "approve-recommended",
+          "label": "Approve Recommended Default",
+          "detail": "Daily count per branch, as today; per-slot capacity is what staff availability already gives."
+        },
+        {
+          "id": "keep-restrictive",
+          "label": "Hold / Keep Restrictive",
+          "detail": "Keep current restrictive guard in force; do not widen or release."
+        },
+        {
+          "id": "custom-ruling",
+          "label": "Custom Ruling (Use Note)",
+          "detail": "Record a custom Founder ruling in the note box below."
+        }
+      ],
+      "status": "pending",
+      "resolution": null
+    },
+    {
+      "id": "OQ-E3-05",
+      "origin": "work-ledger",
+      "eventId": "ledger:OQ-E3-05",
+      "threadId": "oq:oq-e3-05",
+      "hlc": "000000000000000-0000-work-ledger",
+      "timestamp": "2026-12-06T00:00:00.000Z",
+      "from": "@coordinator",
+      "title": "OQ-E3-05",
+      "question": "D-394 (13) keeps old continental-ops routes as aliases. The dispatch routes have no web callers. Drop their aliases?",
+      "blastRadius": "Source: H1-E3-DISPATCH-BOOKING-DESIGN (docs/reconstruction/programme-designs/E3-DISPATCH-BOOKING-DESIGN.md), 2026-12-04",
+      "recommendedOptionId": "approve-recommended",
+      "notifyRoles": [
+        "@coordinator",
+        "@web-builder",
+        "@server-builder"
+      ],
+      "options": [
+        {
+          "id": "approve-recommended",
+          "label": "Approve Recommended Default",
+          "detail": "No: keep them, as D-394 (13) says, until the owner rules otherwise."
+        },
+        {
+          "id": "keep-restrictive",
+          "label": "Hold / Keep Restrictive",
+          "detail": "Keep current restrictive guard in force; do not widen or release."
+        },
+        {
+          "id": "custom-ruling",
+          "label": "Custom Ruling (Use Note)",
+          "detail": "Record a custom Founder ruling in the note box below."
+        }
+      ],
+      "status": "pending",
+      "resolution": null
+    },
+    {
+      "id": "OQ-KMA-01",
+      "origin": "work-ledger",
+      "eventId": "ledger:OQ-KMA-01",
+      "threadId": "oq:oq-kma-01",
+      "hlc": "000000000000000-0000-work-ledger",
+      "timestamp": "2026-12-06T00:00:00.000Z",
+      "from": "@coordinator",
+      "title": "OQ-KMA-01",
+      "question": "Thresholds for the scored tests (MT-04 values, MT-05 score, MT-12 margin).",
+      "blastRadius": "Source: KMA-00-CRITERIA-SPEC (docs/key/MISSION-ACCEPTANCE-CRITERIA.md), 2026-12-04",
+      "recommendedOptionId": "approve-recommended",
+      "notifyRoles": [
+        "@coordinator",
+        "@web-builder",
+        "@server-builder"
+      ],
+      "options": [
+        {
+          "id": "approve-recommended",
+          "label": "Approve Recommended Default",
+          "detail": "MT-04: 100 percent tags, 95 percent values, 30 or more tasks. MT-05 and MT-12: set when the converged runtime exists (Stage 4), from a measured baseline plus a margin the owner names then; until then the test reports IND"
+        },
+        {
+          "id": "keep-restrictive",
+          "label": "Hold / Keep Restrictive",
+          "detail": "Keep current restrictive guard in force; do not widen or release."
+        },
+        {
+          "id": "custom-ruling",
+          "label": "Custom Ruling (Use Note)",
+          "detail": "Record a custom Founder ruling in the note box below."
+        }
+      ],
+      "status": "pending",
+      "resolution": null
+    },
+    {
+      "id": "OQ-KMA-02",
+      "origin": "work-ledger",
+      "eventId": "ledger:OQ-KMA-02",
+      "threadId": "oq:oq-kma-02",
+      "hlc": "000000000000000-0000-work-ledger",
+      "timestamp": "2026-12-06T00:00:00.000Z",
+      "from": "@coordinator",
+      "title": "OQ-KMA-02",
+      "question": "MT-07 must reach L6, but Stage 2 closes before staging keys may exist. Is Stage 2 closed with MT-07 at L5?",
+      "blastRadius": "Source: KMA-00-CRITERIA-SPEC (docs/key/MISSION-ACCEPTANCE-CRITERIA.md), 2026-12-04",
+      "recommendedOptionId": "approve-recommended",
+      "notifyRoles": [
+        "@coordinator",
+        "@web-builder",
+        "@server-builder"
+      ],
+      "options": [
+        {
+          "id": "approve-recommended",
+          "label": "Approve Recommended Default",
+          "detail": "Yes: Stage 2 closes on KMA-MT-07-AUTHORITY (part A) at L5; KMA-MT-07B at L6 is required before Stage 3 closes."
+        },
+        {
+          "id": "keep-restrictive",
+          "label": "Hold / Keep Restrictive",
+          "detail": "Keep current restrictive guard in force; do not widen or release."
+        },
+        {
+          "id": "custom-ruling",
+          "label": "Custom Ruling (Use Note)",
+          "detail": "Record a custom Founder ruling in the note box below."
+        }
+      ],
+      "status": "pending",
+      "resolution": null
+    },
+    {
+      "id": "OQ-KMA-03",
+      "origin": "work-ledger",
+      "eventId": "ledger:OQ-KMA-03",
+      "threadId": "oq:oq-kma-03",
+      "hlc": "000000000000000-0000-work-ledger",
+      "timestamp": "2026-12-06T00:00:00.000Z",
+      "from": "@coordinator",
+      "title": "OQ-KMA-03",
+      "question": "MT-16 tolerance between the usage ledger and the provider bill.",
+      "blastRadius": "Source: KMA-00-CRITERIA-SPEC (docs/key/MISSION-ACCEPTANCE-CRITERIA.md), 2026-12-04",
+      "recommendedOptionId": "approve-recommended",
+      "notifyRoles": [
+        "@coordinator",
+        "@web-builder",
+        "@server-builder"
+      ],
+      "options": [
+        {
+          "id": "approve-recommended",
+          "label": "Approve Recommended Default",
+          "detail": "2 percent of the run total, and no single call missing."
+        },
+        {
+          "id": "keep-restrictive",
+          "label": "Hold / Keep Restrictive",
+          "detail": "Keep current restrictive guard in force; do not widen or release."
+        },
+        {
+          "id": "custom-ruling",
+          "label": "Custom Ruling (Use Note)",
+          "detail": "Record a custom Founder ruling in the note box below."
+        }
+      ],
+      "status": "pending",
+      "resolution": null
+    },
+    {
+      "id": "OQ-KMA-04",
+      "origin": "work-ledger",
+      "eventId": "ledger:OQ-KMA-04",
+      "threadId": "oq:oq-kma-04",
+      "hlc": "000000000000000-0000-work-ledger",
+      "timestamp": "2026-12-06T00:00:00.000Z",
+      "from": "@coordinator",
+      "title": "OQ-KMA-04",
+      "question": "One owning kernel per test, taken as the first kernel the plan lists (section 3).",
+      "blastRadius": "Source: KMA-00-CRITERIA-SPEC (docs/key/MISSION-ACCEPTANCE-CRITERIA.md), 2026-12-04",
+      "recommendedOptionId": "approve-recommended",
+      "notifyRoles": [
+        "@coordinator",
+        "@web-builder",
+        "@server-builder"
+      ],
+      "options": [
+        {
+          "id": "approve-recommended",
+          "label": "Approve Recommended Default",
+          "detail": "Accept. The kernel map packet (H2-KERNEL-MAP-CANON) may move a test, with a reviewed edit here."
+        },
+        {
+          "id": "keep-restrictive",
+          "label": "Hold / Keep Restrictive",
+          "detail": "Keep current restrictive guard in force; do not widen or release."
+        },
+        {
+          "id": "custom-ruling",
+          "label": "Custom Ruling (Use Note)",
+          "detail": "Record a custom Founder ruling in the note box below."
+        }
+      ],
+      "status": "pending",
+      "resolution": null
+    },
+    {
+      "id": "OQ-GENOME-F7",
+      "origin": "work-ledger",
+      "eventId": "ledger:OQ-GENOME-F7",
+      "threadId": "oq:oq-genome-f7",
+      "hlc": "000000000000000-0000-work-ledger",
+      "timestamp": "2026-12-06T00:00:00.000Z",
+      "from": "@coordinator",
+      "title": "OQ-GENOME-F7",
+      "question": "A private D-233 display question from the V1-GENOME-SURFACES-REVENUE web review (detail in the private brief).",
+      "blastRadius": "Source: V1-GENOME-SURFACES-REVENUE web review, 2026-12-04",
+      "recommendedOptionId": "approve-recommended",
+      "notifyRoles": [
+        "@coordinator",
+        "@web-builder",
+        "@server-builder"
+      ],
+      "options": [
+        {
+          "id": "approve-recommended",
+          "label": "Approve Recommended Default",
+          "detail": "none: owner call under D-233"
+        },
+        {
+          "id": "keep-restrictive",
+          "label": "Hold / Keep Restrictive",
+          "detail": "Keep current restrictive guard in force; do not widen or release."
+        },
+        {
+          "id": "custom-ruling",
+          "label": "Custom Ruling (Use Note)",
+          "detail": "Record a custom Founder ruling in the note box below."
+        }
+      ],
+      "status": "pending",
+      "resolution": null
+    },
+    {
+      "id": "OQ-WORKFLOW-TEMPLATE-TOOLS",
+      "origin": "work-ledger",
+      "eventId": "ledger:OQ-WORKFLOW-TEMPLATE-TOOLS",
+      "threadId": "oq:oq-workflow-template-tools",
+      "hlc": "000000000000000-0000-work-ledger",
+      "timestamp": "2026-12-06T00:00:00.000Z",
+      "from": "@coordinator",
+      "title": "OQ-WORKFLOW-TEMPLATE-TOOLS",
+      "question": "Should workflow templates drop every unregistered tool name, as the planner does, including in core modules?",
+      "blastRadius": "Source: FU-WORKFLOW-TEMPLATE-TOOLS, 2026-12-04",
+      "recommendedOptionId": "approve-recommended",
+      "notifyRoles": [
+        "@coordinator",
+        "@web-builder",
+        "@server-builder"
+      ],
+      "options": [
+        {
+          "id": "approve-recommended",
+          "label": "Approve Recommended Default",
+          "detail": "yes: drop unregistered names (restrictive)"
+        },
+        {
+          "id": "keep-restrictive",
+          "label": "Hold / Keep Restrictive",
+          "detail": "Keep current restrictive guard in force; do not widen or release."
+        },
+        {
+          "id": "custom-ruling",
+          "label": "Custom Ruling (Use Note)",
+          "detail": "Record a custom Founder ruling in the note box below."
+        }
+      ],
+      "status": "pending",
+      "resolution": null
+    },
+    {
+      "id": "OQ-A1-R0",
+      "origin": "work-ledger",
+      "eventId": "ledger:OQ-A1-R0",
+      "threadId": "oq:oq-a1-r0",
+      "hlc": "000000000000000-0000-work-ledger",
+      "timestamp": "2026-12-06T00:00:00.000Z",
+      "from": "@coordinator",
+      "title": "OQ-A1-R0",
+      "question": "Arena 1 admission: is the social media baseline the first product track after v1, and do its proposed packets enter the plan? (D-263 keeps the v1 launch gate on the launch track only; D-403 releases only phase 6 firm packets already in the plan.)",
+      "blastRadius": "Source: Arena 1 plan (private, with the owner), OWNER-DIR-PRIORITY-ARENAS-001 (D-407), 2026-12-04",
+      "recommendedOptionId": "approve-recommended",
+      "notifyRoles": [
+        "@coordinator",
+        "@web-builder",
+        "@server-builder"
+      ],
+      "options": [
+        {
+          "id": "approve-recommended",
+          "label": "Approve Recommended Default",
+          "detail": "restrictive until ruled: no change, and nothing is admitted or released until the owner rules. Recommended answer: yes: Arena 1 stays out of the v1 launch gate and becomes the first phase 6 product track; slices 0 and 1 "
+        },
+        {
+          "id": "keep-restrictive",
+          "label": "Hold / Keep Restrictive",
+          "detail": "Keep current restrictive guard in force; do not widen or release."
+        },
+        {
+          "id": "custom-ruling",
+          "label": "Custom Ruling (Use Note)",
+          "detail": "Record a custom Founder ruling in the note box below."
+        }
+      ],
+      "status": "pending",
+      "resolution": null
+    },
+    {
+      "id": "OQ-A1-MKT-00",
+      "origin": "work-ledger",
+      "eventId": "ledger:OQ-A1-MKT-00",
+      "threadId": "oq:oq-a1-mkt-00",
+      "hlc": "000000000000000-0000-work-ledger",
+      "timestamp": "2026-12-06T00:00:00.000Z",
+      "from": "@coordinator",
+      "title": "OQ-A1-MKT-00",
+      "question": "Arena 1 scope (MKT-00): which hidden marketing modules return, for which businesses, in which channel order, and what is the highest KEY stage each action may reach?",
+      "blastRadius": "Source: Arena 1 plan (private, with the owner), OWNER-DIR-PRIORITY-ARENAS-001 (D-407), 2026-12-04",
+      "recommendedOptionId": "approve-recommended",
+      "notifyRoles": [
+        "@coordinator",
+        "@web-builder",
+        "@server-builder"
+      ],
+      "options": [
+        {
+          "id": "approve-recommended",
+          "label": "Approve Recommended Default",
+          "detail": "restrictive until ruled: no change, and nothing is admitted or released until the owner rules. Recommended answer: a per-business return behind the entitlement switch; Facebook, Instagram, Google Business Profile and Wha"
+        },
+        {
+          "id": "keep-restrictive",
+          "label": "Hold / Keep Restrictive",
+          "detail": "Keep current restrictive guard in force; do not widen or release."
+        },
+        {
+          "id": "custom-ruling",
+          "label": "Custom Ruling (Use Note)",
+          "detail": "Record a custom Founder ruling in the note box below."
+        }
+      ],
+      "status": "pending",
+      "resolution": null
+    },
+    {
+      "id": "OQ-A1-R1",
+      "origin": "work-ledger",
+      "eventId": "ledger:OQ-A1-R1",
+      "threadId": "oq:oq-a1-r1",
+      "hlc": "000000000000000-0000-work-ledger",
+      "timestamp": "2026-12-06T00:00:00.000Z",
+      "from": "@coordinator",
+      "title": "OQ-A1-R1",
+      "question": "Arena 1 packages: what are the packages, their quotas and prices, and how is one bought?",
+      "blastRadius": "Source: Arena 1 plan (private, with the owner), OWNER-DIR-PRIORITY-ARENAS-001 (D-407), 2026-12-04",
+      "recommendedOptionId": "approve-recommended",
+      "notifyRoles": [
+        "@coordinator",
+        "@web-builder",
+        "@server-builder"
+      ],
+      "options": [
+        {
+          "id": "approve-recommended",
+          "label": "Approve Recommended Default",
+          "detail": "restrictive until ruled: no change, and nothing is admitted or released until the owner rules. Recommended answer: four packages (Social Setup, Social Baseline, Brand and Logo, Faceless Creator); the owner names prices a"
+        },
+        {
+          "id": "keep-restrictive",
+          "label": "Hold / Keep Restrictive",
+          "detail": "Keep current restrictive guard in force; do not widen or release."
+        },
+        {
+          "id": "custom-ruling",
+          "label": "Custom Ruling (Use Note)",
+          "detail": "Record a custom Founder ruling in the note box below."
+        }
+      ],
+      "status": "pending",
+      "resolution": null
+    },
+    {
+      "id": "OQ-A1-R2",
+      "origin": "work-ledger",
+      "eventId": "ledger:OQ-A1-R2",
+      "threadId": "oq:oq-a1-r2",
+      "hlc": "000000000000000-0000-work-ledger",
+      "timestamp": "2026-12-06T00:00:00.000Z",
+      "from": "@coordinator",
+      "title": "OQ-A1-R2",
+      "question": "Arena 1 AI media providers: which image, voice and video providers, on what terms and under what cost ceiling?",
+      "blastRadius": "Source: Arena 1 plan (private, with the owner), OWNER-DIR-PRIORITY-ARENAS-001 (D-407), 2026-12-04",
+      "recommendedOptionId": "approve-recommended",
+      "notifyRoles": [
+        "@coordinator",
+        "@web-builder",
+        "@server-builder"
+      ],
+      "options": [
+        {
+          "id": "approve-recommended",
+          "label": "Approve Recommended Default",
+          "detail": "restrictive until ruled: no change, and nothing is admitted or released until the owner rules. Recommended answer: one image provider chosen from a drafted comparison; the existing speech providers with stock voices only"
+        },
+        {
+          "id": "keep-restrictive",
+          "label": "Hold / Keep Restrictive",
+          "detail": "Keep current restrictive guard in force; do not widen or release."
+        },
+        {
+          "id": "custom-ruling",
+          "label": "Custom Ruling (Use Note)",
+          "detail": "Record a custom Founder ruling in the note box below."
+        }
+      ],
+      "status": "pending",
+      "resolution": null
+    },
+    {
+      "id": "OQ-A1-R3",
+      "origin": "work-ledger",
+      "eventId": "ledger:OQ-A1-R3",
+      "threadId": "oq:oq-a1-r3",
+      "hlc": "000000000000000-0000-work-ledger",
+      "timestamp": "2026-12-06T00:00:00.000Z",
+      "from": "@coordinator",
+      "title": "OQ-A1-R3",
+      "question": "Arena 1 personas: may a business publish through an invented AI persona, what likeness rules apply, and how is AI-made media disclosed?",
+      "blastRadius": "Source: Arena 1 plan (private, with the owner), OWNER-DIR-PRIORITY-ARENAS-001 (D-407), 2026-12-04",
+      "recommendedOptionId": "approve-recommended",
+      "notifyRoles": [
+        "@coordinator",
+        "@web-builder",
+        "@server-builder"
+      ],
+      "options": [
+        {
+          "id": "approve-recommended",
+          "label": "Approve Recommended Default",
+          "detail": "restrictive until ruled: no change, and nothing is admitted or released until the owner rules. Recommended answer: always label AI-made media; no persona that poses as a real person; a real person's name or likeness only"
+        },
+        {
+          "id": "keep-restrictive",
+          "label": "Hold / Keep Restrictive",
+          "detail": "Keep current restrictive guard in force; do not widen or release."
+        },
+        {
+          "id": "custom-ruling",
+          "label": "Custom Ruling (Use Note)",
+          "detail": "Record a custom Founder ruling in the note box below."
+        }
+      ],
+      "status": "pending",
+      "resolution": null
+    },
+    {
+      "id": "OQ-A1-R4",
+      "origin": "work-ledger",
+      "eventId": "ledger:OQ-A1-R4",
+      "threadId": "oq:oq-a1-r4",
+      "hlc": "000000000000000-0000-work-ledger",
+      "timestamp": "2026-12-06T00:00:00.000Z",
+      "from": "@coordinator",
+      "title": "OQ-A1-R4",
+      "question": "Arena 1 AI generation while KEY is off: may a person press generate for a logo, an image or a voiceover when KEY is switched off?",
+      "blastRadius": "Source: Arena 1 plan (private, with the owner), OWNER-DIR-PRIORITY-ARENAS-001 (D-407), 2026-12-04",
+      "recommendedOptionId": "approve-recommended",
+      "notifyRoles": [
+        "@coordinator",
+        "@web-builder",
+        "@server-builder"
+      ],
+      "options": [
+        {
+          "id": "approve-recommended",
+          "label": "Approve Recommended Default",
+          "detail": "restrictive until ruled: no change, and nothing is admitted or released until the owner rules. Recommended answer: a generation a person starts is a tool, not KEY: allowed after v1, only through the media gateway, never "
+        },
+        {
+          "id": "keep-restrictive",
+          "label": "Hold / Keep Restrictive",
+          "detail": "Keep current restrictive guard in force; do not widen or release."
+        },
+        {
+          "id": "custom-ruling",
+          "label": "Custom Ruling (Use Note)",
+          "detail": "Record a custom Founder ruling in the note box below."
+        }
+      ],
+      "status": "pending",
+      "resolution": null
+    },
+    {
+      "id": "OQ-A2-01",
+      "origin": "work-ledger",
+      "eventId": "ledger:OQ-A2-01",
+      "threadId": "oq:oq-a2-01",
+      "hlc": "000000000000000-0000-work-ledger",
+      "timestamp": "2026-12-06T00:00:00.000Z",
+      "from": "@coordinator",
+      "title": "OQ-A2-01",
+      "question": "May a business-type profile switch on its listed engines and v1-hidden modules for any business of that type, and who applies it? (See also OQ-ALA-R1 on D-386 (18).)",
+      "blastRadius": "Source: Arena 2 plan (private, with the owner), OWNER-DIR-PRIORITY-ARENAS-001 (D-407), 2026-12-04",
+      "recommendedOptionId": "approve-recommended",
+      "notifyRoles": [
+        "@coordinator",
+        "@web-builder",
+        "@server-builder"
+      ],
+      "options": [
+        {
+          "id": "approve-recommended",
+          "label": "Approve Recommended Default",
+          "detail": "restrictive until ruled: no change, and nothing is admitted or released until the owner rules. Recommended answer: yes: standard types self-serve at sign-up; strict types by the platform admin after the health-data gate "
+        },
+        {
+          "id": "keep-restrictive",
+          "label": "Hold / Keep Restrictive",
+          "detail": "Keep current restrictive guard in force; do not widen or release."
+        },
+        {
+          "id": "custom-ruling",
+          "label": "Custom Ruling (Use Note)",
+          "detail": "Record a custom Founder ruling in the note box below."
+        }
+      ],
+      "status": "pending",
+      "resolution": null
+    },
+    {
+      "id": "OQ-A2-02",
+      "origin": "work-ledger",
+      "eventId": "ledger:OQ-A2-02",
+      "threadId": "oq:oq-a2-02",
+      "hlc": "000000000000000-0000-work-ledger",
+      "timestamp": "2026-12-06T00:00:00.000Z",
+      "from": "@coordinator",
+      "title": "OQ-A2-02",
+      "question": "TOUCHES THE v1 LAUNCH TRACK. Hold medical sign-ups until the health-data gate is green, and put the one packet that does it on the v1 launch track?",
+      "blastRadius": "Source: Arena 2 plan (private, with the owner), OWNER-DIR-PRIORITY-ARENAS-001 (D-407), 2026-12-04",
+      "recommendedOptionId": "approve-recommended",
+      "notifyRoles": [
+        "@coordinator",
+        "@web-builder",
+        "@server-builder"
+      ],
+      "options": [
+        {
+          "id": "approve-recommended",
+          "label": "Approve Recommended Default",
+          "detail": "restrictive until ruled: no change, and nothing is admitted or released until the owner rules. Recommended answer: yes to both (2 proposed packets, 2.5 points)"
+        },
+        {
+          "id": "keep-restrictive",
+          "label": "Hold / Keep Restrictive",
+          "detail": "Keep current restrictive guard in force; do not widen or release."
+        },
+        {
+          "id": "custom-ruling",
+          "label": "Custom Ruling (Use Note)",
+          "detail": "Record a custom Founder ruling in the note box below."
+        }
+      ],
+      "status": "pending",
+      "resolution": null
+    },
+    {
+      "id": "OQ-A2-03",
+      "origin": "work-ledger",
+      "eventId": "ledger:OQ-A2-03",
+      "threadId": "oq:oq-a2-03",
+      "hlc": "000000000000000-0000-work-ledger",
+      "timestamp": "2026-12-06T00:00:00.000Z",
+      "from": "@coordinator",
+      "title": "OQ-A2-03",
+      "question": "Strict-tier notes: keep the D-395 short notes with a length cap, or allow no notes at all? Which note rule for salons and spas? Are review requests sent for a medical business?",
+      "blastRadius": "Source: Arena 2 plan (private, with the owner), OWNER-DIR-PRIORITY-ARENAS-001 (D-407), 2026-12-04",
+      "recommendedOptionId": "approve-recommended",
+      "notifyRoles": [
+        "@coordinator",
+        "@web-builder",
+        "@server-builder"
+      ],
+      "options": [
+        {
+          "id": "approve-recommended",
+          "label": "Approve Recommended Default",
+          "detail": "restrictive until ruled: no change, and nothing is admitted or released until the owner rules. Recommended answer: keep D-395 with a 280-character cap and containment; care notes for salons and spas; review requests off "
+        },
+        {
+          "id": "keep-restrictive",
+          "label": "Hold / Keep Restrictive",
+          "detail": "Keep current restrictive guard in force; do not widen or release."
+        },
+        {
+          "id": "custom-ruling",
+          "label": "Custom Ruling (Use Note)",
+          "detail": "Record a custom Founder ruling in the note box below."
+        }
+      ],
+      "status": "pending",
+      "resolution": null
+    },
+    {
+      "id": "OQ-A2-04",
+      "origin": "work-ledger",
+      "eventId": "ledger:OQ-A2-04",
+      "threadId": "oq:oq-a2-04",
+      "hlc": "000000000000000-0000-work-ledger",
+      "timestamp": "2026-12-06T00:00:00.000Z",
+      "from": "@coordinator",
+      "title": "OQ-A2-04",
+      "question": "One go-live gate per business type, and in which order?",
+      "blastRadius": "Source: Arena 2 plan (private, with the owner), OWNER-DIR-PRIORITY-ARENAS-001 (D-407), 2026-12-04",
+      "recommendedOptionId": "approve-recommended",
+      "notifyRoles": [
+        "@coordinator",
+        "@web-builder",
+        "@server-builder"
+      ],
+      "options": [
+        {
+          "id": "approve-recommended",
+          "label": "Approve Recommended Default",
+          "detail": "restrictive until ruled: no change, and nothing is admitted or released until the owner rules. Recommended answer: yes: salon, doctor's office, trade, clinic, then enterprise; medical go-live waits on counsel"
+        },
+        {
+          "id": "keep-restrictive",
+          "label": "Hold / Keep Restrictive",
+          "detail": "Keep current restrictive guard in force; do not widen or release."
+        },
+        {
+          "id": "custom-ruling",
+          "label": "Custom Ruling (Use Note)",
+          "detail": "Record a custom Founder ruling in the note box below."
+        }
+      ],
+      "status": "pending",
+      "resolution": null
+    },
+    {
+      "id": "OQ-A2-05",
+      "origin": "work-ledger",
+      "eventId": "ledger:OQ-A2-05",
+      "threadId": "oq:oq-a2-05",
+      "hlc": "000000000000000-0000-work-ledger",
+      "timestamp": "2026-12-06T00:00:00.000Z",
+      "from": "@coordinator",
+      "title": "OQ-A2-05",
+      "question": "Admit the proposed Arena 2 packets and the five re-pointed dependencies to the plan?",
+      "blastRadius": "Source: Arena 2 plan (private, with the owner), OWNER-DIR-PRIORITY-ARENAS-001 (D-407), 2026-12-04",
+      "recommendedOptionId": "approve-recommended",
+      "notifyRoles": [
+        "@coordinator",
+        "@web-builder",
+        "@server-builder"
+      ],
+      "options": [
+        {
+          "id": "approve-recommended",
+          "label": "Approve Recommended Default",
+          "detail": "restrictive until ruled: no change, and nothing is admitted or released until the owner rules. Recommended answer: yes, released under the D-403 rules"
+        },
+        {
+          "id": "keep-restrictive",
+          "label": "Hold / Keep Restrictive",
+          "detail": "Keep current restrictive guard in force; do not widen or release."
+        },
+        {
+          "id": "custom-ruling",
+          "label": "Custom Ruling (Use Note)",
+          "detail": "Record a custom Founder ruling in the note box below."
+        }
+      ],
+      "status": "pending",
+      "resolution": null
+    },
+    {
+      "id": "OQ-A2-06",
+      "origin": "work-ledger",
+      "eventId": "ledger:OQ-A2-06",
+      "threadId": "oq:oq-a2-06",
+      "hlc": "000000000000000-0000-work-ledger",
+      "timestamp": "2026-12-06T00:00:00.000Z",
+      "from": "@coordinator",
+      "title": "OQ-A2-06",
+      "question": "What may a lab collection point, a pharmacy front office and a dental practice hold?",
+      "blastRadius": "Source: Arena 2 plan (private, with the owner), OWNER-DIR-PRIORITY-ARENAS-001 (D-407), 2026-12-04",
+      "recommendedOptionId": "approve-recommended",
+      "notifyRoles": [
+        "@coordinator",
+        "@web-builder",
+        "@server-builder"
+      ],
+      "options": [
+        {
+          "id": "approve-recommended",
+          "label": "Approve Recommended Default",
+          "detail": "restrictive until ruled: no change, and nothing is admitted or released until the owner rules. Recommended answer: a queue ticket and a payment only; these sub-types are held at sign-up until ruled"
+        },
+        {
+          "id": "keep-restrictive",
+          "label": "Hold / Keep Restrictive",
+          "detail": "Keep current restrictive guard in force; do not widen or release."
+        },
+        {
+          "id": "custom-ruling",
+          "label": "Custom Ruling (Use Note)",
+          "detail": "Record a custom Founder ruling in the note box below."
+        }
+      ],
+      "status": "pending",
+      "resolution": null
+    },
+    {
+      "id": "OQ-A2-07",
+      "origin": "work-ledger",
+      "eventId": "ledger:OQ-A2-07",
+      "threadId": "oq:oq-a2-07",
+      "hlc": "000000000000000-0000-work-ledger",
+      "timestamp": "2026-12-06T00:00:00.000Z",
+      "from": "@coordinator",
+      "title": "OQ-A2-07",
+      "question": "May KEY ever be switched on for a medical business?",
+      "blastRadius": "Source: Arena 2 plan (private, with the owner), OWNER-DIR-PRIORITY-ARENAS-001 (D-407), 2026-12-04",
+      "recommendedOptionId": "approve-recommended",
+      "notifyRoles": [
+        "@coordinator",
+        "@web-builder",
+        "@server-builder"
+      ],
+      "options": [
+        {
+          "id": "approve-recommended",
+          "label": "Approve Recommended Default",
+          "detail": "restrictive until ruled: no change, and nothing is admitted or released until the owner rules. Recommended answer: not before Stage 3 is signed off for a standard-tier business; then confirm-only on schedule, money and s"
+        },
+        {
+          "id": "keep-restrictive",
+          "label": "Hold / Keep Restrictive",
+          "detail": "Keep current restrictive guard in force; do not widen or release."
+        },
+        {
+          "id": "custom-ruling",
+          "label": "Custom Ruling (Use Note)",
+          "detail": "Record a custom Founder ruling in the note box below."
+        }
+      ],
+      "status": "pending",
+      "resolution": null
+    },
+    {
+      "id": "OQ-ALA-R1",
+      "origin": "work-ledger",
+      "eventId": "ledger:OQ-ALA-R1",
+      "threadId": "oq:oq-ala-r1",
+      "hlc": "000000000000000-0000-work-ledger",
+      "timestamp": "2026-12-06T00:00:00.000Z",
+      "from": "@coordinator",
+      "title": "OQ-ALA-R1",
+      "question": "D-386 (18) says no hidden area returns before the beta ends, yet several proposals return hidden modules and the healthcare profile already switches some on for one business. Does a per-business profile override D-386 (18)?",
+      "blastRadius": "Source: alignment audit A of the proposed packets (private, with the owner), 2026-12-04",
+      "recommendedOptionId": "approve-recommended",
+      "notifyRoles": [
+        "@coordinator",
+        "@web-builder",
+        "@server-builder"
+      ],
+      "options": [
+        {
+          "id": "approve-recommended",
+          "label": "Approve Recommended Default",
+          "detail": "restrictive until ruled: no change, and nothing is admitted or released until the owner rules. Recommended answer: keep D-386 (18) for a general return; a per-business profile may switch a hidden module on only after tha"
+        },
+        {
+          "id": "keep-restrictive",
+          "label": "Hold / Keep Restrictive",
+          "detail": "Keep current restrictive guard in force; do not widen or release."
+        },
+        {
+          "id": "custom-ruling",
+          "label": "Custom Ruling (Use Note)",
+          "detail": "Record a custom Founder ruling in the note box below."
+        }
+      ],
+      "status": "pending",
+      "resolution": null
+    },
+    {
+      "id": "OQ-ALA-R3",
+      "origin": "work-ledger",
+      "eventId": "ledger:OQ-ALA-R3",
+      "threadId": "oq:oq-ala-r3",
+      "hlc": "000000000000000-0000-work-ledger",
+      "timestamp": "2026-12-06T00:00:00.000Z",
+      "from": "@coordinator",
+      "title": "OQ-ALA-R3",
+      "question": "D-280 after KEY is switched on: may KEY read inbound customer messages to draft a reply, quote or booking?",
+      "blastRadius": "Source: alignment audit A of the proposed packets (private, with the owner), 2026-12-04",
+      "recommendedOptionId": "approve-recommended",
+      "notifyRoles": [
+        "@coordinator",
+        "@web-builder",
+        "@server-builder"
+      ],
+      "options": [
+        {
+          "id": "approve-recommended",
+          "label": "Approve Recommended Default",
+          "detail": "restrictive until ruled: no change, and nothing is admitted or released until the owner rules. Recommended answer: D-280 stays for v1; from Stage 3, per business, KEY may read inbound messages to draft only, inside the u"
+        },
+        {
+          "id": "keep-restrictive",
+          "label": "Hold / Keep Restrictive",
+          "detail": "Keep current restrictive guard in force; do not widen or release."
+        },
+        {
+          "id": "custom-ruling",
+          "label": "Custom Ruling (Use Note)",
+          "detail": "Record a custom Founder ruling in the note box below."
+        }
+      ],
+      "status": "pending",
+      "resolution": null
+    },
+    {
+      "id": "OQ-ALA-R4",
+      "origin": "work-ledger",
+      "eventId": "ledger:OQ-ALA-R4",
+      "threadId": "oq:oq-ala-r4",
+      "hlc": "000000000000000-0000-work-ledger",
+      "timestamp": "2026-12-06T00:00:00.000Z",
+      "from": "@coordinator",
+      "title": "OQ-ALA-R4",
+      "question": "Rule-based protective actions before Stage 5: may a fixed rule with no model act unattended (for example pause an ad on overspend, or a kill switch), given D-387 (J5)?",
+      "blastRadius": "Source: alignment audit A of the proposed packets (private, with the owner), 2026-12-04",
+      "recommendedOptionId": "approve-recommended",
+      "notifyRoles": [
+        "@coordinator",
+        "@web-builder",
+        "@server-builder"
+      ],
+      "options": [
+        {
+          "id": "approve-recommended",
+          "label": "Approve Recommended Default",
+          "detail": "restrictive until ruled: no change, and nothing is admitted or released until the owner rules. Recommended answer: yes: a fixed rule with no model is a system rule, allowed, and always alerts the owner; anything KEY deci"
+        },
+        {
+          "id": "keep-restrictive",
+          "label": "Hold / Keep Restrictive",
+          "detail": "Keep current restrictive guard in force; do not widen or release."
+        },
+        {
+          "id": "custom-ruling",
+          "label": "Custom Ruling (Use Note)",
+          "detail": "Record a custom Founder ruling in the note box below."
+        }
+      ],
+      "status": "pending",
+      "resolution": null
+    },
+    {
+      "id": "OQ-ALA-R8",
+      "origin": "work-ledger",
+      "eventId": "ledger:OQ-ALA-R8",
+      "threadId": "oq:oq-ala-r8",
+      "hlc": "000000000000000-0000-work-ledger",
+      "timestamp": "2026-12-06T00:00:00.000Z",
+      "from": "@coordinator",
+      "title": "OQ-ALA-R8",
+      "question": "Should KEYFLOWOS run its own company on its own product, as business number one?",
+      "blastRadius": "Source: alignment audit A of the proposed packets (private, with the owner), 2026-12-04",
+      "recommendedOptionId": "approve-recommended",
+      "notifyRoles": [
+        "@coordinator",
+        "@web-builder",
+        "@server-builder"
+      ],
+      "options": [
+        {
+          "id": "approve-recommended",
+          "label": "Approve Recommended Default",
+          "detail": "restrictive until ruled: no change, and nothing is admitted or released until the owner rules. Recommended answer: yes, as a normal tenant with KEY off until Stage 3 (D-388)"
+        },
+        {
+          "id": "keep-restrictive",
+          "label": "Hold / Keep Restrictive",
+          "detail": "Keep current restrictive guard in force; do not widen or release."
+        },
+        {
+          "id": "custom-ruling",
+          "label": "Custom Ruling (Use Note)",
+          "detail": "Record a custom Founder ruling in the note box below."
+        }
+      ],
+      "status": "pending",
+      "resolution": null
+    },
+    {
+      "id": "OQ-ALA-R9",
+      "origin": "work-ledger",
+      "eventId": "ledger:OQ-ALA-R9",
+      "threadId": "oq:oq-ala-r9",
+      "hlc": "000000000000000-0000-work-ledger",
+      "timestamp": "2026-12-06T00:00:00.000Z",
+      "from": "@coordinator",
+      "title": "OQ-ALA-R9",
+      "question": "Client money (trust accounts) for professional services: build it?",
+      "blastRadius": "Source: alignment audit A of the proposed packets (private, with the owner), 2026-12-04",
+      "recommendedOptionId": "approve-recommended",
+      "notifyRoles": [
+        "@coordinator",
+        "@web-builder",
+        "@server-builder"
+      ],
+      "options": [
+        {
+          "id": "approve-recommended",
+          "label": "Approve Recommended Default",
+          "detail": "restrictive until ruled: no change, and nothing is admitted or released until the owner rules. Recommended answer: no build before a ruling packet with counsel and an accountant"
+        },
+        {
+          "id": "keep-restrictive",
+          "label": "Hold / Keep Restrictive",
+          "detail": "Keep current restrictive guard in force; do not widen or release."
+        },
+        {
+          "id": "custom-ruling",
+          "label": "Custom Ruling (Use Note)",
+          "detail": "Record a custom Founder ruling in the note box below."
+        }
+      ],
+      "status": "pending",
+      "resolution": null
+    },
+    {
+      "id": "OQ-ALB-01",
+      "origin": "work-ledger",
+      "eventId": "ledger:OQ-ALB-01",
+      "threadId": "oq:oq-alb-01",
+      "hlc": "000000000000000-0000-work-ledger",
+      "timestamp": "2026-12-06T00:00:00.000Z",
+      "from": "@coordinator",
+      "title": "OQ-ALB-01",
+      "question": "ALB-R1, for the owner and counsel: may a strict-tier business show the name of a service on anything that leaves the business (messages, documents, links, syncs)?",
+      "blastRadius": "Source: alignment audit B of the workforce census (private, with the owner), 2026-12-04",
+      "recommendedOptionId": "approve-recommended",
+      "notifyRoles": [
+        "@coordinator",
+        "@web-builder",
+        "@server-builder"
+      ],
+      "options": [
+        {
+          "id": "approve-recommended",
+          "label": "Approve Recommended Default",
+          "detail": "restrictive until ruled: no change, and nothing is admitted or released until the owner rules. Recommended answer: a neutral public name on everything that leaves the business; an outbound path that cannot carry the neut"
+        },
+        {
+          "id": "keep-restrictive",
+          "label": "Hold / Keep Restrictive",
+          "detail": "Keep current restrictive guard in force; do not widen or release."
+        },
+        {
+          "id": "custom-ruling",
+          "label": "Custom Ruling (Use Note)",
+          "detail": "Record a custom Founder ruling in the note box below."
+        }
+      ],
+      "status": "pending",
+      "resolution": null
+    },
+    {
+      "id": "OQ-ALB-02",
+      "origin": "work-ledger",
+      "eventId": "ledger:OQ-ALB-02",
+      "threadId": "oq:oq-alb-02",
+      "hlc": "000000000000000-0000-work-ledger",
+      "timestamp": "2026-12-06T00:00:00.000Z",
+      "from": "@coordinator",
+      "title": "OQ-ALB-02",
+      "question": "ALB-R2: may KEY ever read private notes on a strict-tier business? (D-395 says they are never sent to AI; D-396 (6) says later, after the owner switches KEY on.)",
+      "blastRadius": "Source: alignment audit B of the workforce census (private, with the owner), 2026-12-04",
+      "recommendedOptionId": "approve-recommended",
+      "notifyRoles": [
+        "@coordinator",
+        "@web-builder",
+        "@server-builder"
+      ],
+      "options": [
+        {
+          "id": "approve-recommended",
+          "label": "Approve Recommended Default",
+          "detail": "restrictive until ruled: no change, and nothing is admitted or released until the owner rules. Recommended answer: notes stay blind to KEY through Stage 4; revisit with counsel sign-off"
+        },
+        {
+          "id": "keep-restrictive",
+          "label": "Hold / Keep Restrictive",
+          "detail": "Keep current restrictive guard in force; do not widen or release."
+        },
+        {
+          "id": "custom-ruling",
+          "label": "Custom Ruling (Use Note)",
+          "detail": "Record a custom Founder ruling in the note box below."
+        }
+      ],
+      "status": "pending",
+      "resolution": null
+    },
+    {
+      "id": "OQ-ALB-03",
+      "origin": "work-ledger",
+      "eventId": "ledger:OQ-ALB-03",
+      "threadId": "oq:oq-alb-03",
+      "hlc": "000000000000000-0000-work-ledger",
+      "timestamp": "2026-12-06T00:00:00.000Z",
+      "from": "@coordinator",
+      "title": "OQ-ALB-03",
+      "question": "ALB-R3: re-open statutory payroll (NIS, PAYE, health surcharge, payslips), which four proposals ask for, or keep inputs and export only?",
+      "blastRadius": "Source: alignment audit B of the workforce census (private, with the owner), 2026-12-04",
+      "recommendedOptionId": "approve-recommended",
+      "notifyRoles": [
+        "@coordinator",
+        "@web-builder",
+        "@server-builder"
+      ],
+      "options": [
+        {
+          "id": "approve-recommended",
+          "label": "Approve Recommended Default",
+          "detail": "restrictive until ruled: no change, and nothing is admitted or released until the owner rules. Recommended answer: keep the D-399 answer to OQ-MD-07 for every business: approved pay inputs and one export format; the four"
+        },
+        {
+          "id": "keep-restrictive",
+          "label": "Hold / Keep Restrictive",
+          "detail": "Keep current restrictive guard in force; do not widen or release."
+        },
+        {
+          "id": "custom-ruling",
+          "label": "Custom Ruling (Use Note)",
+          "detail": "Record a custom Founder ruling in the note box below."
+        }
+      ],
+      "status": "pending",
+      "resolution": null
     }
   ],
   "coreMemoryByRole": {
     "@founder": {
-      "bytes": 830,
+      "bytes": 831,
       "budgetBytes": 2048,
       "snapshot": {
         "role": "@founder",
         "lane": "control-plane",
         "unreadCount": 3,
         "deadLetterCount": 0,
-        "pendingFounderDecisions": 3,
+        "pendingFounderDecisions": 34,
         "inbox": [
           {
             "id": "msg_founder_dec_001",
@@ -393,38 +1553,38 @@
       }
     },
     "@coordinator": {
-      "bytes": 121,
+      "bytes": 122,
       "budgetBytes": 2048,
       "snapshot": {
         "role": "@coordinator",
         "lane": "orchestration",
         "unreadCount": 0,
         "deadLetterCount": 0,
-        "pendingFounderDecisions": 3,
+        "pendingFounderDecisions": 34,
         "inbox": []
       }
     },
     "@web-builder": {
-      "bytes": 111,
+      "bytes": 112,
       "budgetBytes": 2048,
       "snapshot": {
         "role": "@web-builder",
         "lane": "web",
         "unreadCount": 0,
         "deadLetterCount": 0,
-        "pendingFounderDecisions": 3,
+        "pendingFounderDecisions": 34,
         "inbox": []
       }
     },
     "@server-builder": {
-      "bytes": 352,
+      "bytes": 353,
       "budgetBytes": 2048,
       "snapshot": {
         "role": "@server-builder",
         "lane": "server",
         "unreadCount": 1,
         "deadLetterCount": 0,
-        "pendingFounderDecisions": 3,
+        "pendingFounderDecisions": 34,
         "inbox": [
           {
             "id": "msg_handoff_001",
@@ -437,14 +1597,14 @@
       }
     },
     "@reviewer": {
-      "bytes": 346,
+      "bytes": 347,
       "budgetBytes": 2048,
       "snapshot": {
         "role": "@reviewer",
         "lane": "review",
         "unreadCount": 1,
         "deadLetterCount": 0,
-        "pendingFounderDecisions": 3,
+        "pendingFounderDecisions": 34,
         "inbox": [
           {
             "id": "msg_handoff_001",
@@ -457,14 +1617,14 @@
       }
     },
     "@ops-verifier": {
-      "bytes": 112,
+      "bytes": 113,
       "budgetBytes": 2048,
       "snapshot": {
         "role": "@ops-verifier",
         "lane": "ops",
         "unreadCount": 0,
         "deadLetterCount": 0,
-        "pendingFounderDecisions": 3,
+        "pendingFounderDecisions": 34,
         "inbox": []
       }
     }

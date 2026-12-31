@@ -9,6 +9,7 @@ describe('SlackService (Wave 5C: SSRF allowlist, timeout, mrkdwn escaping)', () 
   it('rejects non-Slack, non-HTTPS, custom-port, or malformed webhook URLs fail-closed', async () => {
     const svc = new SlackService();
     const fetchSpy = vi.spyOn(globalThis, 'fetch');
+    fetchSpy.mockClear();
 
     const badUrls = [
       'not-a-url',

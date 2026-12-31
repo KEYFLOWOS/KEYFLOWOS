@@ -17,7 +17,7 @@ import { apiPatch } from "@/lib/api";
 import { clearOAuthState } from "@/lib/oauth-state";
 import { getCodeVerifier, clearCodeVerifier } from "@/lib/oauth-pkce";
 import { normalizeSupabaseUrl } from "../supabase-url";
-import { deriveDisplayName } from "./oauth-name";
+import { deriveOAuthName } from "./oauth-name";
 
 type CallbackErrorKind = "generic" | "account_email_conflict" | "owner_membership_required";
 
@@ -106,7 +106,7 @@ function AuthCallbackInner() {
         if (refreshToken) {
           setStoredRefreshToken(refreshToken);
         }
-        void syncHttpOnlySession({
+        await syncHttpOnlySession({
           accessToken,
           refreshToken,
         });
@@ -147,7 +147,7 @@ function AuthCallbackInner() {
         const userInfo = await userInfoRes.json();
         const email = userInfo.email;
         const avatarUrl = userInfo.user_metadata?.avatar_url || userInfo.user_metadata?.picture || "";
-        const { firstName, lastName, fullName } = deriveDisplayName(userInfo.user_metadata);
+        const { firstName, lastName, fullName } = deriveOAuthName(userInfo.user_metadata);
         const identities = Array.isArray(userInfo.identities) ? userInfo.identities : [];
 
         if (email) {

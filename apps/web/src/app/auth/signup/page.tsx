@@ -236,7 +236,7 @@ export default function AuthSignup() {
         clearAdminSession(); // RR-ADMIN-LOGOUT
         setStoredToken(data.accessToken);
         if (data.refreshToken) setStoredRefreshToken(data.refreshToken);
-        void syncHttpOnlySession({
+        await syncHttpOnlySession({
           accessToken: data.accessToken,
           refreshToken: data.refreshToken,
         });

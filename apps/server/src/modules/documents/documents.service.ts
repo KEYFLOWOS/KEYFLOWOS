@@ -10,7 +10,7 @@ import {
 } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { AI_USAGE_PORT, type AiUsagePort } from '../../core/ports/ai-usage.port';
-import { BusinessContextService } from '../identity/business-context.service';
+import { BusinessContextService } from '../../core/identity/business-context.service';
 import { TRANSACTIONAL_EMAIL_PORT, type TransactionalEmailPort } from '../../core/ports/platform-ports';
 import { GoogleDriveService, sanitizeRichHtml } from '../google-drive/google-drive.service';
 import { getDocumentBlueprint, getCategoryDirective, getSensitivityLayers } from './document-blueprints';
