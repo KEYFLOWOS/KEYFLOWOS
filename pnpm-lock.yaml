@@ -405,9 +405,6 @@ importers:
       '@livekit/agents-plugin-openai':
         specifier: ^1.12.1
         version: 1.12.1(@aws-sdk/credential-provider-node@3.972.39)(@livekit/agents@1.12.1(@aws-sdk/credential-provider-node@3.972.39)(@livekit/rtc-node@1.2.4)(@types/node@20.19.31)(typescript@5.9.3)(zod@4.6.7))(@livekit/rtc-node@1.2.4)(zod@4.6.7)
-      '@livekit/rtc-node':
-        specifier: ^1.2.2
-        version: 1.2.4
       dotenv:
         specifier: ^16.5.0
         version: 16.6.1

@@ -18,7 +18,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const SCRIPT_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const ROOT = fs.existsSync(path.join(SCRIPT_ROOT, '.git')) ? SCRIPT_ROOT : process.cwd();
 
 export const GOVERNANCE_PROTECTED_PREFIXES = Object.freeze([
   '.github/workflows/',
@@ -315,6 +316,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const idx = args.indexOf(flag);
     return idx >= 0 && idx + 1 < args.length ? args[idx + 1] : fallback;
   };
+  const cwd = getArg('--cwd', ROOT);
   const baseRef = getArg('--base', process.env.GITHUB_BASE_SHA || 'origin/main');
   const headRef = getArg('--head', process.env.GITHUB_HEAD_SHA || 'HEAD');
   const branchName = getArg('--branch', process.env.GITHUB_HEAD_REF || headRef);
@@ -329,7 +331,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     process.env.REQUIRE_GOVERNANCE_APPROVAL === 'true';
 
   const result = runRepoGovernanceCheck({
-    cwd: ROOT,
+    cwd,
     baseRef,
     headRef,
     branchName,

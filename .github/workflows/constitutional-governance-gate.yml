@@ -41,12 +41,13 @@ jobs:
           HEAD="${GITHUB_HEAD_SHA:-HEAD}"
           # Prefer executing the base branch's trusted copy of the verifier when it exists on base
           if git cat-file -e "${BASE}:scripts/ci/verify-governance-integrity.mjs" 2>/dev/null; then
-            TMP_VERIFIER="$(mktemp /tmp/verify-governance-integrity.XXXXXX.mjs)"
+            TMP_VERIFIER="scripts/ci/.tmp-verify-governance-base.$$.mjs"
+            trap 'rm -f "$TMP_VERIFIER"' EXIT
             git show "${BASE}:scripts/ci/verify-governance-integrity.mjs" > "$TMP_VERIFIER"
-            node "$TMP_VERIFIER" --base "$BASE" --head "$HEAD" --branch "$GITHUB_HEAD_REF" --author "$PR_AUTHOR"
+            node "$TMP_VERIFIER" --cwd "$PWD" --base "$BASE" --head "$HEAD" --branch "$GITHUB_HEAD_REF" --author "$PR_AUTHOR"
             rm -f "$TMP_VERIFIER"
           else
-            node scripts/ci/verify-governance-integrity.mjs --base "$BASE" --head "$HEAD" --branch "$GITHUB_HEAD_REF" --author "$PR_AUTHOR"
+            node scripts/ci/verify-governance-integrity.mjs --cwd "$PWD" --base "$BASE" --head "$HEAD" --branch "$GITHUB_HEAD_REF" --author "$PR_AUTHOR"
           fi
 
       - name: Run Constitutional Governance Gate contract & mutation-negative controls
