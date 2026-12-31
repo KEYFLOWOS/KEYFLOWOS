@@ -9,7 +9,7 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, cleanup, fireEvent, waitFor } from "@testing-library/react";
-import { CANONICAL_MODULES } from "../../../../../../../server/src/core/authority/module-vocabulary";
+import { CANONICAL_MODULES } from "@keyflow/shared";
 
 const api = vi.hoisted(() => ({
   apiGet: vi.fn(),

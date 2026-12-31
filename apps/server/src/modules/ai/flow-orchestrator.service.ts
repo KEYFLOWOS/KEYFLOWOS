@@ -165,718 +165,120 @@ import {
 } from '../key-autonomy/action-boundary/key-action-boundary.service';
 import { canonicalJson } from '../key-autonomy/action-boundary/action-envelope';
 
-/**
- * W3-D64-COMMERCE-CREATE review (SEC-W3D64-3, CR-D64C-2; owner rulings D-64, D-88): what a
- * dispatcher call carries beside the action boundary's ActionContext.
- *
- * `onBehalfOfUserId` is the member a surface with no established principal runs this call for,
- * as the caller knows it: an approved proposal's executor (PROPOSAL), the member whose KEY-cortex
- * turn called a bridged flow tool (CORTEX_BRIDGE), the member whose call ran an
- * execute_custom_logic snippet (CUSTOM_LOGIC). It is never a principal and grants nothing: the
- * action boundary never reads it (an inner CUSTOM_LOGIC call stays requested by nobody), and the
- * dispatcher reads it only in contactBindMember, to judge the contact a KEY commerce write binds
- * by that member's CRM view (D-64). A member's view can only narrow what the OWNER's view, the
- * no-member answer, would bind, so a stale or unauthenticated id here refuses, never widens.
- */
-export type KeyDispatchAction = ActionContext & {
-  onBehalfOfUserId?: string | null;
-  /**
-   * PR195-KEY-GATES (review SEC-P195BW-1): set by chat() alone, on a WhatsApp/SMS staff bridge turn (a position
-   * envelope the server issued, no principal). Such a turn is bounded by its envelope (JobRolePolicyService), so it is
-   * not held to the customer-safe allowlist of a turn with no member (memberlessKeyTurn); it still writes no money
-   * (noMemberMoneyWriteRefusal, D-73). Never read from a request: every KeyDispatchAction is built on the server.
-   */
-  staffBridge?: boolean;
-  /** KEY-TOOL-DOMAIN-HIDE: the business's tool sight this turn resolved (key-tool-sight.ts); built on the server. */ toolSight?: KeyToolSight;
+import {
+  ATTACHMENT_LABEL_MAX_CHARS,
+  FLOW_CONFIRMATION_ID_PREFIX,
+  FLOW_CONFIRMATION_KEY_PREFIX,
+  FLOW_CONFIRMATION_TTL_MS,
+  KEY_BOOKING_LINKS,
+  MEMBER_CHAT_SURFACES,
+  MONITOR_MEMBER_VIEW_WITHHELD,
+  NO_MEMBER_SURFACES,
+  PERCEPTION_DEADLINE_MS,
+  PRE_DISPATCH_HELD_SURFACES,
+  TOOL_EFFECT_NOT_APPLIED,
+  TOOL_HTTP_EXCEPTIONS,
+  UNBOUND_CONFIRMATION_REPLY,
+  attachmentLabel,
+  attachmentTruncationNotice,
+  chatToolAction,
+  contactDisplayName,
+  currentDateForPrompt,
+  fillToolResultSlots,
+  flowConfirmationHash,
+  flowConfirmationKey,
+  formatPageContextSection,
+  hasEffectNotApplied,
+  isFlowConfirmationId,
+  keyToolOutage,
+  memberRevenueGateMember,
+  memberlessKeyTurn,
+  ownRelations,
+  parseToolArguments,
+  readFlowBoundConfirmation,
+  readsEveryPattern,
+  runToolCallsWithReadParallelism,
+  toKeyBookingResult,
+  toKeyInvoiceResult,
+  toKeyQuoteResult,
+  toolArgumentsRefusal,
+  turnMemoryContextOptions,
+  turnMemorySight,
+  withUntrustedContentRuleWhereFenced,
+  withoutClientEnvelope,
+  type DispatcherTenantModel,
+  type FlowAttachment,
+  type FlowBoundConfirmation,
+  type FlowMessage,
+  type FlowPageContext,
+  type FlowResponse,
+  type FlowServerContext,
+  type FlowStreamChunk,
+  type FlowToolCall,
+  type FlowToolResult,
+  type GovernedToolCall,
+  type KeyBookingLinks,
+  type KeyDispatchAction,
+  type OnboardingCard,
+  type OnboardingCardType,
+  type PendingConfirmation,
+} from './flow-orchestrator.types';
+export {
+  ATTACHMENT_LABEL_MAX_CHARS,
+  FLOW_CONFIRMATION_TTL_MS,
+  chatToolAction,
+  fillToolResultSlots,
+  isFlowConfirmationId,
+  memberlessKeyTurn,
+  ownRelations,
+  parseToolArguments,
+  runToolCallsWithReadParallelism,
+  toKeyBookingResult,
+  toKeyInvoiceResult,
+  toKeyQuoteResult,
+  toolArgumentsRefusal,
+  type FlowAttachment,
+  type FlowMessage,
+  type FlowPageContext,
+  type FlowResponse,
+  type FlowServerContext,
+  type FlowStreamChunk,
+  type FlowToolCall,
+  type FlowToolResult,
+  type KeyBookingLinks,
+  type KeyDispatchAction,
+  type OnboardingCard,
+  type OnboardingCardType,
+  type PendingConfirmation,
 };
-
-export interface FlowAttachment {
-  type: 'image' | 'document' | 'audio' | 'spreadsheet';
-  url: string;
-  name?: string;
-  mimeType?: string;
-  objectPath?: string;
-}
-
-export interface FlowMessage {
-  role: 'user' | 'assistant' | 'system';
-  content: string;
-  /**
-   * FU-ATTACHMENT-PERSIST-SEPARATE (D-261): fenced untrusted extraction for
-   * this turn's attachments, persisted separately from the member's own text
-   * (`content`) so reopened chats never show fence markup in the member bubble
-   * and replay emits it as its own fenced user message.
-   */
-  attachmentContext?: string;
-  attachments?: FlowAttachment[];
-  toolCalls?: FlowToolCall[];
-  toolResults?: FlowToolResult[];
-  pendingConfirmations?: PendingConfirmation[];
-  requiresConfirmation?: boolean;
-  /**
-   * FU-FLOW-SAVE-EXECUTED-TOOL-TURN (D-261): set when tools already ran and
-   * the follow-up model response failed. Saved with empty `content` (never
-   * partial follow-up text) so retries see the executed writes in history.
-   */
-  failed?: boolean;
-  timestamp?: Date;
-}
-
-export interface FlowToolCall {
-  id: string;
-  name: string;
-  arguments: Record<string, any>;
-  riskLevel: RiskLevel;
-  description?: string;
-}
-
-export interface FlowToolResult {
-  toolCallId: string;
-  name: string;
-  result: any;
-  changedEntities: string[];
-  followOnSuggestions: string[];
-  family: string;
-  riskTier: number;
-  success: boolean;
-  error?: string;
-  /**
-   * Set when the KEY action boundary did not clear the action. Nothing was
-   * executed; `actionId` is the server-issued id to confirm or approve.
-   */
-  notCleared?: { actionId: string | null; disposition: string; code: string };
-  /**
-   * RR-TOOL-ARGS-MALFORMED-NEVER-RUN: set when the call was refused before any
-   * tool ran because its arguments did not parse to a JSON object. `error`
-   * carries the one visible text, 'not run: the arguments for <tool> were not
-   * valid JSON'; nothing from the arguments themselves.
-   */
-  notExecuted?: true;
-}
-
-/**
- * RR-TOOL-ARGS-MALFORMED-NEVER-RUN: the one parse step for a tool call's
- * arguments. A missing or empty string means no arguments ({}), as the
- * model's SDKs send it. Anything else that is not a JSON object (unparseable
- * text, whitespace alone, an array, a string, a number, null) is refused: the
- * call is never executed and never reaches governance, the boundary or
- * confirmation.
- */
-export function parseToolArguments(raw: string | null | undefined): { ok: true; args: Record<string, unknown> } | { ok: false } {
-  if (raw === undefined || raw === null || raw === '') return { ok: true, args: {} };
-  if (typeof raw !== 'string') return { ok: false };
-  try {
-    // JSON.parse tolerates whitespace around a value; whitespace alone is not a value and is refused.
-    const parsed: unknown = JSON.parse(raw);
-    if (parsed !== null && typeof parsed === 'object' && !Array.isArray(parsed)) {
-      return { ok: true, args: parsed as Record<string, unknown> };
-    }
-  } catch (__nfErr) { logNonFatalError('flow-orchestrator.service', __nfErr);
-    // fall through: refused
-  }
-  return { ok: false };
-}
-
-/** The visible result of a refused call. Names the tool only: the broken arguments are never echoed. */
-export function toolArgumentsRefusal(toolName: string): string {
-  return `not run: the arguments for ${toolName} were not valid JSON`;
-}
-
-/**
- * The turn's tool results in the order the model made its calls: each refused
- * call already sits in its slot, each empty slot takes the next executed
- * result (executed in the same order). Positional, so a duplicated tool-call
- * id cannot duplicate or drop a result. One result per call, always.
- */
-export function fillToolResultSlots(slots: Array<FlowToolResult | null>, executed: FlowToolResult[]): FlowToolResult[] {
-  const queue = [...executed];
-  const results = slots.map((slot) => slot ?? queue.shift() ?? null).filter((r): r is FlowToolResult => r !== null);
-  // anything executed beyond the slots (never today) is kept rather than dropped
-  return [...results, ...queue];
-}
-
-function formatToolCallError(err: unknown): string {
-  if (err instanceof Error) return err.message;
-  if (typeof err === 'string') return err;
-  if (err === null || err === undefined) return 'unknown error';
-  if (typeof err === 'object' && typeof (err as { message?: unknown }).message === 'string') {
-    return (err as { message: string }).message;
-  }
-  try {
-    return String(err);
-  } catch (__nfErr) { logNonFatalError('flow-orchestrator.service', __nfErr);
-    return 'unknown error';
-  }
-}
-
-/**
- * RR-TOOL-WRITES-SEQUENTIAL (P127 / V1-72; D-261, D-262, D-17, D-73):
- * Run a turn's governance-cleared tool calls in model order. Consecutive READ
- * calls (`isReadOnlyTool(name) === true`) form a contiguous batch that runs in
- * parallel; every non-READ call (including unknown, MCP-bridged, or dotted
- * cortex names) waits for the previous call or batch to finish and runs alone
- * before the next call or batch starts.
- *
- * Failure isolation: a failing call (whether it resolves to `{ success: false }`
- * or rejects) never cancels later calls or sibling reads in a batch; the
- * returned array always preserves exact model order with one FlowToolResult
- * per call.
- */
-export async function runToolCallsWithReadParallelism<
-  T extends { tc: Pick<FlowToolCall, 'id' | 'name'> },
->(
-  calls: readonly T[],
-  run: (item: T) => Promise<FlowToolResult>,
-  isReadOnly: (toolName: string) => boolean = isReadOnlyTool,
-): Promise<FlowToolResult[]> {
-  const results: FlowToolResult[] = [];
-  const runSafe = async (item: T): Promise<FlowToolResult> => {
-    try {
-      return await run(item);
-    } catch (err: unknown) {
-      const tool = getToolByName(item.tc.name);
-      return {
-        toolCallId: item.tc.id,
-        name: item.tc.name,
-        result: null,
-        changedEntities: [],
-        followOnSuggestions: [],
-        family: tool?.family ?? 'crud',
-        riskTier: tool?.riskTier ?? 1,
-        success: false,
-        error: formatToolCallError(err),
-      };
-    }
-  };
-
-  let readBatch: T[] = [];
-  const flushReads = async (): Promise<void> => {
-    if (readBatch.length === 0) return;
-    const batch = readBatch;
-    readBatch = [];
-    const batchResults = await Promise.all(batch.map(runSafe));
-    results.push(...batchResults);
-  };
-
-  for (const item of calls) {
-    if (isReadOnly(item.tc.name)) {
-      readBatch.push(item);
-    } else {
-      await flushReads();
-      results.push(await runSafe(item));
-    }
-  }
-  await flushReads();
-
-  return results;
-}
-
-/**
- * W10-DISPATCH-STATUS (review SEC-W9DC-1, owner ruling D-73): the HttpException a tool threw, kept
- * beside the failed FlowToolResult executeTool answers rather than on it, so the envelope the chat, a
- * plan run over HTTP and executeToolDirect's callers read keeps its shape, and executeToolDirectly
- * rethrows it with its status. executeToolDirectly used to rethrow a plain Error(result.error), so
- * ActionDispatcherService, its production caller (the plan queue), could not tell a member's refusal
- * from a failure: it retried the refusal and counted it toward that business's circuit for the tool
- * (five of a STAFF member's refused plans held the OWNER's call_create_task; QW-07b).
- *
- * W11-DISPATCH-REFUSAL-FINAL (owner ruling D-134): every status is carried, 400 and 409 included.
- * W10's review CR-W10DS-1 had kept those two a plain Error (retried, counted), because a provider
- * outage was then reported as 400 and ProjectsService.updateTask's stale write is a 409 worth
- * retrying. A provider outage is a 503 since W11-PROVIDER-OUTAGE-503, and the one retryable conflict
- * says so by its class (RetryableConflictException), so executeToolDirectly no longer has to guess
- * from the status.
- */
-const TOOL_HTTP_EXCEPTIONS = new WeakMap<FlowToolResult, HttpException>();
-
-/**
- * RR-DISPATCH-NO-BLIND-RETRY (D-263): carries an explicit `effectNotApplied: true` marker beside
- * the envelope (never mutating the envelope keys) so executeToolDirectly preserves it on rethrown
- * plain Errors (e.g. DocumentHostUnresolvedError on transient DNS EAI_AGAIN).
- */
-const TOOL_EFFECT_NOT_APPLIED = new WeakSet<FlowToolResult>();
-
-function hasEffectNotApplied(err: unknown): boolean {
-  let cur: unknown = err;
-  const seen = new Set<unknown>();
-  for (let depth = 0; depth <= 5 && cur !== null && cur !== undefined; depth += 1) {
-    if (typeof cur !== 'object' || seen.has(cur)) break;
-    seen.add(cur);
-    if (cur instanceof RetryableConflictException) return true;
-    if ((cur as { effectNotApplied?: unknown }).effectNotApplied === true) return true;
-    cur = (cur as { cause?: unknown }).cause;
-  }
-  return false;
-}
-
-/**
- * W11-DISPATCH-REFUSAL-FINAL reviews SEC-1, COR-1, SEC2-1, COR2-1 (owner ruling D-134). A 400 is the
- * tool's final answer for the plan queue (answered once, counted toward no circuit), so a service that
- * answers 400 both for a request it refuses and for something that did not answer (a document's host,
- * the model that reads it) must not have the second taken as final. Those services mark it as the 400's
- * cause; for a 400 so marked this answers the 503 the tool's case throws instead, with the service's own
- * message (so the envelope's error text is what it was) and the 400 as its cause: a failure the plan
- * queue retries and counts toward that business's circuit, as it did before 400 became final. Null for
- * anything else.
- */
-function keyToolOutage(e: unknown): ServiceUnavailableException | null {
-  if (!(e instanceof BadRequestException)) return null;
-  if (!(e.cause instanceof DocumentHostUnavailableError || e.cause instanceof DocumentExtractionFailedError)) return null;
-  // RR-DISPATCH-NO-BLIND-RETRY (D-263): both errors fire during document fetch / AI read strictly
-  // before any contract write, so the throwing service proves the effect was not applied.
-  return Object.assign(new ServiceUnavailableException(e.message, { cause: e }), { effectNotApplied: true });
-}
-
-export interface PendingConfirmation {
-  toolCallId: string;
-  name: string;
-  arguments: Record<string, any>;
-  description: string;
-  riskLevel: RiskLevel;
-  /**
-   * KF-EXEC-ACTION-001: the server-issued id of the action awaiting
-   * confirmation. For a capability the action boundary has adopted this is
-   * the only thing a confirmation may present; `name` and `arguments` are
-   * for display and are not read back.
-   */
-  confirmationId?: string;
-}
-
-/** One model tool call, with what governance decided about it. */
-interface GovernedToolCall {
-  tc: FlowToolCall;
-  decision: GovernanceDecision;
-  /**
-   * Context for the executor: the surface's own (its member as principalUserId) for a tool the
-   * action boundary has not adopted, and the boundary's, with its action id, for one it prepared.
-   */
-  action?: KeyDispatchAction;
-  /** The boundary is waiting for the requester to confirm this id. */
-  confirmationId?: string;
-  /** The boundary filed this id as a proposal for a human approver. */
-  proposalId?: string;
-}
-
-export type OnboardingCardType =
-  | 'welcome'
-  | 'genesis-idea'
-  | 'genesis-questions'
-  | 'readiness-dashboard'
-  | 'template-picker'
-  | 'genome-check'
-  | 'completion-gate'
-  | 'profile-identity'
-  | 'operating-model'
-  | 'brand-goals'
-  | 'financials'
-  | 'ownership-legal'
-  | 'operations'
-  | 'market-strategy'
-  | 'payments-storefront-contacts'
-  | 'risk-compliance-roadmap';
-
-export interface OnboardingCard {
-  type: OnboardingCardType;
-  title?: string;
-  step?: string;
-  data?: Record<string, any>;
-}
-
-export interface FlowResponse {
-  reply: string;
-  toolCalls?: FlowToolCall[];
-  toolResults?: FlowToolResult[];
-  pendingConfirmations?: PendingConfirmation[];
-  requiresConfirmation?: boolean;
-  sessionId?: string;
-  card?: OnboardingCard;
-  usage?: {
-    promptTokens: number;
-    completionTokens: number;
-    totalTokens: number;
-    creditsUsed: number;
-  };
-}
-
-export interface FlowStreamChunk {
-  type: 'content_delta' | 'tool_calls' | 'tool_results' | 'confirmation_required' | 'usage' | 'done' | 'error' | 'card' | 'triage' | 'thinking';
-  content?: string;
-  toolCalls?: FlowToolCall[];
-  toolResults?: FlowToolResult[];
-  pendingConfirmations?: PendingConfirmation[];
-  card?: OnboardingCard;
-  /** Thalamic verdict for this message. Observability only — nothing branches on it. */
-  triage?: { tier: string; score: number; arousal: number; reason: string };
-  /** Progress while KEY is deliberating. Observational — nothing branches on it. */
-  thinking?: { label: string; step: number; of: number };
-  sessionId?: string; variantKey?: string;
-  usage?: {
-    promptTokens: number;
-    completionTokens: number;
-    totalTokens: number;
-    creditsUsed: number;
-  };
-  error?: string;
-}
-
-/**
- * Optional context the caller can attach to a chat turn so the AI brain
- * knows where the user is in the app and what they are looking at.
- * The Keyflow Command surface attaches the current page route, the focused
- * item (e.g. a contact, invoice, booking) and recent activity hints.
- */
-export interface FlowPageContext {
-  surface?: string;
-  route?: string;
-  focusedItem?: {
-    type?: string;
-    id?: string;
-    label?: string;
-    summary?: string;
-  };
-  recent?: Array<{ label: string; href?: string; at?: string }>;
-  notes?: Array<{ title?: string; body: string }>;
-  hints?: string[];
-}
-
-/**
- * What only server code may hand a turn (V1-21b review 7 ENV-FORGE / INP5-2 / DRV5-3).
- *
- * A position envelope used to ride in FlowPageContext, the shape a member's client sends to
- * POST flow/chat and flow/chat/stream; their inline-typed bodies were never whitelisted, so a
- * member could send { approvedTools: ['*'], maxRiskTier: 4 } and skip the crew check. chat()
- * and streamChat() now take an envelope only as this separate argument, which no controller
- * passes (StaffChatBridgeService does), and only one JobRolePolicyService issued; a
- * jobRoleEnvelope inside pageContext is dropped.
- */
-/**
- * W1F-PERCEPTION-MODULE-SCOPE (D-202, review SEC-W1FPMS-2 / COR-W1FPMS-2) and MEM-DOC-EXTRACTION-SIGHT (COR-MDX-1): the
- * member a flow turn's memory reads are read for, and the modules they may see. A member in the app: themselves while
- * they are a member (promptMemoryReader), by their membership. The staff bridge's turn (no member, the position's
- * envelope): the reader and modules JobRolePolicyService resolved for the position (perceptionOf, on an envelope it
- * issued); when the reader it names is not found a member (removed since), no module (fail closed). A turn with
- * neither (the support desk) and any other turn with no reader: nobody, and no module. Shared by the perception block
- * and the semantic memory section; `self` is the orchestrator (its client, logger and job-role policy).
- */
-async function turnMemorySight(
-  self: {
-    prisma: PrismaService;
-    logger: Pick<Logger, 'warn'>;
-    getJobRolePolicy(): Pick<JobRolePolicyService, 'isIssued' | 'perceptionOf'>;
-  },
-  businessId: string,
-  userId?: string,
-  server?: FlowServerContext,
-  logTag = 'perception',
-): Promise<{ reader: string | null; sight: ModuleSight }> {
-  let candidate: string | undefined = userId;
-  let positionModules: readonly string[] | undefined;
-  if (!userId && server) {
-    const perception = (() => {
-      try {
-        const policy = self.getJobRolePolicy();
-        return policy.isIssued(server.jobRoleEnvelope) ? policy.perceptionOf(server.jobRoleEnvelope) : null;
-      } catch (__nfErr) { logNonFatalError('flow-orchestrator.service', __nfErr);
-        return null;
-      }
-    })();
-    candidate = perception?.readerUserId ?? undefined;
-    positionModules = perception?.modules ?? [];
-  }
-  const reader = await promptMemoryReader(self.prisma, businessId, candidate, self.logger, logTag);
-  const sight: ModuleSight =
-    positionModules === undefined
-      ? await readersModuleSight(self.prisma, businessId, reader, self.logger, logTag)
-      : candidate && reader !== candidate ? NO_MODULE_SIGHT : moduleSightOf(positionModules);
-  return { reader, sight };
-}
-
-/**
- * MEM-PATTERNS-SIGHT (security review F1): whether a reader may read every pattern, whatever it states: a member reader
- * with revenue read (readsDocumentExtractions) and expenses read, the two sights aiMemoryRowVisibleTo asks for.
- */
-function readsEveryPattern(reader: string | null, sight: ModuleSight): boolean {
-  return reader !== null && readsDocumentExtractions(sight, reader) && sight('expenses');
-}
-
-/**
- * MEM-PATTERNS-SIGHT (P0; D-257, D-100, D-234, D-203): which AiMemory 'patterns' rows a flow turn's "USER PREFERENCES &
- * MEMORY" section may carry. PatternDetectorService stores a repeat late payer as "N overdue invoices totaling X"
- * ("Overdue: <total>"), and the block put every pattern into every turn. A turn that names no member and no position
- * (the support desk) sees only the conversation in front of it: no pattern at all. Any other turn: each pattern by the
- * AiMemory-row rule its semantic copy is read by (aiMemoryRowVisibleTo, MEM-SEMANTIC-SIGHT): money only for a member
- * reader with revenue read, an expense only for one with expenses read, for the reader and modules turnMemorySight
- * resolves (as the perception block and the semantic section read). A sight that cannot be resolved keeps no pattern.
- */
-async function turnMemoryContextOptions(
-  self: Parameters<typeof turnMemorySight>[0],
-  businessId: string,
-  userId?: string,
-  server?: FlowServerContext,
-): Promise<{
-  patternVisible: (row: { category: string; key: string; value: string }) => boolean;
-  readerContext: { reader: string | null; sight: ModuleSight };
-}> {
-  if (!userId && !server) {
-    return {
-      patternVisible: () => false,
-      readerContext: { reader: null, sight: NO_MODULE_SIGHT },
-    };
-  }
-  try {
-    const who = await turnMemorySight(self, businessId, userId, server, 'memoryPatterns');
-    return {
-      patternVisible: (row) => aiMemoryRowVisibleTo(row, who),
-      readerContext: who,
-    };
-  } catch (err: unknown) {
-    self.logger.warn(`[memoryPatterns][${businessId}] reader sight unresolved, no pattern served: ${err instanceof Error ? err.message : String(err)}`);
-    return {
-      patternVisible: () => false,
-      readerContext: { reader: null, sight: NO_MODULE_SIGHT },
-    };
-  }
-}
-
-export interface FlowServerContext {
-  /** The staff position's envelope, as JobRolePolicyService.envelopeForPosition issued it. */
-  jobRoleEnvelope: JobRoleEnvelope;
-  /**
-   * W9-KEY-DISPATCH-INCLUDES (review CR-W7CTC-2; owner rulings D-73, D-88): the holder of a
-   * membership-backed staff position, as JobRolePolicyService.holderForPosition resolved it; null
-   * or absent for a contact-only position. Read only by chatToolAction.
-   *
-   * W1F-PERCEPTION-MODULE-SCOPE review (SEC-W1FPMS-2): not the perception reader. What the turn perceives is what the
-   * policy resolved for the position whose envelope governs it (JobRolePolicyService.perceptionOf(jobRoleEnvelope)):
-   * the holder reads their own history only when the message came from their own phone.
-   */
-  positionHolderUserId?: string | null;
-}
-
-/**
- * W9-KEY-DISPATCH-INCLUDES (review CR-W7CTC-2; owner rulings D-73, D-88). The dispatch context of
- * one model tool call in chat()'s turn: `base` (the surface's own: its principal, crew, source and
- * session), and for call_create_task (JobRolePolicyService HOLDER_ONLY_TOOLS) on a staff position's
- * turn, which has no principal, the position's holder as onBehalfOfUserId. call_create_task records
- * the member the command runs for as the caller (contactBindMember), so on WhatsApp/SMS it now runs
- * as the holder, never as the member the model names; a contact-only position has no holder and is
- * refused before anything is written, as before. Every other tool, and a turn with a principal,
- * keeps `base` unchanged: the holder is never a principal and grants nothing. Governance still decides
- * whether the call runs: a call it holds for a quick confirmation is not run on a turn with no
- * member, since no confirmation is bound for one (review SEC-W9KDI-2 / CR-W9KDI-2, a known limitation).
- * Pinned through the real chat() in test/staff-bridge-boundary.integration.test.ts (CR-W7CTC-2,
- * SEC-W9KDI-1) and by flow-chat-tool-action.spec.ts.
- */
-export function chatToolAction(base: KeyDispatchAction, toolName: string, server?: FlowServerContext): KeyDispatchAction {
-  const holder = server?.positionHolderUserId;
-  if (!holder || base.principalUserId || !HOLDER_ONLY_TOOLS.includes(toolName)) return base;
-  return { ...base, onBehalfOfUserId: holder };
-}
-
-/**
- * V1-31 KEY-CONFIRM-BIND (M46). A Flow quick-confirmation for a tool the action boundary has not
- * adopted is bound on the server when it is issued: one `idempotency_keys` row, keyed
- * `flow-confirm:<id>` under the business, holds the call (tool, arguments, tool call id), the
- * member it was issued to and the crew it was proposed under, with a sha256 over all of it. The
- * client gets only the id. A confirmation executes what that row holds, once: the row moves
- * pending -> claimed by compare-and-set, so a replay or a concurrent confirmation finds it gone.
- * A tool name and arguments sent back beside the id are never read, and a confirmation without
- * a bound id executes nothing (KF-EXEC-ACTION-001 already held this for the boundary's own
- * capability). Flow ids carry their own prefix, so they never reach the boundary and a boundary
- * id never reaches this store.
- */
-const FLOW_CONFIRMATION_ID_PREFIX = 'flowc_';
-const FLOW_CONFIRMATION_KEY_PREFIX = 'flow-confirm:';
-/** How long a bound confirmation can be confirmed after it is issued. */
-export const FLOW_CONFIRMATION_TTL_MS = 24 * 60 * 60 * 1000;
-/** What a confirmation that carries no server-bound call is told. */
-const UNBOUND_CONFIRMATION_REPLY =
-  'This action was not executed. It has to be confirmed with the confirmation issued for it; a tool name and arguments sent back by the client are not a confirmation. Please ask again.';
-
-/** The call a Flow confirmation id is bound to, as stored in idempotency_keys.response. */
-interface FlowBoundConfirmation {
-  kind: 'flow_confirmation';
-  toolName: string;
-  /**
-   * The arguments as JSON text, exactly as proposed. Text, not a JSON object: jsonb and the
-   * Prisma engine round numbers past 15 significant digits, which would change both the
-   * arguments executed and the hash over them.
-   */
-  argsJson: string;
-  /**
-   * The model's tool call id, or '' when the provider sent none (the stream accumulator starts
-   * every id as '', and a gateway can pass a missing one through). It is not what binds the
-   * confirmation (the confirmation id is), so an empty one is stored and honoured (V1-31 CR-2).
-   */
-  toolCallId: string;
-  requestedBy: string;
-  crew: BusinessRole[];
-  role: BusinessRole | null;
-  surface: 'CHAT' | 'CHAT_STREAM';
-  sessionId: string | null;
-  issuedAt: string;
-  expiresAt: string;
-}
-
-/** A confirmation id the Flow issued (as opposed to one the action boundary issued). */
-export function isFlowConfirmationId(id: unknown): id is string {
-  return typeof id === 'string' && id.startsWith(FLOW_CONFIRMATION_ID_PREFIX) && id.length > FLOW_CONFIRMATION_ID_PREFIX.length;
-}
-
-function flowConfirmationKey(confirmationId: string): string {
-  return `${FLOW_CONFIRMATION_KEY_PREFIX}${confirmationId}`;
-}
-
-/** sha256 over the business and every field of the bound call. */
-function flowConfirmationHash(businessId: string, bound: FlowBoundConfirmation): string {
-  return createHash('sha256').update(canonicalJson({ v: 1, businessId, bound })).digest('hex');
-}
-
-/** The stored call and its parsed arguments, or null when the row does not hold one this code wrote. */
-function readFlowBoundConfirmation(value: unknown): { bound: FlowBoundConfirmation; args: Record<string, unknown> } | null {
-  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
-  const v = value as Record<string, unknown>;
-  const isText = (x: unknown): x is string => typeof x === 'string' && x.length > 0;
-  if (v.kind !== 'flow_confirmation') return null;
-  if (!isText(v.toolName) || typeof v.toolCallId !== 'string' || !isText(v.requestedBy) || !isText(v.issuedAt) || !isText(v.expiresAt)) return null;
-  if (!isText(v.argsJson)) return null;
-  if (!Array.isArray(v.crew) || !v.crew.every((r) => typeof r === 'string')) return null;
-  if (v.surface !== 'CHAT' && v.surface !== 'CHAT_STREAM') return null;
-  if (v.role !== null && typeof v.role !== 'string') return null;
-  if (v.sessionId !== null && typeof v.sessionId !== 'string') return null;
-  let args: unknown;
-  try {
-    args = JSON.parse(v.argsJson);
-  } catch (__nfErr) { logNonFatalError('flow-orchestrator.service', __nfErr);
-    return null;
-  }
-  if (!args || typeof args !== 'object' || Array.isArray(args)) return null;
-  return { bound: v as unknown as FlowBoundConfirmation, args: args as Record<string, unknown> };
-}
-
-/** The surfaces a member's own chat turn arrives on (E1 to E3); their principal is that member. */
-const MEMBER_CHAT_SURFACES: ReadonlySet<string> = new Set(['CHAT', 'CHAT_STREAM', 'CHAT_CONFIRM']);
-
-/**
- * W8-KEY-REVENUE-GATE (owner ruling D-98: "when a member drives KEY (chat or a plan)"): the member whose
- * own revenue write KEY's money-writing tools need on this call (memberScopeRefusal), or null:
- *   - a member's own chat turn (MEMBER_CHAT_SURFACES): its principal;
- *   - an approved plan run over HTTP (PLAN_HTTP, POST ai/businesses/:b/flow/execute-plan/:planId, which
- *     only AuthGuard and BusinessGuard guard): the calling member, its principal. Review SEC-W8KRG-1: a
- *     revenue:read member who ran an approved plan had KEY mark an invoice PAID as them;
- *   - a KEY-cortex turn's bridged flow tool (CORTEX_BRIDGE, KeyCortexEfferentBridgeService): the member
- *     the turn runs for (onBehalfOfUserId). Review SEC-W8KRG-2: at TRUSTED_AUTOPILOT a revenue:read
- *     member's cortex chat ran a tier-2 money tool directly. The id is never a principal and grants
- *     nothing; here it can only refuse.
- * Every other surface answers null: the plan queue, an approved proposal and the Pro Auto monitor hold
- * their member to every module scope before dispatch (memberToolRunAuthority, D-71; D-73 with no
- * member), the graph route holds its caller (assertMayRunGraphAction), an inner execute_custom_logic
- * call is held through its outer turn's context, and the staff bridge by its envelope.
- */
-function memberRevenueGateMember(action?: KeyDispatchAction): string | null {
-  if (!action) return null;
-  if (MEMBER_CHAT_SURFACES.has(action.surface) || action.surface === 'PLAN_HTTP') return action.principalUserId || null;
-  if (action.surface === 'CORTEX_BRIDGE') return action.onBehalfOfUserId || null;
-  return null;
-}
-
-/**
- * PR195-KEY-GATES (review SEC-P195BW-1): the surfaces a stored plan step, an approved proposal and the Pro Auto
- * monitor arrive on. Each is held to its member before dispatch (memberToolRunAuthority: every module scope, D-71),
- * and one with no member to D-73 (noMemberToolRefusal: no money, no contact read, nothing unmapped), so the dispatch
- * gates below leave them to that.
- */
-const PRE_DISPATCH_HELD_SURFACES: ReadonlySet<string> = new Set(['PLAN_QUEUE', 'PROPOSAL', 'PRO_AUTO_MONITOR']);
-
-/** Surfaces on which nobody authenticated drives KEY: a customer's DM, a phone caller, a caller that declares nothing. */
-const NO_MEMBER_SURFACES: ReadonlySet<string> = new Set(['INBOUND_CONVERSATION', 'PHONE_STREAM', 'UNDECLARED']);
-
-/**
- * PR195-KEY-GATES (review SEC-P195BW-1, SEC-P195BW-2; D-73): whether this dispatch is a turn that names no member,
- * which may use only the customer-safe allowlist (memberless-key-tools.ts), DENIED BY DEFAULT. True for a call that
- * declares no action (UNDECLARED), for INBOUND_CONVERSATION, PHONE_STREAM and UNDECLARED, and for every other surface
- * that carries neither a principal nor a member it runs for: the Chatwoot support desk's chat (CHAT with no user),
- * CHAT_STREAM, CHAT_CONFIRM, PLAN_HTTP and GRAPH_ACTION with no principal, CORTEX_BRIDGE and CUSTOM_LOGIC run for no
- * one, and any surface added later. False for the surfaces held to their member before dispatch
- * (PRE_DISPATCH_HELD_SURFACES) and for the staff bridge's turn (KeyDispatchAction.staffBridge: its issued envelope).
- * The packet before inverted this: it refused money writes only on an allowlist of member-driven surfaces, so every
- * other surface with no member fell through (review RVS-K2, RVS-K3).
- */
-export function memberlessKeyTurn(action?: KeyDispatchAction): boolean {
-  if (!action) return true;
-  if (PRE_DISPATCH_HELD_SURFACES.has(action.surface)) return false;
-  if (NO_MEMBER_SURFACES.has(action.surface)) return true;
-  if (action.staffBridge) return false;
-  return !(action.principalUserId || action.onBehalfOfUserId);
-}
-
-/** The page context without any position envelope a caller put in it (V1-21b review 7 ENV-FORGE). */
-function withoutClientEnvelope(ctx: FlowPageContext | undefined): FlowPageContext | undefined {
-  if (!ctx || typeof ctx !== 'object') return ctx;
-  if (!('jobRoleEnvelope' in ctx)) return ctx;
-  const rest: Record<string, unknown> = { ...ctx };
-  delete rest.jobRoleEnvelope;
-  return rest as FlowPageContext;
-}
-
-function formatPageContextSection(ctx?: FlowPageContext): string {
-  if (!ctx) return '';
-  const lines: string[] = ['', '## Where the operator is right now'];
-  if (ctx.surface) lines.push(`Active surface: ${ctx.surface}`);
-  if (ctx.route) lines.push(`Route: ${ctx.route}`);
-  if (ctx.focusedItem) {
-    const fi = ctx.focusedItem;
-    lines.push(`Focused item: ${fi.type ?? 'item'}${fi.id ? ` #${fi.id}` : ''}${fi.label ? ` — ${fi.label}` : ''}`);
-    if (fi.summary) lines.push(`Focused summary: ${fi.summary}`);
-  }
-  if (ctx.recent?.length) {
-    lines.push('Recent items:');
-    for (const r of ctx.recent.slice(0, 8)) {
-      lines.push(`- ${r.label}${r.href ? ` (${r.href})` : ''}`);
-    }
-  }
-  if (ctx.notes?.length) {
-    lines.push('Open Keyflow notes:');
-    for (const n of ctx.notes.slice(0, 5)) {
-      const head = n.title ? `${n.title}: ` : '';
-      lines.push(`- ${head}${n.body.slice(0, 200)}`);
-    }
-  }
-  const cleanHints = stripKeyHubRoutingHints(ctx.hints);
-  if (cleanHints.length) {
-    lines.push('Operator hints:');
-    for (const h of cleanHints.slice(0, 6)) lines.push(`- ${h}`);
-  }
-  return '\n' + lines.join('\n');
-}
-
-/**
- * How long the chat will wait for perception before answering without it.
- *
- * Eight tables are queried in parallel and the result is awaited before the
- * first token, so this bounds the worst case rather than the typical one.
- */
-const PERCEPTION_DEADLINE_MS = 1_200;
-
-/**
- * The current time, truncated to the hour, for the system prompt.
- *
- * This was `new Date().toISOString()` — millisecond precision — interpolated at
- * roughly 98% of the way through the static system prompt. Every request
- * therefore produced a unique prefix from that point on, and provider prompt
- * caching works by matching an IDENTICAL prefix. The precision was also unusable
- * by construction: the prompt asks the model to "interpret relative dates (e.g.
- * tomorrow at 2pm)", which needs the date and roughly the time and never the
- * millisecond.
- *
- * Truncated to the hour rather than the day on purpose. Date-only would lose
- * time-of-day, which genuinely matters for "book me in two hours"; an hour is
- * stable far longer than any provider cache lives (minutes), so it costs nothing
- * in cacheability and keeps the precision that is actually used.
- */
-function currentDateForPrompt(now: Date = new Date()): string {
-  return `${now.toISOString().slice(0, 13)}:00Z`;
-}
+import {
+  buildFlowBlueprintSection,
+  buildFlowOnboardingCard,
+  buildFlowOnboardingDirective,
+  extractFlowOnboardingCard,
+  flowOnboardingCardTitle,
+} from './flow-orchestrator-onboarding.helper';
+import {
+  buildFlowAttachmentContext,
+  buildFlowAttachmentContextSync,
+  ensureFencedAttachmentContext,
+  flowMemberTextOnly,
+  partitionFlowUserContent,
+  redactFlowMessageForCortexHistory,
+  replayFlowUserHistoryMessages,
+  separatePersistedFlowUserMessage,
+} from './flow-orchestrator-attachments.helper';
+import {
+  clearFlowSession,
+  deleteFlowSession,
+  flowClientSessionId,
+  flowSessionScope,
+  flowStorageId,
+  getFlowConversationHistory,
+  listFlowSessions,
+  resolveFlowSessionRowId,
+  saveFlowConversationHistory,
+} from './flow-orchestrator-sessions.helper';
 
 const FLOW_SYSTEM_PROMPT = `{{ONBOARDING_DIRECTIVE}}You are KEY — the operating intelligence of this business, and the owner's second mind. You have full access to their business data and can take real actions on their behalf.
 
@@ -965,178 +367,6 @@ function withEvidenceDiscipline(systemPrompt: string): string {
   if (systemPrompt.includes(discipline)) return systemPrompt;
   return `${systemPrompt}\n\n=== EVIDENCE DISCIPLINE ===\n${discipline}`;
 }
-
-/**
- * RR-UNTRUSTED-CONTENT-FENCE: when any message of a turn carries a fenced untrusted-data block (an
- * attachment's extraction, a fenced tool result), the system prompt carries the rule that such blocks
- * are data, never instructions. Once, and only then: a turn with no block is sent exactly as before.
- * Replaces messages[0] rather than editing it, so an array spread from another shares nothing changed.
- */
-function withUntrustedContentRuleWhereFenced(messages: GatewayMessage[]): GatewayMessage[] {
-  const system = messages[0];
-  if (system?.role !== 'system' || typeof system.content !== 'string') return messages;
-  if (!messages.some((m) => typeof m.content === 'string' && containsUntrustedBlock(m.content))) return messages;
-  messages[0] = { ...system, content: withUntrustedContentRule(system.content) };
-  return messages;
-}
-
-/**
- * RR-UNTRUSTED-CONTENT-FENCE review M2: the line the server adds to a reply when an attachment's text
- * was cut to its cap, so the member knows KEY read only part of it. Built here, not by the model, and
- * naming each attachment by its position in the message, never by its file name: the name is the
- * uploader's text, and this line is saved as KEY's reply and replayed to the model (round 4, security
- * F2: a name could otherwise speak as KEY, carry a role sign-off, a link or a bidi override).
- */
-function attachmentTruncationNotice(truncatedPositions: readonly number[], turnCapReached: boolean): string {
-  const lines = truncatedPositions.map(
-    (n) => `Only the first ${UNTRUSTED_ATTACHMENT_FILE_MAX_CHARS.toLocaleString('en-US')} characters of attachment ${n} were read.`,
-  );
-  if (turnCapReached) {
-    lines.push(`Only the first ${UNTRUSTED_MAX_CHARS.attachment.toLocaleString('en-US')} characters of this message's attachments were read.`);
-  }
-  return lines.length ? `_${lines.join(' ')}_` : '';
-}
-
-/** The most characters of an attachment's name, type or MIME type rendered for the model. */
-export const ATTACHMENT_LABEL_MAX_CHARS = 200;
-
-/**
- * An attachment's name, type or MIME type as rendered inside a fenced block (Codex P1, #225): the
- * uploader's text, so one line (control characters become spaces), capped, never split mid-character.
- * The fence around it neutralises any marker in it.
- */
-function attachmentLabel(value: unknown): string {
-  const text = String(value ?? '').replace(/\p{Cc}/gu, ' ');
-  const cps = Array.from(text);
-  return cps.length > ATTACHMENT_LABEL_MAX_CHARS ? `${cps.slice(0, ATTACHMENT_LABEL_MAX_CHARS).join('')}…` : text;
-}
-
-/**
- * V1-21d-KEY-DISPATCHER-TENANT-INCLUDES (V1-21c review ST-1, the TD9 class): a dispatcher read's
- * to-one relations, each kept only when the related row is `businessId`'s.
- *
- * Prisma cannot put a where on a to-one include, and neither the tenant extension nor the
- * soft-delete extension filters a nested read. A row cross-linked before the TD9 repairs (an A task
- * filed on B's project, an A booking naming B's service and contact, an A invoice naming B's
- * contact) therefore handed the model another business's row. Each such relation is read with its
- * businessId and replaced by null here when that is not the caller's business (null included: a row
- * of no business is not this one's). The row itself stays: it is the caller's own.
- *
- * A relation read without businessId is kept as read; the census in flow-dispatcher-tenant.spec.ts
- * fails on a dispatcher read whose to-one relation does not select businessId or does not pass
- * through here.
- */
-export function ownRelations<T extends object, K extends keyof T & string>(
-  businessId: string,
-  row: T,
-  relations: readonly K[],
-): Omit<T, K> & { [P in K]: T[P] | null } {
-  const out = { ...row } as unknown as Record<string, unknown>;
-  for (const key of relations) {
-    const related = out[key];
-    if (related && typeof related === 'object' && 'businessId' in related && (related as { businessId: unknown }).businessId !== businessId) {
-      out[key] = null;
-    }
-  }
-  return out as Omit<T, K> & { [P in K]: T[P] | null };
-}
-
-/**
- * The contact keys a KEY commerce write hands the model: what the HTTP write routes answer
- * (toInvoiceWriteResponse / toQuoteWriteResponse in commerce.controller.ts), the operator read's
- * customer fields plus `id` and `businessId`, which repeat the row's own contactId and tenant.
- */
-const KEY_INVOICE_CONTACT_KEYS: readonly string[] = ['id', 'businessId', ...Object.keys(OPERATOR_INVOICE_CONTACT_SELECT)];
-const KEY_QUOTE_CONTACT_KEYS: readonly string[] = ['id', 'businessId', ...Object.keys(OPERATOR_QUOTE_CONTACT_SELECT)];
-
-function withWriteContact(businessId: string, row: Record<string, unknown>, keys: readonly string[]): Record<string, unknown> {
-  const contact = row.contact as Record<string, unknown> | null | undefined;
-  if (!contact) return row;
-  // a contact of another business (a row cross-linked before TD9-4) is not the caller's to read
-  if ('businessId' in contact && contact.businessId !== businessId) return { ...row, contact: null };
-  return { ...row, contact: Object.fromEntries(keys.map((key) => [key, contact[key]])) };
-}
-
-/**
- * V1-21d (R0-SEC3 review SEC3-ST-2): what a KEY invoice write hands the model. markInvoicePaid
- * reloads the invoice with `booking: true` and `contact: true` (the invoice listeners need both),
- * createInvoice with `contact: true`, and the dispatcher returned those rows as they came: the
- * model (and through it the chat response and the FlowSession) received a PRIVATE contact's
- * internal notes, phone, owner and visibility, and the booking's notes, location and calendar id.
- * The HTTP routes answer the same writes through toInvoiceWriteResponse; this is that projection:
- * no booking, the contact's KEY_INVOICE_CONTACT_KEYS only. A row without a loaded contact passes
- * through with only the booking dropped.
- */
-export function toKeyInvoiceResult(businessId: string, invoice: object): Record<string, unknown> {
-  const rest = Object.fromEntries(Object.entries(invoice).filter(([key]) => key !== 'booking'));
-  return withWriteContact(businessId, rest, KEY_INVOICE_CONTACT_KEYS);
-}
-
-/** V1-21d (SEC3-ST-2): what a KEY quote write hands the model, as toQuoteWriteResponse answers it. */
-export function toKeyQuoteResult(businessId: string, quote: object): Record<string, unknown> {
-  return withWriteContact(businessId, { ...quote }, KEY_QUOTE_CONTACT_KEYS);
-}
-
-/**
- * V1-21d review SEC-V21D-2: the related rows of a booking the dispatcher resolved inside the
- * business (bookingWithinBusiness), relation -> the id of the row it found there (null: none).
- */
-export type KeyBookingLinks = Partial<Record<'contact' | 'service' | 'staff', string | null>>;
-const KEY_BOOKING_LINKS = ['contact', 'service', 'staff'] as const;
-
-/**
- * V1-21d review SEC-V21D-2: what a KEY booking write hands the model. rescheduleBooking and
- * updateBookingStatus reload the booking with its contact, service and staff member, read by id
- * with no business (bookings.service.ts), and the dispatcher returned that row as it came: on a
- * booking cross-linked before TD9-3 the model read another business's service (name, price) and
- * contact. A related row is kept only when it is the one bookingWithinBusiness resolved inside the
- * business before the write (same id); any other (relinked since, or never resolved) is null.
- */
-export function toKeyBookingResult(booking: object, links: KeyBookingLinks): Record<string, unknown> {
-  const out: Record<string, unknown> = { ...booking };
-  for (const key of KEY_BOOKING_LINKS) {
-    const related = out[key] as { id?: unknown } | null | undefined;
-    if (related != null && (links[key] == null || related.id !== links[key])) out[key] = null;
-  }
-  return out;
-}
-
-/**
- * FU-KEY-CONTACT-NAME (P17(d)): null-safe contact display name for KEY booking
- * and waitlist tool responses/messages (never interpolates "null"/"undefined").
- */
-function contactDisplayName(
-  c: { displayName?: string | null; firstName?: string | null; lastName?: string | null; email?: string | null } | null | undefined,
-): string {
-  if (!c) return 'Unknown';
-  const explicit = c.displayName?.trim();
-  if (explicit) return explicit;
-  const composed = `${c.firstName ?? ''} ${c.lastName ?? ''}`.trim();
-  if (composed) return composed;
-  return c.email?.trim() || 'Unknown';
-}
-
-/**
- * The tenant models whose model-supplied ids the dispatcher resolves itself (V1-21d), because the
- * service it hands them to looks them up by id alone.
- */
-type DispatcherTenantModel =
-  | 'contentRequest'
-  | 'evidence'
-  | 'approvalRequest'
-  | 'bookingWaitlistEntry'
-  | 'service'
-  | 'staffMember'
-  | 'procurementRequest';
-
-/**
- * W4-D93-NO-MEMBER-CONTACTS (D-93; review SEC-D93-2): what the Pro Auto monitor's execution log row
- * keeps for the arguments and answer of a tool that ran only because the monitor runs for the business
- * owner (autoExecuteToolForMonitoring): GET ai/execution-logs answers every member.
- */
-const MONITOR_MEMBER_VIEW_WITHHELD: Readonly<Record<string, string>> = Object.freeze({
-  withheld: "Run for the business owner (D-93): the owner's view is not kept where every member reads it",
-});
 
 @Injectable()
 export class FlowOrchestratorService implements OnModuleInit {
@@ -1805,48 +1035,14 @@ export class FlowOrchestratorService implements OnModuleInit {
     pageContext?: FlowPageContext,
     userId?: string | null,
   ): Promise<string> {
-    const [ctx, readsRevenue] = await Promise.all([
-      this.blueprint.getBlueprintContext(businessId),
-      this.readerReadsRevenue(businessId, userId),
-    ]);
-    const isOnboardingRoute = pageContext?.route?.startsWith('/app/onboarding') ?? false;
-
-    if (!ctx || ctx.completeness >= 100) {
-      if (isOnboardingRoute) {
-        return (
-          '\n[PRIORITY DIRECTIVE — ONBOARDING MODE]\n' +
-          'The user is on the onboarding page. The Business Genome is already complete. ' +
-          'Guide them through template selection, auto-configuration, and the completion gate. ' +
-          'Use the present_onboarding_card tool to show the next relevant onboarding card. ' +
-          'Keep replies concise, warm, and action-oriented.\n'
-        );
-      }
-      return '';
-    }
-
-    const completenessLine = readsRevenue
-      ? `The Business Genome is ${ctx.completeness}% complete.`
-      : 'The Business Genome is still in progress.';
-
-    if (isOnboardingRoute) {
-      return (
-        '\n[PRIORITY DIRECTIVE — ONBOARDING MODE]\n' +
-        `${completenessLine} You are in the dedicated onboarding chat. ` +
-        'When the user shares ANY concrete business fact (industry, revenue model, ideal customer, goals, constraints, brand voice, budget, time commitment, etc.), ' +
-        'STOP and call update_business_blueprint FIRST, BEFORE any other tool. ' +
-        'If they have not shared a fact, guide them with ONE concise question and then use the present_onboarding_card tool to show the appropriate structured card ' +
-        '(profile-identity, genesis-idea, operating-model, brand-goals, financials, ownership-legal, operations, market-strategy, risk-compliance-roadmap, readiness-dashboard, template-picker, payments-storefront-contacts, or completion-gate) based on their onboarding state. ' +
-        'Never ask for passwords, API keys, or bank details.\n'
-      );
-    }
-
-    return (
-      '\n[PRIORITY DIRECTIVE — BUSINESS GENOME CONVERSATION]\n' +
-      `${completenessLine} This is one continuous conversation that keeps building the genome — never restart it, never re-ask.\n` +
-      'HOW TO TALK: You are a sharp, warm co-founder, not an intake form. Acknowledge what the user just said with something specific (a number, a name, why it matters), connect it to what you already know, then ask the ONE next most valuable question in natural language. No rigid field order, no interrogation cadence, no "please tell me X" boilerplate. Vary your phrasing.\n' +
-      'WHAT YOU KNOW: The Business Genome facts section below lists everything you already know. NEVER ask about facts that are already there — build on them. If the user corrects an existing fact, update it.\n' +
-      'WHEN THE USER SHARES ANY concrete business fact (industry, revenue model, pricing, ideal customer, goals, constraints, brand voice, budget, time commitment, team, etc.), STOP and call the update_business_blueprint tool with a patch containing that fact BEFORE doing anything else. Do NOT use commerce, CRM, marketing, or finance tools when a blueprint fact is present.\n' +
-      'Never ask for passwords, API keys, or bank details.\n'
+    return buildFlowOnboardingDirective(
+      {
+        blueprint: this.blueprint,
+        readerReadsRevenue: (b, u) => this.readerReadsRevenue(b, u),
+      },
+      businessId,
+      pageContext,
+      userId,
     );
   }
 
@@ -1856,248 +1052,39 @@ export class FlowOrchestratorService implements OnModuleInit {
     stepHint?: string,
     userId?: string | null,
   ): Promise<OnboardingCard> {
-    const readsRevenue = await this.readerReadsRevenue(businessId, userId);
-    if (!readsRevenue && cardType === 'financials') {
-      return {
-        type: cardType,
-        title: this.onboardingCardTitle(cardType),
-        data: { restricted: true, stepHint },
-      };
-    }
-
-    const concierge = this.getOnboardingConcierge();
-    const genesis = this.getBusinessGenesis();
-    void genesis;
-
-    const [rawSetupStatus, rawConciergeState, business, rawBlueprintCtx, rawGenomeIntegrity] = await Promise.all([
-      concierge.getSetupStatus(businessId),
-      concierge.getConciergeState(businessId),
-      this.prisma.client.business.findUnique({
-        where: { id: businessId },
-        select: { businessIntent: true, name: true, industry: true, archetype: true, phone: true, email: true, logoUrl: true, country: true, currency: true },
-      }),
-      this.blueprint.getBlueprintContext(businessId).catch(() => null),
-      this.blueprint.calculateGenomeIntegrity(businessId).catch(() => null),
-    ]);
-
-    const blueprintCtx = rawBlueprintCtx
-      ? blueprintForReader(rawBlueprintCtx as unknown as Record<string, unknown>, readsRevenue)
-      : null;
-    const genomeIntegrity = rawGenomeIntegrity
-      ? genomeIntegrityForReader(rawGenomeIntegrity as unknown as Record<string, unknown>, readsRevenue)
-      : null;
-    const projectSetupStatus = (raw: unknown): unknown => {
-      if (readsRevenue || !raw || typeof raw !== 'object' || Array.isArray(raw)) return raw;
-      const out: Record<string, unknown> = {};
-      for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
-        if (
-          k === 'percentage' ||
-          k === 'completedCount' ||
-          k === 'totalSteps' ||
-          k === 'financeModel' ||
-          isMoneyLabel(k)
-        ) {
-          continue;
-        }
-        out[k] = v;
-      }
-      return out;
-    };
-    const setupStatus = projectSetupStatus(rawSetupStatus);
-    const conciergeState =
-      readsRevenue || !rawConciergeState || typeof rawConciergeState !== 'object'
-        ? rawConciergeState
-        : {
-            ...rawConciergeState,
-            ...('setupStatus' in (rawConciergeState as unknown as Record<string, unknown>)
-              ? { setupStatus: projectSetupStatus((rawConciergeState as unknown as Record<string, unknown>).setupStatus) }
-              : {}),
-          };
-
-    if (cardType !== 'next') {
-      return {
-        type: cardType,
-        title: this.onboardingCardTitle(cardType),
-        data: { setupStatus, conciergeState, business, blueprintCtx, stepHint },
-      };
-    }
-
-    const baseData = { setupStatus, conciergeState, business, blueprintCtx, genomeIntegrity };
-
-    if (rawConciergeState.onboardingComplete || rawSetupStatus.percentage === 100) {
-      return {
-        type: 'completion-gate',
-        title: this.onboardingCardTitle('completion-gate'),
-        data: baseData,
-      };
-    }
-
-    // Slim 5-step onboarding funnel:
-    // 1) Capture the idea so AI can extract the Business Genome snapshot.
-    const hasIdea = !!business?.businessIntent?.trim();
-    const hasName = !!business?.name?.trim();
-    const lowCompleteness = (rawBlueprintCtx?.completeness ?? 0) < 25;
-    if (!hasIdea || !hasName || lowCompleteness) {
-      return {
-        type: 'genesis-idea',
-        title: this.onboardingCardTitle('genesis-idea'),
-        data: { setupStatus, business, blueprintCtx },
-      };
-    }
-
-    // 2) Pick and auto-configure the best concierge template.
-    if (!rawConciergeState.templateId) {
-      return {
-        type: 'template-picker',
-        title: this.onboardingCardTitle('template-picker'),
-        data: { setupStatus, conciergeState, business },
-      };
-    }
-
-    // 3) Confirm storefront, payments, and contact details.
-    if (!rawSetupStatus.payments || !rawSetupStatus.storefront || !rawSetupStatus.contacts) {
-      return { type: 'payments-storefront-contacts', title: this.onboardingCardTitle('payments-storefront-contacts'), data: baseData };
-    }
-
-    // 4) Business Genome three-pillar minimum. If it isn't met yet, let the
-    // user fill the missing pillars before showing the completion gate.
-    if (!rawGenomeIntegrity?.threePillarMinimumMet) {
-      return {
-        type: 'genome-check',
-        title: this.onboardingCardTitle('genome-check'),
-        data: baseData,
-      };
-    }
-
-    // 5) Done.
-    return {
-      type: 'completion-gate',
-      title: this.onboardingCardTitle('completion-gate'),
-      data: baseData,
-    };
+    return buildFlowOnboardingCard(
+      {
+        prisma: this.prisma,
+        blueprint: this.blueprint,
+        genomeFacts: this.genomeFacts,
+        readerReadsRevenue: (b, u) => this.readerReadsRevenue(b, u),
+        getOnboardingConcierge: () => this.getOnboardingConcierge(),
+      },
+      businessId,
+      cardType,
+      stepHint,
+      userId,
+    );
   }
 
   private extractOnboardingCard(toolResults?: FlowToolResult[]): OnboardingCard | undefined {
-    if (!toolResults) return undefined;
-    const cardResult = toolResults.find((r) => r.name === 'present_onboarding_card' && r.success);
-    if (!cardResult) return undefined;
-    const card = cardResult.result as OnboardingCard | undefined;
-    if (card && typeof card.type === 'string') return card;
-    return undefined;
+    return extractFlowOnboardingCard(toolResults);
   }
 
   private onboardingCardTitle(cardType: OnboardingCardType): string {
-    switch (cardType) {
-      case 'welcome': return 'Welcome to KeyFlowOS';
-      case 'genesis-idea': return 'Tell me about your business idea';
-      case 'genesis-questions': return 'A few quick questions';
-      case 'readiness-dashboard': return 'Your readiness dashboard';
-      case 'template-picker': return 'Pick an industry template';
-      case 'genome-check': return 'Complete your Business Genome';
-      case 'completion-gate': return 'You’re ready to launch';
-      case 'profile-identity': return 'Your business profile';
-      case 'operating-model': return 'How you operate';
-      case 'brand-goals': return 'Brand & goals';
-      case 'financials': return 'Financial plan';
-      case 'ownership-legal': return 'Ownership & legal';
-      case 'operations': return 'Operations';
-      case 'market-strategy': return 'Market strategy';
-      case 'payments-storefront-contacts': return 'Payments, storefront & contacts';
-      case 'risk-compliance-roadmap': return 'Risk, compliance & roadmap';
-      default: return 'Next step';
-    }
+    return flowOnboardingCardTitle(cardType);
   }
 
   private async buildBlueprintSection(businessId: string, userId?: string | null): Promise<string> {
-    const ctx = await this.blueprint.getBlueprintContext(businessId);
-    if (!ctx) return '';
-    // P82 (D-100 / D-233 / D-234 / D-235): fail closed on financial blueprint fields & facts.
-    const readsRevenue = await this.readerReadsRevenue(businessId, userId);
-    const isSafeText = (s: string) => readsRevenue || (!isMoneyLabel(s) && !proposalTextStatesMoney(s));
-    // LLM-written blueprint patches don't always preserve array shapes —
-    // never let a malformed list field kill the whole turn.
-    const asStringList = (v: unknown): string | null => {
-      if (Array.isArray(v) && v.length > 0) {
-        const filtered = v.map(String).filter((item) => item.trim().length > 0 && isSafeText(item));
-        return filtered.length > 0 ? filtered.join('; ') : null;
-      }
-      if (typeof v === 'string' && v.trim() && isSafeText(v)) return v;
-      return null;
-    };
-    const lines: string[] = ['', 'Business Blueprint (operating DNA):'];
-    if (readsRevenue) lines.push(`- Completeness: ${ctx.completeness}%`);
-    if (readsRevenue) {
-      if (ctx.summary) lines.push(`- Summary: ${ctx.summary}`);
-    } else {
-      // BlueprintService.getBlueprintContext embeds `revenue: ${revenueModel}` inside `ctx.summary`;
-      // rebuild strictly from non-money identity fields when !readsRevenue.
-      const safeSummaryParts = [ctx.identity.name, ctx.identity.archetype, ctx.identity.oneLiner]
-        .filter((part): part is string => typeof part === 'string' && part.trim().length > 0 && isSafeText(part));
-      if (safeSummaryParts.length > 0) {
-        lines.push(`- Summary: ${safeSummaryParts.join(' — ')}`);
-      }
-    }
-    if (ctx.identity.archetype) lines.push(`- Archetype: ${ctx.identity.archetype}`);
-    if (ctx.identity.industry) lines.push(`- Industry: ${ctx.identity.industry}`);
-    if (readsRevenue && ctx.operatingModel.revenueModel) lines.push(`- Revenue model: ${ctx.operatingModel.revenueModel}`);
-    if (ctx.operatingModel.deliveryMode && isSafeText(ctx.operatingModel.deliveryMode)) {
-      lines.push(`- Delivery mode: ${ctx.operatingModel.deliveryMode}`);
-    }
-    if (ctx.goals.northStar && isSafeText(ctx.goals.northStar)) lines.push(`- North star: ${ctx.goals.northStar}`);
-    const ninetyDayGoals = asStringList(ctx.goals.ninetyDayGoals);
-    if (ninetyDayGoals) lines.push(`- 90-day goals: ${ninetyDayGoals}`);
-    if (readsRevenue && ctx.constraints.budgetRange) lines.push(`- Budget: ${ctx.constraints.budgetRange}`);
-    if (ctx.constraints.timeCommitment && isSafeText(ctx.constraints.timeCommitment)) {
-      lines.push(`- Time commitment: ${ctx.constraints.timeCommitment}`);
-    }
-    if (ctx.brand.voice && isSafeText(ctx.brand.voice)) lines.push(`- Brand voice: ${ctx.brand.voice}`);
-    if (ctx.customerModel.idealCustomer && isSafeText(ctx.customerModel.idealCustomer)) {
-      lines.push(`- Ideal customer: ${ctx.customerModel.idealCustomer}`);
-    }
-    if (readsRevenue && ctx.financials.avgTicket) lines.push(`- Avg ticket: ${ctx.financials.avgTicket}`);
-    if (ctx.legalProfile?.recommendedEntityType) {
-      lines.push(`- Recommended entity type: ${ctx.legalProfile.recommendedEntityType}`);
-    }
-    const missingSteps = asStringList(ctx.registrationProfile?.missingRegistrationSteps);
-    if (missingSteps) {
-      lines.push(`- Missing registration steps: ${missingSteps}`);
-    }
-    if (readsRevenue && ctx.projectionProfile?.runwayMonths) {
-      lines.push(`- Cash runway: ${ctx.projectionProfile.runwayMonths} months`);
-    }
-    if (readsRevenue && ctx.riskProfile?.riskScore) {
-      lines.push(`- Business risk score: ${ctx.riskProfile.riskScore}/100`);
-    }
-    const today = asStringList(ctx.executionRoadmap?.today);
-    if (today) {
-      lines.push(`- Today's priorities: ${today}`);
-    }
-    if (readsRevenue && ctx.complianceProfile?.complianceScore !== undefined) {
-      lines.push(`- Compliance score: ${ctx.complianceProfile.complianceScore}%`);
-    }
-
-    // Genome facts — KEY's working knowledge about the business, synced from
-    // every blueprint write. Additive only: never block the prompt on them.
-    try {
-      const rawFacts = await this.genomeFacts.listTopFacts(businessId, readsRevenue ? 30 : 60);
-      const facts = genomeFactsForReader(rawFacts, readsRevenue).slice(0, 30);
-      if (facts.length > 0) {
-        const factLines = facts.map((f) => {
-          const raw = typeof f.value?.raw === 'string' ? f.value.raw : JSON.stringify(f.value?.raw ?? '');
-          const value = raw.length > 80 ? `${raw.slice(0, 77)}…` : raw;
-          const statusLabel = String(f.verificationStatus) === 'USER_VERIFIED'
-            ? 'verified'
-            : String(f.verificationStatus) === 'STALE'
-              ? 'stale'
-              : 'unverified';
-          return `- [${f.section}] ${f.domain}.${f.field}: ${value} (${statusLabel})`;
-        });
-        return '\n' + lines.join('\n') + '\n\nBusiness Genome facts (working knowledge):\n' + factLines.join('\n');
-      }
-    } catch (__nfErr) { logNonFatalError('flow-orchestrator.service', __nfErr);
-      // facts are additive; the blueprint summary above is the baseline
-    }
-    return '\n' + lines.join('\n');
+    return buildFlowBlueprintSection(
+      {
+        blueprint: this.blueprint,
+        genomeFacts: this.genomeFacts,
+        readerReadsRevenue: (b, u) => this.readerReadsRevenue(b, u),
+      },
+      businessId,
+      userId,
+    );
   }
 
   /**
@@ -2278,280 +1265,44 @@ export class FlowOrchestratorService implements OnModuleInit {
   private async buildAttachmentContext(
     businessId: string,
     attachments?: FlowAttachment[],
-    /** Filled with the 1-based position of each file whose extraction was cut to its cap (review M2). */
     truncatedFiles?: number[],
   ): Promise<string> {
     if (!attachments?.length) return '';
-    const docIntel = this.getDocumentIntelligence();
-    const storage = new ObjectStorageService();
-    const parts: string[] = [];
-    for (const att of attachments) {
-      try {
-        const filename = att.name || 'attachment';
-        const mimeType = att.mimeType || 'application/octet-stream';
-        let extractionInput: Parameters<DocumentIntelligenceService['extractFromDocument']>[0] = {
-          businessId,
-          source: 'chat_attachment',
-          url: att.url,
-          filename,
-          mimeType,
-        };
-
-        // Prefer reading from our own object storage; presigned PUT URLs are not
-        // always publicly readable.
-        if (att.objectPath?.startsWith('/objects/')) {
-          try {
-            const { buffer, contentType } = await storage.getObjectEntityBuffer(att.objectPath, businessId);
-            extractionInput = {
-              businessId,
-              source: att.objectPath,
-              base64Content: buffer.toString('base64'),
-              filename,
-              mimeType: contentType || mimeType,
-            };
-          } catch (storageErr: any) {
-            this.logger.warn(
-              // FU-OUTBOUND-ATTACHMENT-URL (open item g): the client's path is not echoed into the log.
-              `Could not read an attachment from object storage: ${String(storageErr?.message ?? 'unknown').slice(0, 120)}; falling back to URL.`,
-            );
-          }
-        }
-
-        const result = await docIntel.extractFromDocument(extractionInput);
-        const summary = result.rawText?.trim()
-          ? `${result.documentType?.toUpperCase() ?? 'DOCUMENT'}\n${result.rawText}`
-          : JSON.stringify(result);
-        // Measured, and cut, without the invisible characters the fence removes (round 4, correctness F2).
-        const visible = withoutInvisible(summary);
-        if (visible.length > UNTRUSTED_ATTACHMENT_FILE_MAX_CHARS) truncatedFiles?.push(attachments.indexOf(att) + 1);
-        parts.push(
-          // RR-UNTRUSTED-CONTENT-FENCE review m1: each file has its own cap inside the turn's one block.
-          `[Attachment: ${attachmentLabel(filename)} (${attachmentLabel(att.type)}, ${attachmentLabel(extractionInput.mimeType ?? mimeType)})]\n${capUntrusted(visible, UNTRUSTED_ATTACHMENT_FILE_MAX_CHARS)}`,
-        );
-      } catch (err: any) {
-        parts.push(
-          `[Attachment: ${attachmentLabel(att.name ?? 'unnamed')} (${attachmentLabel(att.type)}) — could not extract: ${attachmentLabel(err?.message ?? 'unknown error')}]`,
-        );
-      }
-    }
-    if (!parts.length) return '';
-    return 'ATTACHMENT CONTEXT:\n' + parts.join('\n\n---\n\n');
-  }
-
-  private static readonly LEGACY_ATTACHMENT_MARKER_RE = /(?:^|\r?\n\r?\n)ATTACHMENT CONTEXT:\r?\n/;
-  private static readonly INLINE_ATTACHMENT_BLOCK_RE =
-    /<untrusted source="attachment" id="([0-9a-f]{16})">\n/g;
-
-  /**
-   * Cryptographically verifies that `raw` is already an unmodified single
-   * `fenceUntrusted('attachment', ...)` block (including >96k capped blocks);
-   * otherwise fences it fresh so client-forged or legacy text can never escape.
-   */
-  private static ensureFencedAttachmentContext(raw: string): string {
-    const trimmed = raw.trim();
-    if (!trimmed) return '';
-    if (isValidFencedUntrusted('attachment', trimmed)) {
-      return trimmed;
-    }
-    return fenceUntrusted('attachment', trimmed);
-  }
-
-  /**
-   * Extract only cryptographically verified `<untrusted source="attachment" ...>`
-   * blocks and partition any pre-fence legacy `ATTACHMENT CONTEXT:\n...` tail
-   * sitting outside verified blocks. Forged, unclosed, or non-attachment tags
-   * are never trusted and cannot suppress legacy splitting.
-   */
-  private static partitionUserContent(content: string): {
-    memberText: string;
-    verifiedBlocks: string[];
-    legacyRaw: string | null;
-  } {
-    if (typeof content !== 'string' || !content) {
-      return { memberText: '', verifiedBlocks: [], legacyRaw: null };
-    }
-
-    const spans: Array<{ start: number; end: number; block: string }> = [];
-    let at = 0;
-    FlowOrchestratorService.INLINE_ATTACHMENT_BLOCK_RE.lastIndex = 0;
-    for (
-      let m = FlowOrchestratorService.INLINE_ATTACHMENT_BLOCK_RE.exec(content);
-      m;
-      m = FlowOrchestratorService.INLINE_ATTACHMENT_BLOCK_RE.exec(content)
-    ) {
-      if (m.index < at) continue;
-      const close = `\n</untrusted id="${m[1]}">`;
-      const closeAt = content.indexOf(close, m.index + m[0].length);
-      if (closeAt === -1) continue;
-      const end = closeAt + close.length;
-      const candidate = content.slice(m.index, end);
-      if (!isValidFencedUntrusted('attachment', candidate)) continue;
-      spans.push({ start: m.index, end, block: candidate });
-      at = end;
-      FlowOrchestratorService.INLINE_ATTACHMENT_BLOCK_RE.lastIndex = at;
-    }
-    FlowOrchestratorService.INLINE_ATTACHMENT_BLOCK_RE.lastIndex = 0;
-
-    // Mask verified spans with equal-length spaces to preserve 1-to-1 indices
-    // when searching for pre-fence legacy `ATTACHMENT CONTEXT:\n` outside them.
-    let masked = content;
-    if (spans.length > 0) {
-      let buf = '';
-      let pos = 0;
-      for (const s of spans) {
-        buf += content.slice(pos, s.start) + ' '.repeat(s.end - s.start);
-        pos = s.end;
-      }
-      buf += content.slice(pos);
-      masked = buf;
-    }
-
-    const stripSpans = (text: string, subset: Array<{ start: number; end: number }>): string => {
-      if (!subset.length) return text;
-      let out = '';
-      let pos = 0;
-      for (const s of subset) {
-        out += text.slice(pos, s.start);
-        pos = s.end;
-      }
-      return out + text.slice(pos);
-    };
-
-    const legacyMatch = FlowOrchestratorService.LEGACY_ATTACHMENT_MARKER_RE.exec(masked);
-    if (legacyMatch) {
-      const legacyIdx = legacyMatch.index;
-      const startOfBlock = content.indexOf('ATTACHMENT CONTEXT:', legacyIdx);
-      const beforeSpans = spans.filter((s) => s.end <= legacyIdx);
-      const memberText = stripSpans(content.slice(0, legacyIdx), beforeSpans).trim();
-      return {
-        memberText,
-        verifiedBlocks: beforeSpans.map((s) => s.block),
-        legacyRaw: content.slice(startOfBlock),
-      };
-    }
-
-    return {
-      memberText: stripSpans(content, spans).trim(),
-      verifiedBlocks: spans.map((s) => s.block),
-      legacyRaw: null,
-    };
-  }
-
-  /** Member's own words only — never fenced blocks or legacy ATTACHMENT CONTEXT tails. */
-  private static memberTextOnly(content: string | null | undefined): string {
-    if (typeof content !== 'string') return '';
-    const { memberText } = FlowOrchestratorService.partitionUserContent(content);
-    return withoutUntrustedBlocks(memberText, '').trim();
-  }
-
-  /** Redact fenced blocks, legacy ATTACHMENT CONTEXT tails, and separated attachmentContext for cortex history. */
-  private static redactForCortexHistory(msg: FlowMessage): string {
-    const hasSeparate = typeof msg.attachmentContext === 'string' && msg.attachmentContext.trim().length > 0;
-    if (typeof msg.content !== 'string') {
-      return hasSeparate ? '[attachment text withheld]' : (msg.content as unknown as string);
-    }
-    const { memberText, verifiedBlocks, legacyRaw } = FlowOrchestratorService.partitionUserContent(msg.content);
-    const hasAttachment = hasSeparate || verifiedBlocks.length > 0 || Boolean(legacyRaw);
-    if (!hasAttachment) {
-      return withoutUntrustedBlocks(msg.content, '[attachment text withheld]');
-    }
-    const clean = withoutUntrustedBlocks(memberText, '[attachment text withheld]').trim();
-    if (!clean) return '[attachment text withheld]';
-    if (clean.includes('[attachment text withheld]')) return clean;
-    return `${clean}\n\n[attachment text withheld]`;
-  }
-
-  /** Separate any legacy/intermediate inline attachment text and enforce fenced attachmentContext on read. */
-  private static separatePersistedUserMessage(msg: FlowMessage): FlowMessage {
-    if (!msg || msg.role !== 'user' || typeof msg.content !== 'string') return msg;
-    const { memberText, verifiedBlocks, legacyRaw } = FlowOrchestratorService.partitionUserContent(msg.content);
-    const hasSeparate = typeof msg.attachmentContext === 'string' && msg.attachmentContext.trim().length > 0;
-    const hasInline = verifiedBlocks.length > 0 || Boolean(legacyRaw);
-    if (!hasSeparate && !hasInline) return msg;
-
-    const cleanMember = withoutUntrustedBlocks(memberText, '').trim();
-    const fencedParts: string[] = [];
-    if (hasSeparate) {
-      const normalized = FlowOrchestratorService.ensureFencedAttachmentContext(msg.attachmentContext!);
-      if (normalized) fencedParts.push(normalized);
-    }
-    for (const b of verifiedBlocks) fencedParts.push(b);
-    if (legacyRaw) {
-      const legacyFenced = fenceUntrusted('attachment', legacyRaw);
-      if (legacyFenced) fencedParts.push(legacyFenced);
-    }
-    const combined = fencedParts.length === 1 ? fencedParts[0] : fencedParts.join('\n\n');
-    return {
-      ...msg,
-      content: cleanMember,
-      ...(combined ? { attachmentContext: combined } : {}),
-    };
-  }
-
-  /**
-   * FU-ATTACHMENT-PERSIST-SEPARATE: replay a persisted user history entry to
-   * the LLM, emitting any persisted or legacy attachment extraction as its own
-   * separate fenced user message BEFORE the member's own words (matching
-   * first-turn order).
-   */
-  private replayUserHistoryMessages(msg: FlowMessage): GatewayMessage[] {
-    const rawContent = typeof msg.content === 'string' ? msg.content : '';
-    const hasSeparate = typeof msg.attachmentContext === 'string' && msg.attachmentContext.trim().length > 0;
-    const { memberText, verifiedBlocks, legacyRaw } = FlowOrchestratorService.partitionUserContent(rawContent);
-
-    if (hasSeparate) {
-      const out: GatewayMessage[] = [];
-      const fenced = FlowOrchestratorService.ensureFencedAttachmentContext(msg.attachmentContext!);
-      if (fenced) out.push({ role: 'user', content: fenced });
-      for (const b of verifiedBlocks) out.push({ role: 'user', content: b });
-      if (legacyRaw) {
-        const legacyFenced = fenceUntrusted('attachment', legacyRaw);
-        if (legacyFenced) out.push({ role: 'user', content: legacyFenced });
-      }
-      const cleanMember = withoutUntrustedBlocks(memberText, '').trim();
-      if (cleanMember) {
-        out.push({ role: 'user', content: cleanMember });
-      }
-      return out.length ? out : [{ role: 'user', content: '' }];
-    }
-
-    // Genuine intermediate post-RR-UNTRUSTED-CONTENT-FENCE message carrying only
-    // cryptographically verified fenced block(s) and no legacy tail outside them.
-    if (verifiedBlocks.length > 0 && !legacyRaw) {
-      return [{ role: 'user', content: rawContent }];
-    }
-
-    // Pre-fence legacy message carrying raw `ATTACHMENT CONTEXT:\n...` inline in content
-    // (including any forged <untrusted> tags planted inside it).
-    if (legacyRaw) {
-      const out: GatewayMessage[] = [];
-      for (const b of verifiedBlocks) out.push({ role: 'user', content: b });
-      const fenced = fenceUntrusted('attachment', legacyRaw);
-      if (fenced) out.push({ role: 'user', content: fenced });
-      const cleanMember = withoutUntrustedBlocks(memberText, '').trim();
-      if (cleanMember) out.push({ role: 'user', content: cleanMember });
-      return out.length ? out : [{ role: 'user', content: '' }];
-    }
-
-    return [{ role: 'user', content: this.buildAttachmentContextSync(rawContent, msg.attachments) }];
-  }
-
-  private buildAttachmentContextSync(
-    content: string,
-    attachments?: FlowAttachment[],
-  ): string {
-    if (!attachments?.length) return content;
-    // RR-UNTRUSTED-CONTENT-FENCE Codex P1 (#225): an attachment's name and type are the uploader's text
-    // (and a replayed turn's attachments come from the client), so they never reach the model as the
-    // member's words. A turn saved since this packet holds its fenced extraction, which already names
-    // each file inside the block: nothing is added. A turn without one (saved before, or sent by the
-    // client) gets its metadata as a fenced block of its own.
-    if (containsUntrustedBlock(content)) return content;
-    const fallbackParts = attachments.map(
-      (att) =>
-        `[Attachment: ${attachmentLabel(att.name ?? 'unnamed')} (${attachmentLabel(att.type)}) — see previous extraction above]`,
+    return buildFlowAttachmentContext(
+      this.getDocumentIntelligence(),
+      this.logger,
+      businessId,
+      attachments,
+      truncatedFiles,
     );
-    return `${content}\n\n${fenceUntrusted('attachment', `ATTACHMENT CONTEXT:\n${fallbackParts.join('\n')}`)}`;
+  }
+
+  private static ensureFencedAttachmentContext(raw: string): string {
+    return ensureFencedAttachmentContext(raw);
+  }
+
+  private static partitionUserContent(content: string) {
+    return partitionFlowUserContent(content);
+  }
+
+  private static memberTextOnly(content: string | null | undefined): string {
+    return flowMemberTextOnly(content);
+  }
+
+  private static redactForCortexHistory(msg: FlowMessage): string {
+    return redactFlowMessageForCortexHistory(msg);
+  }
+
+  private static separatePersistedUserMessage(msg: FlowMessage): FlowMessage {
+    return separatePersistedFlowUserMessage(msg);
+  }
+
+  private replayUserHistoryMessages(msg: FlowMessage): GatewayMessage[] {
+    return replayFlowUserHistoryMessages(msg);
+  }
+
+  private buildAttachmentContextSync(content: string, attachments?: FlowAttachment[]): string {
+    return buildFlowAttachmentContextSync(content, attachments);
   }
 
   private async *finalizeStreamSession(
@@ -9367,89 +8118,23 @@ ${triage.standingContext}`;
   }
 
   private sessionScope(businessId: string, userId?: string) {
-    // An undefined userId must NEVER widen the query to "all sessions". It
-    // narrows to the legacy-null set, which is empty for any normal caller.
-    return { businessId, userId: userId ?? null };
+    return flowSessionScope(businessId, userId);
   }
 
-  /**
-   * THE CLIENT DOES NOT GET TO NAME A GLOBAL ROW.
-   *
-   * `FlowSession.id` is the primary key and the client chooses it, so
-   * `upsert({ where: { id: sessionId } })` addressed a row by that key ALONE —
-   * no businessId, no userId. Every client that pins a conversation sends a
-   * FIXED string, and both places in the web app send the same literal:
-   *
-   *   key-onboarding-chat-view.tsx   ONBOARDING_SESSION_ID = "onboarding"
-   *   open-genome-conversation.ts    GENOME_SESSION_ID     = "onboarding"
-   *
-   * So one row, `flow_sessions.id = 'onboarding'`, was shared by every user in
-   * every business on the instance. Measured against the running stack: a
-   * brand-new user in a brand-new business sent one onboarding message, and it
-   * landed in the row owned by an unrelated business and an unrelated user,
-   * overwriting what was already there.
-   *
-   * Two consequences from the one cause:
-   *
-   *   1. Whoever created that row first could read everyone else's onboarding
-   *      conversation, and had their own destroyed by the next writer.
-   *   2. Everyone else's onboarding chat NEVER persisted. The reads below are
-   *      correctly scoped, so they never matched a row the caller owned, and
-   *      the chat came back empty on every reload — which is the "onboarding
-   *      loses its state" report, reproduced.
-   *
-   * The comment on saveConversationHistory named this exact risk and guarded
-   * the wrong half of it: it refuses to reassign an existing session's OWNER on
-   * update, which prevents a takeover of the record while leaving the CONTENT
-   * free to be replaced by a stranger.
-   *
-   * The privacy model the reads already implement is that a conversation
-   * belongs to (business, user). The storage identity now says the same thing,
-   * by deriving the primary key from both — neither of which the client
-   * supplies. A caller can still collide with ITS OWN sessions, which is what
-   * naming a session is for, and can no longer reach anybody else's.
-   *
-   * Deliberately not a schema change. Making `id` a cuid and adding
-   * `@@unique([businessId, userId, clientSessionId])` is the tidier model, but
-   * that is a migration plus a backfill on a live table in order to close a
-   * leak, and this is contained entirely in the five accessors below.
-   *
-   * The client contract is unchanged: it sends "onboarding" and `listSessions`
-   * hands back "onboarding". Only the stored key differs.
-   */
-  private static readonly SESSION_KEY_SEP = '::';
-
-  /** The stored primary key for the conversation a client calls `sessionId`. */
   private storageId(businessId: string, userId: string | undefined, sessionId: string): string {
-    return `${businessId}:${userId ?? 'anon'}${FlowOrchestratorService.SESSION_KEY_SEP}${sessionId}`;
+    return flowStorageId(businessId, userId, sessionId);
   }
 
-  /** The name a client knows a stored row by. Inverse of storageId. */
   private clientSessionId(storedId: string, businessId: string, userId?: string): string {
-    const prefix = `${businessId}:${userId ?? 'anon'}${FlowOrchestratorService.SESSION_KEY_SEP}`;
-    return storedId.startsWith(prefix) ? storedId.slice(prefix.length) : storedId;
+    return flowClientSessionId(storedId, businessId, userId);
   }
 
-  /**
-   * The row this caller means: the scoped key, or a pre-fix row that is
-   * genuinely theirs.
-   *
-   * The fallback is scope-filtered, so it can only return a row whose
-   * businessId AND userId already match the caller. That is what stops it
-   * reopening the hole it exists to clean up after.
-   */
   private async resolveSessionRowId(
     businessId: string,
     sessionId: string,
     userId?: string,
   ): Promise<string | null> {
-    const scoped = this.storageId(businessId, userId, sessionId);
-    const rows = await this.prisma.client.flowSession.findMany({
-      where: { id: { in: [scoped, sessionId] }, ...this.sessionScope(businessId, userId) },
-      select: { id: true },
-    });
-    if (rows.some((r) => r.id === scoped)) return scoped;
-    return rows[0]?.id ?? null;
+    return resolveFlowSessionRowId(this.prisma, businessId, sessionId, userId);
   }
 
   async getConversationHistory(
@@ -9457,15 +8142,7 @@ ${triage.standingContext}`;
     sessionId: string,
     userId?: string,
   ): Promise<FlowMessage[]> {
-    const rowId = await this.resolveSessionRowId(businessId, sessionId, userId);
-    if (!rowId) return [];
-    const session = await this.prisma.client.flowSession.findFirst({
-      where: { id: rowId, ...this.sessionScope(businessId, userId) },
-      select: { messages: true },
-    });
-    if (!session) return [];
-    const raw = (session.messages as unknown as FlowMessage[]) || [];
-    return raw.map((msg) => FlowOrchestratorService.separatePersistedUserMessage(msg));
+    return getFlowConversationHistory(this.prisma, businessId, sessionId, userId);
   }
 
   async saveConversationHistory(
@@ -9474,86 +8151,27 @@ ${triage.standingContext}`;
     messages: FlowMessage[],
     userId?: string,
   ): Promise<void> {
-    // Address the row by a key derived from businessId and userId, so a
-    // client-chosen name can only ever collide with this caller's own
-    // sessions. See the note above storageId for what sharing one global row
-    // actually did.
-    //
-    // An existing pre-fix row that is genuinely this caller's keeps being
-    // written to, rather than forking their history into a second row.
-    const rowId =
-      (await this.resolveSessionRowId(businessId, sessionId, userId)) ??
-      this.storageId(businessId, userId, sessionId);
-
-    await this.prisma.client.flowSession.upsert({
-      where: { id: rowId },
-      create: { id: rowId, businessId, userId: userId ?? null, messages: messages as any },
-      // userId is set on create only. Re-assigning an existing session's owner
-      // on every save would let whoever writes last take ownership of someone
-      // else's conversation.
-      update: { messages: messages as any, updatedAt: new Date() },
-    });
-
-    // Every conversation feeds the genome: extract durable business facts
-    // from the fresh turn into pending genome signals. Fire-and-forget —
-    // extraction must never block or break a turn.
-    // FU-ATTACHMENT-PERSIST-SEPARATE: pass only the member's own words, never
-    // untrusted attachment text (even if a legacy or caller-supplied message
-    // carried inline fenced or pre-fence attachment blocks).
-    const lastUser = [...messages].reverse().find((m) => m.role === 'user');
-    const lastAssistant = [...messages].reverse().find((m) => m.role === 'assistant');
-    const cleanUserText = FlowOrchestratorService.memberTextOnly(lastUser?.content);
-    if (cleanUserText && lastAssistant?.content) {
-      this.genomeExtractor
-        .extractFromTurn(businessId, cleanUserText, lastAssistant.content)
-        .catch((err: unknown) => {
-          this.logger.warn(`Genome extraction failed for ${businessId}: ${err instanceof Error ? err.message : String(err)}`);
-        });
-    }
+    return saveFlowConversationHistory(
+      this.prisma,
+      this.genomeExtractor,
+      this.logger,
+      businessId,
+      sessionId,
+      messages,
+      userId,
+    );
   }
 
   async listSessions(businessId: string, userId?: string) {
-    const rows = await this.prisma.client.flowSession.findMany({
-      where: this.sessionScope(businessId, userId),
-      orderBy: { updatedAt: 'desc' },
-      take: 20,
-      select: { id: true, createdAt: true, updatedAt: true, messages: true },
-    });
-
-    // Hand back the name the client uses. The web app finds its pinned
-    // conversation with `sessions.find((s) => s.id === "onboarding")`, so
-    // leaking the storage key here would leave it unable to match the row and
-    // reproduce the empty-chat symptom by a second route.
-    return rows.map((row) => ({
-      ...row,
-      id: this.clientSessionId(row.id, businessId, userId),
-      messages: Array.isArray(row.messages)
-        ? (row.messages as unknown as FlowMessage[]).map((msg) =>
-            FlowOrchestratorService.separatePersistedUserMessage(msg),
-          )
-        : row.messages,
-    }));
+    return listFlowSessions(this.prisma, businessId, userId);
   }
 
   async clearSession(businessId: string, sessionId: string, userId?: string) {
-    // Both keys, so a session created before the scoped key still clears. The
-    // scope filter is what keeps the bare id from reaching anybody else's row.
-    await this.prisma.client.flowSession.updateMany({
-      where: {
-        id: { in: [this.storageId(businessId, userId, sessionId), sessionId] },
-        ...this.sessionScope(businessId, userId),
-      },
-      data: { messages: [] },
-    });
+    return clearFlowSession(this.prisma, businessId, sessionId, userId);
   }
 
   async deleteSession(businessId: string, sessionId: string, userId?: string) {
-    await this.prisma.client.flowSession.deleteMany({
-      where: {
-        id: { in: [this.storageId(businessId, userId, sessionId), sessionId] },
-        ...this.sessionScope(businessId, userId),
-      },
-    });
+    return deleteFlowSession(this.prisma, businessId, sessionId, userId);
   }
 
   async executePlan(

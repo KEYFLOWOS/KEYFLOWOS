@@ -2,10 +2,11 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { Activity, Compass, Dna, HeartPulse, Lock, Shield, Sparkles } from "lucide-react";
+import { Activity, Compass, Dna, HeartPulse, Lock, Radar, Shield, Sparkles } from "lucide-react";
 import { FounderChamberLockGate } from "./founder-chamber-lock-gate";
 import { FounderChamberHealthTab } from "./founder-chamber-health-tab";
 import { FounderChamberDnaTab } from "./founder-chamber-dna-tab";
+import { FounderChamberTriadTab } from "./founder-chamber-triad-tab";
 import { FounderChamberExploreTab } from "./founder-chamber-explore-tab";
 import { FounderChamberLiveTab } from "./founder-chamber-live-tab";
 import { useFounderChamberState } from "./use-founder-chamber-state";
@@ -190,11 +191,12 @@ export function FounderChamberShell() {
       </div>
 
       <aside className="relative z-20 w-full lg:w-[460px] lg:h-dvh flex flex-col border-t lg:border-t-0 lg:border-l border-white/[0.08] bg-[#0a0807]/96 backdrop-blur-2xl">
-        <nav className="grid grid-cols-4 gap-1.5 p-3 lg:pt-16 border-b border-white/[0.08] bg-black/30 shrink-0">
+        <nav className="grid grid-cols-5 gap-1 p-2.5 lg:pt-16 border-b border-white/[0.08] bg-black/30 shrink-0">
           {(
             [
               { id: "overview", label: "Health", icon: HeartPulse },
-              { id: "dna", label: "DNA (16)", icon: Dna },
+              { id: "dna", label: "DNA", icon: Dna },
+              { id: "triad", label: "Triad", icon: Radar },
               { id: "explore", label: "Explore", icon: Compass },
               { id: "activity", label: "Live", icon: Activity },
             ] as const
@@ -241,6 +243,13 @@ export function FounderChamberShell() {
               simulatingGeneId={s.simulatingGeneId}
               onSimulateTighten={(id, maxL) => void s.handleSimulateDnaTighten(id, maxL)}
               onDismissSimulation={() => s.setDnaSimulation(null)}
+            />
+          )}
+
+          {s.activeTab === "triad" && (
+            <FounderChamberTriadTab
+              getAuthHeaders={s.getChamberAuthHeaders}
+              onInspectFile={(rel) => void s.handleInspectFile(rel, 1, 100, true)}
             />
           )}
 

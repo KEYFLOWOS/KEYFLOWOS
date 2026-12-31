@@ -127,6 +127,7 @@ import { CapabilitiesModule } from './modules/capabilities/capabilities.module';
 import { ForgeModule } from './modules/forge/forge.module';
 import { RiscModule } from './modules/risc/risc.module';
 import { DeterministicModule } from './core/deterministic/deterministic.module';
+import { DeterministicHttpModule } from './modules/deterministic/deterministic-http.module';
 import { SystemConvergenceModule } from './modules/system-convergence/system-convergence.module';
 import { McpGovernanceModule } from './modules/mcp-governance/mcp-governance.module';
 
@@ -240,6 +241,7 @@ import { McpGovernanceModule } from './modules/mcp-governance/mcp-governance.mod
     AnalyticsModule,
     AdminPlatformModule,
     DeterministicModule,
+    DeterministicHttpModule,
     TrashModule,
     PushNotificationModule,
     DeviceModule,

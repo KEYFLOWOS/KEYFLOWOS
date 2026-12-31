@@ -1,5 +1,5 @@
 import { Global, Module } from '@nestjs/common';
-import { TRANSACTIONAL_EMAIL_PORT } from '../../core/ports/platform-ports';
+import { NOTIFICATIONS_PORT, TRANSACTIONAL_EMAIL_PORT } from '../../core/ports/platform-ports';
 import { NotificationsController } from './notifications.controller';
 import { NotificationsService } from './notifications.service';
 import { TransactionalEmailService } from './transactional-email.service';
@@ -14,12 +14,13 @@ import { PushNotificationModule } from '../push-notifications/push-notification.
   controllers: [NotificationsController],
   providers: [
     NotificationsService,
+    { provide: NOTIFICATIONS_PORT, useExisting: NotificationsService },
     TransactionalEmailService,
     { provide: TRANSACTIONAL_EMAIL_PORT, useExisting: TransactionalEmailService },
     SystemEmailService,
     NotificationsRevenueListener,
     OwnerAlertsListener,
   ],
-  exports: [NotificationsService, TransactionalEmailService, TRANSACTIONAL_EMAIL_PORT, SystemEmailService],
+  exports: [NotificationsService, NOTIFICATIONS_PORT, TransactionalEmailService, TRANSACTIONAL_EMAIL_PORT, SystemEmailService],
 })
 export class NotificationsModule {}

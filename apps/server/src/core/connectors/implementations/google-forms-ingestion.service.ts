@@ -1,11 +1,16 @@
-import { Inject, Injectable, Logger } from '@nestjs/common';
+import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
+import { ModuleRef } from '@nestjs/core';
 import { PrismaService } from '../../prisma/prisma.service';
 import { EntityResolutionService } from '../entity-resolution.service';
-import { GoogleTokenHelper } from '../../../modules/connect/google-token.helper';
-import { KeyInboxService } from '../../../modules/key-inbox/key-inbox.service';
+import {
+  GOOGLE_TOKEN_PORT,
+  KEY_INBOX_PORT,
+  type GoogleTokenPort,
+  type KeyInboxPort,
+} from '../../ports/platform-ports';
 import type { ConnectorSyncResult } from '../connector.interface';
-import type { CreateInboxMessageInput } from '../../../modules/key-inbox/key-inbox.types';
-import { KEY_INBOX_CHANNELS } from '../../../modules/key-inbox/key-inbox.constants';
+import type { CreateInboxMessageInput } from '../../communications/key-inbox.types';
+import { KEY_INBOX_CHANNELS } from '../../communications/key-inbox.constants';
 
 const FORMS_API_BASE = 'https://forms.googleapis.com/v1/forms';
 const DRIVE_API_BASE = 'https://www.googleapis.com/drive/v3/files';
@@ -58,26 +63,35 @@ interface ExtractedContact {
 @Injectable()
 export class GoogleFormsIngestionService {
   private readonly logger = new Logger(GoogleFormsIngestionService.name);
-  private readonly tokenHelper: GoogleTokenHelper;
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(EntityResolutionService) private readonly entityResolution: EntityResolutionService,
-    @Inject(KeyInboxService) private readonly keyInbox: KeyInboxService,
-  ) {
-    this.tokenHelper = new GoogleTokenHelper(this.prisma);
+    @Inject(KEY_INBOX_PORT) private readonly keyInbox: KeyInboxPort,
+    @Optional() @Inject(GOOGLE_TOKEN_PORT) private readonly tokenPort?: GoogleTokenPort,
+    @Optional() @Inject(ModuleRef) private readonly moduleRef?: ModuleRef,
+  ) {}
+
+  private resolveTokenPort(): GoogleTokenPort {
+    const resolved =
+      this.tokenPort ?? this.moduleRef?.get<GoogleTokenPort>(GOOGLE_TOKEN_PORT, { strict: false });
+    if (!resolved) {
+      throw new Error('Google token service unavailable');
+    }
+    return resolved;
   }
 
   async syncForms(businessId: string): Promise<ConnectorSyncResult> {
     const start = Date.now();
 
     try {
-      const formsToken = await this.tokenHelper.getValidAccessToken(
+      const tokenPort = this.resolveTokenPort();
+      const formsToken = await tokenPort.getValidAccessToken(
         businessId,
         { access: 'formsAccessToken', refresh: 'formsRefreshToken', expiry: 'formsTokenExpiry' },
         'Google Forms',
       );
-      const driveToken = await this.tokenHelper.getValidAccessToken(
+      const driveToken = await tokenPort.getValidAccessToken(
         businessId,
         { access: 'driveAccessToken', refresh: 'driveRefreshToken', expiry: 'driveTokenExpiry' },
         'Google Drive (Forms list)',

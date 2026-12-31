@@ -53,7 +53,7 @@ import {
 import {
   MEMORY_CLASS_METADATA_KEY,
   type MemoryReaderContext,
-} from '../../modules/key-cortex/unified-memory.types';
+} from './memory-class.types';
 
 export { MEMORY_CLASS_METADATA_KEY };
 export type { MemoryReaderContext };

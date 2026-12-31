@@ -5,11 +5,9 @@ import { ComputeSidecarClient } from './compute-sidecar.client';
 import { DurableOutboxService } from './durable-outbox.service';
 import { GenesisCognitiveRouterService } from './genesis-cognitive-router.service';
 import { GenesisMissionOrchestratorService } from './genesis-mission-orchestrator.service';
-import { DeterministicController } from '../../modules/deterministic/deterministic.controller';
 
 @Global()
 @Module({
-  controllers: [DeterministicController],
   providers: [
     {
       provide: ComputeSidecarClient,

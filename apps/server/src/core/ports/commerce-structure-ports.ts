@@ -22,6 +22,26 @@ export interface GmailPort {
     subject: string;
     htmlBody: string;
   }): Promise<{ messageId?: string }>;
+
+  assertConnectAuthority(
+    businessId: string,
+    actor: { id?: string; role?: string } | undefined,
+  ): Promise<void>;
+
+  disconnectGmail(
+    businessId: string,
+    actor: { id?: string; role?: string } | undefined,
+  ): Promise<void>;
+
+  stagePendingTokens(
+    binding: { businessId: string; userId: string; nonce: string },
+    accountEmail: string,
+    tokens: { access_token: string; refresh_token?: string; expires_in?: number },
+    origin?: {
+      source?: 'gmail' | 'google-suite';
+      verification?: { ok: boolean; account: string | null; error: string | null } | null;
+    },
+  ): Promise<{ pendingId: string; accountEmail: string; expiresAt: Date }>;
 }
 
 export interface CommerceInvoicePort {

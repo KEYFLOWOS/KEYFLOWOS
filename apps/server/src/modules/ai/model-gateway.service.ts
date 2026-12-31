@@ -1,7 +1,7 @@
 import { logNonFatalError } from '../../core/observability/non-fatal-error';
 import { Injectable, Logger, Inject, Optional, ServiceUnavailableException, HttpException } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { createCipheriv, createDecipheriv, createHash, randomBytes, scryptSync } from 'crypto';
+import { randomBytes, scryptSync } from 'crypto';
 import OpenAI from 'openai';
 import {
   AiContractViolationError,
@@ -28,23 +28,11 @@ import {
   streamOllamaWithToolsRetry, streamViaFederatedAdapter,
 } from './federated-gateway-bridge';
 import {
-  type GatewayResponseFormat,
-  type GatewayOutputStrategy,
-  type GatewayContentParseState,
   prepareProviderResponseFormat,
   finalizeResponseFormatOutput,
 } from './response-format';
-export type { GatewayResponseFormat, GatewayOutputStrategy, GatewayContentParseState };
-
-/**
- * RR-PROMPT-CACHE-PREFIX: Anthropic's prompt caching requires >= 1,024 tokens
- * (~4,096 characters) per cacheable block; shorter system prompts are sent as
- * plain strings without a `cache_control` breakpoint.
- */
-export const ANTHROPIC_CACHE_MIN_CHARS = 4096;
 import {
   classifyProviderFailure,
-  failureCountsTowardCircuit,
   failureIsRetryable,
   ProviderHttpError,
   type ProviderFailureClass,
@@ -58,8 +46,6 @@ import {
 } from './model-lifecycle-catalog';
 import { assertMechanismSelection } from '@keyflow/shared';
 import {
-  type ActorAuthorityLevel,
-  type CanonicalOperationId,
   authorizeModelInvocation,
   bindTrustedOperation,
   computeInputDigest,
@@ -68,9 +54,7 @@ import {
   recordModelProviderSuccess,
   resolveEscalationEvidenceForDoor,
   verifyAuthorizationGrant,
-  type EscalationEvidence,
   type ModelAuthorizationGrant,
-  type TrustedOperationBinding,
 } from './llm-mechanism-registry';
 import {
   MeteredAiGatewayFacade,
@@ -78,408 +62,91 @@ import {
   type MeteredLlmInvocation,
   type MeteredLlmResult,
 } from './metered-ai-gateway.facade';
-
-export type AiProvider =
-  | 'openai'
-  | 'anthropic'
-  | 'xai'
-  | 'kimi'
-  | 'google'
-  | 'native'
-  | 'ollama'
-  | 'openrouter'
-  /** @deprecated Alias resolved to 'openrouter' (when OPENROUTER_API_KEY is set) else 'ollama' (RR-OPENSOURCE-PROVIDER-SPLIT). */
-  | 'opensource';
-
-export type TaskCategory =
-  | 'extraction'
-  | 'classification'
-  | 'reasoning'
-  | 'emotion-analysis'
-  | 'creative'
-  | 'code'
-  | 'forecasting'
-  | 'content-generation'
-  | 'summarization'
-  | 'analysis'
-  | 'tool-calling'
-  | 'general';
-
-export type AiMode = 'balanced' | 'premium' | 'fast';
-
 import {
-  closeJsonSchemaObject,
-  getToolByName,
-  toProviderToolSchema,
-} from './flow-tool-registry';
-
-export interface GatewayToolCall {
-  id: string;
-  type: 'function';
-  function: { name: string; arguments: string };
-}
-
-export interface GatewayToolDefinition {
-  type: 'function';
-  function: {
-    name: string;
-    description?: string;
-    strict?: boolean;
-    parameters?: Record<string, unknown>;
-  };
-}
-
-export interface GatewayMessage {
-  role: 'system' | 'user' | 'assistant' | 'tool';
-  content:
-    | string
-    | Array<{
-        type: string;
-        text?: string;
-        image_url?: { url: string; detail?: string };
-      }>
-    | null;
-  tool_calls?: GatewayToolCall[];
-  tool_call_id?: string;
-}
-
-export interface GatewayRequest {
-  businessId: string;
-  taskCategory: TaskCategory;
-  messages: GatewayMessage[];
-  tools?: GatewayToolDefinition[];
-  toolChoice?: 'auto' | 'none' | 'required' | { type: 'function'; function: { name: string } };
-  maxTokens?: number;
-  temperature?: number;
-  providerOverride?: AiProvider;
-  modelOverride?: string;
-  /** @deprecated Use modelOverride */
-  model?: string;
-  /** RR-RESPONSE-FORMAT-HONEST: structured response format contract (text | json_object | json_schema). */
-  responseFormat?: GatewayResponseFormat;
-  /** U05-R1 / LC-D40a: Mandatory canonical operation identifier registered in MODEL_OPERATION_REGISTRY. */
-  operationId: CanonicalOperationId;
-  /** U05-R1: Machine-verifiable escalation evidence bound to inputDigest. */
-  escalationEvidence?: EscalationEvidence;
-  /** U05-R1: Unforgeable server-side trusted operation binding. */
-  trustedBinding?: TrustedOperationBinding;
-  /** U05-R1: Pre-authorized sealed grant from MeteredAiGatewayFacade / AiUsageService. */
-  authorizationGrant?: ModelAuthorizationGrant;
-  /** U05-R1: Authenticated actor identity and authority level bound into the authorization decision. */
-  actorId?: string;
-  actorAuthority?: ActorAuthorityLevel;
-  /** LC-D40a: Optional explicit deterministic-first escalation justification (>= 20 chars). */
-  llmJustification?: string;
-  expectedContract?: ContractType;
-  /** RR-AI-TRACE-ATTEMPTS-CORRELATION: caller correlation id propagated to Langfuse spans as key.correlation_id. */
-  correlationId?: string;
-  /** RR-AI-TRACE-ATTEMPTS-CORRELATION: optional session id propagated to Langfuse spans as langfuse.session.id. */
-  sessionId?: string;
-}
-
-export interface ContractValidationResult {
-  valid: boolean;
-  errors: string[];
-  contractType: ContractType;
-}
-
-/**
- * RR-STRUCTURED-PARSE-INVALID-STATE: what complete() knows about the output it
- * returns. 'valid': the expected contract held on the answer returned;
- * 'valid_after_fallback': it held, but only after at least one candidate's
- * answer violated it (that answer was paid for and is recorded as 'invalid');
- * 'unchecked': the request named no contract. An invalid answer is never
- * returned: it is recorded and the next candidate runs, or
- * AiContractViolationError is thrown.
- */
-export type GatewayOutputState = 'valid' | 'valid_after_fallback' | 'unchecked';
-
-export interface GatewayResponse {
-  content: string | null;
-  toolCalls?: Array<{
-    id: string;
-    type: 'function';
-    function: { name: string; arguments: string };
-  }>;
-  provider: AiProvider;
-  model: string;
-  usage: {
-    promptTokens: number;
-    completionTokens: number;
-    totalTokens: number;
-    /** Cached prompt input tokens served from provider prompt cache (OpenAI cached_tokens / Anthropic cache_read_input_tokens). */
-    cachedPromptTokens?: number;
-    /** Prompt tokens written into provider prompt cache (Anthropic cache_creation_input_tokens). */
-    cacheWriteTokens?: number;
-    estimatedCost: number;
-    /** How estimatedCost was priced: from the table, or at the fallback rate for an unknown model (RR-UNKNOWN-COST-NOT-ZERO). */
-    costStatus?: CostStatus;
-  };
-  latencyMs: number;
-  fallbackUsed: boolean;
-  fallbackProvider?: AiProvider;
-  contractValidation?: ContractValidationResult;
-  outputState?: GatewayOutputState;
-  /** RR-RESPONSE-FORMAT-HONEST: provider strategy used to satisfy request.responseFormat. */
-  outputStrategy?: GatewayOutputStrategy;
-  /** RR-RESPONSE-FORMAT-HONEST: JSON parse status on json_object / json_schema responses. */
-  contentParse?: GatewayContentParseState;
-}
-
-/**
- * RR-STREAM-ERROR-NO-EFFECTS review SEC-A: a provider stream that reported an
- * error part-way, or ended before its end marker. `providerErrorType` is the
- * provider's error type only (e.g. overloaded_error), never its message.
- */
-class ProviderStreamError extends Error {
-  readonly providerErrorType: string;
-  constructor(providerErrorType: unknown, detail: string) {
-    const type =
-      typeof providerErrorType === 'string' && /^[A-Za-z0-9_]{1,64}$/.test(providerErrorType)
-        ? providerErrorType
-        : 'unknown_error';
-    super(`${detail} (${type})`);
-    this.name = 'ProviderStreamError';
-    this.providerErrorType = type;
-  }
-}
-
-export interface StreamChunk {
-  type: 'content_delta' | 'tool_call_delta' | 'usage' | 'done' | 'error';
-  content?: string;
-  toolCall?: {
-    index: number;
-    id?: string;
-    name?: string;
-    argumentsDelta?: string;
-  };
-  usage?: {
-    promptTokens: number;
-    completionTokens: number;
-    totalTokens: number;
-    cachedPromptTokens?: number;
-    cacheWriteTokens?: number;
-    estimatedCost: number;
-    costStatus?: CostStatus;
-  };
-  provider?: AiProvider;
-  model?: string;
-  fallbackUsed?: boolean;
-  fallbackProvider?: AiProvider;
-  error?: string;
-  /** On an error chunk emitted because no provider could be dispatched to (R0-07) or hard AI budget cap was reached (L4-P3). */
-  code?: AiUnavailableCode | 'ai_budget_cap_exceeded' | typeof AI_CAPACITY_CODE;
-  /** V1-24: on the error chunk of a dispatch refused because KEY_DISABLED is set. */
-  reason?: AiDisabledReason;
-}
-
-/**
- * Why AI dispatch was refused before any provider was called (R0-07). AI is an
- * optional service: with nothing to dispatch to, complete() throws a 503 whose
- * body carries one of these codes and `service: 'ai'`, which the global filter
- * renders as { statusCode: 503, code, message, details: { service: 'ai' } }.
- *
- *   provider_not_configured  no candidate provider has a key (env or BYOK) or URL, or
- *                            KEY is switched off on this server (KEY_DISABLED, V1-24);
- *                            the second case also carries reason 'key_disabled'
- *   provider_unavailable     candidates are configured but the circuit of every credential
- *                            dispatch would use (platform env key or the business's BYOK key)
- *                            is open
- *
- * A provider that was called and failed is neither: its own error propagates.
- */
-export type AiUnavailableCode = 'provider_not_configured' | 'provider_unavailable';
-
-/**
- * V1-24-KEY-KILL-SWITCHES (D-17): the reason a KEY_DISABLED refusal carries
- * beside code provider_not_configured. The code is deliberately the existing
- * one: every consumer of the R0-07 503 (the web's no-retry list, the voice and
- * cortex controllers that pass the code through) already treats it as "nothing
- * to dispatch to on this deployment", which is what an operator's off switch
- * means; the reason (rendered under `details` by the global filter) and the
- * message say why.
- */
-export type AiDisabledReason = 'key_disabled';
-
-/**
- * V1-24 review (SEC-V124-1, V124-CR-1): what KEY_DISABLED does NOT stop yet.
- * The paths that reach an AI provider without the gateway, each with the file
- * that holds it. scheduler-kill-switch.spec.ts pins this list against a census
- * of direct provider calls in apps/server/src: a new direct path that ignores
- * the switch fails there, and a path that reads keyDisabled() must leave this
- * list (and the boot line).
- *
- * V1-24b-KEY-OFF-SWITCH-COVERAGE: EMPTY. Every direct path now reads the
- * switch before it builds a provider client: KEY voice speak/listen and KEY
- * document embeddings (key-cortex-voice / key-cortex-document), the
- * embedding, vision and audio helpers (ai-usage.service.ts), the phone
- * realtime bridge, ElevenLabs text-to-speech, and the diagnostics OpenAI key
- * check.
- *
- * V1-24b review (SEC-V124b-2): and the indirect path. A LiveKit KEY voice
- * session (livekit.service.ts) dispatches the KEY voice agent, which streams
- * the member's audio to OpenAI Realtime from another process; it is refused
- * before any room, dispatch or token. That worker (apps/voice-agent) reads
- * KEY_DISABLED from its own environment and rejects every job while it is set.
- */
-export const KEY_DISABLED_NOT_COVERED: ReadonlyArray<{ file: string; path: string }> = [];
-
-/**
- * V1-24 (D-17), V1-24b: the refusal of an AI call made while KEY_DISABLED is
- * set, for the gateway and for every path that calls a provider directly. The
- * R0-07 structured 503 with code provider_not_configured (see AiDisabledReason
- * for why the code is reused) and reason 'key_disabled'; the message keeps the
- * 'No AI providers available' prefix for log readers.
- */
-export function keyDisabledRefusal(): ServiceUnavailableException {
-  const code: AiUnavailableCode = 'provider_not_configured';
-  const reason: AiDisabledReason = 'key_disabled';
-  const message = 'No AI providers available: KEY is switched off on this server (KEY_DISABLED)';
-  return new ServiceUnavailableException({ code, reason, service: 'ai', message, error: 'Service Unavailable' });
-}
-
-/** The boot warning KEY_DISABLED produces: what it stops, and anything it does not stop yet. */
-export function keyDisabledBootLine(): string {
-  const stops =
-    'KEY_DISABLED is set: KEY is switched off on this server. Every model-gateway dispatch answers 503 and reaches no AI provider, ' +
-    'and the KEY cortex crons do not run. The direct provider paths (KEY voice speak/listen, the embedding, vision and audio helpers, ' +
-    'KEY document embeddings, the phone realtime bridge, ElevenLabs text-to-speech, the diagnostics OpenAI check) refuse before they build a client, ' +
-    'and a LiveKit KEY voice session is refused before any room, agent dispatch or join token. ' +
-    'The KEY voice agent worker (apps/voice-agent, OpenAI Realtime) is a separate process: it rejects every job only while KEY_DISABLED is set ' +
-    'in its own environment (the repo-root .env it loads at start), so set it there too.';
-  if (KEY_DISABLED_NOT_COVERED.length === 0) return stops;
-  return (
-    stops +
-    ' NOT covered yet (they call their provider directly whenever its key is configured; ' +
-    'unset AI_INTEGRATIONS_OPENAI_API_KEY, OPENAI_API_KEY and ELEVENLABS_API_KEY to stop them): ' +
-    KEY_DISABLED_NOT_COVERED.map((p) => p.path).join('; ')
-  );
-}
-
-export interface ProviderHealth {
-  provider: AiProvider;
-  available: boolean;
-  configured: boolean;
-  circuitOpen: boolean;
-  avgLatencyMs: number;
-  errorRate: number;
-  lastErrorAt: Date | null;
-  totalCalls: number;
-  totalErrors: number;
-  /**
-   * Class of the most recent failure recorded on the platform credential of this
-   * provider (RR-GATEWAY-TYPED-FAILURES). Informational and additive: it is not
-   * cleared by a later success, and a failure on a business's own (BYOK) key never
-   * sets it, since this health is read by every business of the platform.
-   */
-  lastFailureClass: ProviderFailureClass | null;
-}
-
-export interface ModelStrategy {
-  primary: { provider: AiProvider; model: string };
-  fallbacks: Array<{ provider: AiProvider; model: string }>;
-}
-
-export interface BudgetCaps {
-  monthlyOverall?: number;
-  monthlyOpenai?: number;
-  monthlyAnthropic?: number;
-  monthlyXai?: number;
-  monthlyKimi?: number;
-  /**
-   * L4-P3 (LC-D56): Fail closed with HTTP 402 (AI_BUDGET_CAP_EXCEEDED) when all
-   * candidate providers exceed their configured monthly caps. Defaults to `true`.
-   * Set explicitly to `false` only if a business intentionally opts into
-   * advisory-only degraded routing past its configured cap.
-   */
-  enforceHardCap?: boolean;
-}
-
-export interface ProviderBudgetStatus {
-  provider: AiProvider;
-  budgetCap: number | null;
-  spent: number;
-  remaining: number | null;
-  utilizationPct: number | null;
-  isOverBudget: boolean;
-  isNearLimit: boolean;
-}
-
-export interface BudgetStatus {
-  overall: { budgetCap: number | null; spent: number; remaining: number | null; utilizationPct: number | null; isOverBudget: boolean; isNearLimit: boolean };
-  byProvider: ProviderBudgetStatus[];
-  /** Calls this month whose cost is an estimate at the fallback rate because the model has no price (RR-UNKNOWN-COST-NOT-ZERO). */
-  unpricedCalls: number;
-  periodStart: Date;
-  periodEnd: Date;
-}
-
-export interface AiPreferences {
-  aiMode: AiMode;
-  /**
-   * The provider this business would rather KEY used.
-   *
-   * A PREFERENCE, not a pin. If the chosen provider has no key configured, or
-   * its circuit breaker is open, routing falls through the normal chain exactly
-   * as if nothing had been chosen — a business that picks a provider it has not
-   * supplied a key for gets a working assistant, not an error.
-   *
-   * Left unset, routing behaves exactly as before.
-   */
-  preferredProvider?: AiProvider;
-  preferredWritingStyle?: string;
-  byokOpenai?: string;
-  byokAnthropic?: string;
-  byokXai?: string;
-  byokKimi?: string;
-  byokGoogle?: string;
-  byokNative?: string;
-  budgetCaps?: BudgetCaps;
-}
-
-/**
- * The model to use when a business has PREFERRED a provider that the routing
- * table does not list for this task.
- *
- * A preference must not become a hard failure, so it needs a model that the
- * provider definitely serves. These are the general-purpose choice for each —
- * not necessarily the cheapest or the strongest, but the one least likely to be
- * wrong for arbitrary work.
- *
- * A provider absent from this map simply cannot be promoted, and routing falls
- * through to the normal chain.
- */
-/**
- * Providers a business may choose between.
- *
- * 'opensource' and 'native' are deliberately excluded: they are infrastructure
- * routes (OpenRouter / Ollama / a self-hosted endpoint) configured by operators
- * rather than products a business picks, and neither has a per-business BYOK
- * field to make the choice meaningful.
- *
- * Being listed here does NOT mean the provider is usable — that depends on a key
- * being configured, which isProviderAvailable checks at routing time. Today only
- * OpenAI is reliably configured; the rest are selectable and simply fall through
- * until someone supplies a key.
- */
-export const SELECTABLE_PROVIDERS: AiProvider[] = ['openai', 'anthropic', 'google', 'xai', 'kimi'];
-
-/**
- * Every provider the gateway can dispatch to, selectable or not.
- *
- * Metrics, circuit breakers and health all derive from this ONE list, because
- * they used to be three separate literals and adding `google` updated none of
- * them. The consequences were not cosmetic: `providerMetrics.get('google')` and
- * `circuitBreakers.get('google')` both returned undefined, every recorder guards
- * with `if (metrics)` / `if (circuit)`, so a failing Gemini endpoint recorded no
- * errors and its breaker could never open — isCircuitOpen returns false for a
- * provider it has no state for. A dead endpoint would have been retried on every
- * request, indefinitely, with the fallback chain paying for it each time.
- *
- * `native` and `opensource` are dispatch targets that are not user-selectable,
- * which is the whole reason this cannot simply BE SELECTABLE_PROVIDERS.
- */
-export const ALL_PROVIDERS: AiProvider[] = [...SELECTABLE_PROVIDERS, 'native', 'ollama', 'openrouter'];
+  ALL_PROVIDERS,
+  ANTHROPIC_CACHE_MIN_CHARS,
+  DEFAULT_PREFERENCES,
+  KEY_DISABLED_NOT_COVERED,
+  ProviderStreamError,
+  SELECTABLE_PROVIDERS,
+  keyDisabledBootLine,
+  keyDisabledRefusal,
+  type AiDisabledReason,
+  type AiMode,
+  type AiPreferences,
+  type AiProvider,
+  type AiUnavailableCode,
+  type BudgetCaps,
+  type BudgetStatus,
+  type CircuitBreakerState,
+  type ContractValidationResult,
+  type GatewayContentParseState,
+  type GatewayMessage,
+  type GatewayOutputState,
+  type GatewayOutputStrategy,
+  type GatewayRequest,
+  type GatewayResponse,
+  type GatewayResponseFormat,
+  type GatewayToolCall,
+  type GatewayToolDefinition,
+  type ModelStrategy,
+  type ProviderBudgetStatus,
+  type ProviderHealth,
+  type ProviderMetrics,
+  type StreamChunk,
+  type TaskCategory,
+} from './model-gateway.types';
+export {
+  ALL_PROVIDERS,
+  ANTHROPIC_CACHE_MIN_CHARS,
+  KEY_DISABLED_NOT_COVERED,
+  SELECTABLE_PROVIDERS,
+  keyDisabledBootLine,
+  keyDisabledRefusal,
+  type AiDisabledReason,
+  type AiMode,
+  type AiPreferences,
+  type AiProvider,
+  type AiUnavailableCode,
+  type BudgetCaps,
+  type BudgetStatus,
+  type ContractValidationResult,
+  type GatewayContentParseState,
+  type GatewayMessage,
+  type GatewayOutputState,
+  type GatewayOutputStrategy,
+  type GatewayRequest,
+  type GatewayResponse,
+  type GatewayResponseFormat,
+  type GatewayToolCall,
+  type GatewayToolDefinition,
+  type ModelStrategy,
+  type ProviderBudgetStatus,
+  type ProviderHealth,
+  type StreamChunk,
+  type TaskCategory,
+};
+import {
+  buildAnthropicMessages,
+  buildAnthropicToolSchema,
+  buildOpenAiCompatTool,
+  buildOpenAiCompatTools,
+  normalizeGatewayMessages,
+  parseAnthropicToolArguments,
+} from './model-gateway-anthropic-codec';
+import {
+  buildBudgetStatus,
+  byokKeyForProvider,
+  decryptGatewaySecret,
+  encryptGatewaySecret,
+  fetchCurrentMonthSpend,
+  filterCandidatesByBudget,
+  getProviderBudgetCap,
+  hasBudgetCaps,
+  mergeRoutingTableWithDefaults,
+  safeDecryptGatewaySecret,
+} from './model-gateway-budget.helper';
+import { GatewayCircuitBreaker } from './model-gateway-circuit-breaker';
 
 const PROVIDER_DEFAULT_MODEL: Partial<Record<AiProvider, string>> = {
   openai: 'gpt-4o',
@@ -488,12 +155,6 @@ const PROVIDER_DEFAULT_MODEL: Partial<Record<AiProvider, string>> = {
   kimi: 'moonshot-v1-32k',
   google: 'gemini-2.0-flash',
 };
-
-const DEFAULT_PREFERENCES: AiPreferences = {
-  aiMode: 'balanced',
-};
-
-const BUDGET_NEAR_LIMIT_THRESHOLD = 0.85;
 
 // The price table and priceFor live in llm-cost.service.ts (RR-UNKNOWN-COST-NOT-ZERO):
 // one table, imported above, never a zero for an unknown model.
@@ -759,27 +420,18 @@ const DEFAULT_ROUTING_TABLE: Record<AiMode, Record<TaskCategory, ModelStrategy>>
   },
 };
 
-interface ProviderMetrics {
-  totalCalls: number;
-  totalErrors: number;
-  latencies: number[];
-  lastErrorAt: Date | null;
-  lastFailureClass: ProviderFailureClass | null;
-}
-
-interface CircuitBreakerState {
-  failures: number;
-  lastFailureAt: Date | null;
-  openUntil: Date | null;
-}
-
 function buildOpenAiCompatParams(
-  provider: string, model: string, messages: GatewayMessage[], request: GatewayRequest,
+  provider: string,
+  model: string,
+  messages: GatewayMessage[],
+  request: GatewayRequest,
 ): { params: OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming; outputStrategy: GatewayOutputStrategy } {
   const prepared = prepareProviderResponseFormat(provider, messages, request.responseFormat);
   const params: OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming = {
-    model, messages: prepared.messages as OpenAI.Chat.Completions.ChatCompletionMessageParam[],
-    max_tokens: request.maxTokens ?? 500, temperature: request.temperature ?? 0.7,
+    model,
+    messages: prepared.messages as OpenAI.Chat.Completions.ChatCompletionMessageParam[],
+    max_tokens: request.maxTokens ?? 500,
+    temperature: request.temperature ?? 0.7,
   };
   if (prepared.responseFormatParam) {
     params.response_format = prepared.responseFormatParam as unknown as OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming['response_format'];
@@ -788,13 +440,19 @@ function buildOpenAiCompatParams(
 }
 
 function buildOpenAiCompatStreamParams(
-  provider: string, model: string, messages: GatewayMessage[], request: GatewayRequest,
+  provider: string,
+  model: string,
+  messages: GatewayMessage[],
+  request: GatewayRequest,
 ): { params: OpenAI.Chat.Completions.ChatCompletionCreateParamsStreaming; outputStrategy: GatewayOutputStrategy } {
   const prepared = prepareProviderResponseFormat(provider, messages, request.responseFormat);
   const params: OpenAI.Chat.Completions.ChatCompletionCreateParamsStreaming = {
-    model, messages: prepared.messages as OpenAI.Chat.Completions.ChatCompletionMessageParam[],
-    max_tokens: request.maxTokens ?? 500, temperature: request.temperature ?? 0.7,
-    stream: true, stream_options: { include_usage: true },
+    model,
+    messages: prepared.messages as OpenAI.Chat.Completions.ChatCompletionMessageParam[],
+    max_tokens: request.maxTokens ?? 500,
+    temperature: request.temperature ?? 0.7,
+    stream: true,
+    stream_options: { include_usage: true },
   };
   if (prepared.responseFormatParam) {
     params.response_format = prepared.responseFormatParam as unknown as OpenAI.Chat.Completions.ChatCompletionCreateParamsStreaming['response_format'];
@@ -808,19 +466,12 @@ export class ModelGatewayService {
 
   private readonly openai: OpenAI;
   private readonly providerClients = new Map<AiProvider, { configured: boolean }>();
-  private readonly providerMetrics = new Map<AiProvider, ProviderMetrics>();
-  /** Circuits of the platform's env keys, one per provider. */
-  private readonly circuitBreakers = new Map<AiProvider, CircuitBreakerState>();
-  /**
-   * Circuits of business-supplied (BYOK) keys, one per credential (R0-07 review
-   * ST-1). A circuit belongs to the credential that failed: a business that
-   * saves a revoked or junk key opens only that key's circuit, so it can never
-   * make the platform key - or another business's key - look unavailable, and a
-   * failing platform key does not stop a business whose own key works. Keyed by
-   * provider and a SHA-256 digest of the key, never the key itself. An entry is
-   * dropped on success and when its cooldown expires; the map is capped.
-   */
-  private readonly byokCircuitBreakers = new Map<string, CircuitBreakerState>();
+  private readonly breaker = new GatewayCircuitBreaker(this.logger, (p, ctx) =>
+    this.resolveOpensourceAlias(p, ctx),
+  );
+  private readonly providerMetrics: Map<AiProvider, ProviderMetrics> = this.breaker.providerMetrics;
+  private readonly circuitBreakers: Map<AiProvider, CircuitBreakerState> = this.breaker.circuitBreakers;
+  private readonly byokCircuitBreakers: Map<string, CircuitBreakerState> = this.breaker.byokCircuitBreakers;
   private readonly preferencesCache = new Map<string, { data: AiPreferences; expiresAt: number }>();
   private readonly encryptionKey: Buffer;
   private readonly byokEncryptionAvailable: boolean;
@@ -831,10 +482,6 @@ export class ModelGatewayService {
   private static readonly PREFERENCES_TTL_MS = 120_000;
   private static readonly MAX_RETRIES = 2;
   private static readonly RETRY_DELAY_MS = 500;
-  private static readonly CIRCUIT_BREAKER_FAILURE_THRESHOLD = 3;
-  private static readonly CIRCUIT_BREAKER_COOLDOWN_MS = 5 * 60 * 1000; // 5 minutes
-  private static readonly MAX_BYOK_CIRCUITS = 10_000;
-  private static readonly ENCRYPTION_ALGORITHM = 'aes-256-gcm';
   /** V1-24: whether this process has logged the KEY_DISABLED boot line. */
   private static keyDisabledAnnounced = false;
   /** RR-OPENSOURCE-PROVIDER-SPLIT: warn at most once per gateway instance when deprecated 'opensource' alias is resolved. */
@@ -929,21 +576,6 @@ export class ModelGatewayService {
     this.providerClients.set('openrouter', {
       configured: !!process.env.OPENROUTER_API_KEY,
     });
-
-    for (const provider of ALL_PROVIDERS) {
-      this.providerMetrics.set(provider, {
-        totalCalls: 0,
-        totalErrors: 0,
-        latencies: [],
-        lastErrorAt: null,
-        lastFailureClass: null,
-      });
-      this.circuitBreakers.set(provider, {
-        failures: 0,
-        lastFailureAt: null,
-        openUntil: null,
-      });
-    }
   }
 
   private validateContract(
@@ -969,25 +601,11 @@ export class ModelGatewayService {
   }
 
   private encryptSecret(plaintext: string): string {
-    const iv = randomBytes(16);
-    const cipher = createCipheriv(ModelGatewayService.ENCRYPTION_ALGORITHM, this.encryptionKey, iv);
-    let encrypted = cipher.update(plaintext, 'utf8', 'hex');
-    encrypted += cipher.final('hex');
-    const authTag = cipher.getAuthTag().toString('hex');
-    return `${iv.toString('hex')}:${authTag}:${encrypted}`;
+    return encryptGatewaySecret(plaintext, this.encryptionKey);
   }
 
   private decryptSecret(ciphertext: string): string {
-    const parts = ciphertext.split(':');
-    if (parts.length !== 3) return '';
-    const [ivHex, authTagHex, encryptedHex] = parts;
-    const iv = Buffer.from(ivHex, 'hex');
-    const authTag = Buffer.from(authTagHex, 'hex');
-    const decipher = createDecipheriv(ModelGatewayService.ENCRYPTION_ALGORITHM, this.encryptionKey, iv);
-    decipher.setAuthTag(authTag);
-    let decrypted = decipher.update(encryptedHex, 'hex', 'utf8');
-    decrypted += decipher.final('utf8');
-    return decrypted;
+    return decryptGatewaySecret(ciphertext, this.encryptionKey);
   }
 
   /**
@@ -2330,19 +1948,11 @@ export class ModelGatewayService {
   }
 
   private hasBudgetCaps(caps?: BudgetCaps): boolean {
-    if (!caps) return false;
-    return !!(caps.monthlyOverall || caps.monthlyOpenai || caps.monthlyAnthropic || caps.monthlyXai || caps.monthlyKimi);
+    return hasBudgetCaps(caps);
   }
 
   private getProviderBudgetCap(provider: AiProvider, caps?: BudgetCaps): number | undefined {
-    if (!caps) return undefined;
-    switch (provider) {
-      case 'openai': return caps.monthlyOpenai;
-      case 'anthropic': return caps.monthlyAnthropic;
-      case 'xai': return caps.monthlyXai;
-      case 'kimi': return caps.monthlyKimi;
-      default: return undefined;
-    }
+    return getProviderBudgetCap(provider, caps);
   }
 
   private filterCandidatesByBudget(
@@ -2351,104 +1961,17 @@ export class ModelGatewayService {
     spendByProvider?: Record<string, number>,
     totalSpend?: number,
   ): Array<{ provider: AiProvider; model: string }> {
-    if (!budgetCaps || !this.hasBudgetCaps(budgetCaps) || !spendByProvider) {
-      return candidates;
-    }
-
-    if (budgetCaps.monthlyOverall && totalSpend !== undefined && totalSpend >= budgetCaps.monthlyOverall) {
-      this.logger.warn(`Overall monthly budget cap ($${budgetCaps.monthlyOverall}) reached. Total spend: $${totalSpend.toFixed(4)}`);
-      return [];
-    }
-
-    return candidates.filter(candidate => {
-      const providerCap = this.getProviderBudgetCap(candidate.provider, budgetCaps);
-      if (providerCap === undefined) return true;
-      const providerSpend = spendByProvider[candidate.provider] || 0;
-      if (providerSpend >= providerCap) {
-        this.logger.warn(
-          `Provider ${candidate.provider} over budget cap ($${providerCap}). Spend: $${providerSpend.toFixed(4)}`,
-        );
-        return false;
-      }
-      return true;
-    });
+    return filterCandidatesByBudget(candidates, budgetCaps, spendByProvider, totalSpend, this.logger);
   }
 
   async getCurrentMonthSpend(businessId: string): Promise<{ total: number; byProvider: Record<string, number> }> {
-    const startOfMonth = new Date();
-    startOfMonth.setDate(1);
-    startOfMonth.setHours(0, 0, 0, 0);
-
-    const [totalAgg, byProviderRaw] = await Promise.all([
-      this.prisma.client.aiUsageLog.aggregate({
-        where: { businessId, createdAt: { gte: startOfMonth } },
-        _sum: { estimatedCost: true },
-      }),
-      (this.prisma.client.aiUsageLog.groupBy as any)({
-        by: ['provider'],
-        where: { businessId, createdAt: { gte: startOfMonth } },
-        _sum: { estimatedCost: true },
-      }),
-    ]);
-
-    const byProvider: Record<string, number> = {};
-    for (const row of byProviderRaw as any[]) {
-      byProvider[row.provider] = Number(row._sum?.estimatedCost ?? 0);
-    }
-
-    return {
-      total: Number(totalAgg._sum.estimatedCost ?? 0),
-      byProvider,
-    };
+    return fetchCurrentMonthSpend(this.prisma, businessId);
   }
 
   async getBudgetStatus(businessId: string): Promise<BudgetStatus> {
     const preferences = await this.getPreferences(businessId);
-    const budgetCaps = preferences.budgetCaps;
     const spend = await this.getCurrentMonthSpend(businessId);
-
-    const now = new Date();
-    const periodStart = new Date(now.getFullYear(), now.getMonth(), 1);
-    // Rows priced at the fallback rate this month: shown beside the total, never folded into it silently.
-    const unpricedCalls = await this.prisma.client.aiUsageLog.count({
-      where: { businessId, createdAt: { gte: periodStart }, metadata: { path: ['costStatus'], equals: 'unpriced_estimate' } },
-    });
-    const periodEnd = new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59);
-
-    const overallCap = budgetCaps?.monthlyOverall ?? null;
-    const overallUtilization = overallCap ? (spend.total / overallCap) * 100 : null;
-
-    const byProvider: ProviderBudgetStatus[] = (['openai', 'anthropic', 'xai', 'kimi'] as AiProvider[]).map(provider => {
-      const cap = this.getProviderBudgetCap(provider, budgetCaps) ?? null;
-      const providerSpend = spend.byProvider[provider] || 0;
-      const remaining = cap !== null ? Math.max(0, cap - providerSpend) : null;
-      const utilizationPct = cap !== null && cap > 0 ? (providerSpend / cap) * 100 : null;
-
-      return {
-        provider,
-        budgetCap: cap,
-        spent: Math.round(providerSpend * 10000) / 10000,
-        remaining: remaining !== null ? Math.round(remaining * 10000) / 10000 : null,
-        utilizationPct: utilizationPct !== null ? Math.round(utilizationPct * 100) / 100 : null,
-        isOverBudget: cap !== null && providerSpend >= cap,
-        isNearLimit: cap !== null && utilizationPct !== null && utilizationPct >= BUDGET_NEAR_LIMIT_THRESHOLD * 100,
-      };
-    });
-
-    return {
-      overall: {
-        budgetCap: overallCap,
-        spent: Math.round(spend.total * 10000) / 10000,
-        remaining: overallCap !== null ? Math.round(Math.max(0, overallCap - spend.total) * 10000) / 10000 : null,
-        utilizationPct: overallUtilization !== null ? Math.round(overallUtilization * 100) / 100 : null,
-        isOverBudget: overallCap !== null && spend.total >= overallCap,
-        isNearLimit: overallCap !== null && overallUtilization !== null && overallUtilization >= BUDGET_NEAR_LIMIT_THRESHOLD * 100,
-      },
-      byProvider,
-      unpricedCalls,
-      periodStart,
-      periodEnd,
-    };
+    return buildBudgetStatus(this.prisma, businessId, preferences.budgetCaps, spend);
   }
 
   private getLifecycleCatalog(): readonly ModelLifecycleEntry[] {
@@ -2562,26 +2085,12 @@ export class ModelGatewayService {
     return this.isProviderConfigured(provider, preferences) && !this.isCircuitOpen(provider, preferences);
   }
 
-  /** The business's own key for this provider, which dispatch uses in place of the platform's. */
   private byokKeyFor(provider: AiProvider, preferences: AiPreferences): string | undefined {
-    switch (provider) {
-      case 'openai': return preferences.byokOpenai;
-      case 'anthropic': return preferences.byokAnthropic;
-      case 'xai': return preferences.byokXai;
-      case 'kimi': return preferences.byokKimi;
-      case 'google': return preferences.byokGoogle;
-      case 'native': return preferences.byokNative;
-      default: return undefined;
-    }
+    return byokKeyForProvider(provider, preferences);
   }
 
-  /**
-   * The BYOK circuit id of the credential a dispatch to this provider would use,
-   * or null when it would use the platform's env key (circuit: `circuitBreakers`).
-   */
   private byokCircuitId(provider: AiProvider, preferences?: AiPreferences): string | null {
-    const key = preferences ? this.byokKeyFor(provider, preferences) : undefined;
-    return key ? `${provider}:${createHash('sha256').update(key).digest('hex')}` : null;
+    return this.breaker.byokCircuitId(provider, preferences);
   }
 
   /** A key (env or BYOK) or base URL exists for this provider; says nothing about its circuit. */
@@ -2637,31 +2146,8 @@ export class ModelGatewayService {
     return target;
   }
 
-  /**
-   * Whether the circuit of the credential a dispatch would use is open. Without
-   * preferences (provider health), the platform key's circuit.
-   */
   private isCircuitOpen(provider: AiProvider, preferences?: AiPreferences): boolean {
-    const canonical = this.resolveOpensourceAlias(provider, 'circuit');
-    const byokId = this.byokCircuitId(canonical, preferences);
-    const state = byokId ? this.byokCircuitBreakers.get(byokId) : this.circuitBreakers.get(canonical);
-    if (!state) return false;
-
-    if (state.openUntil && state.openUntil.getTime() > Date.now()) {
-      return true;
-    }
-
-    // Reset expired open state
-    if (state.openUntil && state.openUntil.getTime() <= Date.now()) {
-      if (byokId) {
-        this.byokCircuitBreakers.delete(byokId);
-      } else {
-        state.openUntil = null;
-        state.failures = 0;
-      }
-    }
-
-    return false;
+    return this.breaker.isCircuitOpen(provider, preferences);
   }
 
   private async executeWithRetries(
@@ -2768,310 +2254,31 @@ export class ModelGatewayService {
   }
 
   private normalizeMessages(messages: GatewayMessage[], provider: AiProvider): GatewayMessage[] {
-    if (provider === 'openai' || provider === 'xai' || provider === 'kimi' || provider === 'google' || provider === 'native' || provider === 'ollama' || provider === 'openrouter' || provider === 'opensource') {
-      return messages;
-    }
-
-    if (provider === 'anthropic') {
-      return messages.map(msg => {
-        if (msg.role === 'system') {
-          return msg;
-        }
-        return msg;
-      });
-    }
-
-    return messages;
+    return normalizeGatewayMessages(messages, provider);
   }
 
-  private toAnthropicContent(
-    content: GatewayMessage['content'],
-  ): string | Array<Record<string, unknown>> {
-    if (!content) return '';
-    if (typeof content === 'string') return content;
-    if (!Array.isArray(content)) return String(content);
-
-    const blocks: Array<Record<string, unknown>> = [];
-    for (const part of content) {
-      if (part.type === 'text' && typeof part.text === 'string') {
-        blocks.push({ type: 'text', text: part.text });
-      } else if (part.type === 'image_url' && part.image_url?.url) {
-        const url = part.image_url.url;
-        if (url.startsWith('data:')) {
-          const match = /^data:([^;]+);base64,(.+)$/.exec(url);
-          if (match) {
-            blocks.push({
-              type: 'image',
-              source: { type: 'base64', media_type: match[1], data: match[2] },
-            });
-          } else {
-            blocks.push({ type: 'text', text: '[Unsupported image data URL]' });
-          }
-        } else {
-          blocks.push({ type: 'image', source: { type: 'url', url } });
-        }
-      } else {
-        blocks.push({ type: 'text', text: JSON.stringify(part) });
-      }
-    }
-    return blocks;
+  private parseAnthropicToolArguments(rawArgs: unknown) {
+    return parseAnthropicToolArguments(rawArgs);
   }
 
-  private sanitizeAnthropicToolObject(value: unknown, depth = 0): unknown {
-    if (depth > 32 || value === null || typeof value !== 'object') {
-      return value;
-    }
-    if (Array.isArray(value)) {
-      return value.map((item) => this.sanitizeAnthropicToolObject(item, depth + 1));
-    }
-    const clean: Record<string, unknown> = {};
-    for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
-      if (k === '__proto__' || k === 'constructor' || k === 'prototype') {
-        continue;
-      }
-      clean[k] = this.sanitizeAnthropicToolObject(v, depth + 1);
-    }
-    return clean;
-  }
-
-  private formatUnparseableToolArgs(raw: string): string {
-    const MAX_LEN = 8_192;
-    const bounded = raw.length > MAX_LEN ? `${raw.slice(0, MAX_LEN)}...[truncated]` : raw;
-    return `[Unparseable tool arguments]: ${bounded}`;
-  }
-
-  private parseAnthropicToolArguments(rawArgs: unknown): {
-    input: Record<string, unknown>;
-    unparseableRaw: string | null;
-  } {
-    if (rawArgs == null) {
-      return { input: {}, unparseableRaw: null };
-    }
-    if (typeof rawArgs === 'object' && !Array.isArray(rawArgs)) {
-      return {
-        input: this.sanitizeAnthropicToolObject(rawArgs) as Record<string, unknown>,
-        unparseableRaw: null,
-      };
-    }
-    if (typeof rawArgs !== 'string') {
-      let serialized: string;
-      try {
-        serialized = JSON.stringify(rawArgs);
-      } catch (__nfErr) { logNonFatalError('model-gateway.service', __nfErr);
-        serialized = String(rawArgs);
-      }
-      return { input: {}, unparseableRaw: this.formatUnparseableToolArgs(serialized) };
-    }
-    const trimmed = rawArgs.trim();
-    if (!trimmed) {
-      return { input: {}, unparseableRaw: null };
-    }
-    try {
-      const parsed: unknown = JSON.parse(rawArgs, (key, val) =>
-        key === '__proto__' || key === 'constructor' || key === 'prototype' ? undefined : val,
-      );
-      if (typeof parsed === 'object' && parsed !== null && !Array.isArray(parsed)) {
-        return {
-          input: this.sanitizeAnthropicToolObject(parsed) as Record<string, unknown>,
-          unparseableRaw: null,
-        };
-      }
-      return { input: {}, unparseableRaw: this.formatUnparseableToolArgs(rawArgs) };
-    } catch (__nfErr) { logNonFatalError('model-gateway.service', __nfErr);
-      return { input: {}, unparseableRaw: this.formatUnparseableToolArgs(rawArgs) };
-    }
-  }
-
-  /**
-   * RR-STRICT-TOOL-SCHEMAS: compile a single tool's schema for non-OpenAI
-   * providers (Anthropic `input_schema` and OpenAI-compatible endpoints such as
-   * xAI, Kimi, Google Gemini, Native, and OpenRouter/Ollama). Canonical
-   * FLOW_TOOLS compile through `toProviderToolSchema(tool, 'anthropic')` so
-   * they receive closed `additionalProperties: false` schemas with original
-   * `required` fields and scalar types (never OpenAI's `strict: true` flag or
-   * forced-required null unions). Non-FLOW tools are closed recursively.
-   */
   private buildAnthropicToolSchema(tool: GatewayToolDefinition): Record<string, unknown> {
-    const flowTool = getToolByName(tool.function.name);
-    return flowTool
-      ? toProviderToolSchema(flowTool, 'anthropic').schema
-      : closeJsonSchemaObject(tool.function.parameters);
+    return buildAnthropicToolSchema(tool);
   }
 
-  /**
-   * RR-STRICT-TOOL-SCHEMAS: non-OpenAI OpenAI-compatible endpoints (xAI, Kimi,
-   * Google Gemini, Native, OpenRouter/Ollama) reject or misparse OpenAI's
-   * `strict: true` flag and `['string', 'null']` / `anyOf` null-union rewrites.
-   * Send them closed non-strict schemas without `strict: true`.
-   */
   private buildOpenAiCompatTool(
     t: GatewayToolDefinition,
   ): OpenAI.Chat.Completions.ChatCompletionTool {
-    return {
-      type: 'function' as const,
-      function: {
-        name: t.function.name,
-        description: t.function.description || '',
-        parameters: this.buildAnthropicToolSchema(t),
-      },
-    };
+    return buildOpenAiCompatTool(t);
   }
 
   private buildOpenAiCompatTools(
     tools: GatewayToolDefinition[],
   ): OpenAI.Chat.Completions.ChatCompletionTool[] {
-    return tools.map((t) => this.buildOpenAiCompatTool(t));
+    return buildOpenAiCompatTools(tools);
   }
 
-  private buildAnthropicMessages(messages: GatewayMessage[]): {
-    systemPrompt: string;
-    messages: Array<{ role: string; content: string | Array<Record<string, unknown>> }>;
-  } {
-    let systemPrompt = '';
-    const nonSystemMessages: Array<{ role: string; content: string | Array<Record<string, unknown>> }> = [];
-
-    for (const msg of messages) {
-      if (msg.role === 'system') {
-        systemPrompt += (systemPrompt ? '\n\n' : '') + (typeof msg.content === 'string' ? msg.content : '');
-      } else if (msg.role === 'tool') {
-        const toolContent =
-          typeof msg.content === 'string'
-            ? msg.content
-            : msg.content == null
-              ? ''
-              : JSON.stringify(msg.content);
-        const toolUseId = typeof msg.tool_call_id === 'string' ? msg.tool_call_id.trim() : '';
-        if (!toolUseId) {
-          // SEC-P157-1: Anthropic rejects tool_result blocks with empty tool_use_id; degrade safely to text.
-          nonSystemMessages.push({
-            role: 'user',
-            content: [{ type: 'text', text: toolContent || '[Tool result]' }],
-          });
-        } else {
-          nonSystemMessages.push({
-            role: 'user',
-            content: [
-              {
-                type: 'tool_result',
-                tool_use_id: toolUseId,
-                content: toolContent,
-              },
-            ],
-          });
-        }
-      } else if (msg.role === 'assistant' && msg.tool_calls && msg.tool_calls.length > 0) {
-        const blocks: Array<Record<string, unknown>> = [];
-        if (typeof msg.content === 'string') {
-          if (msg.content.length > 0) {
-            blocks.push({ type: 'text', text: msg.content });
-          }
-        } else if (Array.isArray(msg.content)) {
-          const mapped = this.toAnthropicContent(msg.content);
-          if (Array.isArray(mapped)) {
-            blocks.push(...mapped);
-          } else if (mapped.length > 0) {
-            blocks.push({ type: 'text', text: mapped });
-          }
-        }
-
-        const usedIds = new Set<string>();
-        let synthSeq = 0;
-        for (const tc of msg.tool_calls) {
-          if (!tc || !tc.function || typeof tc.function.name !== 'string' || !tc.function.name.trim()) {
-            continue;
-          }
-          const rawId = typeof tc.id === 'string' ? tc.id.trim() : '';
-          let toolUseId = rawId;
-          if (!toolUseId || usedIds.has(toolUseId)) {
-            do {
-              synthSeq += 1;
-              toolUseId = rawId ? `${rawId}_dedup_${synthSeq}` : `call_synth_${synthSeq}`;
-            } while (usedIds.has(toolUseId));
-          }
-          usedIds.add(toolUseId);
-
-          const { input, unparseableRaw } = this.parseAnthropicToolArguments(tc.function.arguments ?? '');
-          blocks.push({
-            type: 'tool_use',
-            id: toolUseId,
-            name: tc.function.name,
-            input,
-          });
-          if (unparseableRaw !== null) {
-            blocks.push({ type: 'text', text: unparseableRaw });
-          }
-        }
-
-        if (blocks.length > 0) {
-          nonSystemMessages.push({
-            role: 'assistant',
-            content: blocks,
-          });
-        }
-      } else {
-        nonSystemMessages.push({
-          role: msg.role === 'assistant' ? 'assistant' : 'user',
-          content: this.toAnthropicContent(msg.content),
-        });
-      }
-    }
-
-    if (nonSystemMessages.length === 0) {
-      nonSystemMessages.push({ role: 'user', content: 'Please respond.' });
-    }
-
-    const mergedMessages = this.mergeAnthropicMessages(nonSystemMessages);
-
-    if (mergedMessages.length > 0 && mergedMessages[0].role !== 'user') {
-      mergedMessages.unshift({ role: 'user', content: 'Continue.' });
-    }
-
-    return { systemPrompt, messages: mergedMessages };
-  }
-
-  private mergeAnthropicMessages(
-    messages: Array<{ role: string; content: string | Array<Record<string, unknown>> }>,
-  ): Array<{ role: string; content: string | Array<Record<string, unknown>> }> {
-    const merged: Array<{ role: string; content: string | Array<Record<string, unknown>> }> = [];
-    for (const msg of messages) {
-      const last = merged[merged.length - 1];
-      if (last && last.role === msg.role) {
-        if (typeof last.content === 'string' && typeof msg.content === 'string') {
-          last.content += '\n\n' + msg.content;
-        } else if (Array.isArray(last.content) && Array.isArray(msg.content)) {
-          last.content = [...last.content, ...msg.content];
-        } else if (typeof last.content === 'string' && Array.isArray(msg.content)) {
-          last.content =
-            last.content.length > 0
-              ? [{ type: 'text', text: last.content }, ...msg.content]
-              : [...msg.content];
-        } else if (Array.isArray(last.content) && typeof msg.content === 'string') {
-          last.content =
-            msg.content.length > 0
-              ? [...last.content, { type: 'text', text: msg.content }]
-              : [...last.content];
-        }
-      } else {
-        merged.push({
-          role: msg.role,
-          content: Array.isArray(msg.content) ? [...msg.content] : msg.content,
-        });
-      }
-    }
-
-    // SEC-P157-2: Anthropic requires tool_result blocks in a user message to precede any text/other blocks.
-    for (const msg of merged) {
-      if (msg.role === 'user' && Array.isArray(msg.content)) {
-        const hasToolResult = msg.content.some((b) => b.type === 'tool_result');
-        if (hasToolResult) {
-          const toolResults = msg.content.filter((b) => b.type === 'tool_result');
-          const others = msg.content.filter((b) => b.type !== 'tool_result');
-          msg.content = [...toolResults, ...others];
-        }
-      }
-    }
-
-    return merged;
+  private buildAnthropicMessages(messages: GatewayMessage[]) {
+    return buildAnthropicMessages(messages);
   }
 
   private async callOpenAi(
@@ -3751,12 +2958,7 @@ export class ModelGatewayService {
   }
 
   private safeDecrypt(value: string): string {
-    if (!value || !value.includes(':')) return value;
-    try {
-      return this.decryptSecret(value);
-    } catch (__nfErr) { logNonFatalError('model-gateway.service', __nfErr);
-      return value;
-    }
+    return safeDecryptGatewaySecret(value, this.encryptionKey);
   }
 
   async updatePreferences(
@@ -3841,36 +3043,7 @@ export class ModelGatewayService {
   }
 
   getProviderHealth(): ProviderHealth[] {
-    const results: ProviderHealth[] = [];
-
-    for (const provider of ALL_PROVIDERS) {
-      const config = this.providerClients.get(provider);
-      const metrics = this.providerMetrics.get(provider)!;
-      const circuitOpen = this.isCircuitOpen(provider);
-
-      const recentLatencies = metrics.latencies.slice(-100);
-      const avgLatency = recentLatencies.length > 0
-        ? recentLatencies.reduce((a, b) => a + b, 0) / recentLatencies.length
-        : 0;
-      const errorRate = metrics.totalCalls > 0
-        ? metrics.totalErrors / metrics.totalCalls
-        : 0;
-
-      results.push({
-        provider,
-        available: !!config?.configured && !circuitOpen,
-        configured: !!config?.configured,
-        circuitOpen,
-        avgLatencyMs: Math.round(avgLatency),
-        errorRate: Math.round(errorRate * 10000) / 10000,
-        lastErrorAt: metrics.lastErrorAt,
-        totalCalls: metrics.totalCalls,
-        totalErrors: metrics.totalErrors,
-        lastFailureClass: metrics.lastFailureClass,
-      });
-    }
-
-    return results;
+    return this.breaker.getProviderHealth(this.providerClients);
   }
 
   /**
@@ -4011,84 +3184,17 @@ export class ModelGatewayService {
   private mergeWithDefaults(
     stored: Record<string, Record<string, ModelStrategy>>,
   ): Record<AiMode, Record<TaskCategory, ModelStrategy>> {
-    const result = structuredClone(DEFAULT_ROUTING_TABLE);
-    for (const mode of Object.keys(stored) as AiMode[]) {
-      if (!result[mode]) continue;
-      for (const task of Object.keys(stored[mode]) as TaskCategory[]) {
-        const entry = stored[mode][task];
-        if (entry?.primary) {
-          result[mode][task] = {
-            primary: {
-              ...entry.primary,
-              provider: this.resolveOpensourceAlias(entry.primary.provider, 'routing_table'),
-            },
-            fallbacks: (entry.fallbacks ?? []).map((fb) => ({
-              ...fb,
-              provider: this.resolveOpensourceAlias(fb.provider, 'routing_table'),
-            })),
-          };
-        }
-      }
-    }
-    return result;
+    return mergeRoutingTableWithDefaults(DEFAULT_ROUTING_TABLE, stored, (p, ctx) =>
+      this.resolveOpensourceAlias(p, ctx),
+    );
   }
 
-  /**
-   * A call succeeded. With the dispatch's preferences, the success resets the
-   * circuit of the credential that was used (a BYOK success never resets the
-   * platform key's circuit); without them, the platform key's.
-   */
   private recordProviderSuccess(provider: AiProvider, latencyMs: number, preferences?: AiPreferences): void {
-    const canonical = this.resolveOpensourceAlias(provider, 'metrics');
-    const metrics = this.providerMetrics.get(canonical);
-    if (metrics) {
-      metrics.totalCalls++;
-      metrics.latencies.push(latencyMs);
-      if (metrics.latencies.length > 500) {
-        metrics.latencies = metrics.latencies.slice(-250);
-      }
-    }
-
-    // Reset circuit breaker on success
-    const byokId = this.byokCircuitId(canonical, preferences);
-    if (byokId) {
-      this.byokCircuitBreakers.delete(byokId);
-      return;
-    }
-    const circuit = this.circuitBreakers.get(canonical);
-    if (circuit) {
-      circuit.failures = 0;
-      circuit.openUntil = null;
-    }
+    this.breaker.recordSuccess(provider, latencyMs, preferences);
   }
 
-  /**
-   * A call failed. With the dispatch's preferences, the failure counts against
-   * the circuit of the credential that was used (R0-07 review ST-1): a BYOK
-   * key's failures open only that key's circuit. Without them, the platform's.
-   *
-   * Only a failure whose class says the provider or the credential cannot serve
-   * counts toward a circuit (RR-GATEWAY-TYPED-FAILURES): server, network,
-   * timeout, auth, quota_exhausted and unknown. A rate limit, a bad request or
-   * the caller's own abort is recorded in the metrics (it was a failed call)
-   * and in lastFailureClass, and leaves the circuit as it was: three 429s on
-   * the platform key must not take the provider away from every business for
-   * the cooldown.
-   */
-  /**
-   * RR-STRUCTURED-PARSE-INVALID-STATE: the provider answered (that call is
-   * already in totalCalls through recordProviderSuccess) but the answer
-   * violated the expected contract. Health shows it as an error with class
-   * 'contract_violation'; no circuit is touched and no second call is counted.
-   */
   private recordContractViolation(provider: AiProvider, preferences?: AiPreferences): void {
-    const canonical = this.resolveOpensourceAlias(provider, 'metrics');
-    const metrics = this.providerMetrics.get(canonical);
-    if (!metrics) return;
-    metrics.totalErrors++;
-    metrics.lastErrorAt = new Date();
-    // As in recordProviderError: only the platform credential's failures set the class every business sees.
-    if (!this.byokCircuitId(provider, preferences)) metrics.lastFailureClass = 'contract_violation';
+    this.breaker.recordContractViolation(provider, preferences);
   }
 
   private recordProviderError(
@@ -4096,50 +3202,11 @@ export class ModelGatewayService {
     preferences?: AiPreferences,
     failureClass: ProviderFailureClass = 'unknown',
   ): void {
-    const canonical = this.resolveOpensourceAlias(provider, 'metrics');
-    const metrics = this.providerMetrics.get(canonical);
-    const byokId = this.byokCircuitId(canonical, preferences);
-    if (metrics) {
-      metrics.totalCalls++;
-      metrics.totalErrors++;
-      metrics.lastErrorAt = new Date();
-      // The class is shown to every business: only the platform credential's failures set it.
-      if (!byokId) metrics.lastFailureClass = failureClass;
-    }
-
-    if (!failureCountsTowardCircuit(failureClass)) return;
-
-    let circuit: CircuitBreakerState | undefined;
-    if (byokId) {
-      circuit = this.byokCircuitBreakers.get(byokId);
-      if (!circuit) {
-        if (this.byokCircuitBreakers.size >= ModelGatewayService.MAX_BYOK_CIRCUITS) {
-          // Oldest first (Map keeps insertion order).
-          const oldest = this.byokCircuitBreakers.keys().next().value;
-          if (oldest !== undefined) this.byokCircuitBreakers.delete(oldest);
-        }
-        circuit = { failures: 0, lastFailureAt: null, openUntil: null };
-        this.byokCircuitBreakers.set(byokId, circuit);
-      }
-    } else {
-      circuit = this.circuitBreakers.get(canonical);
-    }
-    if (circuit) {
-      circuit.failures++;
-      circuit.lastFailureAt = new Date();
-
-      if (circuit.failures >= ModelGatewayService.CIRCUIT_BREAKER_FAILURE_THRESHOLD) {
-        circuit.openUntil = new Date(Date.now() + ModelGatewayService.CIRCUIT_BREAKER_COOLDOWN_MS);
-        this.logger.warn(
-          `Circuit breaker opened for ${canonical}${byokId ? " (a business's own key)" : ''} after ${failureClass} until ${circuit.openUntil.toISOString()}`,
-        );
-      }
-    }
+    this.breaker.recordError(provider, preferences, failureClass);
   }
 
-  /** Whether an attempt is retried in place: by the failure's class, never by a bare substring. */
   private isRetryable(error: unknown): boolean {
-    return failureIsRetryable(classifyProviderFailure(error));
+    return this.breaker.isRetryable(error);
   }
 
   private delay(ms: number): Promise<void> {

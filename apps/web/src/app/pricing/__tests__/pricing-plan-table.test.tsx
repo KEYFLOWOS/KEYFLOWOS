@@ -18,7 +18,7 @@
 import { describe, it, expect, afterEach } from "vitest";
 import { render, screen, cleanup, fireEvent } from "@testing-library/react";
 import PricingPage from "../page";
-import { PLANS, TRIAL_DURATION_DAYS } from "../../../../../server/src/modules/subscriptions/plans";
+import { PLANS, TRIAL_DURATION_DAYS } from "@keyflow/shared";
 import { forbiddenPlanCopyIn } from "@/test/plan-copy";
 
 const ORDER = ["FREE", "FLOW", "KEYFLOW"] as const;

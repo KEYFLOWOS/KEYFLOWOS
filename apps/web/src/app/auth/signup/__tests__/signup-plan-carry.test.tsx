@@ -40,7 +40,7 @@ vi.mock("next/navigation", () => ({
 import AuthSignup from "../page";
 import PricingPage from "../../../pricing/page";
 import { signUpThrough } from "./signup-flow";
-import { PLANS } from "../../../../../../server/src/modules/subscriptions/plans";
+import { PLANS } from "@keyflow/shared";
 
 const KEY = "kf_signup_choice";
 const LINE = /^Plan picked on the pricing page: /;

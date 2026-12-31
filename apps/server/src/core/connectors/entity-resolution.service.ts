@@ -12,7 +12,7 @@ import {
   type EntityResolutionDecision,
 } from '@keyflow/shared';
 import { PrismaService } from '../prisma/prisma.service';
-import { contactPhoneRead, livePhoneKeyHolderIds } from '../../modules/crm/crm-duplicate.util';
+import { contactPhoneRead, livePhoneKeyHolderIds } from '../crm/crm-phone-key.util';
 
 export interface ExternalEntity {
   source: string;
