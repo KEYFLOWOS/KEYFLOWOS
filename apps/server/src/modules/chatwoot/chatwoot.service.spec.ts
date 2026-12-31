@@ -35,7 +35,9 @@ describe('Wave 3C: ChatwootController & ChatwootService security hardening', () 
   });
 
   it('fences untrusted customer content, strips closing fence tags, and truncates oversized messages before flow.chat', async () => {
-    const flow = { chat: vi.fn(async () => ({ reply: 'Safe reply' })) };
+    const flow = {
+      chat: vi.fn<(...args: unknown[]) => Promise<{ reply: string }>>(async () => ({ reply: 'Safe reply' })),
+    };
     const service = new ChatwootService(flow as never);
     vi.spyOn(service, 'sendMessage').mockResolvedValue(undefined);
 
@@ -50,7 +52,7 @@ describe('Wave 3C: ChatwootController & ChatwootService security hardening', () 
 
     expect(res).toEqual({ handled: true });
     expect(flow.chat).toHaveBeenCalledTimes(1);
-    const promptSent = flow.chat.mock.calls[0][1] as string;
+    const promptSent = String(flow.chat.mock.calls[0]?.[1] ?? '');
     expect(promptSent).toContain('SECURITY BOUNDARY:');
     expect(promptSent).toContain('<untrusted_customer_message trust="data_only"');
     // Closing tag count must be strictly 1 (the wrapper's own closing tag — injected tag was neutralized).

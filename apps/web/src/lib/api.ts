@@ -138,10 +138,12 @@ const DEFAULT_TIMEOUT_MS = 30_000;
  * founder's session cookie to public endpoints and violates CORS whenever an
  * endpoint or edge cache answers with `Access-Control-Allow-Origin: *`.
  */
+const PUBLIC_API_PATH_RE = /(?:^|\/)public\/|^\/identity\/businesses\/slug\//;
+
 function isPublicUnauthenticatedApiUrl(url: string): boolean {
   const withoutOrigin = url.replace(/^https?:\/\/[^/]+/i, "");
   const pathname = withoutOrigin.split(/[?#]/, 1)[0] ?? "";
-  return pathname.includes("/public/") || pathname.startsWith("/identity/businesses/slug/");
+  return PUBLIC_API_PATH_RE.test(pathname);
 }
 
 function fetchWithTimeout(

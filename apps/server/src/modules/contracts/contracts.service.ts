@@ -1,4 +1,5 @@
-import { Injectable, Inject, Logger, NotFoundException, BadRequestException } from '@nestjs/common';
+import { Injectable, Inject, Logger, NotFoundException, BadRequestException, Optional, ServiceUnavailableException } from '@nestjs/common';
+import { ModuleRef } from '@nestjs/core';
 import { OnEvent } from '@nestjs/event-emitter';
 import type { ContractStatus, ContractAlertType, Prisma } from '@prisma/client';
 import { EventEmitter2 } from '@nestjs/event-emitter';
@@ -42,9 +43,30 @@ export class ContractsService {
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
-    @Inject(DOCUMENT_INTELLIGENCE_PORT) private readonly docIntel: DocumentIntelligencePort,
+    @Optional() @Inject(DOCUMENT_INTELLIGENCE_PORT) private readonly docIntel: DocumentIntelligencePort | undefined,
     @Inject(EventEmitter2) private readonly events: EventEmitter2,
+    @Inject(ModuleRef) private readonly moduleRef?: ModuleRef,
   ) {}
+
+  private async resolveDocIntel(): Promise<DocumentIntelligencePort> {
+    if (this.docIntel) return this.docIntel;
+    if (this.moduleRef) {
+      try {
+        const viaPort = this.moduleRef.get<DocumentIntelligencePort>(DOCUMENT_INTELLIGENCE_PORT, { strict: false });
+        if (viaPort) return viaPort;
+      } catch (err) {
+        void err;
+      }
+      try {
+        const { DocumentIntelligenceService } = await import('../ai/document-intelligence.service');
+        const viaClass = this.moduleRef.get<DocumentIntelligencePort>(DocumentIntelligenceService, { strict: false });
+        if (viaClass) return viaClass;
+      } catch (err) {
+        void err;
+      }
+    }
+    throw new ServiceUnavailableException('Document intelligence service is unavailable');
+  }
 
   async listContracts(businessId: string, filters: ContractListFilters = {}) {
     const take = Math.min(filters.limit ?? 50, 200);
@@ -333,7 +355,8 @@ export class ContractsService {
     const contract = await this.getContract(businessId, contractId);
 
     const request = await this.buildExtractionRequest(businessId, dto);
-    const result = await this.docIntel.extractFromDocument(request);
+    const docIntel = await this.resolveDocIntel();
+    const result = await docIntel.extractFromDocument(request);
 
     if (result.documentType !== 'contract' || !result.contractData) {
       // W11-DISPATCH-REFUSAL-FINAL review SEC2-1 (D-134): the same 400 either way, as the route answers

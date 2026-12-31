@@ -40,7 +40,7 @@ let adapter: PrismaPg | null = null;
 let pool: InstanceType<typeof Pool> | null = null;
 
 if (connectionString) {
-  const poolMax = Math.max(5, Math.min(100, Number(process.env.PG_POOL_MAX) || 30));
+  const poolMax = Math.max(5, Math.min(100, Number(process.env.PG_POOL_MAX) || 20));
   const statementTimeoutMs = Math.max(1000, Number(process.env.PG_STATEMENT_TIMEOUT_MS) || 30_000);
   const idleInTxTimeoutMs = Math.max(1000, Number(process.env.PG_IDLE_IN_TX_TIMEOUT_MS) || 15_000);
 

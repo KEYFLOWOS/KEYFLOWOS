@@ -14,7 +14,7 @@ describe('Wave 3A: AI Gateway Upstream Timeouts, SDK Pooling & CaMeL Tool-Output
   });
 
   it('ModelGatewayService configures finite timeouts & maxRetries=0 on default and pooled OpenAI clients and caps pool at 64', () => {
-    const gateway = new ModelGatewayService({ client: {} } as never);
+    const gateway = new ModelGatewayService({ client: {} } as never, {} as never, {} as never);
     const defaultClient = (gateway as any).openai;
     expect(defaultClient.timeout).toBeGreaterThanOrEqual(5_000);
     expect(defaultClient.maxRetries).toBe(0);

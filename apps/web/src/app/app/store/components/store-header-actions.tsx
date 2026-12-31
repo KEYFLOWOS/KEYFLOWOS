@@ -63,12 +63,22 @@ export function StoreHeaderActions({
 
   useEffect(() => {
     if (!publicUrl) return;
+    let cancelled = false;
     QRCode.toDataURL(publicUrl, {
       width: 200,
       margin: 2,
       color: { dark: "#000000", light: "#ffffff" },
       errorCorrectionLevel: "M",
-    }).then(setQrDataUrl).catch(() => setQrDataUrl(""));
+    })
+      .then((url) => {
+        if (!cancelled) setQrDataUrl(url);
+      })
+      .catch(() => {
+        if (!cancelled) setQrDataUrl("");
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [publicUrl]);
 
   const copyPublicLink = useCallback(() => {

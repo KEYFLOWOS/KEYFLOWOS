@@ -599,9 +599,9 @@ export class FlowOrchestratorService implements OnModuleInit {
   private getCommandService() {
     return this.moduleRef.get(CommandService, { strict: false });
   }
-  private getCommunications() {
-    return this.moduleRef.get<CommunicationsPort>(COMMUNICATIONS_PORT, { strict: false });
-  }
+  private async getCommunications(): Promise<CommunicationsPort> {
+    try { const p = this.moduleRef.get<CommunicationsPort>(COMMUNICATIONS_PORT, { strict: false }); if (p) return p; } catch (err) { void err; }
+    const { CommunicationsService } = await import('../communications/communications.service'); return this.moduleRef.get<CommunicationsPort>(CommunicationsService, { strict: false }); }
   private getKeyInbox() {
     return this.moduleRef.get(KeyInboxService, { strict: false });
   }
@@ -7025,7 +7025,7 @@ ${triage.standingContext}`;
         // (channelRecipients). It named none, and KEY sent the owner's PRIVATE contacts for an ADMIN who may not
         // open them. A run with no member is held to the binder alone, as the scheduled digest is.
         const sender = await this.contactBindMember(businessId, action);
-        const result = await this.getCommunications().sendBroadcast({
+        const result = await (await this.getCommunications()).sendBroadcast({
           businessId,
           segment: args.segment,
           channel: args.channel,

@@ -16,12 +16,12 @@ import { PlanLimitGuard, RequirePlanLimit } from '../subscriptions/plan-limit.gu
 export class ExpensesController {
   constructor(
     @Inject(ExpensesService) private readonly expenses: ExpensesService,
-    @Optional() @Inject(DOCUMENT_INTELLIGENCE_PORT) private readonly injectedDocIntel?: DocumentIntelligencePort,
+    @Optional() @Inject(DOCUMENT_INTELLIGENCE_PORT) private readonly docIntel?: DocumentIntelligencePort,
     @Inject(ModuleRef) private readonly moduleRef?: ModuleRef,
   ) {}
 
   private async resolveDocIntel(): Promise<DocumentIntelligencePort> {
-    if (this.injectedDocIntel) return this.injectedDocIntel;
+    if (this.docIntel) return this.docIntel;
     if (this.moduleRef) {
       try {
         const viaPort = this.moduleRef.get<DocumentIntelligencePort>(DOCUMENT_INTELLIGENCE_PORT, { strict: false });
