@@ -113,6 +113,10 @@ export interface BlueprintIntegrityPort {
     genomeIntegrity: number;
     genomeDnaScores: Record<string, number>;
   }>;
+  inferFromOnboarding?(
+    businessId: string,
+    answers: Record<string, unknown>,
+  ): Promise<unknown>;
 }
 
 export interface IdentityBootstrapPort {
@@ -162,6 +166,55 @@ export interface GoogleTokenPort {
 }
 
 export interface ProjectsPort {
+  createProject(
+    businessId: string,
+    body: {
+      name: string;
+      description?: string;
+      contactId?: string;
+      dueDate?: string;
+      priority?: string;
+      status?: string;
+      color?: string;
+    },
+  ): Promise<unknown>;
+  updateProject(
+    businessId: string,
+    projectId: string,
+    body: Record<string, unknown>,
+  ): Promise<unknown>;
+  deleteProject(businessId: string, projectId: string): Promise<unknown>;
+  listProjects(businessId: string): Promise<any[]>;
+  createMilestone(
+    projectId: string,
+    businessId: string,
+    data: {
+      title: string;
+      description?: string;
+      amount?: number;
+      dueDate?: string;
+    },
+  ): Promise<unknown>;
+  updateMilestone(
+    milestoneId: string,
+    projectId: string,
+    businessId: string,
+    data: {
+      title?: string;
+      description?: string;
+      amount?: number;
+      dueDate?: string | null;
+      completedAt?: string | null;
+      invoiceId?: string | null;
+    },
+  ): Promise<unknown>;
+  updateTaskStatus(
+    businessId: string,
+    taskId: string,
+    status: string,
+    position?: number,
+    actorId?: string | null,
+  ): Promise<unknown>;
   addTask(
     businessId: string,
     projectId: string,
@@ -282,14 +335,40 @@ export interface CalendarPort {
 
 export interface DelegationLoopPort {
   ensureLoopsForBusiness(businessId: string): Promise<unknown>;
-  getLoops(businessId: string): Promise<Array<{ id: string; loopType: string } & Record<string, unknown>>>;
+  getLoops(
+    businessId: string,
+  ): Promise<Array<{ id: string; loopType: string; enabled?: boolean } & Record<string, unknown>>>;
+  getLoopDefinitions(): Array<{
+    loopType: string;
+    name: string;
+    description: string;
+    riskTier: number;
+    defaultIntervalMin: number;
+    defaultConfig: Record<string, unknown>;
+  }>;
   runLoop(
     businessId: string,
     loopId: string,
   ): Promise<{ runId: string; status: string; itemsMatched: number; actionsCreated: number }>;
+  updateLoop(
+    businessId: string,
+    loopId: string,
+    updates: { enabled?: boolean; config?: Record<string, unknown>; intervalMin?: number },
+  ): Promise<unknown>;
 }
 
 export interface AutopilotPort {
+  getAllTasks(businessId: string, status?: string): Promise<any[]>;
+  approveTask(taskId: string, businessId: string, approvedBy?: string): Promise<unknown>;
+  denyTask(taskId: string, businessId: string, deniedBy?: string): Promise<unknown>;
+  updateTaskStatus(
+    taskId: string,
+    businessId: string,
+    status: string,
+    executedBy?: string,
+  ): Promise<unknown>;
+  getTaskStats(businessId: string): Promise<any>;
+  getCriticalAlerts(businessId: string): Promise<any>;
   createTask(input: {
     businessId: string;
     title: string;

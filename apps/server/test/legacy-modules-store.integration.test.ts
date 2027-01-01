@@ -99,6 +99,7 @@ beforeAll(async () => {
       { provide: IdentitySignupService, useValue: {} },
       { provide: BusinessContextService, useValue: {} },
       { provide: AiUsageService, useValue: {} },
+      { provide: Symbol.for('KEYFLOWOS.PORT.AI_USAGE'), useExisting: AiUsageService },
       { provide: AuthSecurityService, useValue: {} },
       { provide: IdentityPasswordService, useValue: {} },
       { provide: SupabaseAdminService, useValue: {} },

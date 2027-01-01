@@ -1262,11 +1262,11 @@ describe('V1-21b review 3 — KEY never exceeds HTTP on the same scope map (IC-1
       };
       const moduleRef = {
         get: (token: unknown) =>
-          token === FlowOrchestratorService
+          token === FlowOrchestratorService || token === Symbol.for('KEYFLOWOS.PORT.FLOW_ORCHESTRATOR')
             ? orchestrator
             : token === JobRolePolicyService
               ? policy
-              : token === AiOversightService
+              : token === AiOversightService || token === Symbol.for('KEYFLOWOS.PORT.AI_OVERSIGHT')
                 ? oversight
                 : undefined,
       };
@@ -1583,7 +1583,13 @@ describe('V1-21b review 4 — KEY never exceeds HTTP for the same holder (DRV-1,
       };
       const moduleRef = {
         get: (token: unknown) =>
-          token === FlowOrchestratorService ? orchestrator : token === JobRolePolicyService ? policy : token === AiOversightService ? oversight : undefined,
+          token === FlowOrchestratorService || token === Symbol.for('KEYFLOWOS.PORT.FLOW_ORCHESTRATOR')
+            ? orchestrator
+            : token === JobRolePolicyService
+              ? policy
+              : token === AiOversightService || token === Symbol.for('KEYFLOWOS.PORT.AI_OVERSIGHT')
+                ? oversight
+                : undefined,
       };
       const bridge = new StaffChatBridgeService(structure, { client: {} } as any, moduleRef as any);
       expect(await bridge.routeInboundMessage('biz_1', PHONE, MESSAGE, 'whatsapp')).toMatchObject({ handled: true });
@@ -1879,7 +1885,7 @@ describe('V1-21b review 5 — a deleted or banned holder reaches over KEY nothin
     };
     const moduleRef = {
       get: (token: unknown) =>
-        token === FlowOrchestratorService ? orchestrator : token === JobRolePolicyService ? policy : token === AiOversightService ? oversight : undefined,
+        token === FlowOrchestratorService || token === Symbol.for('KEYFLOWOS.PORT.FLOW_ORCHESTRATOR') ? orchestrator : token === JobRolePolicyService ? policy : token === AiOversightService || token === Symbol.for('KEYFLOWOS.PORT.AI_OVERSIGHT') ? oversight : undefined,
     };
     const bridge = new StaffChatBridgeService(structure, { client: {} } as any, moduleRef as any);
     expect(await bridge.routeInboundMessage('biz_1', PHONE, MESSAGE, 'whatsapp')).toMatchObject({ handled: true });
@@ -2182,7 +2188,7 @@ describe("V1-21b review 6 — a position is capped only by the membership HTTP r
     };
     const moduleRef = {
       get: (token: unknown) =>
-        token === FlowOrchestratorService ? orchestrator : token === JobRolePolicyService ? policy : token === AiOversightService ? oversight : undefined,
+        token === FlowOrchestratorService || token === Symbol.for('KEYFLOWOS.PORT.FLOW_ORCHESTRATOR') ? orchestrator : token === JobRolePolicyService ? policy : token === AiOversightService || token === Symbol.for('KEYFLOWOS.PORT.AI_OVERSIGHT') ? oversight : undefined,
     };
     const bridge = new StaffChatBridgeService(structure, { client: {} } as any, moduleRef as any);
     expect(await bridge.routeInboundMessage(BIZ_A, PHONE, MESSAGE, 'whatsapp')).toMatchObject({ handled: true });
@@ -2605,7 +2611,7 @@ describe('V1-21b review 7 — KEY is capped by the membership HTTP reads for who
     };
     const moduleRef = {
       get: (token: unknown) =>
-        token === FlowOrchestratorService ? orchestrator : token === JobRolePolicyService ? policy : token === AiOversightService ? oversight : undefined,
+        token === FlowOrchestratorService || token === Symbol.for('KEYFLOWOS.PORT.FLOW_ORCHESTRATOR') ? orchestrator : token === JobRolePolicyService ? policy : token === AiOversightService || token === Symbol.for('KEYFLOWOS.PORT.AI_OVERSIGHT') ? oversight : undefined,
     };
     const bridge = new StaffChatBridgeService(structure, { client: {} } as any, moduleRef as any);
     expect(await bridge.routeInboundMessage(BIZ_A, phone, 'invoice the client 500, mark the deal won and refund the deposit', 'whatsapp')).toMatchObject({ handled: true });

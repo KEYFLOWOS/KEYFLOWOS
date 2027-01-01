@@ -15,7 +15,6 @@ import { DealVelocityService } from './deal-velocity.service';
 import { DealHealthService } from './deal-health.service';
 import { DealIntelligenceSchedulerService } from './deal-intelligence-scheduler.service';
 import { WonLostReasonService } from './won-lost-reason.service';
-import { forwardRef } from '@nestjs/common';
 import { CrmAccountsController } from './crm-accounts.controller';
 import { CrmAccountsService } from './crm-accounts.service';
 import { ContactPrivacyController } from './privacy/contact-privacy.controller';
@@ -61,14 +60,13 @@ import { RevenueEventListener } from './revenue-event.listener';
 import { CrmRateLimitGuard } from './guards/rate-limit.guard';
 import { FeatureFlagGuard } from './guards/feature-flag.guard';
 import { PlanLimitGuard } from '../subscriptions/plan-limit.guard';
-import { AiModule } from '../ai/ai.module';
 import { SubscriptionsModule } from '../subscriptions/subscriptions.module';
 import { ConnectorModule } from '../../core/connectors/connector.module';
 import { EvidenceModule } from '../evidence/evidence.module';
 import { TaskAssignmentModule } from '../task-assignments/task-assignment.module';
 
 @Module({
-  imports: [SubscriptionsModule, forwardRef(() => AiModule), ConnectorModule, WhatsAppModule, TimelineModule, EvidenceModule, TaskAssignmentModule],
+  imports: [SubscriptionsModule, ConnectorModule, WhatsAppModule, TimelineModule, EvidenceModule, TaskAssignmentModule],
   controllers: [
     CrmController,
     CrmCustomFieldsController,

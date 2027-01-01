@@ -216,6 +216,7 @@ beforeAll(async () => {
       { provide: RevenueActionService, useValue: revenueActions },
       { provide: CommandService, useValue: {} },
       { provide: AiUsageService, useValue: {} },
+      { provide: Symbol.for('KEYFLOWOS.PORT.AI_USAGE'), useExisting: AiUsageService },
       { provide: ScheduledScansService, useValue: scans },
       ...unused.map((token) => ({ provide: token, useValue: {} })),
     ],

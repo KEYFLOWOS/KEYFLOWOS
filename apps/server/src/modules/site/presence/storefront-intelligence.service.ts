@@ -2,7 +2,7 @@ import { BadRequestException, Inject, Injectable, Logger, NotFoundException } fr
 import { Prisma } from '@prisma/client';
 import { skipTenantIsolation } from '@keyflow/db';
 import { PrismaService } from '../../../core/prisma/prisma.service';
-import { AiUsageService } from '../../ai/ai-usage.service';
+import { AI_USAGE_PORT, type AiUsagePort } from '../../../core/ports/ai-usage.port';
 import { PRESENCE_INSIGHTS_SCHEMA_VERSION, InsightCategory, PresenceInsight, PresenceInsightCategoryBlock, PresenceInsightSnapshotPayload, RawAggregate, findInsight, type StorefrontIntelligenceHost } from './delegates/storefront-intelligence-helpers';
 import { StorefrontIntelligenceBlocksDelegate } from './delegates/storefront-intelligence-blocks.delegate';
 import { StorefrontIntelligenceAggregateDelegate } from './delegates/storefront-intelligence-aggregate.delegate';
@@ -16,7 +16,7 @@ export class StorefrontIntelligenceService {
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
-    @Inject(AiUsageService) private readonly aiUsage: AiUsageService,
+    @Inject(AI_USAGE_PORT) private readonly aiUsage: AiUsagePort,
   ) {}
 
   private _blocksDelegate?: StorefrontIntelligenceBlocksDelegate;

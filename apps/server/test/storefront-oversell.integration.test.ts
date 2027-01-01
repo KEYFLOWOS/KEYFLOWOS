@@ -156,6 +156,7 @@ beforeAll(async () => {
       PublicRateLimitGuard,
       SiteService,
       StoreOrderService,
+      { provide: Symbol.for('KEYFLOWOS.PORT.STORE_ORDER'), useExisting: StoreOrderService },
       { provide: PromoCodeService, useValue: noopPromo },
       { provide: IntakeService, useValue: noop },
       { provide: QualificationService, useValue: noop },
@@ -171,6 +172,7 @@ beforeAll(async () => {
       { provide: RevenuePostingService, useValue: { onPaymentRecorded: async () => ({ transactionId: `${P}ft_1` }) } },
       { provide: ExpensePostingService, useValue: { onProductSold: async () => null } },
       { provide: AiUsageService, useValue: noop },
+      { provide: Symbol.for('KEYFLOWOS.PORT.AI_USAGE'), useExisting: AiUsageService },
     ],
   })
     .overrideGuard(AuthGuard).useValue(allowAll)

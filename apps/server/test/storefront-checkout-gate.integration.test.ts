@@ -228,6 +228,7 @@ beforeAll(async () => {
       CommerceService,
       SiteService,
       StoreOrderService,
+      { provide: Symbol.for('KEYFLOWOS.PORT.STORE_ORDER'), useExisting: StoreOrderService },
       PromoCodeService,
       BookingsService,
       { provide: CommerceStatsService, useValue: noop },
@@ -275,6 +276,7 @@ beforeAll(async () => {
         },
       },
       { provide: AiUsageService, useValue: noop },
+      { provide: Symbol.for('KEYFLOWOS.PORT.AI_USAGE'), useExisting: AiUsageService },
       { provide: SubscriptionsService, useValue: { checkLimit: async () => ({ allowed: true, current: 0, limit: -1 }) } },
     ],
   })

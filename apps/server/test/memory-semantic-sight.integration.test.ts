@@ -412,6 +412,7 @@ beforeAll(async () => {
       TeamAuditInterceptor,
       { provide: EventEmitter2, useValue: new EventEmitter2() },
       { provide: FlowOrchestratorService, useValue: orchestrator },
+      { provide: Symbol.for('KEYFLOWOS.PORT.FLOW_ORCHESTRATOR'), useExisting: FlowOrchestratorService },
       { provide: SemanticMemoryService, useValue: semantic },
       // AgentController's collaborators no case calls.
       { provide: AgentStateMachineService, useValue: {} },
@@ -420,6 +421,7 @@ beforeAll(async () => {
       { provide: UndoService, useValue: {} },
       { provide: CalendarIntelligenceService, useValue: {} },
       { provide: DocumentIntelligenceService, useValue: {} },
+      { provide: Symbol.for('KEYFLOWOS.PORT.DOCUMENT_INTELLIGENCE'), useExisting: DocumentIntelligenceService },
     ],
   }).compile();
   http = testing.createNestApplication();

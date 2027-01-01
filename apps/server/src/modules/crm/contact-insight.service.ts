@@ -1,7 +1,7 @@
 import { Inject, Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { AiUsageService } from '../ai/ai-usage.service';
+import { AI_USAGE_PORT, type AiUsagePort } from '../../core/ports/ai-usage.port';
 import { BestChannelService, type BestChannelExplanation } from './best-channel.service';
 import { contactWhereWithId } from './crm.helpers';
 import { resolveTimelineViewer } from '../timeline/timeline-visibility';
@@ -92,7 +92,7 @@ export class ContactInsightService {
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
-    @Inject(AiUsageService) private readonly aiUsage: AiUsageService,
+    @Inject(AI_USAGE_PORT) private readonly aiUsage: AiUsagePort,
     @Inject(BestChannelService) private readonly bestChannel: BestChannelService,
     @Inject(EventEmitter2) private readonly events: EventEmitter2,
   ) {}

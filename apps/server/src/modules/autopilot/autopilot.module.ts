@@ -1,4 +1,4 @@
-import { Global, Module, forwardRef } from '@nestjs/common';
+import { Global, Module } from '@nestjs/common';
 import { AUTOPILOT_PORT, DELEGATION_LOOP_PORT } from '../../core/ports/platform-ports';
 import { AutopilotController } from './autopilot.controller';
 import { AutopilotService } from './autopilot.service';
@@ -11,7 +11,7 @@ import { CrmModule } from '../crm/crm.module';
 
 @Global()
 @Module({
-  imports: [PrismaModule, forwardRef(() => AiModule), NotificationsModule, forwardRef(() => CrmModule)],
+  imports: [PrismaModule, AiModule, NotificationsModule, CrmModule],
   controllers: [AutopilotController],
   providers: [
     AutopilotService,

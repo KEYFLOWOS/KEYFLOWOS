@@ -258,6 +258,7 @@ beforeAll(async () => {
           },
         },
       },
+      { provide: Symbol.for('KEYFLOWOS.PORT.AI_USAGE'), useExisting: AiUsageService },
       // Collaborators the routes this suite sends never reach.
       { provide: MarketplaceService, useValue: {} },
       { provide: CrmService, useValue: {} },
@@ -268,6 +269,7 @@ beforeAll(async () => {
       { provide: MerchantSubscriptionService, useValue: {} },
       { provide: PeopleOverviewService, useValue: {} },
       { provide: AutopilotService, useValue: {} },
+      { provide: Symbol.for('KEYFLOWOS.PORT.AUTOPILOT'), useExisting: AutopilotService },
       // PublicRateLimitGuard (conversion's public lead-magnet route) is built
       // with the controller; no route this suite sends reaches it.
       { provide: REDIS_CLIENT, useValue: {} },

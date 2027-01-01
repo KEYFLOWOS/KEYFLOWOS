@@ -285,6 +285,7 @@ beforeAll(async () => {
       BusinessGuard,
       ModuleScopeGuard,
       { provide: BlueprintService, useValue: blueprintStandIn },
+      { provide: Symbol.for('KEYFLOWOS.PORT.BLUEPRINT_INTEGRITY'), useExisting: BlueprintService },
       { provide: GenomeGateGuard, inject: [PrismaService], useFactory: (prisma: any) => new GenomeGateGuard(blueprintStandIn as any, prisma) },
       live(TemporalFlowService, temporalOf),
       live(GenomeEvolutionService, evolutionOf),

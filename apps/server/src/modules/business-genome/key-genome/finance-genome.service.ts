@@ -191,10 +191,8 @@ export class FinanceGenomeService {
     private readonly metricService: GenomeFinancialMetricService,
     private readonly factService: GenomeFactService,
     private readonly signals: GenomeSignalService,
-    @Inject(forwardRef(() => GenomeRecommendationService))
     @Inject(forwardRef(() => GenomeRecommendationService)) private readonly recommendations: GenomeRecommendationService,
     private readonly memory: GenomeMemoryService,
-    @Inject(forwardRef(() => DepartmentReadinessService))
     @Inject(forwardRef(() => DepartmentReadinessService)) private readonly departmentReadiness: DepartmentReadinessService,
     @Optional() @Inject(CashPositionService) cashPosition?: CashPositionService | null,
   ) {

@@ -1,16 +1,16 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import { ConnectorCommand, ConnectorResult } from '../key-cortex-connector.types';
 import { connectorOk, connectorFail } from '../key-cortex-connector.utils';
-import { ProjectsService } from '../../projects/projects.service';
+import { PROJECTS_PORT, type ProjectsPort } from '../../../core/ports/platform-ports';
 
 /**
  * Typed adapter that exposes the project methods expected by
- * KeyCortexConnectorService.  Delegates to ProjectsService where a real
+ * KeyCortexConnectorService.  Delegates to ProjectsPort where a real
  * implementation exists; otherwise returns a typed placeholder.
  */
 @Injectable()
 export class ProjectsAdapterService {
-  constructor(private readonly projects: ProjectsService) {}
+  constructor(@Inject(PROJECTS_PORT) private readonly projects: ProjectsPort) {}
 
   async createProject(input: {
     businessId: string;

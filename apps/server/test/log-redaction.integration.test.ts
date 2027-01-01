@@ -612,6 +612,7 @@ describe('log redaction: no contact email, bearer token or providerPaymentId in 
         { provide: CommerceVisionService, useValue: {} },
         { provide: StoreReadinessService, useValue: {} },
         { provide: DocumentIntelligenceService, useValue: {} },
+        { provide: Symbol.for('KEYFLOWOS.PORT.DOCUMENT_INTELLIGENCE'), useExisting: DocumentIntelligenceService },
         { provide: GoogleDriveService, useValue: {} },
         // CRM: the real contact write, its in-transaction event and its audit entry.
         CrmService,

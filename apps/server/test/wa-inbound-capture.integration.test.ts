@@ -184,6 +184,7 @@ beforeAll(async () => {
       { provide: SubscriptionsService, useValue: { checkLimit: async () => ({ allowed: true }) } },
       { provide: CrmImportService, useValue: {} },
       { provide: AiUsageService, useValue: {} },
+      { provide: Symbol.for('KEYFLOWOS.PORT.AI_USAGE'), useExisting: AiUsageService },
       { provide: CrmListsService, useValue: {} },
       { provide: ContactCustomFieldValueService, useValue: {} },
       { provide: CrmPlaybookService, useValue: {} },

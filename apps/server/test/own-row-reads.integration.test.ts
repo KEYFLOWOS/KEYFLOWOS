@@ -315,6 +315,7 @@ beforeAll(async () => {
       { provide: StoreReadinessService, useValue: {} },
       PaymentEvidenceService,
       { provide: DocumentIntelligenceService, useValue: {} },
+      { provide: Symbol.for('KEYFLOWOS.PORT.DOCUMENT_INTELLIGENCE'), useExisting: DocumentIntelligenceService },
       { provide: GoogleDriveService, useValue: {} },
     ],
   }).compile();

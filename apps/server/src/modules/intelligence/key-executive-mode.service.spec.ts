@@ -206,6 +206,7 @@ describe('KeyExecutiveModeService', () => {
           provide: BlueprintService,
           useValue: { getBlueprint: async () => mockBlueprint },
         },
+        { provide: Symbol.for('KEYFLOWOS.PORT.BLUEPRINT_INTEGRITY'), useExisting: BlueprintService },
         {
           provide: TemporalFlowService,
           useValue: { analyze: async () => mockTemporal },

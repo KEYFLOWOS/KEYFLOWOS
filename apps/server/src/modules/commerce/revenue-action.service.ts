@@ -4,7 +4,7 @@ import { OPEN_RECEIVABLE_STATUS_LIST } from './commerce-stats.service';
 import { EventEmitter2, OnEvent } from '@nestjs/event-emitter';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { AiUsageService } from '../ai/ai-usage.service';
+import { AI_USAGE_PORT, type AiUsagePort } from '../../core/ports/ai-usage.port';
 import type { InvoicePaidPayload, InvoiceStatusPayload, PaymentFailedPayload, QuoteAcceptedPayload, QuoteSentPayload, QuoteStalePayload, RevenueActionCompletedPayload, StoreOrderRoutingFailedPayload } from '../../core/event-bus/events.types';
 import { schedulersDisabled } from '../../core/config/env';
 import { runForTenant } from '../../core/tenant/tenant-context';
@@ -178,7 +178,7 @@ export class RevenueActionService implements OnModuleInit, OnModuleDestroy {
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(EventEmitter2) private readonly events: EventEmitter2,
-    @Inject(AiUsageService) private readonly aiUsage: AiUsageService,
+    @Inject(AI_USAGE_PORT) private readonly aiUsage: AiUsagePort,
   ) {}
 
   private _generatorsDelegate?: RevenueActionGeneratorsDelegate;

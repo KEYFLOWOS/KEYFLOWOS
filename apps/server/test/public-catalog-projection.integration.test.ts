@@ -366,6 +366,7 @@ beforeAll(async () => {
       { provide: CalendarService, useValue: stub },
       { provide: BookingOptimizerService, useValue: stub },
       { provide: StoreOrderService, useValue: stub },
+      { provide: Symbol.for('KEYFLOWOS.PORT.STORE_ORDER'), useExisting: StoreOrderService },
       { provide: PromoCodeService, useValue: stub },
       { provide: IntakeService, useValue: stub },
       // Real: the public qualification-recommend read (W10-QUALIFICATION-PUBLIC).
@@ -376,6 +377,7 @@ beforeAll(async () => {
       { provide: CaseStudyService, useValue: stub },
       { provide: PaymentsService, useValue: stub },
       { provide: AiUsageService, useValue: stub },
+      { provide: Symbol.for('KEYFLOWOS.PORT.AI_USAGE'), useExisting: AiUsageService },
     ],
   }).compile();
 

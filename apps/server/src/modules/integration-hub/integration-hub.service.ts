@@ -1,5 +1,6 @@
 import { Injectable, Inject, BadRequestException, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { resolveProviderSyncCapability } from '../../core/connectors/sync-capability';
 
 export interface ProviderSeed {
   key: string;
@@ -274,6 +275,7 @@ export class IntegrationHubService {
       return {
         provider: p,
         connection: c ?? null,
+        syncCapability: resolveProviderSyncCapability(p.key),
       };
     });
 

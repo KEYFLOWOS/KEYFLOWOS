@@ -493,6 +493,7 @@ beforeAll(async () => {
         useFactory: (prisma: any) => new AiUsageService(prisma, plan as any, outputTemplatesOff as any, gatewayOff as any),
         inject: [PrismaService],
       },
+      { provide: Symbol.for('KEYFLOWOS.PORT.AI_USAGE'), useExisting: AiUsageService },
       VoiceService,
       OpenAiVoiceProvider,
       ElevenLabsVoiceProvider,

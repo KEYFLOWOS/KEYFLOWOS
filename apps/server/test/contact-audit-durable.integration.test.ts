@@ -440,6 +440,7 @@ beforeAll(async () => {
       CrmImportService,
       EntityResolutionService,
       { provide: AiUsageService, useValue: {} },
+      { provide: Symbol.for('KEYFLOWOS.PORT.AI_USAGE'), useExisting: AiUsageService },
       { provide: EventEmitter2, useValue: events },
       // The unified activity ledger: a recorder of the Activity feed copies CrmTimelineService
       // makes (its write is fire-and-forget and outside the contact transaction).

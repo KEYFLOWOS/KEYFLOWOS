@@ -1,21 +1,25 @@
-import { Injectable, Inject, forwardRef } from '@nestjs/common';
+import { Injectable, Inject } from '@nestjs/common';
 import { ConnectorCommand, ConnectorResult } from '../key-cortex-connector.types';
 import { connectorOk, connectorFail } from '../key-cortex-connector.utils';
 import { PrismaService } from '../../../core/prisma/prisma.service';
-import { AutopilotService } from '../../autopilot/autopilot.service';
-import { DelegationLoopService } from '../../autopilot/delegation-loop.service';
+import {
+  AUTOPILOT_PORT,
+  DELEGATION_LOOP_PORT,
+  type AutopilotPort,
+  type DelegationLoopPort,
+} from '../../../core/ports/platform-ports';
 
 /**
  * Typed adapter that exposes the autopilot methods expected by
- * KeyCortexConnectorService.  Delegates to AutopilotService and
- * DelegationLoopService where real implementations exist; otherwise
+ * KeyCortexConnectorService.  Delegates to AutopilotPort and
+ * DelegationLoopPort where real implementations exist; otherwise
  * returns a typed placeholder or throws NotImplementedException.
  */
 @Injectable()
 export class AutopilotAdapterService {
   constructor(
-    private readonly autopilot: AutopilotService,
-    @Inject(forwardRef(() => DelegationLoopService)) private readonly loops: DelegationLoopService,
+    @Inject(AUTOPILOT_PORT) private readonly autopilot: AutopilotPort,
+    @Inject(DELEGATION_LOOP_PORT) private readonly loops: DelegationLoopPort,
     private readonly prisma: PrismaService,
   ) {}
 

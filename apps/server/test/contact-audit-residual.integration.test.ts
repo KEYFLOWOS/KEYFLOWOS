@@ -487,6 +487,7 @@ beforeAll(async () => {
         inject: [PrismaService, CrmService, ContactAuditService],
       },
       { provide: AiUsageService, useValue: {} },
+      { provide: Symbol.for('KEYFLOWOS.PORT.AI_USAGE'), useExisting: AiUsageService },
       { provide: EventEmitter2, useValue: events },
       {
         provide: TimelineService,

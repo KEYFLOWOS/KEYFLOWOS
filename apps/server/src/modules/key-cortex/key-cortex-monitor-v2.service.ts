@@ -6,6 +6,7 @@
 // ============================================================
 
 import {
+  Inject,
   Injectable,
   Logger,
   NotFoundException,
@@ -13,8 +14,12 @@ import {
 } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { DelegationLoopService } from '../autopilot/delegation-loop.service';
-import { AutopilotService } from '../autopilot/autopilot.service';
+import {
+  AUTOPILOT_PORT,
+  DELEGATION_LOOP_PORT,
+  type AutopilotPort,
+  type DelegationLoopPort,
+} from '../../core/ports/platform-ports';
 
 // ─────────────────────────────────────────────────────────────
 // Monitor DTOs / Return Types
@@ -114,8 +119,8 @@ export class KeyCortexMonitorV2Service {
 
   constructor(
     private readonly prisma: PrismaService,
-    private readonly delegationLoop: DelegationLoopService,
-    private readonly autopilot: AutopilotService,
+    @Inject(DELEGATION_LOOP_PORT) private readonly delegationLoop: DelegationLoopPort,
+    @Inject(AUTOPILOT_PORT) private readonly autopilot: AutopilotPort,
     private readonly events: EventEmitter2,
   ) {}
 

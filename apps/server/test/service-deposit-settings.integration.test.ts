@@ -182,6 +182,7 @@ describe('V1-64 (SWP-SERVICE-DEPOSIT, BUG-048) — server half', () => {
         { provide: PresenceService, useValue: { getSectionCompleteness: async () => ({ total: 5, completed: 5, sections: [] }) } },
         { provide: RevenueActionService, useValue: offRoute },
         { provide: StoreOrderService, useValue: offRoute },
+        { provide: Symbol.for('KEYFLOWOS.PORT.STORE_ORDER'), useExisting: StoreOrderService },
         { provide: PresenceStatsService, useValue: offRoute },
       ],
     }).compile();

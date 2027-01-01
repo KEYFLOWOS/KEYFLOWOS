@@ -257,6 +257,7 @@ beforeAll(async () => {
       CrmImportService,
       EntityResolutionService,
       { provide: AiUsageService, useValue: { trackVision: vi.fn(async () => { throw new Error('no vision call in this suite'); }) } },
+      { provide: Symbol.for('KEYFLOWOS.PORT.AI_USAGE'), useExisting: AiUsageService },
       { provide: EventEmitter2, useValue: new EventEmitter2() },
       { provide: TimelineService, useValue: { recordEvent: async () => undefined } },
       { provide: EvidenceService, useValue: {} },

@@ -16,8 +16,8 @@ import {
   readBusinessSettings,
 } from '../../core/prisma/business-meta';
 import { isBusinessOwnerMember } from '../../core/auth/business-owner';
-import { BlueprintService } from '../blueprint/blueprint.service';
-import { DefaultTriggersService } from '../ai/default-triggers.service';
+import { BLUEPRINT_INTEGRITY_PORT, type BlueprintIntegrityPort } from '../../core/ports/platform-ports';
+import { DEFAULT_TRIGGERS_PORT, type DefaultTriggersPort } from '../../core/ports/ai-governance-and-messaging.port';
 import { publicGettingPaid } from '@keyflow/shared';
 import { BUSINESS_META_PAYMENT_SECRET_KEYS, sanitizeBusiness } from '../../core/security/sanitize-business';
 import { isWipayPublicSandboxKey } from '../../core/connectors/implementations/wipay-merchant';
@@ -40,7 +40,7 @@ import {
 } from '../../core/authority/module-vocabulary';
 import { memberModuleLevel as resolveMemberModuleLevel, type ModuleLevelActor } from '../../core/auth/member-module-level';
 import { membershipApprovalTier } from '../../core/authority/approval-tier';
-import { draftPayloadFollowingBusinessSlug } from '../site/presence/presence.service';
+import { draftPayloadFollowingBusinessSlug } from '../../core/domain/presence-slug';
 import { resolveCrmAccess, type CrmAccess } from '../../core/crm/crm-permissions.helper';
 
 /**
@@ -303,10 +303,10 @@ export class IdentityService {
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
-    @Inject(BlueprintService) private readonly blueprint: BlueprintService,
+    @Inject(BLUEPRINT_INTEGRITY_PORT) private readonly blueprint: BlueprintIntegrityPort,
     // Appended. IdentityModule already imports AiModule and AiModule does not
     // import IdentityModule, so this needs no forwardRef.
-    @Inject(DefaultTriggersService) private readonly defaultTriggers: DefaultTriggersService,
+    @Inject(DEFAULT_TRIGGERS_PORT) private readonly defaultTriggers: DefaultTriggersPort,
   ) {}
 
   /**
@@ -898,7 +898,7 @@ export class IdentityService {
         if (value !== undefined) mirrored[answerKey] = value;
       }
       if (Object.keys(mirrored).length > 0) {
-        this.blueprint.inferFromOnboarding(businessId, mirrored).catch((err) =>
+        this.blueprint.inferFromOnboarding?.(businessId, mirrored).catch((err) =>
           this.logger.warn(`Blueprint mirror failed for business ${businessId}: ${(err as Error)?.message ?? err}`),
         );
       }

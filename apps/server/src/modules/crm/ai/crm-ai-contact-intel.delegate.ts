@@ -2,7 +2,7 @@ import { Logger } from '@nestjs/common';
 import { OPEN_RECEIVABLE_STATUSES } from '../../commerce/commerce-stats.service';
 import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../../core/prisma/prisma.service';
-import { AiUsageService } from '../../ai/ai-usage.service';
+import type { AiUsagePort } from '../../../core/ports/ai-usage.port';
 import { fenceUntrusted, withUntrustedContentRule } from '../../../core/ai/untrusted-content';
 import { contactWhereBase, contactWhereWithId } from '../crm.helpers';
 import { buildContactSummaryPrompt } from '../prompts/contact-summary.prompt';
@@ -13,7 +13,7 @@ import type { ContactScope } from '../crm-ai.service';
 export interface CrmAiContactIntelHost {
   readonly logger: Logger;
   readonly prisma: PrismaService;
-  readonly aiUsage: AiUsageService;
+  readonly aiUsage: AiUsagePort;
   readonly db: PrismaService['client'];
   findContactNotes(args: Prisma.ContactNoteFindManyArgs): ReturnType<PrismaService['client']['contactNote']['findMany']>;
   findContactEvents(args: Prisma.ContactEventFindManyArgs): ReturnType<PrismaService['client']['contactEvent']['findMany']>;

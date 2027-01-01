@@ -2873,6 +2873,7 @@ describe('a call whose caller names no actor (SEC-V19c-2)', () => {
           BusinessGuard,
           CrmRateLimitGuard,
           { provide: FlowOrchestratorService, useValue: orchestrator },
+          { provide: Symbol.for('KEYFLOWOS.PORT.FLOW_ORCHESTRATOR'), useExisting: FlowOrchestratorService },
         ],
       }).overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
       const http = testing.createNestApplication();

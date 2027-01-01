@@ -20,6 +20,7 @@ import {
   convertUom,
   evaluateCadenceSchedule,
   evaluateMembershipStanding,
+  extractDecisionsAndRuleProposals,
   filterCredentialedWorkers,
   filterIntakeFieldsForComplianceMode,
   getCustomOrderSchema,
@@ -41,7 +42,6 @@ import { PrismaService } from '../../core/prisma/prisma.service';
 import { NonPhiBoundaryService } from '../../core/capabilities/non-phi-boundary.service';
 import { WorkspaceCapabilityStoreService } from './workspace-capability-store.service';
 import { validateIteSupplierOrderForm } from './ite-order-validator';
-import { extractDecisionsAndRuleProposals } from '../ai/decision-rule-extractor.service';
 import { evaluateContractRisk } from '../contracts/contract-risk-evaluator';
 import {
   ActivateArchetypePackDto,

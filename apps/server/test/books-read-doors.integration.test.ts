@@ -280,6 +280,7 @@ beforeAll(async () => {
       },
       { provide: TimelineService, useValue: { recordEvent: async () => null } },
       { provide: DocumentIntelligenceService, useValue: {} },
+      { provide: Symbol.for('KEYFLOWOS.PORT.DOCUMENT_INTELLIGENCE'), useExisting: DocumentIntelligenceService },
       { provide: CatalogService, useValue: {} },
       ...stubs.map((token) => ({ provide: token, useValue: {} })),
     ],

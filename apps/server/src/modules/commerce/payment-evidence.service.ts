@@ -9,7 +9,7 @@ import {
 } from '@nestjs/common';
 import { createHash, randomBytes } from 'crypto';
 import type { Payment } from '@keyflow/db';
-import { DocumentIntelligenceService, DocumentExtractionResult } from '../ai/document-intelligence.service';
+import { DOCUMENT_INTELLIGENCE_PORT, type DocumentIntelligencePort, type DocumentExtractionResult } from '../../core/ports/document-intelligence.port';
 import { GoogleDriveService } from '../google-drive/google-drive.service';
 import { ObjectStorageService } from '../../core/object-storage/objectStorage';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -132,7 +132,7 @@ export class PaymentEvidenceService {
   private readonly storage = new ObjectStorageService();
 
   constructor(
-    @Inject(DocumentIntelligenceService) private readonly docIntel: DocumentIntelligenceService,
+    @Inject(DOCUMENT_INTELLIGENCE_PORT) private readonly docIntel: DocumentIntelligencePort,
     @Inject(GoogleDriveService) private readonly drive: GoogleDriveService,
     @Inject(CommerceService) private readonly commerce: CommerceService,
     @Inject(PrismaService) private readonly prisma: PrismaService,

@@ -8,7 +8,7 @@ import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { lockBusinessMeta } from '../../core/prisma/business-meta';
 import { ownStockRows } from '../../core/inventory/inventory-mode';
-import { StoreOrderService } from '../site/store-order.service';
+import { STORE_ORDER_PORT, type StoreOrderPort } from '../../core/ports/store-order.port';
 import { TransactionalEmailService } from '../notifications/transactional-email.service';
 import { FulfillmentRoutingService } from './fulfillment-routing.service';
 import { ExpensePostingService } from '../finance/expense-posting.service';
@@ -224,7 +224,7 @@ export class MarketplaceService {
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
-    @Inject(forwardRef(() => TransactionalEmailService))
+    @Inject(TransactionalEmailService)
     private readonly emailService: TransactionalEmailService,
     @Inject(FulfillmentRoutingService) private readonly fulfillmentRoutingService: FulfillmentRoutingService,
     @Inject(EventEmitter2) private readonly events: EventEmitter2,
@@ -253,8 +253,8 @@ export class MarketplaceService {
    * refund). It lives in SiteModule, which this module does not import, so it
    * is resolved from the application when a door is used.
    */
-  private storeOrders(): StoreOrderService {
-    return this.moduleRef.get(StoreOrderService, { strict: false });
+  private storeOrders(): StoreOrderPort {
+    return this.moduleRef.get<StoreOrderPort>(STORE_ORDER_PORT, { strict: false });
   }
 
   private quickSales(): QuickSaleService {

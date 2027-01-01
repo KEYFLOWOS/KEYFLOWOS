@@ -1,7 +1,7 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { AiUsageService } from '../ai/ai-usage.service';
+import { AI_USAGE_PORT, type AiUsagePort } from '../../core/ports/ai-usage.port';
 import { contactWhereBase } from './crm.helpers';
 import { CrmTimelineService } from './crm-timeline.service';
 import { CrmActionsAiCompletionDelegate, type CrmActionsAiCompletionHost, type AiNextAction } from './delegates/crm-actions-ai-completion.delegate';
@@ -38,7 +38,7 @@ export class CrmActionsService {
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
-    @Inject(AiUsageService) private readonly aiUsage: AiUsageService,
+    @Inject(AI_USAGE_PORT) private readonly aiUsage: AiUsagePort,
     @Inject(CrmTimelineService) private readonly timeline: CrmTimelineService,
   ) {}
 

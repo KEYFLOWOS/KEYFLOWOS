@@ -129,6 +129,7 @@ beforeAll(async () => {
       SubscriptionsService,
       { provide: APP_INTERCEPTOR, useClass: TenantInterceptor },
       { provide: AiUsageService, useValue: {} },
+      { provide: Symbol.for('KEYFLOWOS.PORT.AI_USAGE'), useExisting: AiUsageService },
       { provide: CatalogService, useValue: {} },
       { provide: OnboardingStateService, useValue: {} },
       {
@@ -140,6 +141,7 @@ beforeAll(async () => {
           getBlueprint: async () => null,
         },
       },
+      { provide: Symbol.for('KEYFLOWOS.PORT.BLUEPRINT_INTEGRITY'), useExisting: BlueprintService },
     ],
   }).compile();
 

@@ -1,4 +1,4 @@
-import {
+import { Inject,
   Controller,
   Get,
   Post,
@@ -13,7 +13,7 @@ import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { LEVEL_RANK, defaultScopesForRole, rankOf } from '../../core/authority/module-vocabulary';
-import { ConnectorIntelligenceService } from '../ai/connector-intelligence.service';
+import { CONNECTOR_INTELLIGENCE_PORT, type ConnectorIntelligencePort } from '../../core/ports/ai-governance-and-messaging.port';
 import { DriveIntakeOrchestrator } from './drive-intake-orchestrator.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { assertGoogleConnectOwner } from '../../core/connectors/google-suite.controller';
@@ -26,7 +26,7 @@ interface AuthenticatedRequest {
 @UseGuards(AuthGuard, BusinessGuard)
 export class DriveIntakeController {
   constructor(
-    private readonly connectorIntelligence: ConnectorIntelligenceService,
+    @Inject(CONNECTOR_INTELLIGENCE_PORT) private readonly connectorIntelligence: ConnectorIntelligencePort,
     private readonly orchestrator: DriveIntakeOrchestrator,
     private readonly prisma: PrismaService,
   ) {}

@@ -392,6 +392,7 @@ beforeAll(async () => {
       CommandService,
       { provide: TimelineService, useValue: timeline },
       { provide: RealtimeService, useValue: realtime },
+      { provide: Symbol.for('KEYFLOWOS.PORT.REALTIME'), useExisting: RealtimeService },
       { provide: NotificationsService, useValue: {} },
       { provide: CommandGeneratorService, useValue: {} },
       { provide: CommandSchedulerService, useValue: {} },

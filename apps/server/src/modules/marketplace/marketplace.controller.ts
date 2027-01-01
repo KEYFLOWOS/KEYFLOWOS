@@ -40,7 +40,7 @@ import { CommerceIntegrationService } from './commerce-integration.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { memberModuleLevel, type ModuleLevelActor } from '../../core/auth/member-module-level';
 import { LEVEL_RANK, rankOf } from '../../core/authority/module-vocabulary';
-import { redactOrderForFulfilment } from '../site/store-order.service';
+import { redactOrderForFulfilment } from '../../core/domain/store-order-access';
 import { assertContactVisible, contactVisibilityFilter, resolveCrmAccess } from '../crm/crm-permissions.helper';
 
 type ActorRequest = { user?: { id?: string; role?: string } };

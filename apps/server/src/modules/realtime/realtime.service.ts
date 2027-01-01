@@ -4,6 +4,7 @@ import { Injectable } from '@nestjs/common';
 import { Subject, Observable, from } from 'rxjs';
 import { concatMap, filter, map } from 'rxjs/operators';
 import { isCanonicalModule, type CanonicalModule } from '../../core/authority/module-vocabulary';
+import { registerCommandSourceModulesResolver } from '../../core/ports/realtime.port';
 import { modulesFromIdentifiers } from '../ai/memory-classification';
 import type { ModuleSight } from '../key-cortex/key-cortex-prompt-context.service';
 import {
@@ -135,6 +136,8 @@ export function resolveCommandSourceModules(
   return [...mods].sort();
 }
 
+registerCommandSourceModulesResolver(resolveCommandSourceModules);
+
 /**
  * P314 FG-SEC-READ-CENSUS-SECRETS-SSE: per-event module-scope filter for
  * RealtimeController SSE subscribers (fail-closed on malformed/unserializable/unknown
@@ -204,6 +207,18 @@ export function canReadRealtimeEvent(event: RealtimeEvent, sight: ModuleSight): 
 @Injectable()
 export class RealtimeService {
   private readonly events$ = new Subject<RealtimeEvent>();
+
+  resolveCommandSourceModules(
+    rawSourceModule?: string | null,
+    opts?: {
+      sourceType?: string | null;
+      category?: string | null;
+      actionType?: string | null;
+      namesContact?: boolean;
+    },
+  ): CanonicalModule[] {
+    return resolveCommandSourceModules(rawSourceModule, opts);
+  }
 
   emit(event: Omit<RealtimeEvent, 'timestamp'>) {
     this.events$.next({ ...event, timestamp: new Date().toISOString() });

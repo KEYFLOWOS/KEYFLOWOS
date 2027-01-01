@@ -367,7 +367,14 @@ describe('V1-21b review 7 ENV-FORGE — a member cannot supply a position envelo
       activeFlowSessionId: null,
     };
     const structure = { resolveStaffByPhone: async () => assignment, setActiveFlowSession: async () => undefined };
-    const moduleRef = { get: (token: unknown) => (token === FlowOrchestratorService ? turn.orchestrator : token === JobRolePolicyService ? turn.policy : undefined) };
+    const moduleRef = {
+      get: (token: unknown) =>
+        token === FlowOrchestratorService || token === Symbol.for('KEYFLOWOS.PORT.FLOW_ORCHESTRATOR')
+          ? turn.orchestrator
+          : token === JobRolePolicyService
+            ? turn.policy
+            : undefined,
+    };
     const bridge = new StaffChatBridgeService(structure as any, { client: {} } as any, moduleRef as any);
     expect(await bridge.routeInboundMessage(BIZ, '+18685550100', 'create an invoice for the client', 'whatsapp')).toMatchObject({ handled: true });
 

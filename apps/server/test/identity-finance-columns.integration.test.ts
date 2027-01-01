@@ -244,10 +244,13 @@ beforeAll(async () => {
       FinanceSettingsService,
       // Not on the business GET, list, bootstrap or GET settings path.
       { provide: BlueprintService, useValue: { inferFromOnboarding: async () => null } },
+      { provide: Symbol.for('KEYFLOWOS.PORT.BLUEPRINT_INTEGRITY'), useExisting: BlueprintService },
       { provide: DefaultTriggersService, useValue: {} },
+      { provide: Symbol.for('KEYFLOWOS.PORT.DEFAULT_TRIGGERS'), useExisting: DefaultTriggersService },
       { provide: IdentitySignupService, useValue: {} },
       { provide: BusinessContextService, useValue: {} },
       { provide: AiUsageService, useValue: {} },
+      { provide: Symbol.for('KEYFLOWOS.PORT.AI_USAGE'), useExisting: AiUsageService },
       { provide: AuthSecurityService, useValue: {} },
       { provide: IdentityPasswordService, useValue: {} },
       { provide: SupabaseAdminService, useValue: {} },

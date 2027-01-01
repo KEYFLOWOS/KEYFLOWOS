@@ -243,6 +243,7 @@ beforeAll(async () => {
       { provide: CrmDataQualityService, useValue: {} },
       { provide: CrmDuplicateDetectionService, useValue: {} },
       { provide: AiUsageService, useValue: {} },
+      { provide: Symbol.for('KEYFLOWOS.PORT.AI_USAGE'), useExisting: AiUsageService },
       { provide: EventEmitter2, useValue: new EventEmitter2() },
       // A recorder of each ContactEvent a write logs (type and actor; a refused write logs none);
       // the timeline's feed and announcement side channels are not under test.
@@ -288,6 +289,7 @@ beforeAll(async () => {
       },
       { provide: SiteService, useValue: {} },
       { provide: StoreOrderService, useValue: {} },
+      { provide: Symbol.for('KEYFLOWOS.PORT.STORE_ORDER'), useExisting: StoreOrderService },
       { provide: PromoCodeService, useValue: {} },
       { provide: QualificationService, useValue: {} },
       { provide: CustomerReferralService, useValue: {} },

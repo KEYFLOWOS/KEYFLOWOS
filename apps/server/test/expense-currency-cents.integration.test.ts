@@ -249,6 +249,7 @@ beforeAll(async () => {
       { provide: TimelineService, useValue: { recordEvent: async () => null } },
       // Receipt OCR: off every path exercised here.
       { provide: DocumentIntelligenceService, useValue: {} },
+      { provide: Symbol.for('KEYFLOWOS.PORT.DOCUMENT_INTELLIGENCE'), useExisting: DocumentIntelligenceService },
     ],
   }).compile();
   expenses = moduleRef.get(ExpensesService);

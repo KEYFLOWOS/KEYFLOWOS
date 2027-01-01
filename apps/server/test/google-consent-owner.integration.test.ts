@@ -535,6 +535,7 @@ beforeAll(async () => {
       // W10-GOOGLE-DOORS-REST ([V94D-T06]): DriveIntakeController's Drive pull
       // (recording) and its plan orchestrator, which no case here reaches.
       { provide: ConnectorIntelligenceService, useValue: driveIntelligence },
+      { provide: Symbol.for('KEYFLOWOS.PORT.CONNECTOR_INTELLIGENCE'), useExisting: ConnectorIntelligenceService },
       { provide: DriveIntakeOrchestrator, useValue: {} },
       { provide: SafeToSpendService, useValue: {} },
       { provide: CashflowForecastService, useValue: {} },

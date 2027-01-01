@@ -644,6 +644,7 @@ beforeAll(async () => {
         provide: AiUsageService,
         useValue: { trackAndComplete: async () => { throw new Error('v42c: no AI in this suite'); } },
       },
+      { provide: Symbol.for('KEYFLOWOS.PORT.AI_USAGE'), useExisting: AiUsageService },
       // W10-REOPEN-REVERSALS (D-102): the reversal listeners (real), the reputation recalculation a
       // stub off the boundary, the review-request email recorded. LandedCostEngine and
       // MarginOnPaymentListener are built by factory: their constructors name types without @Inject.
@@ -691,6 +692,7 @@ beforeAll(async () => {
       { provide: StoreReadinessService, useValue: {} },
       PaymentEvidenceService,
       { provide: DocumentIntelligenceService, useValue: {} },
+      { provide: Symbol.for('KEYFLOWOS.PORT.DOCUMENT_INTELLIGENCE'), useExisting: DocumentIntelligenceService },
       { provide: GoogleDriveService, useValue: {} },
     ],
   }).compile();

@@ -32,6 +32,8 @@ export type ConnectionStatus =
 
 export type SyncStatus = 'idle' | 'running' | 'success' | 'error' | 'scheduled';
 
+export type SyncCapabilityMode = 'PULL_SYNC' | 'WEBHOOK_ONLY' | 'CATALOG';
+
 /**
  * Definition of a single provider (external or internal) in the unified registry.
  */
@@ -56,6 +58,8 @@ export interface KeyConnectorProviderDef {
   configSchema?: ProviderConfigField[];
   /** Whether this is an internal KeyFlowOS module */
   isInternal?: boolean;
+  /** Honest UH-02 sync execution mode (PULL_SYNC vs WEBHOOK_ONLY vs CATALOG). */
+  syncCapability?: SyncCapabilityMode;
 }
 
 /**

@@ -2,7 +2,7 @@ import { Logger as __KfNfLogger } from '@nestjs/common';
 const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Logger } from '@nestjs/common';
 import { PrismaService } from '../../../../core/prisma/prisma.service';
-import { AiUsageService } from '../../../ai/ai-usage.service';
+import type { AiUsagePort } from '../../../../core/ports/ai-usage.port';
 
 export const PRESENCE_INSIGHTS_SCHEMA_VERSION = 1;
 
@@ -241,7 +241,7 @@ export function findInsight(
 export interface StorefrontIntelligenceHost {
   logger: Logger;
   prisma: PrismaService;
-  aiUsage: AiUsageService;
+  aiUsage: AiUsagePort;
   db: PrismaService['client'];
   aggregate(businessId: string, windowDays: number): Promise<RawAggregate>;
   buildCategories(agg: RawAggregate): Record<InsightCategory, PresenceInsightCategoryBlock>;

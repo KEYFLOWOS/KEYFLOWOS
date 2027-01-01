@@ -523,14 +523,17 @@ beforeAll(async () => {
       // The real PaymentEvidenceService; the LLM extraction and the Drive download are stubs.
       PaymentEvidenceService,
       { provide: DocumentIntelligenceService, useValue: docIntelStub },
+      { provide: Symbol.for('KEYFLOWOS.PORT.DOCUMENT_INTELLIGENCE'), useExisting: DocumentIntelligenceService },
       { provide: GoogleDriveService, useValue: {} },
       // The real DriveIntakeOrchestrator; the seeded plans carry only
       // record_payment steps and no contact, so these stubs are never called.
       DriveIntakeOrchestrator,
       { provide: ConnectorIntelligenceService, useValue: {} },
+      { provide: Symbol.for('KEYFLOWOS.PORT.CONNECTOR_INTELLIGENCE'), useExisting: ConnectorIntelligenceService },
       { provide: CrmCommunicationService, useValue: {} },
       { provide: TransactionalEmailService, useValue: {} },
       { provide: AiOversightService, useValue: { resolveApproval: async () => undefined } },
+      { provide: Symbol.for('KEYFLOWOS.PORT.AI_OVERSIGHT'), useExisting: AiOversightService },
       { provide: CreditNoteService, useValue: {} },
       // V1-41b review (SEC-V41b-1): the real audit interceptor, global as in
       // app.module.ts; its emitter is the recorder above.

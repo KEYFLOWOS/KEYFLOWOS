@@ -1,4 +1,4 @@
-import { Injectable, Logger, Optional, Inject, forwardRef } from '@nestjs/common';
+import { Injectable, Logger, Optional, Inject } from '@nestjs/common';
 import { BookingStatus } from '@prisma/client';
 import { CrmService } from '../crm/crm.service';
 import { CommerceService } from '../commerce/commerce.service';
@@ -6,7 +6,7 @@ import { BookingsService } from '../bookings/bookings.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { CommandService } from '../command/command.service';
 import { BlueprintService } from '../blueprint/blueprint.service';
-import { AutopilotService } from '../autopilot/autopilot.service';
+import { AUTOPILOT_PORT, type AutopilotPort } from '../../core/ports/platform-ports';
 import { KeyInboxReplySenderService } from '../key-inbox/key-inbox-reply-sender.service';
 import { CommunicationsService } from '../communications/communications.service';
 import { TimelineService } from '../timeline/timeline.service';
@@ -33,10 +33,11 @@ export class KeyCortexCompensationService {
     @Optional()
     private readonly blueprintService?: BlueprintService,
     @Optional()
-    private readonly autopilotService?: AutopilotService,
+    @Inject(AUTOPILOT_PORT)
+    private readonly autopilotService?: AutopilotPort,
     @Optional()
     private readonly replySender?: KeyInboxReplySenderService,
-    @Optional() @Inject(forwardRef(() => CommunicationsService)) private readonly communicationsService?: CommunicationsService,
+    @Optional() @Inject(CommunicationsService) private readonly communicationsService?: CommunicationsService,
     @Optional()
     private readonly timeline?: TimelineService,
   ) {

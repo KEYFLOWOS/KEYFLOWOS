@@ -3,7 +3,7 @@ import { OPEN_RECEIVABLE_STATUS_LIST } from '../commerce-stats.service';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../../core/prisma/prisma.service';
-import { AiUsageService } from '../../ai/ai-usage.service';
+import type { AiUsagePort } from '../../../core/ports/ai-usage.port';
 import { CASH_NET_PAYMENT_WHERE } from '../invoice-workflow.service';
 import { roundMoney, sumMoney } from '../money';
 import type { RevenueActionCreatedPayload } from '../../../core/event-bus/events.types';
@@ -34,7 +34,7 @@ export interface RevenueActionGeneratorsHost {
   invoiceStatus(businessId: string, invoiceId: string): Promise<string | null>;
   readonly events: EventEmitter2;
   readonly logger: Logger;
-  readonly aiUsage: AiUsageService;
+  readonly aiUsage: AiUsagePort;
 }
 
 export class RevenueActionGeneratorsDelegate {

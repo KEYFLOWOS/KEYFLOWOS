@@ -1,4 +1,4 @@
-import { Module, forwardRef } from '@nestjs/common';
+import { Module } from '@nestjs/common';
 import { PrismaModule } from '../../core/prisma/prisma.module';
 import { AuthModule } from '../../core/auth/auth.module';
 import { CommandModule } from '../command/command.module';
@@ -24,8 +24,8 @@ import { CommunicationsModule } from '../communications/communications.module';
     AuthModule,
     CommandModule,
     BookingsModule,
-    forwardRef(() => CrmModule),
-    forwardRef(() => CommerceModule),
+    CrmModule,
+    CommerceModule,
     CommunicationsModule,
   ],
   controllers: [FlowController],

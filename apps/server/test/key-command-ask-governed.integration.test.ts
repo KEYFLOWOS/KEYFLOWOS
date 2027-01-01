@@ -152,6 +152,7 @@ beforeAll(async () => {
         useFactory: (prisma: any) => new AiOversightService(prisma, {} as any, {} as any, {} as any, {} as any, {} as any),
         inject: [PrismaService],
       },
+      { provide: Symbol.for('KEYFLOWOS.PORT.AI_OVERSIGHT'), useExisting: AiOversightService },
       { provide: KeyAutonomySafetyService, useFactory: (prisma: any) => new KeyAutonomySafetyService(prisma), inject: [PrismaService] },
       {
         provide: KeyCortexToolRegistryService,

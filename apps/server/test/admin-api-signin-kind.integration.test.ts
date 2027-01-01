@@ -269,6 +269,7 @@ beforeAll(async () => {
           getUsageHistory: async () => ({ logs: [], total: 0 }),
         },
       },
+      { provide: Symbol.for('KEYFLOWOS.PORT.AI_USAGE'), useExisting: AiUsageService },
       {
         provide: DiagnosticsService,
         useValue: { checkEnvVars: async () => ({ status: 'ok', checks: [] }) },

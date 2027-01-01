@@ -3,7 +3,7 @@ import { PrismaService } from '../../core/prisma/prisma.service';
 import { CrmService } from '../crm/crm.service';
 import { CrmTimelineService } from '../crm/crm-timeline.service';
 import { schedulersDisabled } from '../../core/config/env';
-import { removeOrderMetadataKeyIf, setOrderMetadataKeyOnce } from '../marketplace/order-metadata';
+import { removeOrderMetadataKeyIf, setOrderMetadataKeyOnce } from '../../core/domain/order-metadata';
 
 const TICK_MS = 30 * 60 * 1000;
 const ABANDON_AFTER_HOURS = 6;

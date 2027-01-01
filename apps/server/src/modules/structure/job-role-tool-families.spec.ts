@@ -483,6 +483,35 @@ function controllerRoutes(): Route[] {
   return routes;
 }
 
+/**
+ * Canonical map from Hexagonal Port interface names to their concrete service names so
+ * controllers and services injected via DIP ports remain fully audited by this derivation
+ * with zero blind spots (Wave 11 ARCH-DAG-02).
+ */
+const PORT_TO_SERVICE: Readonly<Record<string, string>> = {
+  AiUsagePort: 'AiUsageService',
+  DocumentIntelligencePort: 'DocumentIntelligenceService',
+  AiOversightPort: 'AiOversightService',
+  AiMessageSenderPort: 'AiMessageSenderService',
+  ConnectorIntelligencePort: 'ConnectorIntelligenceService',
+  DefaultTriggersPort: 'DefaultTriggersService',
+  FlowOrchestratorPort: 'FlowOrchestratorService',
+  RealtimePort: 'RealtimeService',
+  StoreOrderPort: 'StoreOrderService',
+  TransactionalEmailPort: 'TransactionalEmailService',
+  KeyInboxPort: 'KeyInboxService',
+  BlueprintIntegrityPort: 'BlueprintService',
+  ProjectsPort: 'ProjectsService',
+  AutopilotPort: 'AutopilotService',
+  DelegationLoopPort: 'DelegationLoopService',
+  BusinessEventPort: 'BusinessEventService',
+  NotificationsPort: 'NotificationsService',
+  CalendarQueryPort: 'CalendarQueryService',
+  EmailMarketingPort: 'EmailMarketingService',
+};
+
+const canonicalServiceName = (typeName: string): string => PORT_TO_SERVICE[typeName] ?? typeName;
+
 /** The routes of one controller class (`head`: its class decorators; `text`: the class). */
 function classRoutes(file: string, head: string, text: string): Route[] {
   const routes: Route[] = [];
@@ -491,7 +520,7 @@ function classRoutes(file: string, head: string, text: string): Route[] {
   const classAuth = /@UseGuards\([^)]*\bAuthGuard\b/.test(head);
   const fields = new Map<string, string>();
   for (const m of text.matchAll(/(?:private|public|protected)\s+(?:readonly\s+)?([a-zA-Z0-9_$]+)\s*:\s*([A-Z][A-Za-z0-9_]*)/g)) {
-    fields.set(m[1], m[2]);
+    fields.set(m[1], canonicalServiceName(m[2]));
   }
 
   // Members of the class: a signature at two-space indent. Decorators of a member are
@@ -591,7 +620,9 @@ function serviceMethod(call: string): { body: string; fields: Map<string, string
   const body = memberBody(src, method);
   if (!body) return null;
   const fields = new Map<string, string>();
-  for (const m of src.matchAll(/(?:private|public|protected)\s+(?:readonly\s+)?([a-zA-Z0-9_$]+)\s*[?]?:\s*([A-Z][A-Za-z0-9_]*)/g)) fields.set(m[1], m[2]);
+  for (const m of src.matchAll(/(?:private|public|protected)\s+(?:readonly\s+)?([a-zA-Z0-9_$]+)\s*[?]?:\s*([A-Z][A-Za-z0-9_]*)/g)) {
+    fields.set(m[1], canonicalServiceName(m[2]));
+  }
   return { body, fields, cls, src };
 }
 
@@ -798,7 +829,9 @@ interface ClassCtx {
 
 function classCtx(cls: string, src: string): ClassCtx {
   const fields = new Map<string, string>();
-  for (const m of src.matchAll(/(?:private|public|protected)\s+(?:readonly\s+)?([a-zA-Z0-9_$]+)\s*[?]?:\s*([A-Z][A-Za-z0-9_]*)/g)) fields.set(m[1], m[2]);
+  for (const m of src.matchAll(/(?:private|public|protected)\s+(?:readonly\s+)?([a-zA-Z0-9_$]+)\s*[?]?:\s*([A-Z][A-Za-z0-9_]*)/g)) {
+    fields.set(m[1], canonicalServiceName(m[2]));
+  }
   const portToService = resolveModulePortProviders();
   const getters = new Map<string, string>();
   for (const m of src.matchAll(/private (get[A-Za-z0-9]+)\(\)[^{]*\{\s*(?:try\s*\{\s*)?return this\.moduleRef\.get(?:<[^>]+>)?\(([A-Za-z0-9_]+)/g)) {

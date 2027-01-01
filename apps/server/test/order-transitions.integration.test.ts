@@ -386,6 +386,7 @@ beforeAll(async () => {
     providers: [
       PrismaService,
       StoreOrderService,
+      { provide: Symbol.for('KEYFLOWOS.PORT.STORE_ORDER'), useExisting: StoreOrderService },
       workflowMod.InvoiceWorkflowService,
       RevenueAttributionService,
       RevenuePostingService,

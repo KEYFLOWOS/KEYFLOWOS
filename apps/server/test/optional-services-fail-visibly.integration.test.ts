@@ -422,6 +422,7 @@ beforeAll(async () => {
       { provide: StoreReadinessService, useValue: {} },
       PaymentEvidenceService,
       { provide: DocumentIntelligenceService, useValue: {} },
+      { provide: Symbol.for('KEYFLOWOS.PORT.DOCUMENT_INTELLIGENCE'), useExisting: DocumentIntelligenceService },
       { provide: GoogleDriveService, useValue: {} },
       // The AI dispatch chain, real. The gateway's cost and trace collaborators
       // are constructor-typed (no @Inject), so the chain is built by factory.
@@ -435,6 +436,7 @@ beforeAll(async () => {
         useFactory: (prisma: any, gateway: any) => new AiUsageService(prisma, plan as any, outputTemplatesOff as any, gateway),
         inject: [PrismaService, ModelGatewayService],
       },
+      { provide: Symbol.for('KEYFLOWOS.PORT.AI_USAGE'), useExisting: AiUsageService },
       {
         provide: AiAdvisorService,
         useFactory: (prisma: any, usage: any) => new AiAdvisorService(prisma, usage, {} as any, blueprintOff as any),

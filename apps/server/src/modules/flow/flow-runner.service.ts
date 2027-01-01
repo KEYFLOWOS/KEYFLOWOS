@@ -1,7 +1,7 @@
 import { Injectable, Inject, Logger, NotFoundException } from '@nestjs/common';
 import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { RealtimeService } from '../realtime/realtime.service';
+import { REALTIME_PORT, type RealtimePort } from '../../core/ports/realtime.port';
 import { FlowActionRegistry, ActionContext } from './flow-action.registry';
 
 interface FlowNode {
@@ -30,7 +30,7 @@ export class FlowRunnerService {
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(FlowActionRegistry) private readonly registry: FlowActionRegistry,
-    @Inject(RealtimeService) private readonly realtime: RealtimeService,
+    @Inject(REALTIME_PORT) private readonly realtime: RealtimePort,
   ) {}
 
   async runFlow(

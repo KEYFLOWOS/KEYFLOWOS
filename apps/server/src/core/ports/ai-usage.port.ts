@@ -79,4 +79,22 @@ export interface AiUsagePort {
       model?: string;
     },
   ): Promise<Buffer | string>;
+
+  trackVision(
+    businessId: string,
+    userId: string | undefined,
+    feature: string,
+    messages: Array<{ role: string; content: any }>,
+    maxTokens?: number,
+    temperature?: number,
+    model?: string,
+  ): Promise<{
+    content: string | null;
+    usage: {
+      promptTokens: number;
+      completionTokens: number;
+      totalTokens: number;
+      estimatedCost: number;
+    };
+  }>;
 }

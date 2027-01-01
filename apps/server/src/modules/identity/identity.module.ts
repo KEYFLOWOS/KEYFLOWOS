@@ -11,13 +11,11 @@ import { IdentityPasswordService } from './identity-password.service';
 import { PasswordPolicyService } from './password-policy.service';
 import { FoundingMembershipService } from './founding-membership.service';
 import { LegacyModulesService } from './legacy-modules.service';
-import { AiModule } from '../ai/ai.module';
 import { NotificationsModule } from '../notifications/notifications.module';
-import { BlueprintModule } from '../blueprint/blueprint.module';
 import { PrismaModule } from '../../core/prisma/prisma.module';
 
 @Module({
-  imports: [AiModule, NotificationsModule, BlueprintModule, PrismaModule],
+  imports: [NotificationsModule, PrismaModule],
   controllers: [IdentityController, TenantMfaController],
   providers: [
     IdentityPasswordService,

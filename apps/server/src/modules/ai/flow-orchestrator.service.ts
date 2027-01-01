@@ -380,9 +380,9 @@ export class FlowOrchestratorService implements OnModuleInit {
     @Inject(AiAdvisorService) private readonly advisor: AiAdvisorService,
     @Inject(AiUsageService) private readonly aiUsage: AiUsageService,
     @Inject(AiExecutionLogService) private readonly executionLog: AiExecutionLogService,
-    @Inject(forwardRef(() => AiOversightService)) @Inject(forwardRef(() => AiOversightService)) private readonly governance: AiOversightService,
+    @Inject(forwardRef(() => AiOversightService)) private readonly governance: AiOversightService,
     @Inject(BusinessGraphService) private readonly businessGraph: BusinessGraphService,
-    @Inject(forwardRef(() => PlannerService)) @Inject(forwardRef(() => PlannerService)) private readonly planner: PlannerService,
+    @Inject(forwardRef(() => PlannerService)) private readonly planner: PlannerService,
     @Inject(AiMemoryService) private readonly memory: AiMemoryService,
     // EG-014 (Wave 36e): unused direct gateway injection removed; LLM calls route via AiUsageService.
     @Inject(CatalogService) private readonly catalog: CatalogService,

@@ -52,6 +52,7 @@ describe('Identity signup endpoints', () => {
         { provide: IdentitySignupService, useValue: signupSvcMock },
         { provide: BusinessContextService, useValue: {} },
         { provide: AiUsageService, useValue: {} },
+        { provide: Symbol.for('KEYFLOWOS.PORT.AI_USAGE'), useExisting: AiUsageService },
         { provide: AuthSecurityService, useValue: authSecMock },
         // Added when IdentityController gained password recovery; these suites
         // do not exercise it, but Nest still has to resolve it.
@@ -159,6 +160,7 @@ describe('Identity login endpoint', () => {
         { provide: IdentitySignupService, useValue: signupSvcMock },
         { provide: BusinessContextService, useValue: {} },
         { provide: AiUsageService, useValue: {} },
+        { provide: Symbol.for('KEYFLOWOS.PORT.AI_USAGE'), useExisting: AiUsageService },
         { provide: AuthSecurityService, useValue: authSecMock },
         { provide: IdentityPasswordService, useValue: {} },
         { provide: PrismaService, useValue: { client: {} } },
@@ -267,6 +269,7 @@ describe('Identity me endpoint (auth gate)', () => {
         { provide: IdentitySignupService, useValue: { signup: vi.fn(), resendVerification: vi.fn(), signInWithPassword: vi.fn() } },
         { provide: BusinessContextService, useValue: {} },
         { provide: AiUsageService, useValue: {} },
+        { provide: Symbol.for('KEYFLOWOS.PORT.AI_USAGE'), useExisting: AiUsageService },
         { provide: AuthSecurityService, useValue: { enforce: vi.fn(async () => undefined), audit: vi.fn(async () => undefined) } },
         { provide: IdentityPasswordService, useValue: {} },
         { provide: PrismaService, useValue: { client: {} } },
@@ -377,6 +380,7 @@ describe('Identity check-username throttle (V1-56)', () => {
         { provide: IdentitySignupService, useValue: { signup: vi.fn(), resendVerification: vi.fn(), signInWithPassword: vi.fn() } },
         { provide: BusinessContextService, useValue: {} },
         { provide: AiUsageService, useValue: {} },
+        { provide: Symbol.for('KEYFLOWOS.PORT.AI_USAGE'), useExisting: AiUsageService },
         AuthSecurityService,
         { provide: IdentityPasswordService, useValue: {} },
         { provide: PrismaService, useValue: prismaDouble },

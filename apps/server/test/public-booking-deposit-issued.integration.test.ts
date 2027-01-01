@@ -270,6 +270,7 @@ beforeAll(async () => {
       { provide: CommerceVisionService, useValue: {} },
       { provide: StoreReadinessService, useValue: {} },
       { provide: DocumentIntelligenceService, useValue: {} },
+      { provide: Symbol.for('KEYFLOWOS.PORT.DOCUMENT_INTELLIGENCE'), useExisting: DocumentIntelligenceService },
       { provide: GoogleDriveService, useValue: {} },
       { provide: BookingWaitlistService, useValue: {} },
       { provide: CalendarService, useValue: { syncBookingToCalendar: async () => null } },

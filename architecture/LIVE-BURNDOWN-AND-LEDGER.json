@@ -155,8 +155,8 @@
       "priority": "P1",
       "domain": "Architecture DAG",
       "metric": "arch.scc_max_size",
-      "liveValue": 27,
-      "ceiling": 27,
+      "liveValue": 7,
+      "ceiling": 7,
       "target": 0,
       "note": "Circular NestJS module SCC (tighten slack & execute MFAS cuts)"
     },
@@ -164,8 +164,8 @@
       "priority": "P1",
       "domain": "Architecture DAG",
       "metric": "arch.bidirectional_pairs",
-      "liveValue": 13,
-      "ceiling": 13,
+      "liveValue": 9,
+      "ceiling": 9,
       "target": 0,
       "note": "Mutually importing NestJS module pairs"
     },
@@ -173,8 +173,8 @@
       "priority": "P1",
       "domain": "Architecture DAG",
       "metric": "arch.forward_ref_count",
-      "liveValue": 146,
-      "ceiling": 146,
+      "liveValue": 97,
+      "ceiling": 97,
       "target": 0,
       "note": "NestJS forwardRef() workarounds across modules"
     },
@@ -185,7 +185,7 @@
       "liveValue": 61,
       "ceiling": 61,
       "target": 0,
-      "note": "Server prod files >1,000L (17 >2,000L; 321 >500L)"
+      "note": "Server prod files >1,000L (16 >2,000L; 322 >500L)"
     },
     {
       "priority": "P1",
@@ -218,8 +218,8 @@
       "priority": "P1",
       "domain": "Error Handling & DB",
       "metric": "prisma.unused_models",
-      "liveValue": 18,
-      "ceiling": 18,
+      "liveValue": 17,
+      "ceiling": 17,
       "target": 0,
       "note": "Unused Prisma models in schema.prisma"
     },
@@ -280,10 +280,10 @@
   ],
   "nextActions": [
     "Merge green CLEAN PRs waiting on human approval (D-239/D-240), starting with Self-Governing Code Engines (SE-01..SE-09), Executable Constitution (#960), and Ultimate Harness (UH-01..UH-09).",
-    "Seal un-ratcheted DAG & lint slack immediately (live SCC=27 vs ceiling 27; live forwardRefs=146 vs ceiling 146).",
+    "Seal un-ratcheted DAG & lint slack immediately (live SCC=7 vs ceiling 7; live forwardRefs=97 vs ceiling 97).",
     "Burn down P1 trpc.broken_ctx_business (0 -> 0) and routes.parity_absent (0 -> 0).",
-    "Execute MFAS surgical cycle-cut wave to shrink NestJS SCC (27 -> <= 29) and apply LCOM4 blueprints to top >1,000L monoliths (61 server / 25 web).",
+    "Execute MFAS surgical cycle-cut wave to shrink NestJS SCC (7 -> <= 29) and apply LCOM4 blueprints to top >1,000L monoliths (61 server / 25 web).",
     "Replace fixed E2E waitForTimeout (0) & settle (82) calls using deterministic-wait helpers."
   ],
-  "contentSha256": "e33e4a8c3de82eb71ef24b23beea359f64976ed83279cbfb821f21242679cbeb"
+  "contentSha256": "5c6003c2169e53c8a47b0f000cb930ad337cc17fe9cf3831fe3e254a40ae18cd"
 }

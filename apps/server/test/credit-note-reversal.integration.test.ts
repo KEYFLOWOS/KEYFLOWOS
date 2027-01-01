@@ -1964,6 +1964,7 @@ describe('W4-CREDIT-AWARE-READERS CR-V44-1 reader half (D-13, D-75, D-78): the s
         { provide: StoreReadinessService, useValue: {} },
         PaymentEvidenceService,
         { provide: DocumentIntelligenceService, useValue: {} },
+        { provide: Symbol.for('KEYFLOWOS.PORT.DOCUMENT_INTELLIGENCE'), useExisting: DocumentIntelligenceService },
         { provide: GoogleDriveService, useValue: {} },
       ],
     }).compile();

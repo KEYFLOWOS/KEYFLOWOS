@@ -4,7 +4,7 @@ import { Injectable, Inject, Optional, NotFoundException, BadRequestException, L
 import type { Prisma } from '@keyflow/db';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { lockBusinessMeta } from '../../core/prisma/business-meta';
-import { AiUsageService } from '../ai/ai-usage.service';
+import { AI_USAGE_PORT, type AiUsagePort } from '../../core/ports/ai-usage.port';
 import { LegacyModulesService } from '../../core/identity/legacy-modules.service';
 import { PUBLIC_PRODUCT_SELECT, PUBLIC_SERVICE_SELECT } from '../catalog/catalog.service';
 import { publicBusinessStaffArgs, publicServiceBookingInfo, publicServiceBookingInfoSelect } from './public-service-booking-info';
@@ -90,7 +90,7 @@ export class SiteService {
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
-    @Inject(AiUsageService) private readonly ai: AiUsageService,
+    @Inject(AI_USAGE_PORT) private readonly ai: AiUsagePort,
     @Optional() @Inject(LegacyModulesService) private readonly legacyModules?: LegacyModulesService,
   ) {}
 

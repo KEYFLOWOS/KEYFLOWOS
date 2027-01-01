@@ -178,6 +178,7 @@ describe('CATALOG-GAPS (FU-L-064, journey B2): a service\'s staff link', () => {
         { provide: PresenceService, useValue: { getSectionCompleteness: async () => ({ total: 5, completed: 5, sections: [] }) } },
         { provide: RevenueActionService, useValue: offRoute },
         { provide: StoreOrderService, useValue: offRoute },
+        { provide: Symbol.for('KEYFLOWOS.PORT.STORE_ORDER'), useExisting: StoreOrderService },
         { provide: PresenceStatsService, useValue: offRoute },
       ],
     }).compile();

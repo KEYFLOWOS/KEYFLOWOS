@@ -1,7 +1,7 @@
 import { Injectable, Inject, Logger } from '@nestjs/common';
 import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { AiUsageService } from '../ai/ai-usage.service';
+import { AI_USAGE_PORT, type AiUsagePort } from '../../core/ports/ai-usage.port';
 import { CommerceStatsService, OPEN_RECEIVABLE_STATUSES, OPEN_RECEIVABLE_STATUS_LIST } from './commerce-stats.service';
 import { CommerceService } from './commerce.service';
 import { readStoredPayments } from './invoice-workflow.service';
@@ -46,7 +46,7 @@ export class CommerceAiService {
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
-    @Inject(AiUsageService) private readonly aiUsage: AiUsageService,
+    @Inject(AI_USAGE_PORT) private readonly aiUsage: AiUsagePort,
     @Inject(CommerceStatsService) private readonly stats: CommerceStatsService,
     @Inject(CatalogService) private readonly catalog: CatalogService,
     // V1-QUOTE-CHAIN-finish (SEC-V50-4): the quote actions go through the

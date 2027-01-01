@@ -431,11 +431,14 @@ beforeAll(async () => {
       IdentityService,
       // Not on the bootstrap or /identity/me path.
       { provide: BlueprintService, useValue: { inferFromOnboarding: async () => null } },
+      { provide: Symbol.for('KEYFLOWOS.PORT.BLUEPRINT_INTEGRITY'), useExisting: BlueprintService },
       { provide: DefaultTriggersService, useValue: {} },
+      { provide: Symbol.for('KEYFLOWOS.PORT.DEFAULT_TRIGGERS'), useExisting: DefaultTriggersService },
       // D-113 / CR-W9RPC-2: GoTrue's password grant and refresh.
       { provide: IdentitySignupService, useValue: signupStub },
       { provide: BusinessContextService, useValue: {} },
       { provide: AiUsageService, useValue: {} },
+      { provide: Symbol.for('KEYFLOWOS.PORT.AI_USAGE'), useExisting: AiUsageService },
       { provide: AuthSecurityService, useValue: authSecStub },
       // D-113: the real password reset over the real database; its policy's
       // breach lookup is a provider call, so the policy is a stub.

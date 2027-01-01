@@ -328,6 +328,7 @@ beforeAll(async () => {
             new (StoreOrderService as any)(prisma, { emit: () => true }, {}, {}, {}, {}, {}, {}, {}, {}),
           inject: [PrismaService],
         },
+        { provide: Symbol.for('KEYFLOWOS.PORT.STORE_ORDER'), useExisting: StoreOrderService },
         ...(pipeline === 'production' ? [{ provide: APP_INTERCEPTOR, useClass: TenantInterceptor }] : []),
       ],
     })

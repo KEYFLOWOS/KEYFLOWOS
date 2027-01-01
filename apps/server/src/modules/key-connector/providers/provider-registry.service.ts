@@ -5,6 +5,7 @@ import {
 } from '../key-connector.types';
 import { registerExternalProviderCatalog } from './catalog/external-providers.catalog';
 import { registerInternalProviderCatalog } from './catalog/internal-providers.catalog';
+import { resolveProviderSyncCapability } from '../sync/sync-adapter-registrar.service';
 
 /**
  * ── Provider Registry Service ──────────────────────────────────────────
@@ -40,9 +41,25 @@ export class ProviderRegistryService {
   // Public API
   // ═══════════════════════════════════════════════════════════════════════
 
-  /** Return every registered provider definition. */
+  /** Return every registered provider definition (DM-05 SHA-256 preserved bit-for-bit). */
   getAllProviders(): KeyConnectorProviderDef[] {
     return Array.from(this.providers.values());
+  }
+
+  /** Return honest UH-02 sync capability taxonomy for an external provider key. */
+  getProviderSyncCapability(key: string) {
+    const def = this.providers.get(key);
+    if (!def || def.isInternal) return undefined;
+    return def.syncCapability ?? resolveProviderSyncCapability(def.key);
+  }
+
+  /** Return all providers annotated with honest UH-02 `syncCapability` for external providers. */
+  getAllProvidersWithSyncCapability(): KeyConnectorProviderDef[] {
+    return this.getAllProviders().map((def) =>
+      def.isInternal
+        ? def
+        : { ...def, syncCapability: def.syncCapability ?? resolveProviderSyncCapability(def.key) },
+    );
   }
 
   /** Return a single provider by its unique key. */

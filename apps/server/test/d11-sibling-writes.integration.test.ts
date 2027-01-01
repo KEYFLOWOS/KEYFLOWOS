@@ -544,6 +544,7 @@ beforeAll(async () => {
           getBlueprint: async () => null,
         },
       },
+      { provide: Symbol.for('KEYFLOWOS.PORT.BLUEPRINT_INTEGRITY'), useExisting: BlueprintService },
       // The concierge chat's model call: a fixed reply, no provider traffic.
       { provide: AiUsageService, useValue: { callAi: async () => ({ content: AI_REPLY }) } },
       { provide: AI_USAGE_PORT, useExisting: AiUsageService },
@@ -556,6 +557,7 @@ beforeAll(async () => {
       // W7-SLUG-PRESENCE-DRAFT: the real IdentityService behind PATCH /identity/businesses/:businessId
       // (it mirrors changed fields through the BlueprintService recorder above). Not on the PATCH path:
       { provide: DefaultTriggersService, useValue: {} },
+      { provide: Symbol.for('KEYFLOWOS.PORT.DEFAULT_TRIGGERS'), useExisting: DefaultTriggersService },
       { provide: IdentitySignupService, useValue: {} },
       { provide: BusinessContextService, useValue: {} },
       { provide: AuthSecurityService, useValue: {} },
