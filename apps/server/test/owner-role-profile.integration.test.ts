@@ -375,6 +375,7 @@ beforeAll(async () => {
         calculateGenomeIntegrity: async () => { throw new Error('no genome on this path'); },
       },
     },
+    { provide: Symbol.for('KEYFLOWOS.PORT.BLUEPRINT_INTEGRITY'), useExisting: BlueprintService },
     // The concierge chat's model call: a fixed reply, no provider traffic.
     { provide: AiUsageService, useValue: { callAi: async () => ({ content: AI_REPLY }) } },
     { provide: AI_USAGE_PORT, useExisting: AiUsageService },
@@ -384,6 +385,7 @@ beforeAll(async () => {
     { provide: OnboardingStateService, useValue: {} },
     { provide: REDIS_CLIENT, useValue: {} },
     { provide: DefaultTriggersService, useValue: {} },
+    { provide: Symbol.for('KEYFLOWOS.PORT.DEFAULT_TRIGGERS'), useExisting: DefaultTriggersService },
     { provide: IdentitySignupService, useValue: {} },
     { provide: BusinessContextService, useValue: {} },
     { provide: AuthSecurityService, useValue: {} },
@@ -430,9 +432,11 @@ beforeAll(async () => {
         getBlueprint: async (businessId: string) => blueprintOf(businessId),
       },
     },
+    { provide: Symbol.for('KEYFLOWOS.PORT.BLUEPRINT_INTEGRITY'), useExisting: BlueprintService },
     // Not on the answers or apply path (no model call, no generated documents).
     { provide: ModelGatewayService, useValue: {} },
     { provide: AiUsageService, useValue: {} },
+    { provide: Symbol.for('KEYFLOWOS.PORT.AI_USAGE'), useExisting: AiUsageService },
     { provide: GenesisActionPlanBuilder, useValue: {} },
     { provide: GenesisDocumentPackService, useValue: {} },
     { provide: GenesisRiskRegisterService, useValue: {} },
