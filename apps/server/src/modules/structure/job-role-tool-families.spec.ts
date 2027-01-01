@@ -172,7 +172,8 @@ import { CANONICAL_MODULES, LEVEL_RANK, type CanonicalModule } from '../../core/
 import * as policyModule from './job-role-policy.service';
 
 const SRC = join(__dirname, '..', '..');
-const read = (rel: string) => readFileSync(join(SRC, rel), 'utf8');
+const readText = (abs: string) => readFileSync(abs, 'utf8').replace(/\r\n/g, '\n');
+const read = (rel: string) => readText(join(SRC, rel));
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Source evidence
@@ -229,12 +230,32 @@ function dispatcherCases(): Map<string, string> {
  * tool name -> `Service.method` calls in its dispatcher case, and in the orchestrator's own
  * helpers the case calls (`this.assetWithinBusiness(`), followed through helper to helper.
  */
+/** Discover Hexagonal Port bindings `{ provide: PORT_TOKEN, useExisting: ConcreteService }` declared across NestJS modules. */
+function resolveModulePortProviders(): Map<string, string> {
+  const map = new Map<string, string>();
+  const walk = (dir: string) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const full = join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (entry.name.endsWith('.module.ts')) {
+        const text = readFileSync(full, 'utf8');
+        for (const m of text.matchAll(/\{\s*provide:\s*([A-Z0-9_]+_PORT)\s*,\s*useExisting:\s*([A-Z][A-Za-z0-9]+)\s*\}/g)) {
+          map.set(m[1], m[2]);
+        }
+      }
+    }
+  };
+  walk(join(SRC, 'modules'));
+  return map;
+}
+
 /** The orchestrator's lazy `this.getX()` getters (getter -> service class) and injected fields. */
 function orchestratorServices(): { getters: Map<string, string>; fields: Map<string, string> } {
   const src = read(ORCHESTRATOR);
+  const portToService = resolveModulePortProviders();
   const getters = new Map<string, string>();
-  for (const m of src.matchAll(/private (get[A-Za-z0-9]+)\(\)[^{]*\{\s*(?:try\s*\{\s*)?return this\.moduleRef\.get\(([A-Za-z0-9]+)/g)) {
-    getters.set(m[1], m[2]);
+  for (const m of src.matchAll(/private (get[A-Za-z0-9]+)\(\)[^{]*\{\s*(?:try\s*\{\s*)?return this\.moduleRef\.get(?:<[^>]+>)?\(([A-Za-z0-9_]+)/g)) {
+    getters.set(m[1], portToService.get(m[2]) ?? m[2]);
   }
   const fields = new Map<string, string>();
   for (const m of src.matchAll(/private readonly ([a-zA-Z0-9]+): ([A-Z][A-Za-z0-9]+)/g)) fields.set(m[1], m[2]);
@@ -457,7 +478,7 @@ function controllerClasses(src: string): Array<{ head: string; text: string }> {
 function controllerRoutes(): Route[] {
   const routes: Route[] = [];
   for (const file of controllerFiles(join(SRC, 'modules'))) {
-    for (const { head, text } of controllerClasses(readFileSync(file, 'utf8'))) routes.push(...classRoutes(file, head, text));
+    for (const { head, text } of controllerClasses(readText(file))) routes.push(...classRoutes(file, head, text));
   }
   return routes;
 }
@@ -508,7 +529,7 @@ function classRoutes(file: string, head: string, text: string): Route[] {
       if (svc && svc !== 'PrismaService') calls.add(`${svc}.${m[2]}`);
     }
     routes.push({
-      file: relative(SRC, file),
+      file: relative(SRC, file).replace(/\\/g, '/'),
       verb: verb[1].toUpperCase(),
       path: ('/' + [prefix, verb[2] ?? ''].filter(Boolean).join('/')).replace(/\/+/g, '/'),
       scope: scopeM && enforced ? `${scopeM[1]}:${scopeM[2] ?? 'read'}` : null,
@@ -553,7 +574,7 @@ const CLASS_FILES: ReadonlyMap<string, string> = (() => {
       const p = join(dir, e.name);
       if (e.isDirectory()) walk(p);
       else if (e.name.endsWith('.ts') && !e.name.endsWith('.spec.ts')) {
-        for (const m of readFileSync(p, 'utf8').matchAll(/^export class ([A-Za-z0-9_]+)/gm)) out.set(m[1], p);
+        for (const m of readText(p).matchAll(/^export class ([A-Za-z0-9_]+)/gm)) out.set(m[1], p);
       }
     }
   };
@@ -566,7 +587,7 @@ function serviceMethod(call: string): { body: string; fields: Map<string, string
   const [cls, method] = call.split('.');
   const file = CLASS_FILES.get(cls);
   if (!file) return null;
-  const src = readFileSync(file, 'utf8');
+  const src = readText(file);
   const body = memberBody(src, method);
   if (!body) return null;
   const fields = new Map<string, string>();
@@ -778,8 +799,11 @@ interface ClassCtx {
 function classCtx(cls: string, src: string): ClassCtx {
   const fields = new Map<string, string>();
   for (const m of src.matchAll(/(?:private|public|protected)\s+(?:readonly\s+)?([a-zA-Z0-9_$]+)\s*[?]?:\s*([A-Z][A-Za-z0-9_]*)/g)) fields.set(m[1], m[2]);
+  const portToService = resolveModulePortProviders();
   const getters = new Map<string, string>();
-  for (const m of src.matchAll(/private (get[A-Za-z0-9]+)\(\)[^{]*\{\s*(?:try\s*\{\s*)?return this\.moduleRef\.get\(([A-Za-z0-9]+)/g)) getters.set(m[1], m[2]);
+  for (const m of src.matchAll(/private (get[A-Za-z0-9]+)\(\)[^{]*\{\s*(?:try\s*\{\s*)?return this\.moduleRef\.get(?:<[^>]+>)?\(([A-Za-z0-9_]+)/g)) {
+    getters.set(m[1], portToService.get(m[2]) ?? m[2]);
+  }
   return { cls, src, fields, getters };
 }
 
@@ -1044,7 +1068,7 @@ function methodTouches(
   seen.add(key);
   const [cls, method] = call.split('.');
   const file = CLASS_FILES.get(cls);
-  const src = SYNTHETIC_CLASSES.get(cls) ?? (file ? readFileSync(file, 'utf8') : null);
+  const src = SYNTHETIC_CLASSES.get(cls) ?? (file ? readText(file) : null);
   if (!src) return [];
   const body = memberBody(src, method);
   if (!body) return [];
@@ -1539,7 +1563,7 @@ describe('job role tools — derived from the route decorators (V1-21b)', () => 
     );
     // every @Controller decorator in the app is a class the parser reads
     for (const file of controllerFiles(join(SRC, 'modules'))) {
-      const src = readFileSync(file, 'utf8');
+      const src = readText(file);
       expect(controllerClasses(src).length, relative(SRC, file)).toBe((src.match(/^@Controller\(/gm) ?? []).length);
     }
   });
@@ -2769,7 +2793,7 @@ describe('job role tools — derived from the route decorators (V1-21b)', () => 
   describe('review 9 — a businessId no caller handed over binds nothing; a chosen foreign key is checked before it is written', () => {
     it("TD9-5: the review's half-fix (an optional businessId on getById, passed by content_get_request only) leaves the five other content tools AMBIENT-BOUND", () => {
       const file = CLASS_FILES.get('ContentRequestService')!;
-      const real = readFileSync(file, 'utf8');
+      const real = readText(file);
       const mutated = real
         .replace('async getById(requestId: string) {', 'async getById(requestId: string, businessId?: string) {')
         .replace(/findUnique\(\{\s*where: \{ id: requestId \},/, 'findFirst({ where: { id: requestId, businessId },');

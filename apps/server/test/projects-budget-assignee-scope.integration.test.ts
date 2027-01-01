@@ -232,7 +232,12 @@ beforeAll(async () => {
   dispatcher = Object.assign(Object.create(FlowOrchestratorService.prototype), {
     prisma: prismaSvc,
     moduleRef: {
-      get: (token: unknown) => (token === ProjectsService ? projectsSvc : token === TaskAssignmentService ? taskAssignmentSvc : undefined),
+      get: (token: unknown) =>
+        token === ProjectsService || token === Symbol.for('KEYFLOWOS.PORT.PROJECTS')
+          ? projectsSvc
+          : token === TaskAssignmentService
+            ? taskAssignmentSvc
+            : undefined,
     },
   });
 

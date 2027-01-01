@@ -198,7 +198,7 @@ describe('S2-E3 DispatchQrService — Multi-Location Dispatch, Proof-of-Completi
         utmCampaign: 'hearing-awareness-2026',
         referralPartner: 'Med Domain Clinic',
       },
-      expiresAt: '2026-12-31T23:59:59.000Z',
+      expiresAt: new Date(Date.now() + 30 * 86_400_000).toISOString(),
     });
 
     const expiredCampaign = await service.createQrCampaign('biz-chs', {

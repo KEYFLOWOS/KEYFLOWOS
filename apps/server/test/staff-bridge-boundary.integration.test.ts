@@ -412,6 +412,7 @@ beforeAll(async () => {
   const commerce = new CommerceService(prisma as any, { emit: vi.fn() } as any, crm as any, stub(), stub(), stub(), stub(), stub(), stub());
   const services = new Map<unknown, unknown>([
     [ProjectsService, projects],
+    [Symbol.for('KEYFLOWOS.PORT.PROJECTS'), projects],
     [CallLogService, callLogs],
     [CallScriptService, callScripts],
     [BookingsService, bookings],

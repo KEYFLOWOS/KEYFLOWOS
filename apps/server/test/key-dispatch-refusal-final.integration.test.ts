@@ -223,7 +223,7 @@ beforeAll(async () => {
     businessGraph: { invalidateCache: () => undefined },
     moduleRef: {
       get: (token: unknown) => {
-        if (token === ProjectsService) return projects;
+        if (token === ProjectsService || token === Symbol.for('KEYFLOWOS.PORT.PROJECTS')) return projects;
         throw new Error(`v99r: the harness resolves ProjectsService only, not ${String((token as any)?.name ?? token)}`);
       },
     },

@@ -369,10 +369,15 @@ function numbersIn(value: any, at = '$'): Array<[string, number]> {
 
 const cents = (n: number) => Math.round(n * 100);
 
-/** Noon on the 15th of the month before this one: never this month, always inside the six-month series. */
+/** Midpoint of the month before this one in the business's default timezone: never this month, always inside the six-month series (even during 00:00-04:00 UTC on the 1st of a month). */
 const LAST_MONTH = () => {
   const now = new Date();
-  return new Date(now.getFullYear(), now.getMonth() - 1, 15, 12);
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat('en-US', { timeZone: 'America/Port_of_Spain', year: 'numeric', month: '2-digit' })
+      .formatToParts(now)
+      .map((p) => [p.type, p.value]),
+  );
+  return new Date(Date.UTC(Number(parts.year), Number(parts.month) - 2, 15, 16, 0, 0));
 };
 
 /** A seeded invoice row (bizK / bizB: states the routes do not produce on demand). */
