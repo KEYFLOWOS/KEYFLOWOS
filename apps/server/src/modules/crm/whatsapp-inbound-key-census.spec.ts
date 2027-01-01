@@ -60,7 +60,7 @@ const OWNER_INITIATED_AI_FILES = new Set([
  * into an automatic LLM prompt).
  */
 const SAFE_NON_AUTOMATIC_PROMPT_FILES = new Set([
-  'crm/crm.service.ts',
+  'crm/delegates/crm-contact-merge.delegate.ts',
   'crm/crm.controller.ts',
   'crm/crm-stats.service.ts',
   'crm/crm-journey.service.ts',
@@ -77,7 +77,7 @@ const SAFE_NON_AUTOMATIC_PROMPT_FILES = new Set([
   'crm/lead-scoring.scheduler.ts',
   'crm/revenue-event.listener.ts',
   'crm/privacy/contact-privacy.service.ts',
-  'commerce/commerce.service.ts',
+  'commerce/delegates/commerce-invoices-crud.delegate.ts',
   'communications/profit-trajectory.service.ts',
   'diagnostics/diagnostics.service.ts',
   'flow/automation-executor.service.ts',

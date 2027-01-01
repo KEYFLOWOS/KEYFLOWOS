@@ -1,24 +1,10 @@
-import { BadRequestException, ConflictException, NotFoundException, ForbiddenException, HttpException, Inject, Injectable, Logger, OnModuleInit, OnModuleDestroy, Optional } from '@nestjs/common';
+import { BadRequestException, NotFoundException, Inject, Injectable, Logger, OnModuleInit, OnModuleDestroy, Optional } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import { Booking, BookingStatus, Invoice, Prisma } from '@prisma/client';
-import {
-  BookingCompletedPayload,
-  BookingConfirmedPayload,
-  BookingCreatedPayload,
-  BookingInvoiceCreatedPayload,
-  BookingNoShowPayload,
-  BookingRescheduledPayload,
-} from '../../core/event-bus/events.types';
-import {
-  WORK_OBLIGATION_RAISED,
-  WORK_OBLIGATION_SETTLED,
-  type ObligationRaisedPayload,
-  type ObligationSettledPayload,
-} from '@keyflow/shared';
+import { Booking, BookingStatus, Prisma } from '@prisma/client';
+import { BookingConfirmedPayload, BookingCreatedPayload, BookingRescheduledPayload } from '../../core/event-bus/events.types';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { CrmService } from '../crm/crm.service';
 import { contactWhereWithId } from '../crm/crm.helpers';
-import { contactPhoneForStorage, phoneKeyReadsAs } from '../crm/crm-data-quality.util';
 import { resolveCrmAccess, visibilityClause } from '../crm/crm-permissions.helper';
 import { CommerceService } from '../commerce/commerce.service';
 import { RevenueAttributionService } from '../commerce/revenue-attribution.service';
@@ -29,332 +15,32 @@ import { PublicEventsService } from '../public-events/public-events.service';
 import { TimelineService } from '../timeline/timeline.service';
 import { BookingWaitlistService } from './booking-waitlist.service';
 import { DispatchSchemaService } from './dispatch-schema.service';
-import {
-  assertBookingReschedulable,
-  assertBookingStatusTransition,
-  type NativeBookingStatus,
-} from './booking-lifecycle-machine';
+import { assertBookingReschedulable, assertBookingStatusTransition } from './booking-lifecycle-machine';
 import { schedulersDisabled } from '../../core/config/env';
 import { getTenantContext } from '../../core/tenant/tenant-context';
-import {
-  DERIVATION_TX_TIMEOUT_MS,
-  depositPosition,
-  derivePaymentStatus,
-  readSettlementInvoices,
-  settlementInvoiceSelect,
-  toCents,
-} from './booking-payment-status.listener';
-import { CANCEL_INITIATORS, CancelInitiator } from './dto/update-booking-status.dto';
-import { MAX_PUBLIC_RELEASE_BOOKING_IDS } from './dto/public-create-booking.dto';
-import {
-  PAYMENT_METHOD_NOT_OFFERED,
-  STOREFRONT_CHECKOUT_METHODS,
-  anyCheckoutMethodOffered,
-  isOfflineCheckoutMethod,
-  normalizeStorefrontMethod,
-  nothingOfferedRefusal,
-  offlineMethodRefusal,
-  storePaypalCredentials,
-  storeStripeCredentials,
-  storefrontMethodUnsupported,
-} from '../payments/storefront-checkout-methods';
-import { paypalTakesCurrency } from '../payments/paypal-currency';
-import {
-  resolveWipayMerchant,
-  wipayMerchantComplete,
-  wipayTakesCurrency,
-} from '../../core/connectors/implementations/wipay-merchant';
-import {
-  DEFAULT_BUSINESS_CLOSE_MIN,
-  DEFAULT_BUSINESS_OPEN_MIN,
-  PUBLIC_SLOT_INTERVAL_MINS,
-  isOnSlotGrid,
-  readBusinessDateWindows,
-} from './business-hours.util';
+import { CancelInitiator } from './dto/update-booking-status.dto';
+import { DEFAULT_BUSINESS_CLOSE_MIN, DEFAULT_BUSINESS_OPEN_MIN, PUBLIC_SLOT_INTERVAL_MINS, isOnSlotGrid, readBusinessDateWindows } from './business-hours.util';
+import { type BusinessHoursMap, REMINDER_CHECK_INTERVAL_MS, type RebookableBooking, type BookingWithRelations, type PrismaTx, type SlotParams, MINUTES_PER_DAY, SLOT_LOCK_NAMESPACE, SLOT_CLAIM_TX_OPTIONS, SLOT_RELEASING_STATUSES, holdsSlot, type StatusWriteTarget, AWAITING_CONFIRMATION, type FinalInvoiceOutcome, type CompletionInvoicing, type DepositForfeit, wallClockFormat, wallClock, zonedInstant } from './delegates/bookings-service.helpers';
+import { BookingsLifecycleInvoicingDelegate } from './delegates/bookings-lifecycle-invoicing.delegate';
+import { BookingsPublicCheckoutDelegate } from './delegates/bookings-public-checkout.delegate';
 
-/** V1-64: the provider names a refused public booking's message uses. */
-const PUBLIC_BOOKING_PROVIDER_NAMES: Record<string, string> = { WIPAY: 'WiPay', PAYPAL: 'PayPal', STRIPE: 'Stripe' };
-
-interface DayHours {
-  open: string;
-  close: string;
-  closed: boolean;
-}
-
-type BusinessHoursMap = Record<string, DayHours>;
-
-const REMINDER_CHECK_INTERVAL_MS = 5 * 60 * 1000;
-
-/**
- * Placeholder until BusinessGenome carries a per-business rebook interval.
- * Named as a constant rather than buried inline so the day it moves, grep finds
- * exactly one site.
- */
-const REBOOK_AFTER_DAYS = 42;
-
-/**
- * Structural, not `BookingWithRelations`.
- *
- * The completion path hands this helper a booking selected with a NARROW
- * contact (`id, firstName, lastName, email, phone`), so demanding the full
- * relation type would force a widening cast at the only call site — and a cast
- * there would silently accept a future caller whose select is narrower still.
- * Naming exactly the four fields used means the compiler checks the contract
- * rather than the shape.
- */
-type RebookableBooking = {
-  id: string;
-  contactId: string | null;
-  startTime: Date | null;
-  endTime: Date | null;
-  contact?: { firstName: string | null; lastName: string | null } | null;
-  service?: { name: string } | null;
-};
-
-type BookingWithRelations = Prisma.BookingGetPayload<{
-  include: { contact: true; service: true };
-}>;
-
-type PrismaTx = Parameters<Parameters<PrismaService['client']['$transaction']>[0]>[0];
-
-/** A booking's claim on a calendar: what assertSlotFree compares and claimSlot locks. */
-type SlotParams = {
-  businessId: string;
-  serviceId: string;
-  staffId?: string | null;
-  start: Date;
-  end: Date;
-  bufferMins?: number | null;
-  excludeBookingId?: string;
-  excludeBookingIds?: string[];
-};
-
-const RELEASABLE_INVOICE_STATUSES: ReadonlySet<string> = new Set(['DRAFT', 'VOID']);
-const BLOCKING_PAYMENT_STATUSES: ReadonlySet<string> = new Set(['SUCCESSFUL', 'COMPLETED', 'PAID', 'PENDING']);
-
-/** Minutes in a day on the business's clock: the picker's candidate starts stay below it. */
-const MINUTES_PER_DAY = 1440;
-
-/**
- * V1-16 (M41): the slot claim's advisory lock. One transaction-scoped lock per
- * business and resource (the staff member, else the service: exactly what
- * assertSlotFree compares), so claims on one calendar commit one after another
- * and claims on different calendars do not wait for each other. Transaction
- * scoped because the pooler runs in transaction mode: Postgres releases it at
- * commit or rollback, on whichever connection the transaction had.
- */
-const SLOT_LOCK_NAMESPACE = 'booking-slot:';
-const SLOT_CLAIM_TX_OPTIONS = { maxWait: 5_000, timeout: 10_000 } as const;
-
-/** Statuses that give the slot back: the ones assertSlotFree's `notIn` does not count. */
-const SLOT_RELEASING_STATUSES: BookingStatus[] = ['CANCELLED', 'NO_SHOW'];
-const holdsSlot = (status: BookingStatus) => !SLOT_RELEASING_STATUSES.includes(status);
-
-/** What a status write needs to know about the booking to decide whether it claims a slot. */
-type StatusWriteTarget = Pick<Booking, 'id' | 'businessId' | 'serviceId' | 'staffId' | 'startTime' | 'endTime' | 'status'>;
-
-/**
- * V1-28 (M42): the statuses a paid invoice confirms. Both hold the slot, as
- * CONFIRMED does, so the move is a conditional update and never a claim.
- */
-const AWAITING_CONFIRMATION: BookingStatus[] = ['PENDING', 'UNCONFIRMED'];
-
-/**
- * V1-28 (CF-43): one booking's final invoice is drawn up under this lock, so
- * two completions (or a completion and the Create-invoice button) racing for
- * it draw up one; the second waits and finds it.
- */
-const FINAL_INVOICE_LOCK_NAMESPACE = 'booking-final-invoice:';
-
-/** D-26: Booking.paymentStatus once a customer cancel has forfeited a paid deposit. */
-const DEPOSIT_FORFEITED = 'DEPOSIT_FORFEITED';
-
-/** The completion answer's code for an invoice that was not drawn up (V1-28 review, SEC-V28-1). */
-export const INVOICE_NOT_CREATED = 'INVOICE_NOT_CREATED';
-
-/**
- * D-59 (FOLLOW3-A10): the code of a final invoice refused because the
- * booking's live deposit is in another currency than the final invoice (the
- * business currency). D-13 is one currency per business: a deposit is never
- * netted across currencies, nothing is written, the operator settles by hand.
- *
- * Shipped envelope (review CR-A10-1): POST create-invoice answers 409 with this
- * code. The status route keeps V1-28's contract (completion never fails on
- * its invoicing): the booking is COMPLETED and the answer carries invoicing
- * FAILED with this code, no final invoice. D-59's text ("completion refuses
- * with 409") is to be reconciled with this envelope in BUILD-MAP-001.
- */
-export const DEPOSIT_CURRENCY_MISMATCH = 'DEPOSIT_CURRENCY_MISMATCH';
-
-/**
- * D-59: the refusal of a final invoice that nets (or would net) the live
- * deposit in another currency. `final` is the final invoice already drawn up
- * when the pairing is re-checked after the fact (review SEC-A10-1).
- */
-function depositCurrencyMismatch(
-  deposit: { id: string; invoiceNumber: string | null },
-  depositCurrency: string,
-  invoiceCurrency: string,
-  final?: { id: string; invoiceNumber: string | null },
-): ConflictException {
-  const finalPart = final
-    ? `the final invoice ${final.invoiceNumber} that nets it is in ${invoiceCurrency}`
-    : `the final invoice would be in ${invoiceCurrency}`;
-  return new ConflictException({
-    code: DEPOSIT_CURRENCY_MISMATCH,
-    message: `The deposit invoice ${deposit.invoiceNumber} is in ${depositCurrency} but ${finalPart}; a deposit is never netted across currencies. Settle the balance by hand.`,
-    depositInvoiceId: deposit.id,
-    depositCurrency,
-    invoiceCurrency,
-    ...(final ? { finalInvoiceId: final.id } : {}),
-  });
-}
-
-/** The completion answer's code for a final invoice that was not drawn up: D-59's refusal keeps its own code. */
-function completionInvoiceCode(err: unknown): typeof INVOICE_NOT_CREATED | typeof DEPOSIT_CURRENCY_MISMATCH {
-  const response = err instanceof ConflictException ? err.getResponse() : null;
-  return response && typeof response === 'object' && (response as { code?: unknown }).code === DEPOSIT_CURRENCY_MISMATCH
-    ? DEPOSIT_CURRENCY_MISMATCH
-    : INVOICE_NOT_CREATED;
-}
-
-/**
- * V1-28 review (SEC-V28-1): the invoiceError an operator reads, at the level
- * GlobalHttpExceptionFilter would answer the same failure: a 4xx
- * HttpException's own message (a refusal meant for the caller); anything else
- * (a database or programming error, whose text carries server paths, source
- * excerpts and column names) a fixed sentence. The detail is logged.
- */
-function completionInvoiceError(err: unknown): string {
-  // D-59: a refused pairing may concern a final invoice already drawn up
-  // (review SEC-A10-1), so its lead does not say "could not be created".
-  const lead = completionInvoiceCode(err) === DEPOSIT_CURRENCY_MISMATCH
-    ? 'The booking is completed, but its final invoice is refused'
-    : 'The booking is completed, but its invoice could not be created';
-  if (err instanceof HttpException && err.getStatus() < 500 && err.message) return `${lead}: ${err.message}`;
-  return `${lead}. Use Create invoice on the booking to try again.`;
-}
-
-/**
- * V1-28 (CF-43): what drawing up a booking's final invoice did. The final
- * invoice bills the price LESS what the booking's live deposit invoice (not
- * VOID, not deleted) covers of it (depositPosition): an unpaid deposit is
- * still owed on its own invoice and covers what it bills, a PAID one covers
- * the money it holds (less refunds), and a credited one only what it still
- * bills; so deposit + final == price. NOT_REQUIRED: nothing is owed beyond
- * the deposit, or there is nothing to bill (free service, no contact).
- */
-export type FinalInvoiceOutcome =
-  | {
-      status: 'CREATED' | 'EXISTING';
-      invoiceId: string;
-      invoiceNumber: string | null;
-      amount: number;
-      depositInvoiceId: string | null;
-      depositAmount: number;
-    }
-  | { status: 'NOT_REQUIRED'; invoiceId: null; reason: string; depositInvoiceId: string | null; depositAmount: number };
-
-/** The completion response's invoicing outcome: FAILED is explicit, never swallowed (V1-28), and never the raw error text. */
-export type CompletionInvoicing =
-  | FinalInvoiceOutcome
-  | { status: 'FAILED'; invoiceId: null; code: typeof INVOICE_NOT_CREATED | typeof DEPOSIT_CURRENCY_MISMATCH; error: string };
-
-/** D-26: the forfeit recorded on a booking cancelled after its deposit was paid. */
-export interface DepositForfeit {
-  depositInvoiceId: string;
-  invoiceNumber: string;
-  amount: number;
-  currency: string;
-}
-
-/** An instant as a wall clock reads it: calendar day, weekday (0 = Sunday), minutes past midnight. */
-interface WallClock {
-  year: number;
-  month: number;
-  day: number;
-  weekday: number;
-  minutes: number;
-}
-
-const WEEKDAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-const wallClockFormats = new Map<string, Intl.DateTimeFormat>();
-
-/** Throws RangeError for a zone this runtime does not know. */
-function wallClockFormat(timeZone: string): Intl.DateTimeFormat {
-  let format = wallClockFormats.get(timeZone);
-  if (!format) {
-    format = new Intl.DateTimeFormat('en-US', {
-      timeZone,
-      hourCycle: 'h23',
-      weekday: 'short',
-      year: 'numeric',
-      month: 'numeric',
-      day: 'numeric',
-      hour: 'numeric',
-      minute: 'numeric',
-    });
-    wallClockFormats.set(timeZone, format);
-  }
-  return format;
-}
-
-/**
- * V1-16 (CF-44): `instant` on the business's clock. Opening hours and staff
- * hours are wall-clock times in Business.timezone; they were read with
- * getHours/getDay, the SERVER's clock, which in production (TZ unset) is UTC,
- * so a UTC-4 business's 13:00-17:00 was refused. No zone means the server's,
- * as before, through the same Date getters.
- */
-function wallClock(instant: Date, timeZone: string | undefined): WallClock {
-  if (!timeZone) {
-    return {
-      year: instant.getFullYear(),
-      month: instant.getMonth() + 1,
-      day: instant.getDate(),
-      weekday: instant.getDay(),
-      minutes: instant.getHours() * 60 + instant.getMinutes(),
-    };
-  }
-  const parts: Record<string, string> = {};
-  for (const part of wallClockFormat(timeZone).formatToParts(instant)) parts[part.type] = part.value;
-  return {
-    year: Number(parts.year),
-    month: Number(parts.month),
-    day: Number(parts.day),
-    weekday: WEEKDAY_NAMES.indexOf(parts.weekday),
-    minutes: (Number(parts.hour) % 24) * 60 + Number(parts.minute),
-  };
-}
-
-/**
- * The instant at which the business's clock reads `minutes` past midnight on
- * year-month-day: the UTC reading shifted by the zone's offset, taken twice so
- * a day that changes offset (DST) lands on the offset in force at that time.
- */
-function zonedInstant(year: number, month: number, day: number, minutes: number, timeZone: string | undefined): Date {
-  if (!timeZone) return new Date(year, month - 1, day, 0, minutes);
-  const asUtc = Date.UTC(year, month - 1, day, 0, minutes);
-  const offsetAt = (ms: number) => {
-    const clock = wallClock(new Date(ms), timeZone);
-    return Date.UTC(clock.year, clock.month - 1, clock.day, 0, clock.minutes) - (ms - (ms % 60_000));
-  };
-  const first = asUtc - offsetAt(asUtc);
-  return new Date(asUtc - offsetAt(first));
-}
+export { INVOICE_NOT_CREATED, DEPOSIT_CURRENCY_MISMATCH, type FinalInvoiceOutcome, type CompletionInvoicing, type DepositForfeit } from './delegates/bookings-service.helpers';
 
 @Injectable()
 export class BookingsService implements OnModuleInit, OnModuleDestroy {
-  private readonly logger = new Logger(BookingsService.name);
+  public readonly logger = new Logger(BookingsService.name);
+
   private reminderInterval: ReturnType<typeof setInterval> | null = null;
+
   private emailWarnedBusinesses = new Set<string>();
+
   private warnedZones = new Set<string>();
 
   constructor(
-    @Inject(PrismaService) private readonly prisma: PrismaService,
-    @Inject(EventEmitter2) private readonly events: EventEmitter2,
-    @Inject(CrmService) private readonly crm: CrmService,
-    @Inject(CommerceService) private readonly commerce: CommerceService,
+    @Inject(PrismaService) public readonly prisma: PrismaService,
+    @Inject(EventEmitter2) public readonly events: EventEmitter2,
+    @Inject(CrmService) public readonly crm: CrmService,
+    @Inject(CommerceService) public readonly commerce: CommerceService,
     @Inject(RevenueAttributionService) private readonly revenueAttribution: RevenueAttributionService,
     @Inject(SubscriptionsService) private readonly subscriptions: SubscriptionsService,
     @Inject(TransactionalEmailService) private readonly emailService: TransactionalEmailService,
@@ -368,6 +54,9 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
     // Optional only so unit suites constructing BookingsService without it keep working; BookingsModule provides it.
     @Optional() @Inject(DispatchSchemaService) private readonly dispatchSchema?: DispatchSchemaService,
   ) {}
+
+  private _lifecycleInvoicingDelegate?: BookingsLifecycleInvoicingDelegate;
+  private _publicCheckoutDelegate?: BookingsPublicCheckoutDelegate;
 
   getDispatchSchema(): DispatchSchemaService | undefined {
     return this.dispatchSchema;
@@ -514,370 +203,24 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
     });
   }
 
-  /**
-   * A finished appointment is a rebook this business owes the client.
-   *
-   * The first producer on the obligation contract, and chosen because it is the
-   * most ordinary thing a small business forgets: the cut is done, the client
-   * is happy, and nobody books the next one. A salon's rebook and an
-   * accountant's VAT return are the same row on the same clock, and this is the
-   * cheap half of proving that.
-   *
-   * REBOOK_AFTER_DAYS is hard-coded, and that is a deliberate, temporary lie
-   * about how this should work. The right source is the genome — a barber's
-   * interval is three weeks, a dentist's is six months, and the business itself
-   * knows which it is. Until BusinessGenome carries a default clock, 42 days is
-   * a stated placeholder rather than a silent one.
-   *
-   * Fire-and-forget: emit() on EventEmitter2 is synchronous dispatch to
-   * listeners that return promises nobody awaits, so a slow or failing listener
-   * cannot make marking a booking complete fail. The listener owns its own
-   * errors; see obligation.listener.ts.
-   */
-  private raiseRebookObligation(businessId: string, booking: RebookableBooking): void {
-    if (!booking.contactId) return;
-
-    const completedAt = booking.endTime ?? booking.startTime ?? new Date();
-    const dueAt = new Date(completedAt.getTime() + REBOOK_AFTER_DAYS * 24 * 60 * 60 * 1000);
-    // Contact has firstName/lastName, no `name`. Falling back to a generic
-    // noun rather than rendering "Rebook null" or "Rebook undefined".
-    const label = [booking.contact?.firstName, booking.contact?.lastName]
-      .filter(Boolean)
-      .join(' ')
-      .trim();
-    const who = label || 'this client';
-    const what = booking.service?.name?.trim();
-
-    const payload: ObligationRaisedPayload = {
-      businessId,
-      // The five-tuple. sourceId is the BOOKING, not the contact: a rebook is
-      // owed once per completed appointment, and keying on the contact would
-      // make every visit overwrite the last one's obligation.
-      sourceModule: 'bookings',
-      sourceType: 'booking',
-      sourceId: booking.id,
-      actionType: 'REBOOK',
-      title: what ? `Rebook ${who} for ${what}` : `Rebook ${who}`,
-      description: `Their last appointment completed ${completedAt.toISOString().slice(0, 10)}.`,
-      category: 'SALES',
-      dueAt,
-      owedToType: 'CONTACT',
-      owedToId: booking.contactId,
-      owedToLabel: label || null,
-      contactId: booking.contactId,
-      entityType: 'booking',
-      entityId: booking.id,
-      priority: 55,
-    };
-
-    this.events.emit(WORK_OBLIGATION_RAISED, payload);
+  raiseRebookObligation(businessId: string, booking: RebookableBooking): void {
+    if (!this._lifecycleInvoicingDelegate) this._lifecycleInvoicingDelegate = new BookingsLifecycleInvoicingDelegate(this);
+    return this._lifecycleInvoicingDelegate.raiseRebookObligation(businessId, booking);
   }
 
-  /**
-   * A new booking for this client settles the rebook we owed them.
-   *
-   * The other half of `raiseRebookObligation`, and without it the loop never
-   * closes: a completed appointment raises a REBOOK keyed on THAT appointment's
-   * id, and this booking has no idea which prior appointment it fulfils — only
-   * who it is for. So it settles BY PARTY. See ObligationSettledPayload.
-   *
-   * Missing until an audit found it. The listener existed with no emitter,
-   * which made it a dead listener, and the visible symptom would have been a
-   * "due this week" list slowly filling with rebooks that had already happened.
-   */
-  private settleRebookObligation(businessId: string, contactId: string | null, bookingId: string): void {
-    if (!contactId) return;
-    const payload: ObligationSettledPayload = {
-      businessId,
-      actionType: 'REBOOK',
-      owedToId: contactId,
-      dischargeRef: `booking:${bookingId}`,
-    };
-    this.events.emit(WORK_OBLIGATION_SETTLED, payload);
+  settleRebookObligation(businessId: string, contactId: string | null, bookingId: string): void {
+    if (!this._lifecycleInvoicingDelegate) this._lifecycleInvoicingDelegate = new BookingsLifecycleInvoicingDelegate(this);
+    return this._lifecycleInvoicingDelegate.settleRebookObligation(businessId, contactId, bookingId);
   }
 
-  /**
-   * V1-84 (CR-V28-4, D-65): `cancelledBy` says who cancelled, and only a
-   * CUSTOMER cancel forfeits a paid deposit (D-26). It defaults to BUSINESS, so
-   * KEY bookings_cancel_booking, undo, saga compensation and the cortex
-   * adapter, which call with three arguments, never forfeit. The operator
-   * status route passes CUSTOMER when its body names no initiator (D-65).
-   * FOLLOW3-D18 review: the cancel that moves the booking into CANCELLED
-   * decides; a re-cancel forfeits nothing and records nothing new.
-   */
-  async updateBookingStatus(
-    businessId: string,
-    bookingId: string,
-    status: BookingStatus,
-    cancelledBy: CancelInitiator = 'BUSINESS',
-  ) {
-    if (!CANCEL_INITIATORS.includes(cancelledBy)) {
-      throw new BadRequestException(`Invalid cancelledBy. Must be one of: ${CANCEL_INITIATORS.join(', ')}`);
-    }
-    const booking = await this.prisma.client.booking.findFirst({
-      where: { id: bookingId, businessId, deletedAt: null },
-    });
-    if (!booking) {
-      const { NotFoundException } = await import('@nestjs/common');
-      throw new NotFoundException('Booking not found');
-    }
-    const allowed: BookingStatus[] = ['PENDING', 'CONFIRMED', 'CANCELLED', 'COMPLETED', 'NO_SHOW'];
-    if (!allowed.includes(status)) {
-      const { BadRequestException } = await import('@nestjs/common');
-      throw new BadRequestException(
-        'Invalid status. Must be one of: PENDING, CONFIRMED, CANCELLED, COMPLETED, NO_SHOW',
-      );
-    }
-    // U01 (Engine E01): enforce legal booking lifecycle transitions before any write.
-    assertBookingStatusTransition(booking.status, status as NativeBookingStatus);
-    // V1-16: back from CANCELLED or NO_SHOW, the booking takes its slot again,
-    // through the claim (writeBookingStatus).
-    // FOLLOW3-D18 review (SEC-D18-1, CR-D18-1): the cancel that moves the
-    // booking into CANCELLED decides it. The write is conditional on the row
-    // not being CANCELLED yet, so of two cancels (a KEY, undo or compensation
-    // cancel and an operator's from a stale drawer) exactly one enters; the
-    // other, and any cancel of a booking already CANCELLED, is a re-cancel: it
-    // forfeits nothing and records nothing new (no booking.cancelled row or
-    // event), whoever it names. A re-cancel turned a business cancel, which
-    // keeps the deposit, into a customer forfeit.
-    let entersCancelled = status === 'CANCELLED';
-    const write = (db: Pick<PrismaTx, 'booking'>, where: Prisma.BookingWhereUniqueInput) =>
-      db.booking.update({
-        where: entersCancelled ? { ...where, status: { not: 'CANCELLED' } } : where,
-        data: { status },
-        include: {
-          contact: { select: { id: true, firstName: true, lastName: true, email: true, phone: true } },
-          service: { select: { id: true, name: true, duration: true, price: true } },
-          staff: { select: { id: true, name: true } },
-        },
-      });
-    let updated: Awaited<ReturnType<typeof write>>;
-    try {
-      updated = await this.writeBookingStatus(booking, status, write);
-    } catch (err) {
-      // P2025: the booking is CANCELLED already (read so, or cancelled meanwhile).
-      if (!entersCancelled || (err as { code?: unknown } | null)?.code !== 'P2025') throw err;
-      entersCancelled = false;
-      updated = await this.writeBookingStatus(booking, status, write);
-    }
-
-    // D-26: a cancel after the deposit was paid forfeits it, recorded on the
-    // booking. A booking brought back from CANCELLED takes the status its
-    // invoices state again (V1-28 review, SEC-V28-3): DEPOSIT_PAID only while
-    // the deposit still holds money; one refunded meanwhile leaves UNPAID.
-    // Trial-N (N2-SEC): the reinstatement is read from the row as written, not
-    // from the status read before the write: a cancel that committed between
-    // that read and this write (its forfeit included) left a live booking
-    // DEPOSIT_FORFEITED, which no invoice.paid could advance. It is written
-    // only while the booking is still not CANCELLED.
-    // Trial-N round 2 (recheck F4): the reinstatement reads the invoices and
-    // writes the status in one transaction under the booking row lock (FOR NO
-    // KEY UPDATE, the lock BookingPaymentStatusListener's derivations take,
-    // RC-DEP-3). Read without it, a refund and its re-derivation could land
-    // between the read and the write: the re-derivation found the booking still
-    // DEPOSIT_FORFEITED (never overwritten) and wrote nothing, then this wrote
-    // DEPOSIT_PAID with nothing held. Under the lock, that re-derivation waits
-    // for this write and re-derives the booking from the refunded deposit.
-    // V1-84 (D-65): only a customer cancel forfeits; a business cancel keeps
-    // what the deposit holds (DEPOSIT_PAID stays) and writes no forfeit row.
-    // FOLLOW3-D18 review: and only the cancel that moved the booking into
-    // CANCELLED; a re-cancel leaves what the first cancel decided.
-    let depositForfeit: DepositForfeit | null = null;
-    if (status === 'CANCELLED') {
-      if (entersCancelled && cancelledBy === 'CUSTOMER') depositForfeit = await this.forfeitPaidDeposit(businessId, booking);
-      if (depositForfeit) updated.paymentStatus = DEPOSIT_FORFEITED;
-    } else if (updated.paymentStatus === DEPOSIT_FORFEITED) {
-      const reinstated = await this.prisma.client.$transaction(
-        async (tx) => {
-          await tx.$queryRaw`SELECT id FROM bookings WHERE id = ${booking.id} AND business_id = ${businessId} FOR NO KEY UPDATE`;
-          const derived = derivePaymentStatus(await readSettlementInvoices(tx, businessId, updated));
-          const restored = await tx.booking.updateMany({
-            where: { id: booking.id, businessId, paymentStatus: DEPOSIT_FORFEITED, status: { not: 'CANCELLED' } },
-            data: { paymentStatus: derived },
-          });
-          return restored.count > 0 ? derived : null;
-        },
-        { timeout: DERIVATION_TX_TIMEOUT_MS },
-      );
-      if (reinstated) updated.paymentStatus = reinstated;
-    }
-
-    if (status === 'CONFIRMED' && booking.contactId) {
-      this.events.emit('booking.confirmed', {
-        booking: updated,
-        contact: updated.contact ?? undefined,
-        businessId,
-        eventName: 'booking.confirmed',
-      });
-      await this.crm.logContactEvent({
-        businessId,
-        contactId: booking.contactId,
-        type: 'booking.confirmed',
-        data: { bookingId, status },
-        actorType: 'USER',
-        source: 'bookings',
-      });
-    }
-
-    // V1-28 (CF-43): the invoicing outcome is part of the completion answer.
-    // A failure leaves the booking COMPLETED and says so (invoiceError); it
-    // was logged and swallowed, so the operator could not tell an invoiced
-    // booking from one that was not.
-    let invoicing: CompletionInvoicing | null = null;
-    if (status === 'COMPLETED' && booking.contactId) {
-      this.events.emit('booking.completed', {
-        booking: updated,
-        contact: updated.contact ?? undefined,
-        businessId,
-      } as BookingCompletedPayload);
-      await this.crm.logContactEvent({
-        businessId,
-        contactId: booking.contactId,
-        type: 'booking.completed',
-        data: { bookingId, status, serviceName: updated.service?.name },
-        actorType: 'USER',
-        source: 'bookings',
-      });
-      this.raiseRebookObligation(businessId, updated);
-      invoicing = await this.autoGenerateInvoiceForCompletedBooking(updated, businessId);
-    }
-
-    // FOLLOW3-D18 review: a re-cancel emits and records nothing (the customer
-    // heard of the cancel once). The row names the member whose request
-    // cancelled, or SYSTEM (SEC-D18-2): a BUSINESS cancel waives the forfeit,
-    // and the row claimed a USER with no actor.
-    if (status === 'CANCELLED' && entersCancelled && booking.contactId) {
-      this.events.emit('booking.cancelled', {
-        booking: updated,
-        contact: updated.contact ?? undefined,
-        businessId,
-      });
-      await this.crm.logContactEvent({
-        businessId,
-        contactId: booking.contactId,
-        type: 'booking.cancelled',
-        data: { bookingId, status, cancelledBy },
-        ...this.requestActor(businessId),
-        source: 'bookings',
-      });
-    }
-
-    if (status === 'NO_SHOW' && booking.contactId) {
-      const payload: BookingNoShowPayload = {
-        booking: updated,
-        contact: updated.contact ?? undefined,
-        businessId,
-        markedAt: new Date(),
-      };
-      // Single source of truth: the event-bus subscriber (BookingNoShowListener
-      // + RevenueEventListener) owns timeline + notification side-effects for
-      // no-shows. Do not write to the timeline directly here.
-      this.events.emit('booking.no_show', payload);
-    }
-
-    if (invoicing) {
-      return {
-        ...updated,
-        invoiceId: invoicing.invoiceId ?? updated.invoiceId,
-        invoicing,
-        invoiceError: invoicing.status === 'FAILED' ? invoicing.error : null,
-        invoiceErrorCode: invoicing.status === 'FAILED' ? invoicing.code : null,
-      };
-    }
-    if (status === 'CANCELLED') return { ...updated, depositForfeit };
-    return updated;
+  async updateBookingStatus(businessId: string, bookingId: string, status: BookingStatus, cancelledBy: CancelInitiator = 'BUSINESS') {
+    if (!this._lifecycleInvoicingDelegate) this._lifecycleInvoicingDelegate = new BookingsLifecycleInvoicingDelegate(this);
+    return this._lifecycleInvoicingDelegate.updateBookingStatus(businessId, bookingId, status, cancelledBy);
   }
 
-  /**
-   * D-26: a deposit is forfeit when the customer cancels after paying it. The
-   * forfeit is recorded on the booking (paymentStatus DEPOSIT_FORFEITED) and
-   * on the contact's timeline; nothing moves automatically: the deposit
-   * invoice keeps its status, and no refund, credit note or posting is
-   * written. The owner may refund it by hand through the refund path (a
-   * negative refund row, D-14). What was paid is read from the live deposit
-   * invoice in the table, not from Booking.paymentStatus, so a booking whose
-   * paymentStatus was never written (before V1-28) is covered too.
-   * Cancelling again records nothing new (updateBookingStatus calls this only
-   * for the cancel that moved the booking into CANCELLED).
-   *
-   * V1-28 review: what is forfeit is the money the live deposit (not VOID,
-   * not deleted) holds, by the rule the booking's status is derived from
-   * (depositPosition): all of a PAID deposit nothing was refunded on, the net
-   * received on one that was refunded, whether D-14 left it PAID or reopened
-   * it to PARTIALLY_PAID or SENT, and nothing on a deposit still owed. So a
-   * deposit refunded in full forfeits nothing, and one refunded in part
-   * forfeits what it still holds. The timeline row names who cancelled (SEC-V28-2): the authenticated member
-   * whose request this is (TenantInterceptor's context for this business), or
-   * SYSTEM for a caller with none; it claimed USER with no actor. V1-84: only
-   * a customer cancel reaches this (updateBookingStatus's cancelledBy), so a
-   * KEY tool, undo or compensation, which cancel for the business, never do.
-   *
-   * Trial-N (N2-SEC): the forfeit is written only while the booking is still
-   * CANCELLED. A reinstatement that committed between the cancel's status
-   * write and this one left a live booking DEPOSIT_FORFEITED; now nothing is
-   * forfeit on it. The deposit's payment rows are its own tenant's (N1-SEC).
-   *
-   * Trial-N round 2 (recheck F3): what the deposit holds is read and the
-   * forfeit written in one transaction under the deposit's invoice row lock
-   * (FOR NO KEY UPDATE, the lock every payment and refund of the invoice takes
-   * first: CommerceService.lockInvoiceForPayment, PaymentsService.lockInvoice,
-   * the reconcile). The compare-and-set on paymentStatus did not cover the
-   * deposit read: a full refund that committed between the read and the write
-   * (its re-derivation having moved the booking to UNPAID) was forfeit, and a
-   * forfeit is never re-derived (D-26). Under the lock a payment or refund of
-   * the deposit is before the read (and seen) or after the forfeit commits (the
-   * owner's refund of a forfeit deposit, which leaves it forfeit). The invoice
-   * is locked before the booking row the write locks, the order a contact
-   * merge takes them in (invoices, then bookings).
-   */
-  private async forfeitPaidDeposit(
-    businessId: string,
-    booking: Pick<Booking, 'id' | 'contactId' | 'depositInvoiceId'>,
-  ): Promise<DepositForfeit | null> {
-    const depositInvoiceId = booking.depositInvoiceId;
-    if (!depositInvoiceId) return null;
-    const decided = await this.prisma.client.$transaction(
-      async (tx) => {
-        await tx.$queryRaw`SELECT id FROM invoices WHERE id = ${depositInvoiceId} AND business_id = ${businessId} FOR NO KEY UPDATE`;
-        const deposit = await tx.invoice.findFirst({
-          where: { id: depositInvoiceId, businessId, deletedAt: null, status: { not: 'VOID' } },
-          select: settlementInvoiceSelect(businessId),
-        });
-        if (!deposit) return null;
-        const { heldCents } = depositPosition(deposit);
-        if (heldCents <= 0) return null;
-        const forfeit: DepositForfeit = {
-          depositInvoiceId: deposit.id,
-          invoiceNumber: deposit.invoiceNumber,
-          amount: heldCents / 100,
-          currency: deposit.currency,
-        };
-        const recorded = await tx.booking.updateMany({
-          where: { id: booking.id, businessId, status: 'CANCELLED', paymentStatus: { in: ['UNPAID', 'DEPOSIT_PAID'] } },
-          data: { paymentStatus: DEPOSIT_FORFEITED },
-        });
-        if (recorded.count === 0) {
-          const current = await tx.booking.findUnique({ where: { id: booking.id }, select: { status: true, paymentStatus: true } });
-          return current?.status === 'CANCELLED' && current.paymentStatus === DEPOSIT_FORFEITED ? { forfeit, recorded: false } : null;
-        }
-        return { forfeit, recorded: true };
-      },
-      { timeout: DERIVATION_TX_TIMEOUT_MS },
-    );
-    if (!decided) return null;
-    const { forfeit } = decided;
-    if (!decided.recorded) return forfeit;
-    if (booking.contactId) {
-      await this.crm.logContactEvent({
-        businessId,
-        contactId: booking.contactId,
-        type: 'booking.deposit_forfeited',
-        data: { bookingId: booking.id, ...forfeit },
-        ...this.requestActor(businessId),
-        source: 'bookings',
-      });
-    }
-    return forfeit;
+  async forfeitPaidDeposit(businessId: string, booking: Pick<Booking, 'id' | 'contactId' | 'depositInvoiceId'>): Promise<DepositForfeit | null> {
+    if (!this._lifecycleInvoicingDelegate) this._lifecycleInvoicingDelegate = new BookingsLifecycleInvoicingDelegate(this);
+    return this._lifecycleInvoicingDelegate.forfeitPaidDeposit(businessId, booking);
   }
 
   /**
@@ -885,277 +228,39 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
    * TenantInterceptor bound for this business; with no request context, or
    * one for another business, SYSTEM (the crm-import convention).
    */
-  private requestActor(businessId: string): { actorType: 'USER'; actorId: string } | { actorType: 'SYSTEM' } {
+  public requestActor(businessId: string): { actorType: 'USER'; actorId: string } | { actorType: 'SYSTEM' } {
     const context = getTenantContext();
     const actorId = context?.businessId === businessId ? context.userId : undefined;
     return actorId ? { actorType: 'USER', actorId } : { actorType: 'SYSTEM' };
   }
 
-  /**
-   * Public version of the auto-invoice helper that powers the booking-detail
-   * "Create invoice" button. Idempotent: if the booking already has an invoice,
-   * returns it unchanged; otherwise creates one from the booking's service and
-   * links it via `Booking.invoiceId`.
-   */
   async createInvoiceFromBooking(businessId: string, bookingId: string) {
-    const booking = await this.prisma.client.booking.findFirst({
-      where: { id: bookingId, businessId, deletedAt: null },
-      select: { id: true },
-    });
-    if (!booking) {
-      throw new BadRequestException('Booking not found');
-    }
-    // V1-28 (CF-43): the same final invoice completion draws up, net of the
-    // deposit; it billed the full price again.
-    const outcome = await this.issueFinalInvoice(businessId, bookingId);
-    if (outcome.status === 'NOT_REQUIRED') {
-      throw new BadRequestException(outcome.reason);
-    }
-    return {
-      invoiceId: outcome.invoiceId,
-      invoiceNumber: outcome.invoiceNumber,
-      alreadyExisted: outcome.status === 'EXISTING',
-      amount: outcome.amount,
-      depositInvoiceId: outcome.depositInvoiceId,
-    };
+    if (!this._lifecycleInvoicingDelegate) this._lifecycleInvoicingDelegate = new BookingsLifecycleInvoicingDelegate(this);
+    return this._lifecycleInvoicingDelegate.createInvoiceFromBooking(businessId, bookingId);
   }
 
-  /**
-   * V1-28 (CF-43): the booking's final invoice, drawn up once. It bills the
-   * service price less the booking's live deposit invoice (integer cents,
-   * D-13), and its line names the deposit invoice, so deposit + final ==
-   * price; it billed the full price again, so a 100 service with a 25 deposit
-   * was billed 125. A deposit that covers the price leaves nothing to bill.
-   *
-   * Under the booking's advisory lock: the booking is re-read inside it, so of
-   * two callers racing (two completions, or a completion and the Create-invoice
-   * button) one draws the invoice up and the other finds it. The invoice is
-   * created through CommerceService (its own connection, committed); if the
-   * link to the booking then fails, that DRAFT is withdrawn. A number
-   * collision is retried by CommerceService's allocator (V1-43, SEC-V28-1).
-   * W4-A10c-FINAL-LINK-WINDOW (SEC-A10b-3, D-59/D-91): with a deposit, the
-   * final's currency is re-read under its row lock before the link, and a
-   * final switched before the link is refused (assertLinkedFinalKeepsDepositCurrency);
-   * review CR-A10c-1: that lock is taken before the booking row the link
-   * writes, the order a contact merge takes them in (invoices, then bookings).
-   */
-  private async issueFinalInvoice(businessId: string, bookingId: string): Promise<FinalInvoiceOutcome> {
-    const key = `${FINAL_INVOICE_LOCK_NAMESPACE}${bookingId}`;
-    // Assigned inside the transaction callback; declared through a cast so
-    // the compiler does not narrow them to their initial undefined.
-    let drawn = undefined as string | undefined;
-    let created = undefined as { invoice: Invoice; booking: Booking } | undefined;
-    let outcome: FinalInvoiceOutcome;
-    try {
-      outcome = await this.prisma.client.$transaction(async (tx) => {
-        await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${key}))`;
-        const booking = await tx.booking.findFirst({ where: { id: bookingId, businessId, deletedAt: null } });
-        if (!booking) throw new NotFoundException('Booking not found');
-        const live = booking.depositInvoiceId
-          ? await tx.invoice.findFirst({
-              where: { id: booking.depositInvoiceId, businessId, deletedAt: null, status: { not: 'VOID' } },
-              select: settlementInvoiceSelect(businessId),
-            })
-          : null;
-        // V1-28 review (SEC-V28-3, CR-V28-2): the deposit nets out what it
-        // covers of the price, not its face total: a refunded deposit holds
-        // nothing and a credited one bills less (depositPosition).
-        const depositCents = live ? depositPosition(live).coversCents : 0;
-        const deposit = depositCents > 0 ? live : null;
-        const depositPart = { depositInvoiceId: deposit?.id ?? null, depositAmount: depositCents / 100 };
-
-        if (booking.invoiceId) {
-          const existing = await tx.invoice.findFirst({
-            where: { id: booking.invoiceId, businessId },
-            select: { id: true, invoiceNumber: true, total: true, currency: true, status: true, deletedAt: true },
-          });
-          if (existing) {
-            // D-59 after the fact (review SEC-A10-1): a DRAFT deposit or a
-            // DRAFT final may still have its currency PATCHed once the final
-            // has netted the deposit, so the pairing is re-checked here and a
-            // cross-currency netting is refused, never reported as drawn up.
-            // Nothing is written; a VOID or withdrawn final nets nothing.
-            if (deposit && existing.status !== 'VOID' && !existing.deletedAt) {
-              const depositCurrency = normalizeCurrency(deposit.currency);
-              const finalCurrency = normalizeCurrency(existing.currency);
-              if (depositCurrency !== finalCurrency) {
-                throw depositCurrencyMismatch(deposit, depositCurrency, finalCurrency, existing);
-              }
-            }
-            return {
-              status: 'EXISTING' as const,
-              invoiceId: existing.id,
-              invoiceNumber: existing.invoiceNumber,
-              amount: toCents(Number(existing.total)) / 100,
-              ...depositPart,
-            };
-          }
-        }
-        const notRequired = (reason: string): FinalInvoiceOutcome => ({ status: 'NOT_REQUIRED', invoiceId: null, reason, ...depositPart });
-        if (!booking.contactId || !booking.serviceId) return notRequired('Booking is missing a contact or service');
-        const service = await tx.service.findFirst({ where: { id: booking.serviceId, businessId, deletedAt: null } });
-        if (!service) return notRequired('Booking is missing a contact or service');
-        if (Number(service.price ?? 0) <= 0) return notRequired('Service has no price configured');
-        // D-59 (FOLLOW3-A10): the final invoice is drawn up in the business
-        // currency (createInvoiceForService, D-13); a deposit it would net in
-        // another currency (a DRAFT deposit PATCHed to USD, or the business
-        // currency changed since booking) is refused, nothing written.
-        if (deposit) {
-          const business = await tx.business.findUnique({ where: { id: businessId }, select: { currency: true } });
-          const invoiceCurrency = normalizeCurrency(business?.currency) || 'TTD';
-          const depositCurrency = normalizeCurrency(deposit.currency);
-          if (depositCurrency !== invoiceCurrency) {
-            throw depositCurrencyMismatch(deposit, depositCurrency, invoiceCurrency);
-          }
-        }
-        const finalCents = toCents(Number(service.price)) - depositCents;
-        if (finalCents <= 0) return notRequired('The deposit covers the price; there is no balance to invoice');
-
-        const amount = finalCents / 100;
-        const contactId = booking.contactId;
-        const options = deposit
-          ? { kind: 'FULL' as const, amountOverride: amount, descriptionSuffix: ` (balance after deposit ${deposit.invoiceNumber})` }
-          : undefined;
-        // V1-43 (D-15): numbered by CommerceService's allocator, which retries a
-        // number collision itself (the SEC-V28-1 retry that lived here).
-        const invoice = await this.commerce.createInvoiceForService(businessId, contactId, service, options);
-        if (!invoice) throw new BadRequestException('Failed to create invoice');
-        drawn = invoice.id;
-        // W4-A10c-FINAL-LINK-WINDOW review (CR-A10c-1): the final's row lock is
-        // taken before the booking row the link writes (invoices, then bookings).
-        if (deposit) await this.assertLinkedFinalKeepsDepositCurrency(tx, businessId, deposit, invoice);
-        await tx.booking.update({ where: { id: booking.id }, data: { invoiceId: invoice.id } });
-        created = { invoice: invoice as unknown as Invoice, booking: { ...booking, invoiceId: invoice.id } };
-        return {
-          status: 'CREATED' as const,
-          invoiceId: invoice.id,
-          invoiceNumber: invoice.invoiceNumber,
-          amount,
-          ...depositPart,
-        };
-      }, SLOT_CLAIM_TX_OPTIONS);
-    } catch (err) {
-      await this.withdrawDraftInvoices(businessId, [drawn]);
-      throw err;
-    }
-    if (created) {
-      // Single source of truth: RevenueEventListener subscribes to
-      // `booking.invoice_created` and writes the canonical
-      // `invoice.from_booking` row on the contact timeline. Do NOT also
-      // call this.crm.logContactEvent here — that would bypass the bus
-      // and risk duplicate timeline rows.
-      const payload: BookingInvoiceCreatedPayload = { ...created, businessId };
-      this.events.emit('booking.invoice_created', payload);
-    }
-    return outcome;
+  async issueFinalInvoice(businessId: string, bookingId: string): Promise<FinalInvoiceOutcome> {
+    if (!this._lifecycleInvoicingDelegate) this._lifecycleInvoicingDelegate = new BookingsLifecycleInvoicingDelegate(this);
+    return this._lifecycleInvoicingDelegate.issueFinalInvoice(businessId, bookingId);
   }
 
-  /**
-   * W4-A10c-FINAL-LINK-WINDOW (review SEC-A10b-3, D-59 as built per D-91,
-   * D-13): the final invoice is created through CommerceService on its own
-   * connection and committed before this transaction links it to the booking
-   * (Booking.invoiceId). A currency PATCH of the final in that window finds no
-   * booking to pair it with (assertDepositPairKeepsCurrency reads committed
-   * links), so it is not refused, and completion linked a USD final netting a
-   * TTD deposit. Before the link, the final's row is taken with the lock every
-   * invoice edit takes first (FOR NO KEY UPDATE, lockInvoiceForPayment) and its
-   * currency re-read under it; the lock is held until this transaction commits:
-   *  - an edit that committed before reads here as switched, and one that
-   *    holds the row (it read no pair) is waited for and read the same way:
-   *    the pairing is refused (DEPOSIT_CURRENCY_MISMATCH), this transaction
-   *    rolls back with nothing linked and the caller withdraws the drawn DRAFT;
-   *  - an edit that comes after waits for this transaction to commit, then
-   *    reads the link, takes the booking's final-invoice lock and is refused.
-   * So no committed state pairs the deposit with a final in another currency.
-   * Lock order (review CR-A10c-1): this runs before the booking update that
-   * writes the link, so the final's row is locked before the booking's, the
-   * order a contact merge takes them in (CrmService.mergeContacts repoints
-   * invoices, then bookings) and forfeitPaidDeposit's. Linking first took the
-   * booking row, then waited on the final's row a merge held, and the merge's
-   * booking repoint then waited on the link: a deadlock. An edit of this new
-   * final takes the final-invoice advisory lock only for a link it reads
-   * committed, which this one is not until the commit, so it never waits on
-   * the advisory lock this transaction holds while holding the final's row.
-   */
-  private async assertLinkedFinalKeepsDepositCurrency(
-    tx: PrismaTx,
-    businessId: string,
-    deposit: { id: string; invoiceNumber: string | null; currency: string | null },
-    final: { id: string; invoiceNumber: string | null },
-  ): Promise<void> {
-    const rows = await tx.$queryRaw<Array<{ currency: string | null }>>`
-      SELECT currency FROM invoices WHERE id = ${final.id} AND business_id = ${businessId} FOR NO KEY UPDATE`;
-    if (!rows[0]) throw new BadRequestException('Failed to create invoice');
-    const depositCurrency = normalizeCurrency(deposit.currency);
-    const finalCurrency = normalizeCurrency(rows[0].currency);
-    if (depositCurrency !== finalCurrency) {
-      throw depositCurrencyMismatch(deposit, depositCurrency, finalCurrency, final);
-    }
+  async assertLinkedFinalKeepsDepositCurrency(tx: PrismaTx, businessId: string, deposit: { id: string; invoiceNumber: string | null; currency: string | null }, final: { id: string; invoiceNumber: string | null }): Promise<void> {
+    if (!this._lifecycleInvoicingDelegate) this._lifecycleInvoicingDelegate = new BookingsLifecycleInvoicingDelegate(this);
+    return this._lifecycleInvoicingDelegate.assertLinkedFinalKeepsDepositCurrency(tx, businessId, deposit, final);
   }
 
   async updateBookingNotes(businessId: string, bookingId: string, notes: string) {
-    const booking = await this.prisma.client.booking.findFirst({
-      where: { id: bookingId, businessId, deletedAt: null },
-    });
-    if (!booking) {
-      throw new BadRequestException('Booking not found');
-    }
-    return this.prisma.client.booking.update({
-      where: { id: bookingId },
-      data: { notes: notes || null },
-      include: {
-        contact: { select: { id: true, firstName: true, lastName: true, email: true, phone: true } },
-        service: { select: { id: true, name: true, duration: true, price: true, bufferMins: true, leadTimeMins: true } },
-        staff: { select: { id: true, name: true } },
-        invoice: { select: { id: true, invoiceNumber: true, status: true, total: true } },
-      },
-    });
+    if (!this._lifecycleInvoicingDelegate) this._lifecycleInvoicingDelegate = new BookingsLifecycleInvoicingDelegate(this);
+    return this._lifecycleInvoicingDelegate.updateBookingNotes(businessId, bookingId, notes);
   }
 
-  async updateBookingLocation(
-    businessId: string,
-    bookingId: string,
-    input: {
+  async updateBookingLocation(businessId: string, bookingId: string, input: {
       location?: string | null;
       locationPlaceId?: string | null;
       locationLatLng?: { lat: number; lng: number } | null;
-    },
-  ) {
-    const booking = await this.prisma.client.booking.findFirst({
-      where: { id: bookingId, businessId, deletedAt: null },
-    });
-    if (!booking) {
-      throw new BadRequestException('Booking not found');
-    }
-
-    const data: Prisma.BookingUncheckedUpdateInput = {};
-    if (input.location !== undefined) {
-      const trimmed = typeof input.location === 'string' ? input.location.trim() : '';
-      data.location = trimmed ? trimmed : null;
-      if (!trimmed) {
-        data.locationPlaceId = null;
-        data.locationLatLng = Prisma.JsonNull;
-      }
-    }
-    if (input.locationPlaceId !== undefined && data.locationPlaceId === undefined) {
-      data.locationPlaceId = input.locationPlaceId || null;
-    }
-    if (input.locationLatLng !== undefined && data.locationLatLng === undefined) {
-      data.locationLatLng = input.locationLatLng
-        ? (input.locationLatLng as unknown as Prisma.InputJsonValue)
-        : Prisma.JsonNull;
-    }
-
-    return this.prisma.client.booking.update({
-      where: { id: bookingId },
-      data,
-      include: {
-        contact: { select: { id: true, firstName: true, lastName: true, email: true, phone: true } },
-        service: { select: { id: true, name: true, duration: true, price: true, bufferMins: true, leadTimeMins: true } },
-        staff: { select: { id: true, name: true } },
-        invoice: { select: { id: true, invoiceNumber: true, status: true, total: true } },
-      },
-    });
+    }) {
+    if (!this._lifecycleInvoicingDelegate) this._lifecycleInvoicingDelegate = new BookingsLifecycleInvoicingDelegate(this);
+    return this._lifecycleInvoicingDelegate.updateBookingLocation(businessId, bookingId, input);
   }
 
   /**
@@ -1455,7 +560,7 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
    * write turns it into a reinstatement, and that goes through the claim. A move
    * to CANCELLED or NO_SHOW gives the slot back and stays a plain update.
    */
-  private async writeBookingStatus<T>(
+  public async writeBookingStatus<T>(
     booking: StatusWriteTarget,
     status: BookingStatus,
     write: (db: Pick<PrismaTx, 'booking'>, where: Prisma.BookingWhereUniqueInput) => Promise<T>,
@@ -1511,7 +616,7 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
    * debts in the business's list. Best effort: the caller is already failing
    * with the reason that matters.
    */
-  private async withdrawDraftInvoices(businessId: string, ids: Array<string | undefined>): Promise<void> {
+  public async withdrawDraftInvoices(businessId: string, ids: Array<string | undefined>): Promise<void> {
     const drawn = ids.filter((id): id is string => !!id);
     if (drawn.length === 0) return;
     try {
@@ -2071,350 +1176,51 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
     }
   }
 
-  /**
-   * V1-64 (SWP-BOOKING-PAYMENT-GATE, BUG-037; owner rulings D-138, D-106,
-   * D-105, D-69, D-18): the payment method a public booking names, checked for
-   * the business being booked before anything is written. The method is only
-   * checked: it is not stored on the booking and starts no provider session.
-   *
-   * The storefront checkout-method rule (storefront-checkout-methods.ts): no
-   * method is always taken; CASH, MANUAL and BANK_TRANSFER start no provider
-   * and are taken where Settings > Getting paid offers them
-   * (CHECKOUT-GETTING-PAID); WIPAY,
-   * PAYPAL and STRIPE only where the storefront gateway list offers them for
-   * this business in its own currency (PaymentsService.getStorefrontGateways
-   * with no payable currency, what GET /site/storefront/public/:slug/gateways
-   * answers), read here from the same settings by the same functions:
-   *   WIPAY   the business's own WiPay merchant pair (D-105) and a TTD business (D-69);
-   *   PAYPAL  the business's own complete PayPal pair (D-138) and a currency PayPal supports (D-106);
-   *   STRIPE  the business's own complete Stripe set (D-138).
-   * The platform env never stands in for a business and is never mixed in, and
-   * only the settings of the business in the route are read.
-   *
-   * Review SEC-BPG-1 / COR-BPG-6 (the packet: the route needs a slug, and no
-   * new unauthenticated read by business id): the gateway list is published by
-   * slug only, so a provider method is taken only when the body's
-   * storefrontSlug is this business's own slug, compared exactly and as sent
-   * (review SEC2-BPG-1: not the copy sanitizeString rewrote, which strips
-   * tokens a real slug holds, such as '--'; the slug route reads its param
-   * unsanitised too). By id alone,
-   * with another store's slug, or for a business with no slug, every provider
-   * method is refused, and every refusal of a method is one body (the method's
-   * name, nothing of why), so the route tells a caller without the slug nothing
-   * about what the business holds. A caller with the slug learns only what the
-   * slug's gateway list already publishes.
-   *
-   * A known method not offered is 400 PAYMENT_METHOD_NOT_OFFERED; any other
-   * name is 400 PAYMENT_METHOD_UNSUPPORTED and a method that is not a string is
-   * 400 (the controller refuses both first; refused here too, for a caller
-   * that is not the controller: review SEC-BPG-3). No refusal carries a key or
-   * a setting value.
-   *
-   * At 5c17e7b4 the route took no method: a booking naming PAYPAL at a TTD
-   * business with no PayPal was written PENDING / UNPAID and confirmed to the
-   * customer as "Payment: PayPal".
-   */
-  private assertPublicPaymentMethodOffered(
-    business: { metaData?: unknown; currency?: string | null; slug?: string | null },
-    rawMethod: unknown,
-    storefrontSlug: string | null | undefined,
-  ): void {
-    if (rawMethod !== undefined && rawMethod !== null && typeof rawMethod !== 'string') {
-      throw new BadRequestException('paymentMethod must be a string');
-    }
-    const method = normalizeStorefrontMethod(rawMethod);
-    if (method === null) return;
-    // CHECKOUT-GETTING-PAID (FU-L-061, RND-D section 3.1; D-18, D-388): CASH and MANUAL only where Settings >
-    // Getting paid offers cash, BANK_TRANSFER only where it offers bank transfer (offlineMethodRefusal, the reading
-    // the storefront gateway list and the store checkout share). They need no slug: the public business read already
-    // publishes what Getting paid offers. A business that never saved Getting paid is offered cash (owner question
-    // OQ-JRN-03, recommended default). At 1be773a82 CASH and MANUAL were taken from anyone.
-    if (isOfflineCheckoutMethod(method)) {
-      const refused = offlineMethodRefusal(business.metaData, method);
-      if (refused) throw new BadRequestException(refused);
-      return;
-    }
-    if (!STOREFRONT_CHECKOUT_METHODS.includes(method)) {
-      throw new BadRequestException(storefrontMethodUnsupported(rawMethod as string));
-    }
-
-    // The settings as the gateway list reads them (PaymentsService.listGateways).
-    const meta = (business.metaData as Record<string, unknown>) || {};
-    const currency = business.currency ?? null;
-    const throughOwnLink =
-      typeof business.slug === 'string' && business.slug !== '' && typeof storefrontSlug === 'string' && storefrontSlug === business.slug;
-
-    let offered = false;
-    if (method === 'WIPAY') {
-      offered = wipayMerchantComplete(resolveWipayMerchant(meta)) && wipayTakesCurrency(currency);
-    } else if (method === 'PAYPAL') {
-      offered = storePaypalCredentials(meta) !== null && paypalTakesCurrency(currency);
-    } else if (method === 'STRIPE') {
-      offered = storeStripeCredentials(meta) !== null;
-    }
-    // A method added to STOREFRONT_CHECKOUT_METHODS with no rule above stays not offered: refused, not booked.
-    if (throughOwnLink && offered) return;
-
-    const name = PUBLIC_BOOKING_PROVIDER_NAMES[method] ?? method;
-    throw new BadRequestException({
-      code: PAYMENT_METHOD_NOT_OFFERED,
-      message: `${name} is not offered by this business: choose another payment method`,
-    });
+  assertPublicPaymentMethodOffered(business: { metaData?: unknown; currency?: string | null; slug?: string | null }, rawMethod: unknown, storefrontSlug: string | null | undefined): void {
+    if (!this._publicCheckoutDelegate) this._publicCheckoutDelegate = new BookingsPublicCheckoutDelegate(this);
+    return this._publicCheckoutDelegate.assertPublicPaymentMethodOffered(business, rawMethod, storefrontSlug);
   }
 
-  /**
-   * CHECKOUT-GETTING-PAID review repair (CGP CR-2; owner question OQ-JRN-03, recommended default): every method off, a
-   * booking with a deposit cannot be placed. A service that needs a deposit (as publicCreateBooking draws its DEPOSIT
-   * invoice: a price above 0 and computeServiceDeposit above 0) at a business offering no way to pay in its own currency
-   * (anyCheckoutMethodOffered: the storefront gateway list's reading) is refused with 400 PAYMENT_METHOD_NOT_OFFERED,
-   * called before anything is written: no contact, storefront event, deposit invoice or booking. A booking with no
-   * deposit still books with no method, and the business sends its invoice. A named method passed its own gate
-   * (assertPublicPaymentMethodOffered), so something is offered.
-   */
-  private assertDepositPayable(
-    business: { metaData?: unknown; currency?: string | null },
-    service: Parameters<CommerceService['computeServiceDeposit']>[0],
-  ): void {
-    if (Number(service.price) > 0 && this.commerce.computeServiceDeposit(service) > 0 && !anyCheckoutMethodOffered(business.metaData, business.currency ?? null)) {
-      throw new BadRequestException(nothingOfferedRefusal('deposit booking'));
-    }
+  assertDepositPayable(business: { metaData?: unknown; currency?: string | null }, service: Parameters<CommerceService['computeServiceDeposit']>[0]): void {
+    if (!this._publicCheckoutDelegate) this._publicCheckoutDelegate = new BookingsPublicCheckoutDelegate(this);
+    return this._publicCheckoutDelegate.assertDepositPayable(business, service);
   }
 
-  /**
-   * V1-92 / P228 (FU-PUBLIC-BOOKING-RELEASE-ON-REBOOK): deduplicate and bound
-   * candidate prior booking IDs passed by a public checkout retry/rebook.
-   */
-  private collectReleaseBookingIds(
-    replaceBookingId?: string | null,
-    releaseBookingIds?: string[] | null,
-  ): string[] {
-    const out: string[] = [];
-    const seen = new Set<string>();
-    const push = (raw: string | null | undefined) => {
-      if (typeof raw !== 'string') return;
-      const trimmed = raw.trim();
-      if (!trimmed || trimmed.length > 200 || seen.has(trimmed) || out.length >= MAX_PUBLIC_RELEASE_BOOKING_IDS) return;
-      seen.add(trimmed);
-      out.push(trimmed);
-    };
-    push(replaceBookingId);
-    if (Array.isArray(releaseBookingIds)) {
-      for (const id of releaseBookingIds) push(id);
-    }
-    return out;
+  collectReleaseBookingIds(replaceBookingId?: string | null, releaseBookingIds?: string[] | null): string[] {
+    if (!this._publicCheckoutDelegate) this._publicCheckoutDelegate = new BookingsPublicCheckoutDelegate(this);
+    return this._publicCheckoutDelegate.collectReleaseBookingIds(replaceBookingId, releaseBookingIds);
   }
 
-  /**
-   * Fail-closed payment/settlement guard (R1-SEC-02, CR-P228-4): only an
-   * unpaid PENDING booking whose attached invoices (if any) are DRAFT or VOID,
-   * carry zero settled or pending own-tenant payments, and carry zero APPLIED
-   * credit notes may be released on rebook.
-   */
-  private isBookingUnpaidAndReleasable(row: {
+  isBookingUnpaidAndReleasable(row: {
     status: BookingStatus;
     paymentStatus: string | null;
     deletedAt: Date | null;
     invoice: { id: string; status: string; payments: Array<{ status: string }>; creditNotes: Array<{ amount: unknown }> } | null;
     depositInvoice: { id: string; status: string; payments: Array<{ status: string }>; creditNotes: Array<{ amount: unknown }> } | null;
   }): boolean {
-    if (row.deletedAt !== null) return false;
-    if (row.status !== 'PENDING') return false;
-    if (row.paymentStatus !== 'UNPAID') return false;
-    for (const inv of [row.invoice, row.depositInvoice]) {
-      if (!inv) continue;
-      if (!RELEASABLE_INVOICE_STATUSES.has(inv.status)) return false;
-      if (inv.payments.some((p) => BLOCKING_PAYMENT_STATUSES.has(p.status))) return false;
-      if (inv.creditNotes.length > 0) return false;
-    }
-    return true;
+    if (!this._publicCheckoutDelegate) this._publicCheckoutDelegate = new BookingsPublicCheckoutDelegate(this);
+    return this._publicCheckoutDelegate.isBookingUnpaidAndReleasable(row);
   }
 
-  /**
-   * Unified customer-identity verification shared by pre-check and `beforeCheck(tx)`
-   * (R1-SEC-03, CR-P228-1):
-   * - Never allows phone-fallback to cancel a booking whose stored email
-   *   contradicts the caller's normalized email.
-   * - Matches case-insensitive email, or falls back to E.164 phone comparison
-   *   (under `businessCountry`) when either side has no email.
-   */
-  private contactMatchesRebookCaller(
-    stored: { email?: string | null; phone?: string | null; phoneNormalized?: string | null } | null,
-    caller: { email?: string | null; phone?: string | null },
-    businessCountry?: string | null,
-  ): boolean {
-    if (!stored) return false;
-    const callerEmail = caller.email?.trim().toLowerCase() || null;
-    const storedEmail = stored.email?.trim().toLowerCase() || null;
-    if (storedEmail && callerEmail && storedEmail !== callerEmail) return false;
-    if (storedEmail && callerEmail && storedEmail === callerEmail) return true;
-    const callerPhone = caller.phone?.trim() || null;
-    if (!callerPhone) return false;
-    const parsedCaller = contactPhoneForStorage(callerPhone, businessCountry);
-    const storedKeys = [stored.phoneNormalized, stored.phone].filter((v): v is string => !!v?.trim());
-    if (parsedCaller.e164) {
-      return storedKeys.some((k) => phoneKeyReadsAs(k, parsedCaller.e164!, businessCountry));
-    }
-    return storedKeys.some((k) => k.trim() === callerPhone);
+  contactMatchesRebookCaller(stored: { email?: string | null; phone?: string | null; phoneNormalized?: string | null } | null, caller: { email?: string | null; phone?: string | null }, businessCountry?: string | null): boolean {
+    if (!this._publicCheckoutDelegate) this._publicCheckoutDelegate = new BookingsPublicCheckoutDelegate(this);
+    return this._publicCheckoutDelegate.contactMatchesRebookCaller(stored, caller, businessCountry);
   }
 
-  /**
-   * Read-only pre-check for early `assertSlotFree` so a customer retrying their
-   * own slot is not blocked by their own unpaid PENDING hold. Authoritative
-   * locking, re-verification, cancellation, and DRAFT invoice withdrawal run
-   * atomically inside `claimSlot`.
-   */
-  private async findPreCheckReleasableBookingIds(
-    businessId: string,
-    candidateIds: string[],
-    contactInput: { email?: string | null; phone?: string | null },
-    businessCountry?: string | null,
-  ): Promise<string[]> {
-    if (candidateIds.length === 0) return [];
-    const invSelect = settlementInvoiceSelect(businessId);
-    const rows = await this.prisma.client.booking.findMany({
-      where: {
-        id: { in: candidateIds },
-        businessId,
-        status: 'PENDING',
-        paymentStatus: 'UNPAID',
-        deletedAt: null,
-      },
-      orderBy: { id: 'asc' },
-      select: {
-        id: true,
-        status: true,
-        paymentStatus: true,
-        deletedAt: true,
-        contact: { select: { email: true, phone: true, phoneNormalized: true } },
-        invoice: { select: invSelect },
-        depositInvoice: { select: invSelect },
-      },
-    });
-    return rows
-      .filter(
-        (row) =>
-          this.isBookingUnpaidAndReleasable(row) &&
-          this.contactMatchesRebookCaller(row.contact, contactInput, businessCountry),
-      )
-      .map((row) => row.id);
+  async findPreCheckReleasableBookingIds(businessId: string, candidateIds: string[], contactInput: { email?: string | null; phone?: string | null }, businessCountry?: string | null): Promise<string[]> {
+    if (!this._publicCheckoutDelegate) this._publicCheckoutDelegate = new BookingsPublicCheckoutDelegate(this);
+    return this._publicCheckoutDelegate.findPreCheckReleasableBookingIds(businessId, candidateIds, contactInput, businessCountry);
   }
 
-  /**
-   * Authoritative in-transaction P228 hold release (R1-SEC-01, CR-P228-2):
-   * locks linked invoices `FOR UPDATE` first (canonical `invoices -> bookings`
-   * order matching `bookings.service.ts:1004`), locks candidate bookings
-   * `FOR NO KEY UPDATE`, re-reads status/payments/creditNotes/contact under
-   * those locks, cancels verified unpaid PENDING holds, and soft-deletes their
-   * DRAFT invoices inside the same `claimSlot` transaction so any slot conflict
-   * rolls back both booking cancellation and invoice withdrawal atomically.
-   */
-  private async releaseRebookHoldsInTx(
-    tx: PrismaTx,
-    params: {
+  async releaseRebookHoldsInTx(tx: PrismaTx, params: {
       businessId: string;
       contactId: string;
       candidateIds: string[];
       callerContact: { email?: string | null; phone?: string | null };
       businessCountry?: string | null;
-    },
-  ): Promise<void> {
-    if (params.candidateIds.length === 0) return;
-
-    const initial = await tx.booking.findMany({
-      where: {
-        id: { in: params.candidateIds },
-        businessId: params.businessId,
-        contactId: params.contactId,
-        status: 'PENDING',
-        paymentStatus: 'UNPAID',
-        deletedAt: null,
-      },
-      orderBy: { id: 'asc' },
-      select: { id: true, invoiceId: true, depositInvoiceId: true },
-    });
-    if (initial.length === 0) return;
-
-    const sortedBookingIds = initial.map((r) => r.id).sort();
-    const sortedInvoiceIds = [
-      ...new Set(
-        initial
-          .flatMap((r) => [r.invoiceId, r.depositInvoiceId])
-          .filter((id): id is string => typeof id === 'string' && id.length > 0),
-      ),
-    ].sort();
-
-    if (sortedInvoiceIds.length > 0) {
-      await tx.$queryRaw`
-        SELECT id FROM invoices
-        WHERE business_id = ${params.businessId} AND id IN (${Prisma.join(sortedInvoiceIds)})
-        ORDER BY id ASC
-        FOR UPDATE
-      `;
-    }
-    await tx.$queryRaw`
-      SELECT id FROM bookings
-      WHERE business_id = ${params.businessId} AND id IN (${Prisma.join(sortedBookingIds)})
-      ORDER BY id ASC
-      FOR NO KEY UPDATE
-    `;
-
-    const invSelect = settlementInvoiceSelect(params.businessId);
-    const locked = await tx.booking.findMany({
-      where: {
-        id: { in: sortedBookingIds },
-        businessId: params.businessId,
-        contactId: params.contactId,
-        status: 'PENDING',
-        paymentStatus: 'UNPAID',
-        deletedAt: null,
-      },
-      orderBy: { id: 'asc' },
-      select: {
-        id: true,
-        status: true,
-        paymentStatus: true,
-        deletedAt: true,
-        contact: { select: { email: true, phone: true, phoneNormalized: true } },
-        invoice: { select: invSelect },
-        depositInvoice: { select: invSelect },
-      },
-    });
-
-    for (const row of locked) {
-      if (
-        !this.isBookingUnpaidAndReleasable(row) ||
-        !this.contactMatchesRebookCaller(row.contact, params.callerContact, params.businessCountry)
-      ) {
-        continue;
-      }
-      const cancelled = await tx.booking.updateMany({
-        where: {
-          id: row.id,
-          businessId: params.businessId,
-          contactId: params.contactId,
-          status: 'PENDING',
-          paymentStatus: 'UNPAID',
-          deletedAt: null,
-        },
-        data: { status: 'CANCELLED' },
-      });
-      if (cancelled.count === 1) {
-        const draftInvoiceIds = [row.invoice, row.depositInvoice]
-          .filter((inv): inv is NonNullable<typeof inv> => !!inv && inv.status === 'DRAFT')
-          .map((inv) => inv.id);
-        if (draftInvoiceIds.length > 0) {
-          await tx.invoice.updateMany({
-            where: {
-              id: { in: draftInvoiceIds },
-              businessId: params.businessId,
-              status: 'DRAFT',
-              deletedAt: null,
-            },
-            data: { deletedAt: new Date() },
-          });
-        }
-      }
-    }
+    }): Promise<void> {
+    if (!this._publicCheckoutDelegate) this._publicCheckoutDelegate = new BookingsPublicCheckoutDelegate(this);
+    return this._publicCheckoutDelegate.releaseRebookHoldsInTx(tx, params);
   }
 
   async publicCreateBooking(input: {
@@ -2696,86 +1502,19 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
     };
   }
 
-  /**
-   * BOOKING-DEPOSIT-ISSUED (owner ruling D-402 (5), answering OQ-N-02): the
-   * deposit invoice this public booking drew up is issued (SENT) through
-   * CommerceService.issuePublicBookingDeposit, with no new notification. This
-   * public create is its only caller, under the route's existing rate limits.
-   * Best effort, as customerInvoiceUrl below: the booking is written, so a
-   * deposit that cannot be issued stays a DRAFT, as before, for the owner to
-   * send, rather than failing a committed booking's answer.
-   */
-  private async issueDepositInvoice(businessId: string, bookingId: string, invoiceId: string): Promise<void> {
-    try {
-      await this.commerce.issuePublicBookingDeposit(businessId, bookingId);
-    } catch (e) {
-      // A race the workflow refused (another move won) or a row gone meanwhile
-      // is expected; anything else is a fault the owner's logs should show.
-      const message = `Deposit invoice ${invoiceId} of booking ${bookingId} was not issued: ${(e as Error).message}`;
-      if (e instanceof ConflictException || e instanceof NotFoundException) this.logger.warn(message);
-      else this.logger.error(message);
-    }
+  async issueDepositInvoice(businessId: string, bookingId: string, invoiceId: string): Promise<void> {
+    if (!this._publicCheckoutDelegate) this._publicCheckoutDelegate = new BookingsPublicCheckoutDelegate(this);
+    return this._publicCheckoutDelegate.issueDepositInvoice(businessId, bookingId, invoiceId);
   }
 
-  /**
-   * The customer's pay-link URL for an invoice the public create just drew
-   * up, through CommerceService.publicInvoiceUrl (the one place such a URL is
-   * built). Best effort: the booking is written, so a link that cannot be
-   * issued leaves the answer without one rather than failing it.
-   *
-   * FU-KEY-INVOICE-EMAIL-PAY-LINK (D-248): intentionally unchanged — this
-   * caller invokes publicInvoiceUrl (not automatedInvoiceUrl) for brand-new
-   * invoices just created inside createPublicBooking after the booking, slot
-   * claim, booking.created event, storefront event, and revenue attribution
-   * are already committed, and sends no email. Propagating a 409 here would
-   * fail a committed public HTTP booking response.
-   */
-  private async customerInvoiceUrl(businessId: string, invoiceId: string): Promise<string | undefined> {
-    try {
-      return (await this.commerce.publicInvoiceUrl(invoiceId, businessId)) ?? undefined;
-    } catch (e) {
-      this.logger.warn(`No customer link for invoice ${invoiceId}: ${(e as Error).message}`);
-      return undefined;
-    }
+  async customerInvoiceUrl(businessId: string, invoiceId: string): Promise<string | undefined> {
+    if (!this._publicCheckoutDelegate) this._publicCheckoutDelegate = new BookingsPublicCheckoutDelegate(this);
+    return this._publicCheckoutDelegate.customerInvoiceUrl(businessId, invoiceId);
   }
 
-  /**
-   * The final invoice of a booking just completed (issueFinalInvoice, net of
-   * the deposit), as an outcome: a failure is FAILED with a code and a
-   * sentence, which the status route returns as invoiceErrorCode and
-   * invoiceError (V1-28). It was swallowed; the raw error text is only logged
-   * (SEC-V28-1).
-   */
-  private async autoGenerateInvoiceForCompletedBooking(
-    booking: { id: string },
-    businessId: string,
-  ): Promise<CompletionInvoicing> {
-    try {
-      const outcome = await this.issueFinalInvoice(businessId, booking.id);
-      if (outcome.status === 'CREATED') {
-        this.logger.log(`Auto-generated invoice ${outcome.invoiceId} for completed booking ${booking.id}`);
-      }
-      return outcome;
-    } catch (err) {
-      // V1-28 review (SEC-V28-1): the detail is logged; the answer carries a
-      // code and a sentence fit for any member (completionInvoiceError).
-      // D-59's refusal is policy, not a fault: a warning, with no stack.
-      const code = completionInvoiceCode(err);
-      if (code === DEPOSIT_CURRENCY_MISMATCH) {
-        this.logger.warn(`No final invoice for booking ${booking.id}: ${(err as Error).message}`);
-      } else {
-        this.logger.error(
-          `Failed to auto-generate invoice for booking ${booking.id}: ${(err as Error)?.message || 'Unknown error'}`,
-          (err as Error)?.stack,
-        );
-      }
-      return {
-        status: 'FAILED',
-        invoiceId: null,
-        code,
-        error: completionInvoiceError(err),
-      };
-    }
+  async autoGenerateInvoiceForCompletedBooking(booking: { id: string }, businessId: string): Promise<CompletionInvoicing> {
+    if (!this._publicCheckoutDelegate) this._publicCheckoutDelegate = new BookingsPublicCheckoutDelegate(this);
+    return this._publicCheckoutDelegate.autoGenerateInvoiceForCompletedBooking(booking, businessId);
   }
 
   async getReminderSettings(businessId: string) {
