@@ -470,7 +470,41 @@ else
   say "CI: ${CI_GATE_NAME} passed (run=${CI_VERDICT_RUN_ID:-unknown})"
 fi
 
+# --- disk-space guard (CULTURE-013) ------------------------------------------
+# On 2027-01-01 accumulated Docker images and BuildKit cache filled /dev/sda1
+# to 100%, preventing Postgres from writing postmaster.pid and causing a 502.
+# Check free space before backup AND before building; reclaim safe dangling
+# images & old build cache if below DEPLOY_MIN_FREE_MB (default 10240 MB) and
+# fail closed on invalid overrides, unreadable df output, or free space still
+# below DEPLOY_HARD_MIN_FREE_MB (default 4096 MB). Never touches volumes/backups.
+check_disk_space() {
+  local phase="${1:-before build}"
+  local min_mb="${DEPLOY_MIN_FREE_MB:-10240}"
+  local hard_floor_mb="${DEPLOY_HARD_MIN_FREE_MB:-4096}"
+  local LC_ALL=C
+  [[ "$min_mb" =~ ^[1-9][0-9]*$ ]] || die "DEPLOY_MIN_FREE_MB must be a positive integer MB value (got '${min_mb}')"
+  [[ "$hard_floor_mb" =~ ^[1-9][0-9]*$ ]] || die "DEPLOY_HARD_MIN_FREE_MB must be a positive integer MB value (got '${hard_floor_mb}')"
+  [ "$min_mb" -ge "$hard_floor_mb" ] || die "DEPLOY_MIN_FREE_MB (${min_mb}) must be >= DEPLOY_HARD_MIN_FREE_MB (${hard_floor_mb})"
+
+  local avail_mb
+  avail_mb="$(df -Pm "$ROOT_DIR" 2>/dev/null | awk 'NR==2 {print $4}')" || true
+  [[ "$avail_mb" =~ ^[0-9]+$ ]] || die "failed to measure free disk space on ${ROOT_DIR} (${phase}) — refusing to continue"
+
+  if [ "$avail_mb" -lt "$min_mb" ]; then
+    say "Low disk space ${phase} (${avail_mb}MB free < ${min_mb}MB): pruning dangling Docker images & old build cache"
+    docker image prune -f >/dev/null 2>&1 || true
+    docker builder prune -f --keep-storage=4GB >/dev/null 2>&1 || true
+    avail_mb="$(df -Pm "$ROOT_DIR" 2>/dev/null | awk 'NR==2 {print $4}')" || true
+    [[ "$avail_mb" =~ ^[0-9]+$ ]] || die "failed to re-measure free disk space on ${ROOT_DIR} after prune (${phase}) — refusing to continue"
+    printf '    Disk space after prune: %sMB free\n' "$avail_mb"
+    if [ "$avail_mb" -lt "$hard_floor_mb" ]; then
+      die "only ${avail_mb}MB free on ${ROOT_DIR} (hard floor ${hard_floor_mb}MB) ${phase} even after Docker prune — refusing to protect Postgres"
+    fi
+  fi
+}
+
 # --- backup ------------------------------------------------------------------
+check_disk_space "before backup"
 say "Backing up the database"
 STAMP="$(date +%F-%H%M%S)"
 BACKUP_DIR="${DEPLOY_BACKUP_DIR:-/root}"
@@ -519,37 +553,8 @@ for svc in $SERVICES; do
   fi
 done
 
-# --- pre-build disk-space guard (CULTURE-013) --------------------------------
-# On 2027-01-01 accumulated Docker images and BuildKit cache filled /dev/sda1
-# to 100%, preventing Postgres from writing postmaster.pid and causing a 502.
-# Check free space before building; reclaim safe dangling images & old build
-# cache if below DEPLOY_MIN_FREE_MB (default 10240 MB) and fail closed if the
-# disk is still critically low (< 4096 MB). Never touches volumes or backups.
-check_disk_before_build() {
-  local min_mb="${DEPLOY_MIN_FREE_MB:-10240}"
-  local hard_floor_mb="${DEPLOY_HARD_MIN_FREE_MB:-4096}"
-  local avail_mb
-  avail_mb="$(df -Pm "$ROOT_DIR" 2>/dev/null | awk 'NR==2 {print $4}' || true)"
-  case "$avail_mb" in
-    ''|*[!0-9]*) return 0 ;;
-  esac
-  if [ "$avail_mb" -lt "$min_mb" ]; then
-    say "Low disk space before build (${avail_mb}MB free < ${min_mb}MB): pruning dangling Docker images & old build cache"
-    docker image prune -f >/dev/null 2>&1 || true
-    docker builder prune -f --keep-storage=4GB >/dev/null 2>&1 || true
-    avail_mb="$(df -Pm "$ROOT_DIR" 2>/dev/null | awk 'NR==2 {print $4}' || true)"
-    case "$avail_mb" in
-      ''|*[!0-9]*) return 0 ;;
-    esac
-    printf '    Disk space after prune: %sMB free\n' "$avail_mb"
-    if [ "$avail_mb" -lt "$hard_floor_mb" ]; then
-      die "only ${avail_mb}MB free on ${ROOT_DIR} (hard floor ${hard_floor_mb}MB) even after Docker prune — refusing build to protect Postgres"
-    fi
-  fi
-}
-
 # --- build -------------------------------------------------------------------
-check_disk_before_build
+check_disk_space "before build"
 say "Building ($SERVICES)"
 docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE" build $SERVICES \
   || die "build failed — NOTHING was deployed, the old containers are still serving"

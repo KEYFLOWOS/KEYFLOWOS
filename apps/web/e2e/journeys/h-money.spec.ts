@@ -597,8 +597,10 @@ test.describe("journey H: know my money", () => {
     for (const round of [1, 2]) {
       for (const name of names) {
         await main.getByRole("tab", { name, exact: true }).or(main.getByRole("button", { name, exact: true })).filter({ visible: true }).first().click();
-        await expectReportsLoaded(page);
         const crashShown = await crashed().first().waitFor({ state: "visible", timeout: 1_200 }).then(() => true).catch(() => false);
+        if (!crashShown) {
+          await expectReportsLoaded(page);
+        }
         visited.push(`${round}:${name}`);
         // One read after the tab settles: a crash boundary that clears itself is still a crash (not a retrying toHaveCount).
         const crashes = crashShown ? Math.max(1, await crashed().count()) : await crashed().count();

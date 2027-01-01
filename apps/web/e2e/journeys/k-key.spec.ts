@@ -500,14 +500,19 @@ test.describe("journey K: ask KEY (optional)", () => {
       // The drawer as it settles (a restored conversation may load after it opens): what is there before the
       // question is never the reply.
       let before = await drawer.innerText();
+      let stableReads = 0;
       await expect
         .configure({ soft: true })
         .poll(
           async () => {
             const now = await drawer.innerText();
-            const stable = now === before;
-            before = now;
-            return stable;
+            if (now === before) {
+              stableReads += 1;
+            } else {
+              before = now;
+              stableReads = 0;
+            }
+            return stableReads >= 2;
           },
           { timeout: 10_000, intervals: [1_000] },
         )

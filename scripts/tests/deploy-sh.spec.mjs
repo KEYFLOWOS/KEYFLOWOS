@@ -1413,28 +1413,79 @@ test('[DSH-C14] FU-L-001 RED: a green ci-cd.yml push run on develop (or pull_req
     }
   }));
 
-test('[DSH-D1] CULTURE-013: low disk space triggers pre-build safe Docker prune and refuses build when still below hard floor', () =>
+test('[DSH-D1] CULTURE-013: low disk space triggers pre-backup safe Docker prune and refuses before backup & build when still below hard floor', () =>
   withSandbox({ envFile: BASE_ENV }, async (sb) => {
     serveHealth(sb, { fallback: healthBody({ commit: sb.commit }) });
-    // Stay critically low (2048MB < 4096MB hard floor) even after prune -> must refuse BEFORE docker compose build
+    // Stay critically low (2048MB < 4096MB hard floor) even after prune -> must refuse BEFORE backup and docker compose build
     writeFileSync(join(sb.state, 'df.avail'), '2048');
     const res = await runDeploy(sb);
     assert.equal(res.code, 1, res.out);
-    assert.match(res.out, /refusing build to protect Postgres/i, res.out);
+    assert.match(res.out, /refusing to protect Postgres/i, res.out);
     const dockerCalls = lines(sb, 'docker.log');
     assert.ok(dockerCalls.some((c) => c.includes('image prune -f')), `expected image prune: ${dockerCalls.join('\n')}`);
     assert.ok(dockerCalls.some((c) => c.includes('builder prune -f --keep-storage=4GB')), `expected builder prune: ${dockerCalls.join('\n')}`);
+    assert.ok(!dockerCalls.some((c) => c.includes(' exec -T db ')), `must not start pg_dump backup when below hard floor: ${dockerCalls.join('\n')}`);
     assert.ok(!dockerCalls.some((c) => c.includes(' build ')), `must not start build when below hard floor: ${dockerCalls.join('\n')}`);
   }));
 
-test('[DSH-D2] CULTURE-013: healthy deploy finishes with safe post-deploy Docker image & build-cache prune', () =>
+test('[DSH-D2] CULTURE-013: ample-space healthy deploy skips pre-build prune and finishes with safe post-deploy prune', () =>
   withSandbox({ envFile: BASE_ENV }, async (sb) => {
     serveHealth(sb, { fallback: healthBody({ commit: sb.commit }) });
     const res = await runDeploy(sb);
     assert.equal(res.code, 0, res.out);
     const dockerCalls = lines(sb, 'docker.log');
-    assert.ok(dockerCalls.some((c) => c === 'image prune -f'), `expected post-deploy image prune: ${dockerCalls.join('\n')}`);
-    assert.ok(dockerCalls.some((c) => c === 'builder prune -f --keep-storage=6GB'), `expected post-deploy builder prune: ${dockerCalls.join('\n')}`);
+    assert.ok(!dockerCalls.some((c) => c.includes('builder prune -f --keep-storage=4GB')), `ample space must not run pre-build prune: ${dockerCalls.join('\n')}`);
+    const buildIdx = dockerCalls.findIndex((c) => c.includes(' build '));
+    const postImgIdx = dockerCalls.findIndex((c) => c === 'image prune -f');
+    const postCacheIdx = dockerCalls.findIndex((c) => c === 'builder prune -f --keep-storage=6GB');
+    assert.ok(buildIdx >= 0 && postImgIdx > buildIdx && postCacheIdx > buildIdx, `expected post-deploy prune after build:\n${dockerCalls.join('\n')}`);
+  }));
+
+test('[DSH-D3] CULTURE-013: low-space prune recovery (8000MB -> 20000MB, and 4-10GB allowance) runs pre-build prunes and completes deploy', () =>
+  withSandbox({ envFile: BASE_ENV }, async (sb) => {
+    serveHealth(sb, { fallback: healthBody({ commit: sb.commit }) });
+    writeFileSync(join(sb.state, 'df.next'), '8000');
+    writeFileSync(join(sb.state, 'df.avail'), '20000');
+    const res = await runDeploy(sb);
+    assert.equal(res.code, 0, res.out);
+    const dockerCalls = lines(sb, 'docker.log');
+    const pruneImgIdx = dockerCalls.findIndex((c) => c === 'image prune -f');
+    const pruneCacheIdx = dockerCalls.findIndex((c) => c === 'builder prune -f --keep-storage=4GB');
+    const buildIdx = dockerCalls.findIndex((c) => c.includes(' build '));
+    assert.ok(pruneImgIdx >= 0 && pruneImgIdx < buildIdx, `expected pre-build image prune before build:\n${dockerCalls.join('\n')}`);
+    assert.ok(pruneCacheIdx >= 0 && pruneCacheIdx < buildIdx, `expected pre-build cache prune before build:\n${dockerCalls.join('\n')}`);
+
+    // 4-10 GB post-prune recovery allowance (e.g. 6000MB >= 4096MB hard floor) also succeeds
+    writeFileSync(join(sb.state, 'df.avail'), '6000');
+    const res2 = await runDeploy(sb);
+    assert.equal(res2.code, 0, res2.out);
+  }));
+
+test('[DSH-D4] CULTURE-013: non-numeric threshold overrides, soft < hard floor, and unreadable df fail closed before backup', () =>
+  withSandbox({ envFile: BASE_ENV }, async (sb) => {
+    serveHealth(sb, { fallback: healthBody({ commit: sb.commit }) });
+
+    const r1 = await runDeploy(sb, { env: { DEPLOY_MIN_FREE_MB: 'ten-gig' } });
+    assertRefusedBeforeBackup(sb, r1, /DEPLOY_MIN_FREE_MB must be a positive integer/);
+
+    const r2 = await runDeploy(sb, { env: { DEPLOY_HARD_MIN_FREE_MB: '0' } });
+    assertRefusedBeforeBackup(sb, r2, /DEPLOY_HARD_MIN_FREE_MB must be a positive integer/);
+
+    const r3 = await runDeploy(sb, { env: { DEPLOY_MIN_FREE_MB: '2048', DEPLOY_HARD_MIN_FREE_MB: '4096' } });
+    assertRefusedBeforeBackup(sb, r3, /DEPLOY_MIN_FREE_MB .* must be >= DEPLOY_HARD_MIN_FREE_MB/);
+
+    writeFileSync(join(sb.state, 'df.avail'), 'not-a-number');
+    const r4 = await runDeploy(sb);
+    assertRefusedBeforeBackup(sb, r4, /failed to measure free disk space/);
+  }));
+
+test('[DSH-D5] CULTURE-013: failed health verification skips post-deploy Docker prune', () =>
+  withSandbox({ envFile: BASE_ENV }, async (sb) => {
+    serveHealth(sb, { fallback: healthBody({ status: 'degraded', apiReachable: false, commit: sb.commit }) });
+    const res = await runDeploy(sb);
+    assert.equal(res.code, 1, res.out);
+    const dockerCalls = lines(sb, 'docker.log');
+    assert.ok(!dockerCalls.some((c) => c === 'builder prune -f --keep-storage=6GB'), `unhealthy deploy must not run post-deploy prune:\n${dockerCalls.join('\n')}`);
   }));
 
 

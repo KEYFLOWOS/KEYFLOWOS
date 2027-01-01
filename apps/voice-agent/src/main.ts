@@ -55,7 +55,7 @@ function getDb(): LazyDbClient {
   return cachedDb;
 }
 
-import { cli, defineAgent, JobContext, llm, voice, WorkerOptions } from '@livekit/agents';
+import { cli, defineAgent, JobContext, JobProcess, llm, voice, WorkerOptions } from '@livekit/agents';
 import * as openai from '@livekit/agents-plugin-openai';
 import { z } from 'zod';
 import { keyDisabled, KEY_DISABLED_JOB_NOTICE, screenJobRequest, voiceAgentEgressDisabled } from './key-switch';
@@ -127,11 +127,13 @@ function sanitizePromptField(val: unknown, maxLen: number): string | null {
   return cleaned ? cleaned.slice(0, maxLen) : null;
 }
 
-async function buildInstructions(businessId: string): Promise<{ instructions: string; businessName: string }> {
+async function buildInstructions(
+  businessId: string,
+  prisma: LazyDbClient = getDb(),
+): Promise<{ instructions: string; businessName: string }> {
   let businessName = 'your business';
   let context = '';
   try {
-    const prisma = getDb();
     const [business, blueprint] = await Promise.all([
       prisma.business.findUnique({ where: { id: businessId }, select: { name: true } }),
       prisma.businessBlueprint.findUnique({ where: { businessId } }),
@@ -212,6 +214,12 @@ function extractTextFromEvent(ev: unknown): { speaker?: 'USER' | 'KEY'; text: st
 }
 
 export default defineAgent({
+  // Initialize @keyflow/db during child-worker prewarm (off the supervisor's boot loop
+  // and before accepting any live caller) so missing/broken DB clients fail fast and
+  // the first caller greeting suffers zero synchronous require() latency.
+  prewarm: (proc: JobProcess) => {
+    proc.userData.db = getDb();
+  },
   entry: async (ctx: JobContext) => {
     // V1-24b review (SEC-V124b-2) + U05-R1: KEY_DISABLED / ALL_MODEL_EGRESS_DISABLED /
     // LLM_DISABLED / SPEECH_MODELS_DISABLED stop the job before joining the room or
@@ -246,7 +254,8 @@ export default defineAgent({
     }
 
     activeSessions += 1;
-    const { instructions, businessName } = await buildInstructions(businessId);
+    const typedDb = (ctx.proc?.userData?.db as LazyDbClient | undefined) ?? getDb();
+    const { instructions, businessName } = await buildInstructions(businessId, typedDb);
     const realtimeModelName = process.env.KEY_VOICE_REALTIME_MODEL ?? 'gpt-realtime';
 
     const toolCtx: VoiceToolContext = {
@@ -254,7 +263,6 @@ export default defineAgent({
       userId: meta.userId ?? null,
       sessionId: meta.sessionId ?? null,
     };
-    const typedDb = getDb();
     const recorder = new VoiceTranscriptRecorder({
       businessId,
       userId: meta.userId ?? null,

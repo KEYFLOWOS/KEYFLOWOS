@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import Link from "next/link";
 import { logError } from "@/lib/logger";
 
 export default function GlobalError({
@@ -34,12 +33,15 @@ export default function GlobalError({
             >
               Try Again
             </button>
-            <Link
-              href="/"
+            <button
+              type="button"
+              onClick={() => {
+                window.location.assign(new URL("/", window.location.origin).href);
+              }}
               className="rounded-lg border border-slate-700 hover:bg-slate-800 text-slate-200 text-sm font-medium px-4 py-2.5 min-h-[44px] inline-flex items-center transition-colors"
             >
               Return Home
-            </Link>
+            </button>
           </div>
         </div>
       </body>
