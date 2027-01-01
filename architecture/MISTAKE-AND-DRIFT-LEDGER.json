@@ -182,6 +182,28 @@
       "preventiveInvariant": "Production Redis always caps --maxmemory below mem_limit with --maxmemory-policy noeviction and scripts/deploy.sh always enforces fail-closed pre-backup/pre-build free-disk checks plus post-deploy safe Docker pruning.",
       "guardFile": "scripts/ci/prod-compose-security.spec.mjs",
       "guardId": "PROD-VPS-DISK-AND-REDIS-MAXMEMORY"
+    },
+    {
+      "id": "CULTURE-014",
+      "status": "ENFORCED",
+      "category": "gdpr-exhaustive-contact-erasure",
+      "incident": "26 Prisma models carrying contactId columns (including ContractParty, MessageIntake, IngestionItem, SupportTicket, FinancialTransaction, Deal, RecurringInvoice, AutomationOutcome) were omitted from ContactPrivacyService.eraseForgottenContact, leaving PII or uncounted references after GDPR Art. 17 erasure.",
+      "rootCause": "New Prisma models added contactId foreign keys over time with no automated schema-AST gate verifying every contact-referencing table has an explicit erasure, scrub/unlink, or Art. 17(3)(b) retention disposition.",
+      "solution": "Closed all 72/72 contactId/fromContactId/toContactId Prisma models in ContactPrivacyService.eraseForgottenContact (atomic delete/scrub/unlink/retained accounting) and added permanent schema-AST + TS-AST gate gdpr-contact-coverage.spec.ts with zero allowlist.",
+      "preventiveInvariant": "100% of Prisma models carrying contactId, fromContactId, or toContactId must have an explicit transactional deleteMany, updateMany, or aggregate disposition inside ContactPrivacyService.eraseForgottenContact / purgeOne.",
+      "guardFile": "apps/server/src/modules/crm/privacy/gdpr-contact-coverage.spec.ts",
+      "guardId": "GDPR-72-SCHEMA-AST-COVERAGE"
+    },
+    {
+      "id": "CULTURE-015",
+      "status": "ENFORCED",
+      "category": "deterministic-oracle-mutation-and-formal-safety",
+      "incident": "Unit tests alone can pass vacuously without killing subtle semantic bugs (e.g. unsafe IEEE-754 integer overflow before BigInt conversion, inverted rule priority, or pooled-connection session GUC leaks).",
+      "rootCause": "Deterministic CCA kernels lacked an automated real-source mutation kill-rate gate, and formal Z3 models covered 6 invariants without pooled-connection SET LOCAL isolation or lexicographical lock-ordering deadlock freedom.",
+      "solution": "Added zero-dependency in-memory source-mutating kill-rate gate cca-mutant-kill-rate.spec.ts (30/30 real semantic mutants killed across all 6 core kernels, >= 90% floor) and expanded verify_invariants.py + crown-jewel-invariants.smt2 to 8 invariants (INV-07 RLS tx-batch SET LOCAL isolation, INV-08 lexicographical lock order deadlock freedom).",
+      "preventiveInvariant": "Core @keyflow/shared deterministic kernels must maintain >= 90% real-source semantic mutant kill rate and all 8 formal Z3 transition-system invariants + SAT mutation negative controls must verify cleanly in CI.",
+      "guardFile": "apps/server/src/core/deterministic/cca-mutant-kill-rate.spec.ts",
+      "guardId": "CCA-MUTANT-KILL-RATE-90PCT"
     }
   ],
   "sweepQueue": [

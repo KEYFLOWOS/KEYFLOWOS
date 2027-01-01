@@ -97,16 +97,19 @@ const ERASED_CONTACT_FIELDS = {
  */
 const PURGE_RETAINED_BASIS = 'legal_obligation:financial_records';
 const PURGE_RETAINED_BASIS_DETAIL =
-  'Invoices, quotes and bookings are retained as financial and transaction records ' +
-  '(GDPR Art. 17(3)(b)); they keep referencing the anonymised, deleted contact row.';
+  'Invoices, quotes, bookings, deals, recurring invoices, retainer agreements and immutable financial ledger transactions are retained as ' +
+  'financial and contractual records (GDPR Art. 17(3)(b)); they keep referencing the anonymised, ' +
+  'deleted contact row with free-text personal notes scrubbed where mutable.';
 
 /**
- * What the forget_purged entry says the purge did NOT sweep (CR-2): it erases
- * exactly the contact rows and the tables it counts, nothing more is claimed.
+ * What the forget_purged entry says the purge did NOT sweep (CR-2): every
+ * Prisma model with a contactId/fromContactId/toContactId column is now
+ * explicitly erased, PII-scrubbed/unlinked, or counted under retained above.
+ * Remaining non-swept scope is limited strictly to event-log JSON edge cases:
  */
 const PURGE_NOT_SWEPT =
-  'Records of other modules that reference the contact id and are not counted under erased or retained ' +
-  '(for example deals, projects, support tickets, contracts and financial ledger records) are not swept by this purge. ' +
+  'All 72 Prisma models carrying a contactId/fromContactId/toContactId column are explicitly erased, ' +
+  'PII-scrubbed/unlinked, or accounted for under retained financial/contractual records above. ' +
   'Business events are swept when their subject is the contact, their route named it (routeContactId), or, for a contact ' +
   'subject or a CRM note, task or contact-child route, the server response snapshot names it at the top level ' +
   '(contactId, fromContactId, toContactId, targetContactId); so are the KEY cortex bus copies of such events. ' +
@@ -1205,7 +1208,142 @@ export class ContactPrivacyService implements OnModuleInit, OnModuleDestroy {
     const botConversationStates = await tx.botConversationState.deleteMany({ where: byContact });
     const responseDrafts = await tx.responseDraft.deleteMany({ where: byContact });
     const interactionIntents = await tx.interactionIntent.deleteMany({ where: byContact });
+    const journeyTouchpoints = await tx.journeyTouchpoint.deleteMany({ where: byContact });
     const customerJourneys = await tx.customerJourney.deleteMany({ where: byContact });
+
+    // Wave 13 (GDPR Art. 17 + Art. 17(3)(b) exhaustive 72/72 Prisma schema closure):
+    // 1. Delete remaining personal behavioral, attribution, signal, and automation tables.
+    const sequenceAttributions = await tx.sequenceAttribution.deleteMany({ where: byContact });
+    const temporalFlowEvents = await tx.temporalFlowEvent.deleteMany({ where: byContact });
+    const publicEvents = await tx.publicEvent.deleteMany({ where: byContact });
+    const businessSignals = await tx.businessSignal.deleteMany({ where: byContact });
+    const revenueActions = await tx.revenueAction.deleteMany({ where: byContact });
+    const automationOutcomes = await tx.automationOutcome.deleteMany({ where: byContact });
+    // 2. Scrub PII and unlink nullable contactId on operational, intake, support, contract, media, and flow tables.
+    const messageIntakesScrubbed = await tx.messageIntake.updateMany({
+      where: byContact,
+      data: {
+        contactId: null,
+        from: '[erased]',
+        fromName: null,
+        to: null,
+        subject: '[erased per GDPR Art. 17]',
+        body: '[erased per GDPR Art. 17]',
+        rawPayload: Prisma.DbNull,
+        extractedData: Prisma.DbNull,
+        proposedActions: Prisma.DbNull,
+      },
+    });
+    const ingestionItemsScrubbed = await tx.ingestionItem.updateMany({
+      where: byContact,
+      data: {
+        contactId: null,
+        fromName: null,
+        fromEmail: null,
+        fromPhone: null,
+        fromExternalId: null,
+        toDestination: null,
+        subject: '[erased per GDPR Art. 17]',
+        summary: null,
+        body: '[erased per GDPR Art. 17]',
+        rawPayload: {},
+        attachments: Prisma.DbNull,
+        extractedData: Prisma.DbNull,
+        proposedActions: Prisma.DbNull,
+        userFeedback: Prisma.DbNull,
+      },
+    });
+    const contractPartiesScrubbed = await tx.contractParty.updateMany({
+      where: byContact,
+      data: {
+        contactId: null,
+        name: '[erased per GDPR Art. 17]',
+        email: null,
+        phone: null,
+        address: null,
+        notes: null,
+      },
+    });
+    const calendarEventsScrubbed = await tx.calendarEvent.updateMany({
+      where: byContact,
+      data: {
+        contactId: null,
+        title: '[erased per GDPR Art. 17]',
+        description: null,
+        meta: Prisma.DbNull,
+      },
+    });
+    const activitiesScrubbed = await tx.activity.updateMany({
+      where: byContact,
+      data: {
+        contactId: null,
+        title: '[erased per GDPR Art. 17]',
+        detail: null,
+        data: Prisma.DbNull,
+      },
+    });
+    const supportTicketsScrubbed = await tx.supportTicket.updateMany({
+      where: byContact,
+      data: {
+        contactId: null,
+        title: '[erased per GDPR Art. 17]',
+        description: null,
+      },
+    });
+    const commandItemsScrubbed = await tx.commandItem.updateMany({
+      where: byContact,
+      data: {
+        contactId: null,
+        title: '[erased per GDPR Art. 17]',
+        description: null,
+        owedToLabel: null,
+        executionPayload: Prisma.DbNull,
+      },
+    });
+    const mediaAssetsUnlinked = await tx.mediaAsset.updateMany({
+      where: byContact,
+      data: { contactId: null, metadata: {} },
+    });
+    const flowRunsScrubbed = await tx.flowRun.updateMany({
+      where: byContact,
+      data: { contactId: null, input: {}, output: {} },
+    });
+    const projectsUnlinked = await tx.project.updateMany({
+      where: byContact,
+      data: { contactId: null },
+    });
+    // 3. Pseudonymise / unlink nullable contactId on mutable fiscal & commercial tables.
+    //    (Immutable double-entry FinancialTransaction ledger rows are NEVER updated — V1-15 / CF-40 —
+    //    and are instead retained & counted below under GDPR Art. 17(3)(b).)
+    const expensesUnlinked = await tx.expense.updateMany({
+      where: byContact,
+      data: { contactId: null, notes: null },
+    });
+    const recurringExpensesUnlinked = await tx.recurringExpense.updateMany({
+      where: byContact,
+      data: { contactId: null, notes: null },
+    });
+    const revenueAttributionsUnlinked = await tx.revenueAttribution.updateMany({
+      where: byContact,
+      data: { contactId: null },
+    });
+    const timeCostEntriesUnlinked = await tx.timeCostEntry.updateMany({
+      where: byContact,
+      data: { contactId: null, notes: null },
+    });
+    const keystoreServiceOrdersScrubbed = await tx.keystoreServiceOrder.updateMany({
+      where: byContact,
+      data: { contactId: null, notes: null, review: null, briefAnswers: {} },
+    });
+    // 4. Scrub free-text personal fields on non-null FK commercial records retained on the anonymised contact anchor.
+    const dealsScrubbed = await tx.deal.updateMany({
+      where: byContact,
+      data: { notes: null, companyName: null, sourceDetail: null },
+    });
+    const recurringInvoicesScrubbed = await tx.recurringInvoice.updateMany({
+      where: byContact,
+      data: { description: null, metadata: Prisma.DbNull },
+    });
 
     // 5. Scrub the audit trails: keep the entries (tamper-evident compliance
     //    evidence), anchored by each contact's hash only and carrying no
@@ -1293,6 +1431,10 @@ export class ContactPrivacyService implements OnModuleInit, OnModuleDestroy {
     const invoices = await tx.invoice.aggregate({ where: byContact, _count: { _all: true } });
     const quotes = await tx.quote.aggregate({ where: byContact, _count: { _all: true } });
     const bookings = await tx.booking.aggregate({ where: byContact, _count: { _all: true } });
+    const deals = await tx.deal.aggregate({ where: byContact, _count: { _all: true } });
+    const recurringInvoices = await tx.recurringInvoice.aggregate({ where: byContact, _count: { _all: true } });
+    const retainerAgreements = await tx.retainerAgreement.aggregate({ where: byContact, _count: { _all: true } });
+    const financialTransactions = await tx.financialTransaction.aggregate({ where: byContact, _count: { _all: true } });
 
     const exportKeys = exportJobs.flatMap((job) => [job.jsonKey, job.zipKey]);
     const legacy = p.legacyPurgedAt !== undefined;
@@ -1313,6 +1455,10 @@ export class ContactPrivacyService implements OnModuleInit, OnModuleDestroy {
             invoices: invoices._count._all,
             quotes: quotes._count._all,
             bookings: bookings._count._all,
+            deals: deals._count._all,
+            recurringInvoices: recurringInvoices._count._all,
+            retainerAgreements: retainerAgreements._count._all,
+            financialTransactions: financialTransactions._count._all,
           },
           erased: {
             contactFields: Object.keys(ERASED_CONTACT_FIELDS).length,
@@ -1359,7 +1505,31 @@ export class ContactPrivacyService implements OnModuleInit, OnModuleDestroy {
             botConversationStates: botConversationStates.count,
             responseDrafts: responseDrafts.count,
             interactionIntents: interactionIntents.count,
+            journeyTouchpoints: journeyTouchpoints.count,
             customerJourneys: customerJourneys.count,
+            sequenceAttributions: sequenceAttributions.count,
+            temporalFlowEvents: temporalFlowEvents.count,
+            publicEvents: publicEvents.count,
+            businessSignals: businessSignals.count,
+            revenueActions: revenueActions.count,
+            automationOutcomes: automationOutcomes.count,
+            messageIntakesScrubbed: messageIntakesScrubbed.count,
+            ingestionItemsScrubbed: ingestionItemsScrubbed.count,
+            contractPartiesScrubbed: contractPartiesScrubbed.count,
+            calendarEventsScrubbed: calendarEventsScrubbed.count,
+            activitiesScrubbed: activitiesScrubbed.count,
+            supportTicketsScrubbed: supportTicketsScrubbed.count,
+            commandItemsScrubbed: commandItemsScrubbed.count,
+            mediaAssetsUnlinked: mediaAssetsUnlinked.count,
+            flowRunsScrubbed: flowRunsScrubbed.count,
+            projectsUnlinked: projectsUnlinked.count,
+            expensesUnlinked: expensesUnlinked.count,
+            recurringExpensesUnlinked: recurringExpensesUnlinked.count,
+            revenueAttributionsUnlinked: revenueAttributionsUnlinked.count,
+            timeCostEntriesUnlinked: timeCostEntriesUnlinked.count,
+            keystoreServiceOrdersScrubbed: keystoreServiceOrdersScrubbed.count,
+            dealsScrubbed: dealsScrubbed.count,
+            recurringInvoicesScrubbed: recurringInvoicesScrubbed.count,
             auditEntriesScrubbed,
             businessEventsScrubbed,
           },

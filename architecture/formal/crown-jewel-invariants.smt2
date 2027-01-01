@@ -1,6 +1,6 @@
 ; ============================================================================
 ; KEYFLOWOS Computational Capability Atlas — Engine E10 (CCA-015, MECH:M10)
-; Formal SMT-LIB2 Specification of the 6 Crown-Jewel Safety Invariants
+; Formal SMT-LIB2 Specification of the 8 Crown-Jewel Safety Invariants
 ; Executable directly with: z3 -smt2 architecture/formal/crown-jewel-invariants.smt2
 ; Every check-sat below negates the invariant and MUST return `unsat`.
 ; ============================================================================
@@ -94,5 +94,40 @@
 (declare-const d2 Int)
 (assert (and (>= f1 f0) (>= f2 f1) (<= d1 d0) (<= d2 d1)))
 (assert (or (< f2 f0) (> d2 d0))) ; negated monotonicity
+(check-sat) ; MUST be unsat
+(pop)
+
+; INV-07: Pooled-Connection RLS Transaction-Batch Tenant Isolation (SET LOCAL)
+; Under SET LOCAL, tenant context resets to 0 on tx1 commit/rollback; tx2 for caller_b
+; (even if unbound) can never observe tenant_a's row when tenant_a != caller_b.
+(push)
+(declare-const tenant_a Int)
+(declare-const caller_b Int)
+(declare-const row_tenant Int)
+(declare-const ctx_after_tx1 Int)
+(declare-const ctx_in_tx2 Int)
+(declare-const tx2_bound Bool)
+(assert (> tenant_a 0))
+(assert (> caller_b 0))
+(assert (> row_tenant 0))
+(assert (not (= tenant_a caller_b)))
+(assert (= ctx_after_tx1 0)) ; SET LOCAL reset at transaction end
+(assert (= ctx_in_tx2 (ite tx2_bound caller_b ctx_after_tx1)))
+(assert (and (not (= ctx_in_tx2 0)) (= row_tenant ctx_in_tx2))) ; visible under strict RLS
+(assert (= row_tenant tenant_a)) ; negated isolation: tx2 reads tenant_a's row
+(check-sat) ; MUST be unsat
+(pop)
+
+; INV-08: Lexicographical Lock Ordering Deadlock Freedom (lockStockRowsInOrder)
+; If every transaction locks two distinct rows strictly in ascending order (first < second),
+; a 2-cycle deadlock (t1_first == t2_second and t2_first == t1_second) is impossible.
+(push)
+(declare-const t1_first Int)
+(declare-const t1_second Int)
+(declare-const t2_first Int)
+(declare-const t2_second Int)
+(assert (< t1_first t1_second))
+(assert (< t2_first t2_second))
+(assert (and (= t1_first t2_second) (= t2_first t1_second))) ; negated deadlock freedom
 (check-sat) ; MUST be unsat
 (pop)

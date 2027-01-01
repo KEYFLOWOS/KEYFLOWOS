@@ -31,8 +31,8 @@
     "unmappedServerModules": 0,
     "zeroTestServerModules": 0,
     "maxZeroTestServerModules": 0,
-    "cultureLessonsTotal": 13,
-    "cultureEnforcedGuards": 13
+    "cultureLessonsTotal": 15,
+    "cultureEnforcedGuards": 15
   },
   "zeroDebtLocks": [
     {
@@ -200,8 +200,8 @@
       "priority": "P1",
       "domain": "Error Handling & DB",
       "metric": "hygiene.server_bare_catches",
-      "liveValue": 405,
-      "ceiling": 405,
+      "liveValue": 110,
+      "ceiling": 110,
       "target": 0,
       "note": "Server swallowed catch blocks"
     },
@@ -209,8 +209,8 @@
       "priority": "P1",
       "domain": "Error Handling & DB",
       "metric": "hygiene.web_bare_catches",
-      "liveValue": 660,
-      "ceiling": 660,
+      "liveValue": 201,
+      "ceiling": 201,
       "target": 0,
       "note": "Web swallowed catch blocks"
     },
@@ -218,8 +218,8 @@
       "priority": "P1",
       "domain": "Error Handling & DB",
       "metric": "prisma.unused_models",
-      "liveValue": 17,
-      "ceiling": 17,
+      "liveValue": 16,
+      "ceiling": 16,
       "target": 0,
       "note": "Unused Prisma models in schema.prisma"
     },
@@ -285,5 +285,5 @@
     "Execute MFAS surgical cycle-cut wave to shrink NestJS SCC (7 -> <= 29) and apply LCOM4 blueprints to top >1,000L monoliths (64 server / 23 web).",
     "Replace fixed E2E waitForTimeout (0) & settle (82) calls using deterministic-wait helpers."
   ],
-  "contentSha256": "e0b926e50990f4c5299e623ac654985d82c5039f3dd0afb2598c744c38e20ca0"
+  "contentSha256": "8dc727860b5378cc6e7b0290b3af5f9d66d8d41187b46a5f7051720b96f8d298"
 }

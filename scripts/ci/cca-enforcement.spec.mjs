@@ -159,7 +159,7 @@ describe('Computational Capability Atlas (CCA) — Plan & Enforcement Gate', () 
     assert.ok(typeof out === 'string');
   });
 
-  it('Phase E formal invariants (INV-01..INV-06) + mutation negative controls pass and all 15/15 CCA primitives are PROVEN with full Workforce closure', () => {
+  it('Phase E formal invariants (INV-01..INV-08) + mutation negative controls pass and all 15/15 CCA primitives are PROVEN with full Workforce closure', () => {
     const registry = JSON.parse(fs.readFileSync(REGISTRY_PATH, 'utf8'));
     const map = JSON.parse(fs.readFileSync(MAP_PATH, 'utf8'));
 
@@ -186,7 +186,7 @@ describe('Computational Capability Atlas (CCA) — Plan & Enforcement Gate', () 
     );
     const summary = JSON.parse(raw);
     assert.equal(summary.status, 'FORMAL_TRANSITION_MODELS_VERIFIED');
-    assert.equal(summary.invariantsProven, 6);
-    assert.equal(summary.mutationNegativeControlsPassed, 6);
+    assert.equal(summary.invariantsProven, 8);
+    assert.equal(summary.mutationNegativeControlsPassed, 8);
   });
 });
