@@ -1,7 +1,13 @@
+import { getCurrencyInfo } from "@/lib/currency";
 import type { VoidDraftField } from "./void-command.types";
 
-export function formatTTD(amount: number): string {
-  return `TT$${amount.toLocaleString("en-TT", { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
+export function formatVoidCurrency(amount: number, currency: string = "TTD"): string {
+  const info = getCurrencyInfo(currency);
+  return `${info.symbol}${amount.toLocaleString(info.locale, { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
+}
+
+export function formatTTD(amount: number, currency: string = "TTD"): string {
+  return formatVoidCurrency(amount, currency);
 }
 
 export function extractAmount(text: string): number | null {

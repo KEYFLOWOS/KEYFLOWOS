@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Check, Landmark, Scale, ShieldCheck } from "lucide-react";
 import { fetchInvoices } from "@/lib/client/crm-contacts";
 import { fetchExpenseSummary } from "@/lib/client/expenses-ai-chat";
+import { formatCurrency } from "@/lib/currency";
 import {
   buildJurisdictionComplianceBlueprint,
   JURISDICTION_PROFILES,
@@ -16,7 +17,7 @@ interface LegalCompliancePanelProps {
   businessId: string | null;
 }
 
-const JURISDICTIONS: readonly JurisdictionCode[] = ["TT", "US", "GB", "CA", "JM", "BB", "GLOBAL"];
+const JURISDICTIONS: readonly JurisdictionCode[] = ["GLOBAL", "US", "GB", "CA", "TT", "JM", "BB"];
 const STRUCTURES: readonly { id: EntityStructure; label: string }[] = [
   { id: "sole_proprietor", label: "Sole Proprietor" },
   { id: "llc_limited", label: "LLC / Limited Co." },
@@ -25,12 +26,11 @@ const STRUCTURES: readonly { id: EntityStructure; label: string }[] = [
 ];
 
 function fmtMoney(cents: number, currency: string): string {
-  const sym = currency === "GBP" ? "£" : currency === "TTD" ? "TT$" : currency === "JMD" ? "J$" : "$";
-  return `${sym}${Math.round(cents / 100).toLocaleString("en-US")}`;
+  return formatCurrency(Math.round(cents / 100), currency);
 }
 
 export function LegalCompliancePanel({ businessId }: LegalCompliancePanelProps) {
-  const [jurisdiction, setJurisdiction] = useState<JurisdictionCode>("TT");
+  const [jurisdiction, setJurisdiction] = useState<JurisdictionCode>("GLOBAL");
   const [structure, setStructure] = useState<EntityStructure>("llc_limited");
   const [monthlyRevenue, setMonthlyRevenue] = useState(18000);
   const [monthlyExpenses, setMonthlyExpenses] = useState(7500);

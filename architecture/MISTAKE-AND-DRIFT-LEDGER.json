@@ -171,6 +171,17 @@
       "preventiveInvariant": "voice-agent test suite imports `@livekit/agents` and `@livekit/agents-plugin-openai` directly so any OTel or transitive runtime boot break fails CI immediately.",
       "guardFile": "apps/voice-agent/src/voice-agent.spec.ts",
       "guardId": "VOICE-AGENT-OTEL-SDK2-BOOT"
+    },
+    {
+      "id": "CULTURE-013",
+      "status": "ENFORCED",
+      "category": "production-disk-and-memory-bounds",
+      "incident": "Live VPS /dev/sda1 reached 100% (107.8GB accumulated Docker images + 45.05GB BuildKit cache), causing Postgres `FATAL: could not write lock file postmaster.pid: No space left on device` and API 502; production Redis also ran with mem_limit 512m but no --maxmemory cap.",
+      "rootCause": "scripts/deploy.sh had no pre-build free-disk guard or post-deploy dangling-image/build-cache pruning, and docker-compose.production.yml omitted Redis --maxmemory / --maxmemory-policy.",
+      "solution": "Added check_disk_before_build (fail-closed <4GB, auto-prune <10GB) and post-deploy safe `docker image prune -f` + `docker builder prune -f --keep-storage=6GB` to scripts/deploy.sh, added `--maxmemory 384mb --maxmemory-policy volatile-lru` to production Redis, and locked both in CI.",
+      "preventiveInvariant": "Production Redis always caps --maxmemory with an explicit eviction policy and scripts/deploy.sh always enforces pre-build free-disk checks plus post-deploy safe Docker pruning.",
+      "guardFile": "scripts/ci/prod-compose-security.spec.mjs",
+      "guardId": "PROD-VPS-DISK-AND-REDIS-MAXMEMORY"
     }
   ],
   "sweepQueue": [

@@ -131,6 +131,16 @@ exit 0
   free: `#!/usr/bin/env bash
 printf '              total        used        free\\nMem:           7800        2000        5800\\nSwap:          4096           0        4096\\n'
 `,
+  df: `#!/usr/bin/env bash
+avail="\${STUB_DF_AVAIL_MB:-50000}"
+if [ -f "$STUB_STATE/df.next" ]; then
+  avail="$(cat "$STUB_STATE/df.next")"
+  rm -f "$STUB_STATE/df.next"
+elif [ -f "$STUB_STATE/df.avail" ]; then
+  avail="$(cat "$STUB_STATE/df.avail")"
+fi
+printf 'Filesystem     1048576-blocks   Used Available Capacity Mounted on\\n/dev/sda1              150000 100000 %s      33%% /\\n' "$avail"
+`,
 };
 
 function git(cwd, args) {
@@ -1402,4 +1412,29 @@ test('[DSH-C14] FU-L-001 RED: a green ci-cd.yml push run on develop (or pull_req
       assertRefusedBeforeBackup(sb, res, /no ci-cd\.yml push or merge_group run/);
     }
   }));
+
+test('[DSH-D1] CULTURE-013: low disk space triggers pre-build safe Docker prune and refuses build when still below hard floor', () =>
+  withSandbox({ envFile: BASE_ENV }, async (sb) => {
+    serveHealth(sb, { fallback: healthBody({ commit: sb.commit }) });
+    // Stay critically low (2048MB < 4096MB hard floor) even after prune -> must refuse BEFORE docker compose build
+    writeFileSync(join(sb.state, 'df.avail'), '2048');
+    const res = await runDeploy(sb);
+    assert.equal(res.code, 1, res.out);
+    assert.match(res.out, /refusing build to protect Postgres/i, res.out);
+    const dockerCalls = lines(sb, 'docker.log');
+    assert.ok(dockerCalls.some((c) => c.includes('image prune -f')), `expected image prune: ${dockerCalls.join('\n')}`);
+    assert.ok(dockerCalls.some((c) => c.includes('builder prune -f --keep-storage=4GB')), `expected builder prune: ${dockerCalls.join('\n')}`);
+    assert.ok(!dockerCalls.some((c) => c.includes(' build ')), `must not start build when below hard floor: ${dockerCalls.join('\n')}`);
+  }));
+
+test('[DSH-D2] CULTURE-013: healthy deploy finishes with safe post-deploy Docker image & build-cache prune', () =>
+  withSandbox({ envFile: BASE_ENV }, async (sb) => {
+    serveHealth(sb, { fallback: healthBody({ commit: sb.commit }) });
+    const res = await runDeploy(sb);
+    assert.equal(res.code, 0, res.out);
+    const dockerCalls = lines(sb, 'docker.log');
+    assert.ok(dockerCalls.some((c) => c === 'image prune -f'), `expected post-deploy image prune: ${dockerCalls.join('\n')}`);
+    assert.ok(dockerCalls.some((c) => c === 'builder prune -f --keep-storage=6GB'), `expected post-deploy builder prune: ${dockerCalls.join('\n')}`);
+  }));
+
 

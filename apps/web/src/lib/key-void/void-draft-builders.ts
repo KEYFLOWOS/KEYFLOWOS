@@ -30,7 +30,7 @@ export function buildVoidDraftFromAiAction(action: VoidDraftActionPayload): Void
       fields: [
         { key: "client", label: "Client", value: client, justUpdated: true },
         { key: "item", label: "Description", value: item, justUpdated: true },
-        { key: "amount", label: "Amount", value: amountNum > 0 ? formatTTD(amountNum) : String(f.amount ?? "TT$0"), justUpdated: true },
+        { key: "amount", label: "Amount", value: amountNum > 0 ? formatTTD(amountNum) : String(f.amount ?? formatTTD(0)), justUpdated: true },
         { key: "due", label: "Due", value: due, justUpdated: true },
         { key: "channel", label: "Delivery", value: channel, justUpdated: true },
       ],
@@ -50,7 +50,7 @@ export function buildVoidDraftFromAiAction(action: VoidDraftActionPayload): Void
       status: "ready",
       fields: [
         { key: "category", label: "Category", value: category, justUpdated: true },
-        { key: "amount", label: "Amount", value: amountNum > 0 ? formatTTD(amountNum) : String(f.amount ?? "TT$0"), justUpdated: true },
+        { key: "amount", label: "Amount", value: amountNum > 0 ? formatTTD(amountNum) : String(f.amount ?? formatTTD(0)), justUpdated: true },
         { key: "date", label: "Date", value: date, justUpdated: true },
       ],
       primaryActionLabel: "Approve & Log Expense",

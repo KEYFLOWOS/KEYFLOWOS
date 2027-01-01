@@ -58,9 +58,11 @@ describe('Wave 2: Production Docker Compose RLS, Redis Auth & Kill-Switch Invari
     }
   });
 
-  it('redis enforces --requirepass and api, livekit, and chatwoot authenticate with REDIS_PASSWORD', () => {
+  it('redis enforces --requirepass, bounded --maxmemory/eviction policy, and api, livekit, and chatwoot authenticate with REDIS_PASSWORD', () => {
     const redisBlock = serviceBlock('redis');
     assert.match(redisBlock, /--requirepass/, 'redis must enable --requirepass');
+    assert.match(redisBlock, /--maxmemory/, 'redis must cap --maxmemory below container mem_limit (CULTURE-013)');
+    assert.match(redisBlock, /--maxmemory-policy/, 'redis must set explicit --maxmemory-policy (CULTURE-013)');
     assert.match(redisBlock, /REDIS_PASSWORD/, 'redis must require REDIS_PASSWORD');
 
     assert.match(serviceBlock('api'), /REDIS_URL:\s*redis:\/\/:\$\{REDIS_PASSWORD/, 'api REDIS_URL must authenticate');
@@ -95,12 +97,27 @@ describe('Wave 2: Production Docker Compose RLS, Redis Auth & Kill-Switch Invari
     assert.match(envTemplateSrc, /^REDIS_PASSWORD=/m, 'production.env.template must include REDIS_PASSWORD');
   });
 
-  it('deploy.sh runs prisma migrate deploy as schema owner keyflow and web keeps least-privilege env with R31 Edge ADMIN_JWT_SECRET', () => {
+  it('deploy.sh runs prisma migrate deploy as schema owner keyflow, enforces pre-build disk guard + post-deploy prune, and web keeps least-privilege env with R31 Edge ADMIN_JWT_SECRET', () => {
     const deploySh = fs.readFileSync(path.join(ROOT, 'scripts/deploy.sh'), 'utf8');
     assert.match(
       deploySh,
       /postgresql:\/\/keyflow:.*prisma migrate deploy/,
       'scripts/deploy.sh must run prisma migrate deploy with schema-owner keyflow credentials (keyflow_app is DML-only)',
+    );
+    assert.match(
+      deploySh,
+      /check_disk_before_build/,
+      'scripts/deploy.sh must enforce a pre-build free-disk guard before building images (CULTURE-013)',
+    );
+    assert.match(
+      deploySh,
+      /docker image prune -f/,
+      'scripts/deploy.sh must safely prune dangling Docker images after healthy deploys (CULTURE-013)',
+    );
+    assert.match(
+      deploySh,
+      /docker builder prune -f --keep-storage=/,
+      'scripts/deploy.sh must bound BuildKit cache growth after healthy deploys (CULTURE-013)',
     );
     const webBlock = serviceBlock('web');
     assert.doesNotMatch(webBlock, /^\s+env_file:/m, 'web must NOT mount wholesale env_file: .env.production');

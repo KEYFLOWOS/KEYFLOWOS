@@ -58,7 +58,7 @@ export function KeyFlowProperties({
       setDraft({ ...node.data.config });
       setLabelDraft(node.data.label);
     }
-  }, [node?.id]);
+  }, [node]);
   /* eslint-enable react-hooks/set-state-in-effect */
 
   if (!isOpen) return null;

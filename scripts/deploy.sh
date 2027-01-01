@@ -519,7 +519,37 @@ for svc in $SERVICES; do
   fi
 done
 
+# --- pre-build disk-space guard (CULTURE-013) --------------------------------
+# On 2027-01-01 accumulated Docker images and BuildKit cache filled /dev/sda1
+# to 100%, preventing Postgres from writing postmaster.pid and causing a 502.
+# Check free space before building; reclaim safe dangling images & old build
+# cache if below DEPLOY_MIN_FREE_MB (default 10240 MB) and fail closed if the
+# disk is still critically low (< 4096 MB). Never touches volumes or backups.
+check_disk_before_build() {
+  local min_mb="${DEPLOY_MIN_FREE_MB:-10240}"
+  local hard_floor_mb="${DEPLOY_HARD_MIN_FREE_MB:-4096}"
+  local avail_mb
+  avail_mb="$(df -Pm "$ROOT_DIR" 2>/dev/null | awk 'NR==2 {print $4}' || true)"
+  case "$avail_mb" in
+    ''|*[!0-9]*) return 0 ;;
+  esac
+  if [ "$avail_mb" -lt "$min_mb" ]; then
+    say "Low disk space before build (${avail_mb}MB free < ${min_mb}MB): pruning dangling Docker images & old build cache"
+    docker image prune -f >/dev/null 2>&1 || true
+    docker builder prune -f --keep-storage=4GB >/dev/null 2>&1 || true
+    avail_mb="$(df -Pm "$ROOT_DIR" 2>/dev/null | awk 'NR==2 {print $4}' || true)"
+    case "$avail_mb" in
+      ''|*[!0-9]*) return 0 ;;
+    esac
+    printf '    Disk space after prune: %sMB free\n' "$avail_mb"
+    if [ "$avail_mb" -lt "$hard_floor_mb" ]; then
+      die "only ${avail_mb}MB free on ${ROOT_DIR} (hard floor ${hard_floor_mb}MB) even after Docker prune — refusing build to protect Postgres"
+    fi
+  fi
+}
+
 # --- build -------------------------------------------------------------------
+check_disk_before_build
 say "Building ($SERVICES)"
 docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE" build $SERVICES \
   || die "build failed — NOTHING was deployed, the old containers are still serving"
@@ -583,6 +613,12 @@ WAITED="$POLL poll(s) over $(( SECONDS - VERIFY_START ))s"
 
 if [ "$HEALTHY" -eq 1 ]; then
   printf '\n\033[32mDEPLOYED — /healthz reports %s, status ok, API reachable: what we just built.\033[0m\n' "$RUNNING"
+  # Post-deploy safe Docker hygiene (CULTURE-013): reclaim dangling layers and
+  # cap BuildKit cache without touching :rollback tags, active containers,
+  # volumes, or DB backups.
+  say "Reclaiming dangling Docker images & excess build cache"
+  docker image prune -f >/dev/null 2>&1 || true
+  docker builder prune -f --keep-storage=6GB >/dev/null 2>&1 || true
 else
   if [ -z "$HEALTH" ]; then
     printf '\n\033[31mNO ANSWER — %s did not answer (%s).\033[0m\n' "$HEALTH_URL" "$WAITED"

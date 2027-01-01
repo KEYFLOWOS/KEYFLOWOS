@@ -386,7 +386,11 @@ test.describe("journey E: invoice and get paid", () => {
       });
       await page.getByRole("button", { name: /save draft/i }).first().click();
       await expect.soft(page.getByText(/whole (units|numbers)/i).first(), "a plain message that stock lines take whole units").toBeVisible();
-      await page.waitForTimeout(1_000);
+      const strayPost = await page
+        .waitForRequest((r) => r.method() === "POST" && /\/invoices$/.test(new URL(r.url()).pathname), { timeout: 1_000 })
+        .then((r) => r.url())
+        .catch(() => null);
+      if (strayPost && !posts.includes(strayPost)) posts.push(strayPost);
       expect.soft(posts, "nothing is sent for 1.5 of a stock product").toEqual([]);
     });
   });

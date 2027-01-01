@@ -512,8 +512,10 @@ test.describe("journey A: start the business", () => {
     test.setTimeout(2 * 60_000);
     await page.goto("/app/command-center");
     await page.waitForLoadState("networkidle", { timeout: 15_000 }).catch(() => {});
-    // The shell used to open the drawer 2 s after Today loads for a new owner; wait well past that.
-    await page.waitForTimeout(6_000);
-    await expect(page.getByRole("heading", { name: /^KEY$/ }).filter({ visible: true }), `a KEY drawer opened by itself (${VARIANT})`).toHaveCount(0);
+    // The shell used to open the drawer 2 s after Today loads for a new owner; observe the full 6 s window web-first.
+    const drawer = page.getByRole("heading", { name: /^KEY$/ }).filter({ visible: true });
+    const opened = await drawer.first().waitFor({ state: "visible", timeout: 6_000 }).then(() => true).catch(() => false);
+    expect(opened, `a KEY drawer opened by itself (${VARIANT})`).toBe(false);
+    await expect(drawer, `a KEY drawer opened by itself (${VARIANT})`).toHaveCount(0);
   });
 });

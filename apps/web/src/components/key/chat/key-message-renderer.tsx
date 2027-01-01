@@ -33,16 +33,6 @@ export function KeyMessageRenderer({ message, isStreaming, onConfirm, onCardAdva
     copy(message.content);
   }, [copy, message.content]);
 
-  const handleSpeak = useCallback(() => {
-    if (message.content.trim()) {
-      // Use per-message voice queue
-      const event = new CustomEvent("kf:speak-message", { 
-        detail: { messageId: message.id, text: message.content } 
-      });
-      window.dispatchEvent(event);
-    }
-  }, [message.content, message.id]);
-
   return (
     <div className={cn("group/message w-full", isUser && "flex flex-col items-end")}>
       <div

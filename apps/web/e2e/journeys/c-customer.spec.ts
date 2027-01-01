@@ -598,7 +598,8 @@ test.describe("journey C: one customer record", () => {
       await deleteFromList(`Uma ${last}`);
       await page.getByRole("button", { name: /^undo$/i }).filter({ visible: true }).first().click();
       // Past any deferred delete (the leg above shows one lands within it), so Undo is what kept the customer.
-      await page.waitForTimeout(8_000);
+      const strayDelete = await page.waitForResponse(isDelete(contact.id), { timeout: 8_000 }).then(() => true).catch(() => false);
+      expect(strayDelete, "no deferred DELETE fires after Undo").toBe(false);
       expect((await readContact(contact.id)).status(), "the customer is back after Undo").toBe(200);
     });
   });

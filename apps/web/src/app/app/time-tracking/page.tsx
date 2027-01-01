@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 import {
   Play,
@@ -114,7 +114,7 @@ export default function TimeTrackingPage() {
     return () => clearInterval(interval);
   }, [runningEntry]);
 
-  async function loadData() {
+  const loadData = useCallback(async () => {
     if (!businessId) return;
     setLoading(true);
     const start = format(selectedDate, "yyyy-MM-dd");
@@ -132,19 +132,19 @@ export default function TimeTrackingPage() {
     setEntries(entriesRes.data ?? []);
     setSummary(summaryRes.data ?? null);
     setLoading(false);
-  }
+  }, [businessId, selectedDate, selectedProject]);
 
-  async function loadProjects() {
+  const loadProjects = useCallback(async () => {
     if (!businessId) return;
     const res = await apiGet<ProjectOption[]>(`/projects/businesses/${businessId}`);
     if (res.data) setProjects(res.data);
-  }
+  }, [businessId]);
 
-  async function checkRunningTimer() {
+  const checkRunningTimer = useCallback(async () => {
     if (!businessId) return;
     const res = await getRunningTimer(businessId);
     if (res.data) setRunningEntry(res.data);
-  }
+  }, [businessId]);
 
   // Load data
   useEffect(() => {
@@ -154,7 +154,7 @@ export default function TimeTrackingPage() {
       loadProjects();
       checkRunningTimer();
     });
-  }, [businessId, selectedDate, selectedProject]);
+  }, [businessId, loadData, loadProjects, checkRunningTimer]);
 
   async function loadTasks(projectId: string) {
     if (!businessId || !projectId) {

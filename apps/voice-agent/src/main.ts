@@ -38,9 +38,22 @@ if (process.env.NODE_ENV === 'production') {
   }
 }
 
-// @keyflow/db reads DATABASE_URL at import time — require it only after env is set.
-// eslint-disable-next-line @typescript-eslint/no-var-requires
-const { db } = require('@keyflow/db');
+// Lazy-load @keyflow/db on first job execution rather than at module import time:
+// LiveKit spawns multiple pre-warmed worker child processes that import this file;
+// eager Prisma Client initialization blocked every child's startup event loop
+// (120-574ms loop_monitor warnings in production).
+type LazyDbClient = VoiceToolDbClient & VoicePersistenceDbClient & {
+  business: { findUnique: (args: { where: { id: string }; select: { name: boolean } }) => Promise<{ name: string | null } | null> };
+  businessBlueprint: { findUnique: (args: { where: { businessId: string } }) => Promise<Record<string, unknown> | null> };
+};
+let cachedDb: LazyDbClient | null = null;
+function getDb(): LazyDbClient {
+  if (!cachedDb) {
+    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    cachedDb = (require('@keyflow/db') as { db: LazyDbClient }).db;
+  }
+  return cachedDb;
+}
 
 import { cli, defineAgent, JobContext, llm, voice, WorkerOptions } from '@livekit/agents';
 import * as openai from '@livekit/agents-plugin-openai';
@@ -95,7 +108,12 @@ function startHealthServer(): void {
   server.listen(HEALTH_PORT, '0.0.0.0');
 }
 
-startHealthServer();
+// Only the supervisor process needs to listen on VOICE_AGENT_HEALTH_PORT;
+// LiveKit forked child job workers have an IPC channel (`typeof process.send === 'function'`)
+// and should not contend for the health port on every spawned worker process.
+if (typeof process.send !== 'function') {
+  startHealthServer();
+}
 
 interface RoomMeta {
   businessId?: string;
@@ -113,9 +131,10 @@ async function buildInstructions(businessId: string): Promise<{ instructions: st
   let businessName = 'your business';
   let context = '';
   try {
+    const prisma = getDb();
     const [business, blueprint] = await Promise.all([
-      db.business.findUnique({ where: { id: businessId }, select: { name: true } }),
-      db.businessBlueprint.findUnique({ where: { businessId } }),
+      prisma.business.findUnique({ where: { id: businessId }, select: { name: true } }),
+      prisma.businessBlueprint.findUnique({ where: { businessId } }),
     ]);
     const identity = (blueprint?.identity as Record<string, unknown>) ?? {};
     const brand = (blueprint?.brand as Record<string, unknown>) ?? {};
@@ -235,7 +254,7 @@ export default defineAgent({
       userId: meta.userId ?? null,
       sessionId: meta.sessionId ?? null,
     };
-    const typedDb = db as unknown as VoiceToolDbClient & VoicePersistenceDbClient;
+    const typedDb = getDb();
     const recorder = new VoiceTranscriptRecorder({
       businessId,
       userId: meta.userId ?? null,
