@@ -272,12 +272,17 @@ interface OfferedTime {
 /** Picks the staff member and the day on the Schedule step; returns the times offered, in the picker's order. */
 async function offeredTimes(page: Page, staffName: string, day: string): Promise<OfferedTime[]> {
   await page.getByRole("button", { name: new RegExp(staffName) }).filter({ visible: true }).first().click();
+  const slotsFetched = page
+    .waitForResponse((r) => r.request().method() === "GET" && /\/slots\b/.test(r.url()), { timeout: 5_000 })
+    .catch(() => null);
   await page.locator('input[type="date"]').first().fill(day);
-  await page.waitForTimeout(1_000);
-  const labels = await page
-    .getByRole("button", { name: /^\d{1,2}:\d{2}(\s?[AP]M)?$/i })
-    .filter({ visible: true })
-    .allInnerTexts();
+  await slotsFetched;
+  const timeButtons = page.getByRole("button", { name: /^\d{1,2}:\d{2}(\s?[AP]M)?$/i }).filter({ visible: true });
+  const emptyNotice = page
+    .getByText(/no (?:time )?slots available|no (?:available |free )?(?:times|slots)|unavailable|closed/i)
+    .filter({ visible: true });
+  await timeButtons.first().or(emptyNotice.first()).first().waitFor({ state: "visible", timeout: 10_000 });
+  const labels = await timeButtons.allInnerTexts();
   return labels.map((label) => {
     const m = label.trim().match(/^(\d{1,2}):(\d{2})\s?([AP]M)?$/i)!;
     let h = Number(m[1]);

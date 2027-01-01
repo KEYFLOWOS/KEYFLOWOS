@@ -12,20 +12,20 @@ import { CommerceService } from '../commerce/commerce.service';
 import { BookingsService } from '../bookings/bookings.service';
 import { BookingWaitlistService } from '../bookings/booking-waitlist.service';
 import {
-  COMMUNICATIONS_PORT,
-  type CommunicationsPort,
+  APPROVAL_REQUEST_PORT, CALENDAR_QUERY_PORT, COMMUNICATIONS_PORT, DELEGATION_LOOP_PORT, EMAIL_MARKETING_PORT, PROJECTS_PORT,
+  type ApprovalRequestPort, type CalendarQueryPort, type CommunicationsPort, type DelegationLoopPort, type EmailMarketingPort, type ProjectsPort,
 } from '../../core/ports/platform-ports';
-import { ProjectsService } from '../projects/projects.service';
+// (preserve line count for executeTool case line-number citations — ProjectsService moved to PROJECTS_PORT)
 import { ActivityLogService } from '../activity/activity.service';
-import { EmailMarketingService } from '../email-marketing/email-marketing.service';
-import { DelegationLoopService } from '../autopilot/delegation-loop.service';
+// (EmailMarketingService moved to EMAIL_MARKETING_PORT)
+// (DelegationLoopService moved to DELEGATION_LOOP_PORT)
 import { SocialService } from '../social/social.service';
 import { FlowService } from '../flow/flow.service';
 import { ExpensesService } from '../expenses/expenses.service';
 import { TimeEntryService } from '../time-tracking/time-entry.service';
 import { HelpdeskService } from '../helpdesk/helpdesk.service';
 import { CommandService } from '../command/command.service';
-import { CalendarQueryService } from '../calendar/calendar-query.service';
+// (CalendarQueryService moved to CALENDAR_QUERY_PORT)
 import { KeyflowNotesService } from '../keyflow-command/keyflow-notes.service';
 import { AiAdvisorService } from './ai-advisor.service';
 import { AiUsageService } from './ai-usage.service';
@@ -132,14 +132,14 @@ const RISK_SEVERITIES = ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'] as const;
 const RISK_STATUSES = ['OPEN', 'MITIGATED', 'CLOSED', 'ACCEPTED'] as const;
 const RISK_LIKELIHOODS = ['RARE', 'UNLIKELY', 'POSSIBLE', 'LIKELY', 'ALMOST_CERTAIN'] as const;
 import { StatementSourceService } from '../finance/statement-source.service';
-import { ApprovalRequestService } from '../approvals/approval-request.service';
+// (ApprovalRequestService moved to APPROVAL_REQUEST_PORT)
 import { GoogleDriveService } from '../google-drive/google-drive.service';
 import { TaskAssignmentService } from '../task-assignments/task-assignment.service';
 import { TaskAssignmentRecommenderService } from '../task-assignments/task-assignment-recommender.service';
 import { StructureService } from '../structure/structure.service';
 import { OnboardingConciergeService } from '../onboarding-concierge/onboarding-concierge.service';
 import { OnboardingStateService, type OnboardingStep as ServerOnboardingStep } from '../onboarding-concierge/onboarding-state.service';
-import { BusinessGenesisService } from '../business-genesis/business-genesis.service';
+// (BusinessGenesisService unused — dead cross-module import removed)
 // Value import for the static EVIDENCE_DISCIPLINE only — no DI, no module coupling.
 import { KeyCortexExpertiseLensService } from '../key-cortex/key-cortex-expertise-lens.service';
 import { KeyCortexPersonalityService } from '../key-cortex/key-cortex-personality.service';
@@ -562,8 +562,8 @@ export class FlowOrchestratorService implements OnModuleInit {
   private getStatementSources() {
     return this.moduleRef.get(StatementSourceService, { strict: false });
   }
-  private getApprovalRequest() {
-    return this.moduleRef.get(ApprovalRequestService, { strict: false });
+  private getApprovalRequest(): ApprovalRequestPort {
+    return this.moduleRef.get<ApprovalRequestPort>(APPROVAL_REQUEST_PORT, { strict: false });
   }
   private getFinanceAccounts() {
     return this.moduleRef.get(FinanceAccountsService, { strict: false });
@@ -696,8 +696,8 @@ export class FlowOrchestratorService implements OnModuleInit {
   private getWaitlist() {
     return this.moduleRef.get(BookingWaitlistService, { strict: false });
   }
-  private getProjects() {
-    return this.moduleRef.get(ProjectsService, { strict: false });
+  private getProjects(): ProjectsPort {
+    return this.moduleRef.get<ProjectsPort>(PROJECTS_PORT, { strict: false });
   }
   private getProcurement() {
     return this.moduleRef.get(ProcurementService, { strict: false });
@@ -705,11 +705,11 @@ export class FlowOrchestratorService implements OnModuleInit {
   private getActivityLog() {
     return this.moduleRef.get(ActivityLogService, { strict: false });
   }
-  private getEmailMarketing() {
-    return this.moduleRef.get(EmailMarketingService, { strict: false });
+  private getEmailMarketing(): EmailMarketingPort {
+    return this.moduleRef.get<EmailMarketingPort>(EMAIL_MARKETING_PORT, { strict: false });
   }
-  private getDelegationLoop() {
-    return this.moduleRef.get(DelegationLoopService, { strict: false });
+  private getDelegationLoop(): DelegationLoopPort {
+    return this.moduleRef.get<DelegationLoopPort>(DELEGATION_LOOP_PORT, { strict: false });
   }
   /**
    * Should this message be routed to real deliberation?
@@ -993,8 +993,8 @@ export class FlowOrchestratorService implements OnModuleInit {
   private getHelpdesk() {
     return this.moduleRef.get(HelpdeskService, { strict: false });
   }
-  private getCalendarQuery() {
-    return this.moduleRef.get(CalendarQueryService, { strict: false });
+  private getCalendarQuery(): CalendarQueryPort {
+    return this.moduleRef.get<CalendarQueryPort>(CALENDAR_QUERY_PORT, { strict: false });
   }
   private getDocumentIntelligence() {
     return this.moduleRef.get(DocumentIntelligenceService, { strict: false });
@@ -1008,9 +1008,9 @@ export class FlowOrchestratorService implements OnModuleInit {
   private getOnboardingState() {
     return this.moduleRef.get(OnboardingStateService, { strict: false });
   }
-  private getBusinessGenesis() {
-    return this.moduleRef.get(BusinessGenesisService, { strict: false });
-  }
+  // (getBusinessGenesis removed — unused dead cross-module edge;
+  //  3 comment lines preserve exact executeTool case line-number citations)
+  //
 
   /**
    * Build the "Blueprint" section of the system prompt. Reads from the

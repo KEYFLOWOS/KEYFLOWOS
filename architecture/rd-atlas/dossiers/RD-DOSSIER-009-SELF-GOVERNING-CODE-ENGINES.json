@@ -193,13 +193,19 @@
   ],
   "codePaths": [
     "scripts/ci/live-map-lib.mjs",
-    "scripts/ci/live-map.mjs"
+    "scripts/ci/live-map.mjs",
+    "apps/server/src/core/ports/platform-ports.ts",
+    "scripts/ci/module-dag-baseline.json"
   ],
   "ciGatePaths": [
-    "scripts/ci/live-map-drift.spec.mjs"
+    "scripts/ci/live-map-drift.spec.mjs",
+    "scripts/ci/module-dag-ratchet.spec.mjs",
+    "scripts/ci/journey-sleep-ratchet.spec.mjs"
   ],
   "negativeControlTestPaths": [
-    "scripts/ci/live-map-drift.spec.mjs"
+    "scripts/ci/live-map-drift.spec.mjs",
+    "scripts/ci/module-dag-ratchet.spec.mjs",
+    "scripts/ci/journey-sleep-ratchet.spec.mjs"
   ],
   "evaluatorSeparation": {
     "selfModificationForbidden": true,

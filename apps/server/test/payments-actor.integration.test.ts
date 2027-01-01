@@ -550,6 +550,7 @@ beforeAll(async () => {
       // CommerceService and InvoiceWorkflowService. The seeded plans carry
       // only record_payment steps and no contact, so none of these is called.
       DriveIntakeOrchestrator,
+      { provide: Symbol.for('KEYFLOWOS.PORT.DRIVE_INTAKE'), useExisting: DriveIntakeOrchestrator },
       { provide: ConnectorIntelligenceService, useValue: {} },
       { provide: CrmCommunicationService, useValue: {} },
       { provide: TransactionalEmailService, useValue: {} },

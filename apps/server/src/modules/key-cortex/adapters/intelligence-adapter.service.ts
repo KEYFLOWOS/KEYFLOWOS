@@ -1,14 +1,14 @@
 import { Injectable, Inject } from '@nestjs/common';
 import { ConnectorCommand, ConnectorResult } from '../key-cortex-connector.types';
 import { connectorOk, connectorFail } from '../key-cortex-connector.utils';
-import { BusinessIntelligenceService } from '../../intelligence/business-intelligence.service';
+import { BUSINESS_INTELLIGENCE_PORT, type BusinessIntelligencePort } from '../../../core/ports/business-intelligence.port';
 import { GrowthIntelligenceService } from '../../growth-intelligence/growth-intelligence.service';
 import { ANALYTICS_ENGINE_PORT, BUSINESS_COMMAND_CENTER_PORT, type AnalyticsEnginePort, type BusinessCommandCenterPort } from '../../../core/ports/domain-ports';
 
 @Injectable()
 export class IntelligenceAdapterService {
   constructor(
-    private readonly businessIntelligence: BusinessIntelligenceService,
+    @Inject(BUSINESS_INTELLIGENCE_PORT) private readonly businessIntelligence: BusinessIntelligencePort,
     private readonly growth: GrowthIntelligenceService,
     @Inject(BUSINESS_COMMAND_CENTER_PORT) private readonly commandCenter: BusinessCommandCenterPort,
     @Inject(ANALYTICS_ENGINE_PORT) private readonly analytics: AnalyticsEnginePort,

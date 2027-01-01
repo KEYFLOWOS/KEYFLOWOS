@@ -108,7 +108,7 @@ const HELPERS = 'journey-helpers.ts';
 /** `settle(` call sites in the journeys; shrink-only. */
 export const SETTLE_CALLS_CEILING = 82;
 /** `.waitForTimeout(` calls in the journeys outside settle's own body; shrink-only. */
-export const WAIT_FOR_TIMEOUT_CEILING = 27;
+export const WAIT_FOR_TIMEOUT_CEILING = 17;
 
 /** The marker comment that allows the one timer on the next line in journey-helpers.ts (coveringElement's watchdog). */
 export const ALLOW_MARKER = 'journey-sleep-ratchet allow: coveringElement frame watchdog';

@@ -340,7 +340,6 @@ async function openCart(page: Page): Promise<Locator> {
     for (const close of [() => page.keyboard.press("Escape"), () => page.mouse.click(5, 5)]) {
       if (await door.click({ trial: true, timeout: 3_000 }).then(() => true).catch(() => false)) break;
       await close();
-      await page.waitForTimeout(500);
     }
     await door.click();
   }
@@ -592,14 +591,13 @@ test.describe("journey G: sell online", () => {
       const place = shop.getByRole("button", { name: /place order/i }).first();
       const pressable = await place
         .waitFor({ state: "visible", timeout: 3_000 })
-        .then(async () => {
-          const deadline = Date.now() + 3_000;
-          while (Date.now() < deadline) {
-            if (await place.isEnabled({ timeout: 500 })) return true;
-            await shop.waitForTimeout(100);
-          }
-          return place.isEnabled({ timeout: 500 });
-        })
+        .then(() =>
+          place
+            .locator(":scope:not([disabled]):not([aria-disabled='true'])")
+            .waitFor({ state: "visible", timeout: 3_000 })
+            .then(() => true)
+            .catch(() => false),
+        )
         .catch(() => false);
       let answered = "not sent: Place Order is not pressable";
       if (pressable) {
@@ -869,25 +867,31 @@ test.describe("journey G: sell online", () => {
         const res = await answer;
         let verdict = "still loading";
         let text = "";
-        for (const until = Date.now() + 30_000; Date.now() < until; ) {
-          if (failure) {
-            verdict = /ERR_BLOCKED_BY_RESPONSE/.test(failure) ? "refused" : `failed (${failure})`;
-            break;
-          }
-          const frame = site.frames().find((f) => f !== site.mainFrame());
-          if (frame?.url().startsWith("chrome-error:")) {
-            verdict = "refused";
-            break;
-          }
-          if (frame && frame.url().startsWith(web.origin)) {
-            text = (await frame.locator("body").innerText({ timeout: 2_000 }).catch(() => "")).replace(/\s+/g, " ");
-            if (shows.test(text)) {
-              verdict = "rendered";
-              break;
-            }
-          }
-          await site.waitForTimeout(500);
-        }
+        await expect
+          .configure({ soft: true })
+          .poll(
+            async () => {
+              if (failure) {
+                verdict = /ERR_BLOCKED_BY_RESPONSE/.test(failure) ? "refused" : `failed (${failure})`;
+                return verdict;
+              }
+              const frame = site.frames().find((f) => f !== site.mainFrame());
+              if (frame?.url().startsWith("chrome-error:")) {
+                verdict = "refused";
+                return verdict;
+              }
+              if (frame && frame.url().startsWith(web.origin)) {
+                text = (await frame.locator("body").innerText({ timeout: 2_000 }).catch(() => "")).replace(/\s+/g, " ");
+                if (shows.test(text)) {
+                  verdict = "rendered";
+                  return verdict;
+                }
+              }
+              return "still loading";
+            },
+            { timeout: 30_000, intervals: [250, 500] },
+          )
+          .not.toBe("still loading");
         site.off("requestfailed", onFailed);
         test.info().annotations.push({ type: "framed", description: `${path}: ${verdict}; X-Frame-Options ${res?.headers()["x-frame-options"] ?? "none"}; CSP ${res?.headers()["content-security-policy"] ?? "none"}` });
         return { verdict, text, headers: res ? res.headers() : null };

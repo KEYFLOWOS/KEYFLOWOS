@@ -2,7 +2,7 @@ import { Injectable, Logger, Inject, OnModuleInit } from '@nestjs/common';
 import { Interval } from '@nestjs/schedule';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { runForTenant } from '../../core/tenant/tenant-context';
-import { GenomeSignalService } from '../business-genome/key-genome/genome-signal.service';
+import { GENOME_SIGNAL_PORT, type GenomeSignalPort } from '../../core/ports/platform-ports';
 import { runGuarded } from '../../core/scheduling/safe-interval';
 import { schedulersDisabled } from '../../core/config/env';
 
@@ -103,7 +103,7 @@ export class TemporalFlowGenomeBridgeService implements OnModuleInit {
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
-    @Inject(GenomeSignalService) private readonly genomeSignalService: GenomeSignalService,
+    @Inject(GENOME_SIGNAL_PORT) private readonly genomeSignalService: GenomeSignalPort,
   ) {}
 
   onModuleInit() {

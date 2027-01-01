@@ -29,10 +29,10 @@
     "missingRoots": 0,
     "serverModulesTotal": 113,
     "unmappedServerModules": 0,
-    "zeroTestServerModules": 18,
-    "maxZeroTestServerModules": 18,
-    "cultureLessonsTotal": 11,
-    "cultureEnforcedGuards": 11
+    "zeroTestServerModules": 0,
+    "maxZeroTestServerModules": 0,
+    "cultureLessonsTotal": 12,
+    "cultureEnforcedGuards": 12
   },
   "zeroDebtLocks": [
     {
@@ -128,8 +128,8 @@
       "priority": "P1",
       "domain": "Routes & Billing",
       "metric": "trpc.broken_ctx_business",
-      "liveValue": 10,
-      "ceiling": 10,
+      "liveValue": 0,
+      "ceiling": 0,
       "target": 0,
       "note": "High-ROI P1 burn-down: fix missing ctx.business bindings"
     },
@@ -155,8 +155,8 @@
       "priority": "P1",
       "domain": "Architecture DAG",
       "metric": "arch.scc_max_size",
-      "liveValue": 39,
-      "ceiling": 48,
+      "liveValue": 27,
+      "ceiling": 27,
       "target": 0,
       "note": "Circular NestJS module SCC (tighten slack & execute MFAS cuts)"
     },
@@ -164,8 +164,8 @@
       "priority": "P1",
       "domain": "Architecture DAG",
       "metric": "arch.bidirectional_pairs",
-      "liveValue": 22,
-      "ceiling": 37,
+      "liveValue": 13,
+      "ceiling": 13,
       "target": 0,
       "note": "Mutually importing NestJS module pairs"
     },
@@ -173,8 +173,8 @@
       "priority": "P1",
       "domain": "Architecture DAG",
       "metric": "arch.forward_ref_count",
-      "liveValue": 160,
-      "ceiling": 217,
+      "liveValue": 146,
+      "ceiling": 146,
       "target": 0,
       "note": "NestJS forwardRef() workarounds across modules"
     },
@@ -182,10 +182,10 @@
       "priority": "P1",
       "domain": "Monoliths",
       "metric": "monoliths.server_over_1000L",
-      "liveValue": 60,
-      "ceiling": 60,
+      "liveValue": 61,
+      "ceiling": 61,
       "target": 0,
-      "note": "Server prod files >1,000L (17 >2,000L; 311 >500L)"
+      "note": "Server prod files >1,000L (17 >2,000L; 321 >500L)"
     },
     {
       "priority": "P1",
@@ -194,7 +194,7 @@
       "liveValue": 25,
       "ceiling": 25,
       "target": 0,
-      "note": "Web prod files >1,000L (235 >500L)"
+      "note": "Web prod files >1,000L (241 >500L)"
     },
     {
       "priority": "P1",
@@ -218,8 +218,8 @@
       "priority": "P1",
       "domain": "Error Handling & DB",
       "metric": "prisma.unused_models",
-      "liveValue": 19,
-      "ceiling": 19,
+      "liveValue": 18,
+      "ceiling": 18,
       "target": 0,
       "note": "Unused Prisma models in schema.prisma"
     },
@@ -227,8 +227,8 @@
       "priority": "P1",
       "domain": "Organism DNA & Testing",
       "metric": "dna.zero_test_server_modules",
-      "liveValue": 18,
-      "ceiling": 18,
+      "liveValue": 0,
+      "ceiling": 0,
       "target": 0,
       "note": "Zero-test NestJS server modules (shrink-only DNA ratchet)"
     },
@@ -272,18 +272,18 @@
       "priority": "P2",
       "domain": "Verification Determinism",
       "metric": "journeys.wait_for_timeout_calls",
-      "liveValue": 27,
-      "ceiling": 27,
+      "liveValue": 17,
+      "ceiling": 17,
       "target": 0,
       "note": "Fixed waitForTimeout() sleeps in apps/web/e2e/journeys"
     }
   ],
   "nextActions": [
     "Merge green CLEAN PRs waiting on human approval (D-239/D-240), starting with Self-Governing Code Engines (SE-01..SE-09), Executable Constitution (#960), and Ultimate Harness (UH-01..UH-09).",
-    "Seal un-ratcheted DAG & lint slack immediately (live SCC=39 vs ceiling 48; live forwardRefs=160 vs ceiling 217).",
-    "Burn down P1 trpc.broken_ctx_business (10 -> 0) and routes.parity_absent (0 -> 0).",
-    "Execute MFAS surgical cycle-cut wave to shrink NestJS SCC (39 -> <= 29) and apply LCOM4 blueprints to top >1,000L monoliths (60 server / 25 web).",
-    "Replace fixed E2E waitForTimeout (27) & settle (82) calls using deterministic-wait helpers."
+    "Seal un-ratcheted DAG & lint slack immediately (live SCC=27 vs ceiling 27; live forwardRefs=146 vs ceiling 146).",
+    "Burn down P1 trpc.broken_ctx_business (0 -> 0) and routes.parity_absent (0 -> 0).",
+    "Execute MFAS surgical cycle-cut wave to shrink NestJS SCC (27 -> <= 29) and apply LCOM4 blueprints to top >1,000L monoliths (61 server / 25 web).",
+    "Replace fixed E2E waitForTimeout (17) & settle (82) calls using deterministic-wait helpers."
   ],
-  "contentSha256": "f6fb77741e2f114ad4bae9e637036984b267bc5cc2412753856cb9560a93380d"
+  "contentSha256": "0eed986a9fb592503e6384f5d43933ead26d9d4b3eafa26604252a1cc2988eed"
 }

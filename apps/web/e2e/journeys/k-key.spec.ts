@@ -10,6 +10,7 @@ import {
   expectTodayLoaded,
   settle,
   signedInContext,
+  untilStill,
   type Tenant,
 } from "./journey-helpers";
 import { answerLeaks, chatBodyText, isRefusal, replyLines } from "./journey-text";
@@ -300,7 +301,7 @@ test.describe("journey K: ask KEY (optional)", () => {
       await page.getByRole("button", { name: /^create$/i }).filter({ visible: true }).first().click();
       const sheet = page.getByRole("dialog", { name: "New event" });
       await expect(sheet).toBeVisible();
-      await page.waitForTimeout(800);
+      await untilStill(sheet, "the New event sheet");
       const covered = await coveredButtonFindings([{ what: "the New event sheet's Create", locator: sheet.getByRole("button", { name: /^create$/i }) }]);
       expect.soft(covered.filter((f) => /\bKEY\b|chat|bubble/i.test(f)), "KEY covering a primary button (BUG-004)").toEqual([]);
     });

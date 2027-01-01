@@ -230,7 +230,6 @@ import { ActivityLogService } from '../activity/activity.service';
 import { FinanceModule } from '../finance/finance.module';
 import { ExpensesModule } from '../expenses/expenses.module';
 import { ReportsModule } from '../reports/reports.module';
-import { IntelligenceModule } from '../intelligence/intelligence.module';
 import { GrowthIntelligenceModule } from '../growth-intelligence/growth-intelligence.module';
 import { IdentityModule } from '../identity/identity.module';
 import { CommandModule } from '../command/command.module';
@@ -294,7 +293,6 @@ import { CapabilitiesModule } from '../capabilities/capabilities.module';
     forwardRef(() => FinanceModule),
     forwardRef(() => ExpensesModule),
     forwardRef(() => ReportsModule),
-    forwardRef(() => IntelligenceModule),
     forwardRef(() => GrowthIntelligenceModule),
     forwardRef(() => IdentityModule),
     forwardRef(() => IntegrationHubModule),

@@ -608,8 +608,10 @@ beforeAll(async () => {
   // The TTD business's book: TTD 100 + 15 (last month) paid, USD 250 paid,
   // TTD 40 open, USD 60 overdue. Two of them carry the campaign.
   await db.emailCampaign.create({ data: { id: ID.campaign, businessId: ID.bizTtd, name: 'V37A campaign', subject: 's', body: 'b' } });
+  const { zonedMonthBounds } = await import('../src/modules/commerce/commerce-stats.service');
   const now = new Date();
-  const lastMonth = new Date(now.getFullYear(), now.getMonth() - 1, 15, 12);
+  const prevMonthBounds = zonedMonthBounds(now, 'America/Port_of_Spain', -1);
+  const lastMonth = new Date(Math.floor((prevMonthBounds.start.getTime() + prevMonthBounds.end.getTime()) / 2));
   const rows: Array<[string, string, string, number, Date | null, Date | null, boolean]> = [
     ['sT1', 'TTD', 'PAID', 100, now, null, true],
     ['sU1', 'USD', 'PAID', 250, now, null, true],
