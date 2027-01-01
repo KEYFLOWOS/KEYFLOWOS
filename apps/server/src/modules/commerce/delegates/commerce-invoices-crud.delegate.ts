@@ -1077,7 +1077,7 @@ export class CommerceInvoicesCrudDelegate {
       const initiatedBy = (this.host.constructor as typeof CommerceService).keyInitiatedBy(actor, options.initiatedBy);
       if (input.status === 'PAID') {
         return initiatedBy
-          ? this.host.markInvoicePaidFor(input.invoiceId, actor, input.businessId, { initiatedBy })
+          ? this.host.invokeMarkInvoicePaidFor(input.invoiceId, actor, input.businessId, { initiatedBy })
           : this.host.markInvoicePaid(input.invoiceId, actor, input.businessId);
       }
       return this.host.updateInvoiceStatus({

@@ -1,4 +1,4 @@
-import { Inject, Injectable, NotFoundException, BadRequestException, ConflictException, Logger } from '@nestjs/common';
+import { ForbiddenException, Inject, Injectable, NotFoundException, BadRequestException, ConflictException, Logger } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { randomBytes } from 'crypto';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -6,7 +6,7 @@ import { Service, Prisma, Payment } from '@keyflow/db';
 import { CrmService } from '../crm/crm.service';
 import { SubscriptionsService } from '../subscriptions/subscriptions.service';
 import { CommerceStatsService } from './commerce-stats.service';
-import { InvoiceWorkflowService, InvoiceStatus, appliedCreditsOf, balanceOfStoredRows, creditAwareBalance, roundMoney } from './invoice-workflow.service';
+import { InvoiceWorkflowService, InvoiceStatus, appliedCreditsOf, balanceOfStoredRows, computeBalance, creditAwareBalance, roundMoney } from './invoice-workflow.service';
 import { fromCents, moneyEquals, overpaidMoney, remainingMoney, subtractMoney, toCents } from './money';
 import { assertRefundAuthorizedByPolicy } from './commerce-policy-authority';
 import { normalizeCommerceOptionalEmail } from './commerce-validation-and-timeline.helpers';
@@ -402,14 +402,255 @@ export class CommerceService {
     return _static_keyInitiatedBy(actorId, initiatedBy);
   }
 
+  /**
+   * @param businessId Tenant the caller believes this invoice belongs to.
+   *   Optional for existing callers that reach this behind a BusinessGuard, and
+   *   ENFORCED whenever supplied — the lookup below is by primary key alone, so
+   *   a guard establishes who is asking without constraining what is touched.
+   *   REQUIRED when the actor is KEY: a system actor's authority comes from the
+   *   tenant scope its caller established, and there is nothing else to check.
+   *   REQUIRED when there is no actor either (W10-MARKPAID-ACTOR-REQUIRED,
+   *   D-05; RA-G16-01 service half): a call naming neither is refused (403).
+   * @param options.initiatedBy W8-KEY-REVENUE-GATE (review SEC-W7KMP-1; D-88,
+   *   D-90): the member KEY's commerce_mark_invoice_paid or bulk PAID ran for,
+   *   kept beside KEY exactly as markInvoicePaidFor keeps it for
+   *   commerce_update_invoice (SEC-W7IAR-2). Audit data, never authority;
+   *   ignored unless the actor is KEY. Omitted, the call is the three-argument
+   *   one it always was (RA-G16-01's census).
+   */
   async markInvoicePaid(invoiceId: string, actorId?: string | null, businessId?: string, options: { initiatedBy?: string | null } = {}) {
-    if (!this._settlementLinksDelegate) this._settlementLinksDelegate = new CommerceSettlementLinksDelegate(this);
-    return this._settlementLinksDelegate.markInvoicePaid(invoiceId, actorId, businessId, options);
+    return this.markInvoicePaidFor(invoiceId, actorId, businessId, { initiatedBy: options.initiatedBy });
   }
 
-  async markInvoicePaidFor(invoiceId: string, actorId: string | null | undefined, businessId: string | undefined, options: { initiatedBy?: string | null }) {
-    if (!this._settlementLinksDelegate) this._settlementLinksDelegate = new CommerceSettlementLinksDelegate(this);
-    return this._settlementLinksDelegate.markInvoicePaidFor(invoiceId, actorId, businessId, options);
+  /**
+   * markInvoicePaid's body. W7-INVOICE-ACTOR-RULES review (SEC-W7IAR-2, D-90):
+   * `options.initiatedBy` is the member KEY's commerce_update_invoice ran for,
+   * kept as data.initiatedBy on the payment's FINANCE row and its
+   * invoice.payment_recorded entry (recordPayment's rule, PL07-ST-3) and on the
+   * invoice.paid entry. Audit data, never authority; ignored unless the actor is
+   * KEY, and never KEY itself. Private, so markInvoicePaid keeps its public
+   * (invoice, actor, tenant) shape (RA-G16-01's census), with only the same
+   * options beside it since W8-KEY-REVENUE-GATE (SEC-W7KMP-1); its only other
+   * caller is updateInvoice, which always names the tenant.
+   */
+  public invokeMarkInvoicePaidFor(
+    invoiceId: string,
+    actorId: string | null | undefined,
+    businessId?: string,
+    options: { initiatedBy?: string | null } = {},
+  ) {
+    return this.markInvoicePaidFor(invoiceId, actorId, businessId, options);
+  }
+
+  private async markInvoicePaidFor(
+    invoiceId: string,
+    actorId: string | null | undefined,
+    businessId: string | undefined,
+    options: { initiatedBy?: string | null },
+  ) {
+    // W10-MARKPAID-ACTOR-REQUIRED (D-05; RA-G16-01 service half): a call that
+    // names neither an actor nor a tenant has nothing to check (no Membership)
+    // and nothing to bind the by-id lookup below to, so it could mark any
+    // invoice in any business paid. Refused here, before anything is read or
+    // written, as KEY without a tenant is. No production caller passes that
+    // shape (RA-G16-01 census: each names a tenant), and the legacy POST
+    // /webhooks/stripe never calls this (it records through the Stripe ledger
+    // door, R0-20b), so naming either one still reaches the lookup unchanged.
+    if (!actorId && !businessId) {
+      throw new ForbiddenException('Not authorized to update this invoice');
+    }
+    const initiatedBy = CommerceService.keyInitiatedBy(actorId, options.initiatedBy);
+    const existingInvoice = await this.prisma.client.invoice.findUnique({
+      where: { id: invoiceId },
+      select: { businessId: true, status: true, total: true, currency: true },
+    });
+    // KF-REVENUE-AUTH-PROJECTION-001: these were plain `Error` throws, which the
+    // global filter reports as 500 "Internal server error" — so a cross-tenant
+    // attempt and a crash were indistinguishable to the caller and to the
+    // error registry. They are HTTP errors now; the not-found/not-yours
+    // collapse below is unchanged.
+    if (!existingInvoice) {
+      throw new NotFoundException('Invoice not found');
+    }
+    if (businessId && existingInvoice.businessId !== businessId) {
+      // Indistinguishable from "no such invoice" on purpose: a different error
+      // for "exists but is not yours" confirms the id belongs to someone.
+      throw new NotFoundException('Invoice not found');
+    }
+    if (isSystemActor(actorId)) {
+      // KEY has no Membership by design — see core/auth/system-actor.ts. Its
+      // authority is the tenant scope the caller proved, so demand that proof
+      // rather than accepting the actor on its own word. Without this the
+      // membership check below was the ONLY barrier on this path, and skipping
+      // it for KEY would turn a tool that always failed into one that could
+      // mark any invoice in any business paid.
+      if (!businessId) {
+        throw new ForbiddenException('Not authorized to update this invoice');
+      }
+    } else if (actorId) {
+      // SEC-A1-1: a Membership holding revenue:write, not a Membership alone.
+      await this.assertActorMayWriteRevenue(existingInvoice.businessId, actorId, 'invoice');
+    }
+    const reload = () =>
+      this.prisma.client.invoice.findUnique({
+        where: { id: invoiceId },
+        include: { items: true, contact: true, booking: true },
+      });
+    // Idempotent: an invoice that is already PAID is returned as it is, and
+    // nothing is written (no payment, posting, event or timeline entry).
+    if (existingInvoice.status === 'PAID') {
+      const paid = await reload();
+      if (!paid) throw new NotFoundException('Invoice not found');
+      return paid;
+    }
+    // W4-CREDIT-AWARE-READERS (CR-V44-1, D-28): a FULLY_CREDITED invoice owes
+    // nothing and is never PAID (only credit notes move it): refused before
+    // anything is written, as the payment reconcile refuses any money on it.
+    if (existingInvoice.status === 'FULLY_CREDITED') {
+      throw new ConflictException('Cannot mark a FULLY_CREDITED invoice paid: its credit notes leave nothing owing');
+    }
+
+    // R0-PL-04 (G2, PL-F05): the remaining balance is recorded as a payment
+    // through recordPayment, so the payment row, its ledger posting, the
+    // reconcile to PAID (paidAt, COGS) and invoice.paid commit together or not
+    // at all (R0-PL-03), instead of a status flip plus a synthetic, unposted
+    // payment row. A partially paid invoice gets one balancing payment, so a
+    // later reconcile from the rows keeps it PAID. recordPayment owns the state
+    // guard (DRAFT / VOID -> 409) and records the actor (R0-PL-07). The tenant
+    // is the invoice's own, exactly as the synthetic row used; the authority
+    // checks above are unchanged.
+    // Trial-N round 2 (RC-DEP-2): the invoice's own-tenant rows (M31), as the
+    // reconcile reads them (ownTenantPayments): a row of another business is
+    // not money received, so it neither shrinks the payment recorded here nor
+    // lets the status move to PAID with nothing recorded.
+    const rows = await this.prisma.client.payment.findMany({
+      where: { invoiceId, businessId: existingInvoice.businessId },
+      select: { amount: true, status: true },
+    });
+    // W4-CREDIT-AWARE-READERS (V1-44 review CR-V44-1, reader half; D-13, D-75,
+    // D-78): a PARTIALLY_CREDITED invoice owes what its own APPLIED credit
+    // notes leave (appliedCreditsOf; 0 for any other status, whose reconcile
+    // reads its payment rows alone). Mark-paid records exactly that, and the
+    // invoice stays PARTIALLY_CREDITED (D-78: no credited invoice is PAID).
+    const credited = await appliedCreditsOf(this.prisma.client as unknown as Prisma.TransactionClient, {
+      id: invoiceId,
+      businessId: existingInvoice.businessId,
+      status: existingInvoice.status,
+    });
+    const balance = creditAwareBalance(computeBalance(Number(existingInvoice.total), rows, existingInvoice.currency), credited);
+    if (balance.remaining > 0) {
+      // R0-PL-04 review (CR-PL04-1): a balance mark-paid can not settle
+      // truthfully (a manual refund on the invoice) is refused here, before
+      // anything is written (see markPaidRemaining).
+      const amount = CommerceService.markPaidRemaining(Number(existingInvoice.total), rows, existingInvoice.currency, credited);
+      try {
+        await this.recordPayment(
+          invoiceId,
+          existingInvoice.businessId,
+          { amount, method: 'MANUAL' },
+          {
+            actorId: actorId ?? null,
+            // W7-INVOICE-ACTOR-RULES review (SEC-W7IAR-2, D-90): the member KEY acted for.
+            ...(initiatedBy ? { initiatedBy } : {}),
+            provider: 'manual',
+            expectRemaining: amount,
+            // R0-PL-04 review (ST-PL04-1 / ST-PL04-2): a slot of mark-paid's
+            // own, random and built here. No client idempotency key or
+            // reference maps to it (those slots are manual_<inv>_key_ /
+            // manual_<inv>_ref_), and nobody can predict it, so no client row
+            // and no row the public WiPay callback writes can occupy it ahead
+            // of this call. It keys no replay: two concurrent mark-paids are
+            // serialized by the invoice lock, and the second finds the invoice
+            // PAID (the 409 handled below) or its remaining changed.
+            providerPaymentId: `manual_${invoiceId}_markpaid_${randomBytes(16).toString('hex')}`,
+          },
+        );
+      } catch (err) {
+        // A payment that settled the invoice committed while this one waited
+        // for the invoice lock: the invoice is PAID, which is what was asked,
+        // and this call wrote nothing. Any other refusal is the answer.
+        // W4-CREDIT-AWARE-READERS (D-78): a part-credited invoice is settled
+        // while PARTIALLY_CREDITED with nothing left owing.
+        if (err instanceof ConflictException) {
+          const now = await reload();
+          if (now?.status === 'PAID') return serializeInvoice(now);
+          if (now && (await this.isSettledPartiallyCredited(now))) return serializeInvoice(now);
+        }
+        throw err;
+      }
+    } else if (existingInvoice.status === 'PARTIALLY_CREDITED') {
+      // W4-CREDIT-AWARE-READERS (CR-V44-1, D-78): its payments and APPLIED
+      // credit notes already cover the total. There is no PAID to move to (a
+      // credited invoice leaves its state only by a credit note), so it is
+      // returned as it is: nothing written, no invoice.paid entry.
+      // W4-CREDIT-AWARE-READERS review SEC-CAR-1 (D-78; ST-PL04-1 / CR-PL04-2):
+      // that decision came from the unlocked read above. A credit-note void
+      // that committed since can leave the reloaded invoice owing again
+      // (PARTIALLY_PAID), so the reloaded row is checked as the other two
+      // paths check it: 200 only for an invoice settled now (PAID, or
+      // PARTIALLY_CREDITED with nothing owing); anything else is the 409.
+      const settled = await reload();
+      if (!settled) throw new NotFoundException('Invoice not found');
+      if (settled.status === 'PAID' || (await this.isSettledPartiallyCredited(settled))) return serializeInvoice(settled);
+      throw new ConflictException(`Invoice is ${settled.status}, not PAID; reload it and try again`);
+    } else {
+      // Nothing left to collect (a zero-total invoice, or payment rows that
+      // already cover the total): no payment is invented; only the status moves.
+      try {
+        await this.invoiceWorkflow.transition(invoiceId, 'PAID');
+      } catch (err) {
+        // V1-42 review (CR-V42-2): as the recordPayment branch above. Another
+        // mark-paid won the compare-and-set while this one was in flight: the
+        // invoice is PAID, which is what was asked, and this call wrote
+        // nothing. Any other refusal is the answer.
+        if (err instanceof ConflictException) {
+          const now = await reload();
+          if (now?.status === 'PAID') return serializeInvoice(now);
+        }
+        throw err;
+      }
+    }
+    const invoice = await reload();
+    if (!invoice) throw new NotFoundException('Invoice not found');
+    // W4-CREDIT-AWARE-READERS (CR-V44-1, D-78): the remainder of a
+    // part-credited invoice was recorded and it stays PARTIALLY_CREDITED with
+    // nothing owing. That is a 200; it is not PAID, so no invoice.paid entry
+    // (the payment's own invoice.payment_recorded entry stands).
+    if (await this.isSettledPartiallyCredited(invoice)) {
+      return serializeInvoice(invoice);
+    }
+    // R0-PL-04 review (ST-PL04-1 / CR-PL04-2): mark-paid answers 200 and logs
+    // invoice.paid only for an invoice that is PAID now. Anything else (the
+    // write left a balance, or a refund reopened the invoice before this read)
+    // is a 409, never a success with a false invoice.paid timeline entry.
+    if (invoice.status !== 'PAID') {
+      throw new ConflictException(`Invoice is ${invoice.status}, not PAID; reload it and try again`);
+    }
+
+    if (invoice.contactId) {
+      await this.crm.logContactEvent({
+        businessId: invoice.businessId,
+        contactId: invoice.contactId,
+        type: 'invoice.paid',
+        data: {
+          invoiceId: invoice.id,
+          total: Number(invoice.total),
+          currency: invoice.currency,
+          paidAt: invoice.paidAt,
+          bookingId: invoice.booking?.id,
+          // W7-INVOICE-ACTOR-RULES review (SEC-W7IAR-2, D-90): beside KEY only.
+          ...(initiatedBy ? { initiatedBy } : {}),
+        },
+        // R0-CMF1 review SEC-CMF1-4: KEY is a SYSTEM actor here as on
+        // invoice.payment_recorded; it was labelled USER, so an audit that
+        // filters actorType USER counted KEY's mark-paid as a person's.
+        actorType: actorId && !isSystemActor(actorId) ? 'USER' : 'SYSTEM',
+        actorId: actorId ?? undefined,
+        source: 'commerce',
+      });
+    }
+    
+    return serializeInvoice(invoice);
   }
 
   async markInvoicePaymentFailed(invoiceId: string, actorId?: string | null, reason?: string, businessId?: string) {
@@ -1017,6 +1258,11 @@ export class CommerceService {
     if (status === 'PAID' || status === 'VOID' || status === 'DRAFT') {
       throw new ConflictException(`Cannot record payment on a ${status} invoice`);
     }
+  }
+
+  async isSettledPartiallyCredited(invoice: { id: string; businessId: string; status: string; total: number | { toNumber(): number }; currency: string }): Promise<boolean> {
+    if (!this._settlementLinksDelegate) this._settlementLinksDelegate = new CommerceSettlementLinksDelegate(this);
+    return this._settlementLinksDelegate.isSettledPartiallyCredited(invoice);
   }
 
   static markPaidRemaining(total: number, rows: Array<{ amount: number | { toNumber(): number }; status: string }>, currency?: string | null, credited = 0): number {

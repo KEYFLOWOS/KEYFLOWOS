@@ -4,7 +4,6 @@ import { BookingCompletedPayload, BookingInvoiceCreatedPayload, BookingNoShowPay
 import { WORK_OBLIGATION_RAISED, WORK_OBLIGATION_SETTLED, type ObligationRaisedPayload, type ObligationSettledPayload } from '@keyflow/shared';
 import { normalizeCurrency } from '../../finance/posting.service';
 import { assertBookingStatusTransition, type NativeBookingStatus } from '../booking-lifecycle-machine';
-import { getTenantContext } from '../../../core/tenant/tenant-context';
 import { DERIVATION_TX_TIMEOUT_MS, depositPosition, derivePaymentStatus, readSettlementInvoices, settlementInvoiceSelect, toCents } from '../booking-payment-status.listener';
 import { CANCEL_INITIATORS, CancelInitiator } from '../dto/update-booking-status.dto';
 import type { BookingsService } from '../bookings.service';
@@ -256,7 +255,7 @@ export class BookingsLifecycleInvoicingDelegate {
         contactId: booking.contactId,
         type: 'booking.cancelled',
         data: { bookingId, status, cancelledBy },
-        ...this.requestActor(businessId),
+        ...this.host.requestActor(businessId),
         source: 'bookings',
       });
     }
@@ -372,22 +371,11 @@ export class BookingsLifecycleInvoicingDelegate {
         contactId: booking.contactId,
         type: 'booking.deposit_forfeited',
         data: { bookingId: booking.id, ...forfeit },
-        ...this.requestActor(businessId),
+        ...this.host.requestActor(businessId),
         source: 'bookings',
       });
     }
     return forfeit;
-  }
-
-  /**
-   * The actor of a write made on a member's request: the authenticated user
-   * TenantInterceptor bound for this business; with no request context, or
-   * one for another business, SYSTEM (the crm-import convention).
-   */
-   requestActor(businessId: string): { actorType: 'USER'; actorId: string } | { actorType: 'SYSTEM' } {
-    const context = getTenantContext();
-    const actorId = context?.businessId === businessId ? context.userId : undefined;
-    return actorId ? { actorType: 'USER', actorId } : { actorType: 'SYSTEM' };
   }
 
   /**

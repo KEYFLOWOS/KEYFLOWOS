@@ -4,6 +4,7 @@ import { ModuleRef } from '@nestjs/core';
 import { createHash, timingSafeEqual } from 'crypto';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { securitySignals } from '../../core/observability/security-signals';
 import { redactSensitiveText } from '../../core/security/redaction';
 import { LEVEL_RANK, rankOf } from '../../core/authority/module-vocabulary';
 import { CommerceService } from '../commerce/commerce.service';
@@ -12,7 +13,7 @@ import { RevenuePostingService } from '../finance/revenue-posting.service';
 import { normalizeCurrency } from '../finance/posting.service';
 import { fromCents, subtractMoney, toCents } from '../commerce/money';
 import { WiPayConnector } from '../../core/connectors/implementations/wipay.connector';
-import { WIPAY_CURRENCY, WIPAY_KEY_REQUIRED, resolveWipayMerchant, wipayTakesCurrency } from '../../core/connectors/implementations/wipay-merchant';
+import { WIPAY_CURRENCY, WIPAY_KEY_REQUIRED, platformWipayKeyForTransition, resolveWipayMerchant, wipayTakesCurrency } from '../../core/connectors/implementations/wipay-merchant';
 import { PayPalConnector } from '../../core/connectors/implementations/paypal.connector';
 import { paypalCurrencyRefusal, paypalTakesCurrency } from './paypal-currency';
 import { storePaypalCredentials, storeStripeCredentials, storefrontMethodNotOffered } from './storefront-checkout-methods';
@@ -36,7 +37,7 @@ export class PaymentsService {
     @Inject(CommerceService) public readonly commerceService: CommerceService,
     @Inject(InvoiceWorkflowService) public readonly invoiceWorkflow: InvoiceWorkflowService,
     @Inject(RevenuePostingService) private readonly revenuePosting: RevenuePostingService,
-    @Optional() @Inject(WiPayConnector) public readonly wipayConnector?: WiPayConnector,
+    @Optional() @Inject(WiPayConnector) private readonly wipayConnector?: WiPayConnector,
     @Optional() @Inject(PayPalConnector) public readonly paypalConnector?: PayPalConnector,
     @Optional() @Inject(STORE_ORDER_PORT) private readonly injectedStoreOrderService?: StoreOrderPort,
     // FOLLOW3-A3 (D-56): the provider read that binds a platform-signed refund to its business.
@@ -609,7 +610,7 @@ export class PaymentsService {
    * Best effort: a release that fails is logged and the delivery's own error
    * stands.
    */
-  public async releaseProviderEvent(provider: string, providerEventId: string | undefined): Promise<void> {
+  private async releaseProviderEvent(provider: string, providerEventId: string | undefined): Promise<void> {
     if (!providerEventId) return;
     try {
       await this.prisma.client.webhookEvent.deleteMany({ where: { provider, providerEventId } });
@@ -986,9 +987,81 @@ export class PaymentsService {
     return remaining;
   }
 
-  async createStripeCheckout(invoiceId: string, successUrl: string, cancelUrl: string): Promise<{ redirectUrl: string }> {
-    if (!this._stripeDelegate) this._stripeDelegate = new PaymentsStripeDelegate(this);
-    return this._stripeDelegate.createStripeCheckout(invoiceId, successUrl, cancelUrl);
+  async createStripeCheckout(
+    invoiceId: string,
+    successUrl: string,
+    cancelUrl: string,
+  ): Promise<{ redirectUrl: string }> {
+    const invoice = await this.prisma.client.invoice.findUnique({
+      where: { id: invoiceId },
+      include: {
+        contact: { select: { email: true } },
+        business: { select: { id: true, name: true, metaData: true } },
+      },
+    });
+    if (!invoice) throw new BadRequestException('Invoice not found');
+    this.assertInvoicePayable(invoice.status, invoiceId);
+    // W5-CREDIT-AWARE-PAY (CR-V44-1; D-13): the remainder net of payments and APPLIED credit notes.
+    const due = await this.checkoutAmountOf(invoice);
+
+    const meta = (invoice.business.metaData as Record<string, any>) || {};
+    const secretKey = meta.stripeSecretKey || process.env.STRIPE_SECRET_KEY;
+    if (!secretKey) throw new BadRequestException('Stripe is not configured for this business');
+
+    const allowed = (process.env.PUBLIC_URL_ALLOWLIST || process.env.NEXT_PUBLIC_BASE_URL || '')
+      .split(',').map((s) => s.trim()).filter(Boolean)
+      .map((s) => s.startsWith('http') ? s : `https://${s}`);
+    if (allowed.length === 0) {
+      this.logger.error('No PUBLIC_URL_ALLOWLIST configured; rejecting Stripe checkout for safety');
+      throw new BadRequestException('Server misconfigured: no allowed return-URL origins set');
+    }
+    const isAllowedUrl = (u: string): boolean => {
+      try {
+        const parsed = new URL(u);
+        if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return false;
+        return allowed.some((a) => {
+          try { return new URL(a).origin === parsed.origin; } catch (__nfErr) { logNonFatalError('payments.service', __nfErr); return false; }
+        });
+      } catch (__nfErr) { logNonFatalError('payments.service', __nfErr); return false; }
+    };
+    if (!isAllowedUrl(successUrl) || !isAllowedUrl(cancelUrl)) {
+      throw new BadRequestException('Invalid success/cancel URL');
+    }
+
+    const currency = (invoice.currency || 'USD').toLowerCase();
+    const amount = toCents(due);
+    const description = `Invoice ${invoice.invoiceNumber || invoice.id} — ${invoice.business.name || ''}`.trim();
+
+    const body = new URLSearchParams();
+    body.append('mode', 'payment');
+    body.append('success_url', successUrl);
+    body.append('cancel_url', cancelUrl);
+    body.append('client_reference_id', invoiceId);
+    body.append('metadata[invoiceId]', invoiceId);
+    body.append('metadata[businessId]', invoice.business.id);
+    if (invoice.contact?.email) body.append('customer_email', invoice.contact.email);
+    body.append('line_items[0][quantity]', '1');
+    body.append('line_items[0][price_data][currency]', currency);
+    body.append('line_items[0][price_data][unit_amount]', String(amount));
+    body.append('line_items[0][price_data][product_data][name]', description);
+
+    const res = await fetch('https://api.stripe.com/v1/checkout/sessions', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${secretKey}`,
+        'Content-Type': 'application/x-www-form-urlencoded',
+      },
+      body: body.toString(),
+    });
+
+    if (!res.ok) {
+      const text = await res.text();
+      this.logger.error(`Stripe checkout creation failed: ${text}`);
+      throw new BadRequestException('Failed to create Stripe checkout session');
+    }
+
+    const session = (await res.json()) as { id: string; url: string };
+    return { redirectUrl: session.url };
   }
 
   verifyStripeSignature(rawPayload: string, signatureHeader: string, secret: string): boolean {
@@ -1175,8 +1248,73 @@ export class PaymentsService {
   }
 
   async createWipayCheckout(invoiceId: string, returnUrl: string): Promise<{ redirectUrl: string }> {
-    if (!this._wipayDelegate) this._wipayDelegate = new PaymentsWipayDelegate(this);
-    return this._wipayDelegate.createWipayCheckout(invoiceId, returnUrl);
+    const invoice = await this.prisma.client.invoice.findUnique({
+      where: { id: invoiceId },
+      include: {
+        contact: { select: { firstName: true, lastName: true, email: true, phone: true } },
+        business: { select: { id: true, metaData: true } },
+      },
+    });
+
+    if (!invoice) throw new Error('Invoice not found');
+    this.assertInvoicePayable(invoice.status, invoiceId);
+    PaymentsService.assertWipayCurrency(invoice.currency, 'invoice');
+    PaymentsService.assertWipayReturnUrl(returnUrl);
+    // W5-CREDIT-AWARE-PAY (CR-V44-1; D-13): the remainder net of payments and APPLIED credit notes,
+    // the amount handleWipayCallback verifies WiPay's proof against.
+    const due = await this.checkoutAmountOf(invoice);
+
+    const { apiUrl, environment, developerId, accountNumber } = PaymentsService.wipayCheckoutTarget(invoice.business.metaData);
+
+    const contactName = invoice.contact
+      ? `${invoice.contact.firstName || ''} ${invoice.contact.lastName || ''}`.trim()
+      : 'Customer';
+    const contactEmail = invoice.contact?.email || 'customer@example.com';
+    const contactPhone = invoice.contact?.phone || '0000000000';
+
+    const params = new URLSearchParams();
+    params.append('total', due.toFixed(2));
+    params.append('phone', contactPhone);
+    params.append('email', contactEmail);
+    params.append('name', contactName);
+    params.append('order_id', invoiceId);
+    params.append('return_url', returnUrl);
+    params.append('developer_id', developerId);
+    params.append('environment', environment);
+    if (accountNumber) {
+      params.append('account_number', accountNumber);
+    }
+
+    // W5-CREDIT-AWARE-PAY review (SEC-CAP-1, CR-CAP-1; D-19): the amount asked is kept before WiPay is
+    // called (a failed write starts no checkout), so the callback verifies against what was asked.
+    await this.keepWipayRequestedAmount(invoice, due);
+
+    const response = await fetch(apiUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: params.toString(),
+      redirect: 'manual',
+    });
+
+    const locationHeader = response.headers.get('location');
+    if (locationHeader) {
+      return { redirectUrl: locationHeader };
+    }
+
+    const body = await response.text();
+
+    const urlMatch = body.match(/https?:\/\/[^\s"'<>]+/);
+    if (urlMatch) {
+      return { redirectUrl: urlMatch[0] };
+    }
+
+    if (response.ok) {
+      // The request's own parameters (TG-16b). Review V05-SEC-1: they carry no secret any more (wipayCheckoutTarget).
+      return { redirectUrl: `${apiUrl}?${params.toString()}` };
+    }
+
+    this.logger.error(`WiPay checkout creation failed: ${response.status} - ${body}`);
+    throw new Error('Failed to create WiPay checkout');
   }
 
   async keepWipayRequestedAmount(invoice: { id: string; businessId: string }, amount: number): Promise<void> {
@@ -1211,7 +1349,7 @@ export class PaymentsService {
    * no key of its own gets null. Nothing configured is null: the callback is
    * refused, never checked against a default (WiPay's sandbox key is public).
    */
-  public static wipayApiKey(metaData: unknown): string | null {
+  private static wipayApiKey(metaData: unknown): string | null {
     // Trial-N repair round 2 (G6RC-1) and D-105: the key of the business's own merchant (resolveWipayMerchant);
     // the gateway list, the checkouts and the connector read the same pair.
     return resolveWipayMerchant(metaData).apiKey;
@@ -1231,7 +1369,7 @@ export class PaymentsService {
    * WiPay's default currency and booked as USD. Lifted only once WiPay's
    * currency parameter is verified from its documentation (D-19).
    */
-  public static assertWipayCurrency(currency: string | null | undefined, payable: 'invoice' | 'order'): void {
+  private static assertWipayCurrency(currency: string | null | undefined, payable: 'invoice' | 'order'): void {
     if (PaymentsService.wipayTakesCurrency(currency)) return;
     throw new BadRequestException(
       `WiPay takes ${PaymentsService.WIPAY_CURRENCY} only: this ${payable} is in ${normalizeCurrency(currency) || 'no currency'}`,
@@ -1272,7 +1410,7 @@ export class PaymentsService {
    * used to check out into the platform's account (WIPAY_API_KEY,
    * WIPAY_ACCOUNT_NUMBER), which tenants no longer share.
    */
-  public static wipayCheckoutTarget(metaData: unknown): {
+  private static wipayCheckoutTarget(metaData: unknown): {
     apiUrl: string;
     environment: 'live';
     developerId: string;
@@ -1301,7 +1439,7 @@ export class PaymentsService {
    * NEXT_PUBLIC_BASE_URL), as the Stripe checkout's success and cancel URLs
    * are; none configured refuses the checkout.
    */
-  public static assertWipayReturnUrl(returnUrl: string): void {
+  private static assertWipayReturnUrl(returnUrl: string): void {
     const allowed = (process.env.PUBLIC_URL_ALLOWLIST || process.env.NEXT_PUBLIC_BASE_URL || '')
       .split(',').map((s) => s.trim()).filter(Boolean)
       .map((s) => (s.startsWith('http') ? s : `https://${s}`));
@@ -1328,7 +1466,7 @@ export class PaymentsService {
   }
 
   /** Whether `hash` is WiPay's keyed response hash for this transaction (constant-time compare). */
-  public static wipayProofVerifies(
+  private static wipayProofVerifies(
     apiKey: string | null,
     transactionId: string | undefined,
     originalTotal: number,
@@ -1340,9 +1478,216 @@ export class PaymentsService {
     return given.length === expected.length && timingSafeEqual(given, expected);
   }
 
+  /**
+   * The WiPay callback (the payer's browser brings WiPay's response back to
+   * the pay page, which forwards its query here).
+   *
+   * V1-05-PUB-PROVIDER-CALLBACKS (M35; D-19: any callback that does not
+   * verify is refused): a success callback must carry WiPay's keyed response
+   * hash (wipayResponseHash) over its transaction_id, the total this server
+   * requested for the invoice or storefront order and the key of the WiPay
+   * account the business checks out into (wipayApiKey). One that does not
+   * verify, or that arrives with no key to verify it, is refused with 400
+   * before anything is written: no Payment row, no WebhookEvent claim, no
+   * storefront status. The hash used to be md5(transaction_id + order_id +
+   * total + status), every input public, so anyone holding an invoice id
+   * settled it for the total they chose. A verified success records the
+   * requested total (the amount the hash binds), never the callback's `total`,
+   * through createPaymentWithPosting, deduplicated on the transaction id.
+   *
+   * Review V05-SEC-2, CR-V05-2, CR-V05-3: the hash does not cover `status`,
+   * and WiPay documents it for successful transactions only (its decline
+   * carries none), so it is proof of a success and of nothing else. A
+   * callback whose status is not a success, hashed or not, is answered
+   * { success: false, 'Payment was not successful' } and acted on in no way:
+   * no FAILED row, no claim on its transaction id (which would turn the
+   * genuine success of that transaction into 'Duplicate callback ignored'),
+   * no storefront FAILED status and no payment-failed event or email. It
+   * used to write a FAILED row and claim the transaction id of the caller's
+   * choosing; since the packet it was a 400 the pay page showed the payer
+   * as 'Invalid WiPay callback signature'.
+   *
+   * W10-WIPAY-KEY (D-105; SEC-V33-2, PC-11b): the key is the PAYABLE'S
+   * business's own (wipayApiKey), for an invoice and a storefront order alike,
+   * never the platform's. A storefront order of a business with no WiPay key
+   * of its own is settled by no callback, and a success proved with one
+   * business's key is refused for another business's payable. Review
+   * SEC-W10WK-1: WiPay's public sandbox key ('123') saved as a business's key
+   * is no key (resolveWipayMerchant). Review SEC-W10WK-2 / WK-CR-1: a success
+   * the platform key proves for a business with no key of its own (a checkout
+   * into the platform's account started before D-105) settles nothing and is
+   * kept refused and told (refuseWipayPlatformAccount), not a bare 400.
+   */
   async handleWipayCallback(queryParams: WipayCallbackParams): Promise<{ success: boolean; invoiceId?: string; message: string }> {
-    if (!this._wipayDelegate) this._wipayDelegate = new PaymentsWipayDelegate(this);
-    return this._wipayDelegate.handleWipayCallback(queryParams);
+    const str = (v: unknown): string | undefined => (typeof v === 'string' && v !== '' ? v : undefined);
+    const transaction_id = str(queryParams.transaction_id);
+    const order_id = str(queryParams.order_id);
+    const status = str(queryParams.status);
+    const { hash } = queryParams;
+
+    if (!order_id || !status) {
+      return { success: false, message: 'Missing required callback parameters' };
+    }
+
+    const invoice = await this.prisma.client.invoice.findUnique({
+      where: { id: order_id },
+      include: { business: { select: { metaData: true } } },
+    });
+
+    let order: { id: string; businessId: string; currency: string; total: number | { toNumber(): number }; paymentStatus: string; business: { metaData: Prisma.JsonValue } } | null = null;
+    if (!invoice) {
+      order = await this.prisma.client.marketplaceOrder.findUnique({
+        where: { id: order_id },
+        select: { id: true, businessId: true, currency: true, total: true, paymentStatus: true, business: { select: { metaData: true } } },
+      });
+      if (!order) {
+        return { success: false, message: 'Invoice not found' };
+      }
+    }
+
+    // Review V05-SEC-2 / CR-V05-2 / CR-V05-3: a failure is answered, never acted on (see above).
+    const isSuccessful = status === 'success' || status === '1';
+    if (!isSuccessful) {
+      return { success: false, invoiceId: order_id, message: 'Payment was not successful' };
+    }
+
+    const businessId = invoice?.businessId ?? order!.businessId;
+    const apiKey = PaymentsService.wipayApiKey(invoice ? invoice.business.metaData : order!.business.metaData);
+    // The total this server sent WiPay for this payable (createWipayCheckout, createStorePayment).
+    // W5-CREDIT-AWARE-PAY (CR-V44-1; D-13): for an invoice that is an amount a checkout of it asked for,
+    // as kept when it asked (review SEC-CAP-1..3, CR-CAP-1: wipayRequestedInvoiceTotals), or the whole
+    // total a checkout made before it asked for.
+    const requestedTotals = invoice ? await this.wipayRequestedInvoiceTotals(invoice) : [Number(order!.total)];
+    const requestedTotal = requestedTotals.find((t) => PaymentsService.wipayProofVerifies(apiKey, transaction_id, t, hash));
+    if (requestedTotal === undefined) {
+      // W10-WIPAY-KEY review SEC-W10WK-2 / WK-CR-1 (the D-105 deploy transition): a business with no WiPay key of
+      // its own checked out into the platform's WiPay account until D-105. A success the platform key proves for
+      // such a business's payable is WiPay's word that money reached the platform's account: it settles nothing,
+      // and is kept refused and told (refuseWipayPlatformAccount) instead of a 400 that records nothing.
+      const platformKey = apiKey ? null : platformWipayKeyForTransition();
+      const platformTotal = platformKey
+        ? requestedTotals.find((t) => PaymentsService.wipayProofVerifies(platformKey, transaction_id, t, hash))
+        : undefined;
+      if (platformTotal !== undefined) {
+        return this.refuseWipayPlatformAccount({
+          transactionId: transaction_id!,
+          payableType: invoice ? 'invoice' : 'order',
+          payableId: order_id,
+          businessId,
+          currency: invoice ? invoice.currency : order!.currency,
+          total: platformTotal,
+        });
+      }
+      securitySignals.record('webhook_signature_failed', 'wipay');
+      this.logger.error(
+        `WiPay callback for ${order_id} refused: ${apiKey ? 'its hash is not WiPay\'s keyed response hash' : 'no WiPay API key is configured to verify it'}`,
+      );
+      throw new BadRequestException('Invalid WiPay callback signature');
+    }
+
+    // D-76 (recheck G6PUB-RC1-4): WiPay takes TTD only (D-69). A verified
+    // success for a payable in another currency (a checkout started before
+    // D-69) was settled by WiPay in its default currency, so it is not recorded
+    // as money in the payable's.
+    const payableCurrency = invoice ? invoice.currency : order!.currency;
+    if (!PaymentsService.wipayTakesCurrency(payableCurrency)) {
+      return this.refuseWipayCurrency({
+        transactionId: transaction_id!,
+        payableType: invoice ? 'invoice' : 'order',
+        payableId: order_id,
+        businessId,
+        currency: payableCurrency,
+        total: requestedTotal,
+      });
+    }
+
+    // W3-VOID-PROVIDER-RACE (VN-08, the D-76 pattern): a verified success for a
+    // VOID invoice is not recorded as money on it. Refused before the claim (as
+    // D-76's currency refusal), so a repeat callback is refused the same way
+    // rather than answered 'Duplicate callback ignored'; a transaction already
+    // recorded before the void is left to the duplicate answer below.
+    // Review SEC-VN08-1: nothing is claimed yet, so the refusal only inserts its row (D-76).
+    if (invoice?.status === 'VOID' && !(await this.paymentRecorded(transaction_id))) {
+      return this.refuseWipayForVoidInvoice(invoice, transaction_id!, requestedTotal, false);
+    }
+
+    // Provider-event-id idempotency. WiPay's transaction_id (verified above)
+    // identifies a callback delivery; re-deliveries become no-ops.
+    const wipayEventId = transaction_id!;
+    const fresh = await this.invoiceWorkflow.assertNewProviderEvent(
+      'wipay',
+      wipayEventId,
+      status,
+      businessId,
+    );
+    if (!fresh) {
+      return { success: true, invoiceId: order_id, message: 'Duplicate callback ignored' };
+    }
+
+    try {
+      if (order) {
+        // Storefront checkout path
+        const storeOrders = await this.resolveStoreOrderService();
+        if (order.paymentStatus !== 'PAID' && storeOrders) {
+          // Trial-N review (G6ML-3): settled by WiPay (its deposit leg is PAYMENT_PROCESSOR, not CASH).
+          await storeOrders.updatePaymentStatus(order.id, 'PAID', transaction_id, 'wipay');
+        }
+        return { success: true, invoiceId: order_id, message: 'Payment successful' };
+      }
+
+      const existingPayment = await this.prisma.client.payment.findUnique({
+        where: { providerPaymentId: wipayEventId },
+        select: { status: true, invoiceId: true },
+      });
+
+      // Review V05-SEC-2: only this invoice's own SUCCESSFUL row of this
+      // transaction means it is already recorded. Another row on the id (a
+      // FAILED row a pre-V1-05 failure callback wrote, or another payable's
+      // payment) is not this payment: nothing is recorded (the id is unique)
+      // and the payer is not told it succeeded.
+      if (existingPayment && (existingPayment.status !== 'SUCCESSFUL' || existingPayment.invoiceId !== order_id)) {
+        this.logger.error(
+          `WiPay transaction ${wipayEventId} for invoice ${order_id} not recorded: a ${existingPayment.status} payment of ` +
+            `${existingPayment.invoiceId ?? 'no invoice'} already holds that provider id`,
+        );
+        await this.releaseProviderEvent('wipay', wipayEventId);
+        return { success: false, invoiceId: order_id, message: 'Payment processing error' };
+      }
+
+      if (!existingPayment) {
+        // V1-05: the requested total the verified hash binds, never the callback's `total`.
+        const created = await this.createPaymentWithPosting({
+          provider: 'wipay',
+          providerPaymentId: wipayEventId,
+          amount: requestedTotal,
+          currency: invoice!.currency,
+          status: 'SUCCESSFUL',
+          invoiceId: order_id,
+          businessId: invoice!.businessId,
+        });
+        // VN-08: voided while this callback waited on the invoice lock; its claim is kept, marked refused.
+        if (!created) return this.refuseWipayForVoidInvoice(invoice!, wipayEventId, requestedTotal, true);
+
+        await this.invoiceWorkflow.reconcileFromPayments(order_id).catch((e) => {
+          this.logger.warn(`WiPay reconcile failed for invoice ${order_id}: ${e instanceof Error ? e.message : e}`);
+        });
+
+        this.wipayConnector?.emitPaymentReceived(invoice!.businessId, {
+          amount: requestedTotal,
+          currency: invoice!.currency,
+          invoiceId: order_id,
+          externalId: transaction_id,
+        }).catch((e) => this.logger.warn(`WiPay connector event emission failed: ${e.message}`));
+      }
+
+      return { success: true, invoiceId: order_id, message: 'Payment successful' };
+    } catch (error: unknown) {
+      const errMsg = error instanceof Error ? error.message : 'Unknown error';
+      this.logger.error(`Failed to process WiPay payment for order ${order_id}: ${errMsg}`);
+      // V1-15c: nothing was recorded, so the callback is not handled: a redelivery runs it again.
+      await this.releaseProviderEvent('wipay', wipayEventId);
+      return { success: false, invoiceId: order_id, message: 'Payment processing error' };
+    }
   }
 
   async refuseWipayCurrency(input: {

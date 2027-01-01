@@ -17,6 +17,7 @@ import { BookingWaitlistService } from './booking-waitlist.service';
 import { DispatchSchemaService } from './dispatch-schema.service';
 import { assertBookingReschedulable, assertBookingStatusTransition } from './booking-lifecycle-machine';
 import { schedulersDisabled } from '../../core/config/env';
+import { getTenantContext } from '../../core/tenant/tenant-context';
 import { CancelInitiator } from './dto/update-booking-status.dto';
 import { DEFAULT_BUSINESS_CLOSE_MIN, DEFAULT_BUSINESS_OPEN_MIN, PUBLIC_SLOT_INTERVAL_MINS, isOnSlotGrid, readBusinessDateWindows } from './business-hours.util';
 import { type BusinessHoursMap, REMINDER_CHECK_INTERVAL_MS, type BookingWithRelations, type PrismaTx, type SlotParams, MINUTES_PER_DAY, SLOT_LOCK_NAMESPACE, SLOT_CLAIM_TX_OPTIONS, SLOT_RELEASING_STATUSES, holdsSlot, type StatusWriteTarget, AWAITING_CONFIRMATION, type FinalInvoiceOutcome, type CompletionInvoicing, wallClockFormat, wallClock, zonedInstant } from './delegates/bookings-service.helpers';
@@ -210,6 +211,17 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
   async updateBookingStatus(businessId: string, bookingId: string, status: BookingStatus, cancelledBy: CancelInitiator = 'BUSINESS') {
     if (!this._lifecycleInvoicingDelegate) this._lifecycleInvoicingDelegate = new BookingsLifecycleInvoicingDelegate(this);
     return this._lifecycleInvoicingDelegate.updateBookingStatus(businessId, bookingId, status, cancelledBy);
+  }
+
+  /**
+   * The actor of a write made on a member's request: the authenticated user
+   * TenantInterceptor bound for this business; with no request context, or
+   * one for another business, SYSTEM (the crm-import convention).
+   */
+  public requestActor(businessId: string): { actorType: 'USER'; actorId: string } | { actorType: 'SYSTEM' } {
+    const context = getTenantContext();
+    const actorId = context?.businessId === businessId ? context.userId : undefined;
+    return actorId ? { actorType: 'USER', actorId } : { actorType: 'SYSTEM' };
   }
 
   async createInvoiceFromBooking(businessId: string, bookingId: string) {

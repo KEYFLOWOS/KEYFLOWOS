@@ -185,7 +185,7 @@
       "liveValue": 65,
       "ceiling": 65,
       "target": 0,
-      "note": "Server prod files >1,000L (12 >2,000L; 332 >500L)"
+      "note": "Server prod files >1,000L (14 >2,000L; 332 >500L)"
     },
     {
       "priority": "P1",
@@ -285,5 +285,5 @@
     "Execute MFAS surgical cycle-cut wave to shrink NestJS SCC (7 -> <= 29) and apply LCOM4 blueprints to top >1,000L monoliths (65 server / 23 web).",
     "Replace fixed E2E waitForTimeout (0) & settle (82) calls using deterministic-wait helpers."
   ],
-  "contentSha256": "643d90175493adaccb105087bdd354473b50e8e50fe2f35aa4aa2a5525f6b44f"
+  "contentSha256": "71c2edfb25aa085bc9961ee7d60bec6b1394ec5cf98cfbb12d2bf191e1e3771a"
 }
