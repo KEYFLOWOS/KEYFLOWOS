@@ -590,8 +590,14 @@ test.describe("journey G: sell online", () => {
       if (await terms.count()) await terms.first().click();
       const place = shop.getByRole("button", { name: /place order/i }).first();
       const pressable = await place
-        .click({ trial: true, timeout: 6_000 })
-        .then(() => true)
+        .waitFor({ state: "visible", timeout: 3_000 })
+        .then(() =>
+          place
+            .locator(":scope:not([disabled]):not([aria-disabled='true'])")
+            .waitFor({ state: "visible", timeout: 3_000 })
+            .then(() => true)
+            .catch(() => false),
+        )
         .catch(() => false);
       let answered = "not sent: Place Order is not pressable";
       if (pressable) {

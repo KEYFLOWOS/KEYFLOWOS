@@ -304,9 +304,10 @@ test.describe("journey J: work with my team safely", () => {
     await pickRole(form, /^admin/i);
     expect((await sendInvite(page, owner, admin)).status).toBe(201);
     await test.step("after an Admin invite the invite form's role control shows the default again", async () => {
+      const formAfterInvite = await inviteForm(page);
       await expect
         .configure({ soft: true })
-        .poll(() => inviteForm(page).then(roleShown), {
+        .poll(() => roleShown(formAfterInvite), {
           timeout: 5_000,
           message: "the invite form's role after the Admin invite (BUG-115: still Admin)",
         })
