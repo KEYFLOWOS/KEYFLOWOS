@@ -2,9 +2,9 @@
   "schema": "keyflowos.codebase-accounting.v1",
   "version": "1.0.0",
   "generator": "scripts/ci/live-map.mjs",
-  "graphMerkleRoot": "08ecdc196e67642ff008c517c2a0074dc39e94db48ec49f7b86da846cf2afe4a",
+  "graphMerkleRoot": "0651f527dd533f21d061deb7fd8a0a3340efe4d68a2689c5908fe6bf0116f9be",
   "topology": {
-    "runtimeFiles": 3937,
+    "runtimeFiles": 3940,
     "moduleBuckets": 199,
     "routes": 2704,
     "eventFlows": 330,
@@ -28,8 +28,8 @@
     "forwardRefCount": 99
   },
   "monoliths": {
-    "serverFilesOver500": 329,
-    "serverFilesOver1000": 64,
+    "serverFilesOver500": 331,
+    "serverFilesOver1000": 65,
     "serverFilesOver2000": 14,
     "webFilesOver500": 246,
     "webFilesOver1000": 23
@@ -46,11 +46,6 @@
       "layer": "server-module"
     },
     {
-      "path": "apps/server/src/modules/payments/payments.service.ts",
-      "lineCount": 4591,
-      "layer": "server-module"
-    },
-    {
       "path": "apps/server/src/modules/key-cortex/key-cortex.controller.ts",
       "lineCount": 4189,
       "layer": "server-module"
@@ -63,6 +58,11 @@
     {
       "path": "apps/server/src/modules/identity/identity.service.ts",
       "lineCount": 2637,
+      "layer": "server-module"
+    },
+    {
+      "path": "apps/server/src/modules/payments/payments.service.ts",
+      "lineCount": 2456,
       "layer": "server-module"
     },
     {
@@ -244,7 +244,7 @@
     "server/modules/notifications": "a2215412ceb83c774e82a2d43718e55f8b52b1671ffea7fdfd9f96c29444476e",
     "server/modules/onboarding-concierge": "36173f80c62ff71ac14eaa67acf91a30d9f4e94ef14e2fb45f1be32446d8fc3c",
     "server/modules/os": "e2c0c379cb281337f21f36cbdbe48edd8276d36a9cb465e6ea588fa0d091d5b5",
-    "server/modules/payments": "e5142c58c3cd40dd3b3c22e0f337be765692a773f9f0bf7a5256f9a470ef27be",
+    "server/modules/payments": "9673950c15080c00a1db18fd3f05d07e8266a5dff797f7aedc76995070f983be",
     "server/modules/payroll": "5aebea3b892accb926cd182cf3d7fa0a2d8d79891932226d88c59fcce6c65e81",
     "server/modules/people-flow": "301bdd640a7ffbf8c504727fce503039c47f53bd2a4451c2d60528ff25559eb0",
     "server/modules/phone-voice": "3b1904a78cc3dfb8672999d0ab7c63937f586ad3e74713da7f85a3eb94f69b99",
