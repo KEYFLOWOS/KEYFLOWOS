@@ -235,8 +235,8 @@ export class BookingsPublicCheckoutDelegate {
     return rows
       .filter(
         (row) =>
-          this.isBookingUnpaidAndReleasable(row) &&
-          this.contactMatchesRebookCaller(row.contact, contactInput, businessCountry),
+          this.host.isBookingUnpaidAndReleasable(row) &&
+          this.host.contactMatchesRebookCaller(row.contact, contactInput, businessCountry),
       )
       .map((row) => row.id);
   }
@@ -324,8 +324,8 @@ export class BookingsPublicCheckoutDelegate {
 
     for (const row of locked) {
       if (
-        !this.isBookingUnpaidAndReleasable(row) ||
-        !this.contactMatchesRebookCaller(row.contact, params.callerContact, params.businessCountry)
+        !this.host.isBookingUnpaidAndReleasable(row) ||
+        !this.host.contactMatchesRebookCaller(row.contact, params.callerContact, params.businessCountry)
       ) {
         continue;
       }

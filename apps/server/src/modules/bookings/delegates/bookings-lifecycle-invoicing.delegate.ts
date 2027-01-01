@@ -182,7 +182,7 @@ export class BookingsLifecycleInvoicingDelegate {
     // CANCELLED; a re-cancel leaves what the first cancel decided.
     let depositForfeit: DepositForfeit | null = null;
     if (status === 'CANCELLED') {
-      if (entersCancelled && cancelledBy === 'CUSTOMER') depositForfeit = await this.forfeitPaidDeposit(businessId, booking);
+      if (entersCancelled && cancelledBy === 'CUSTOMER') depositForfeit = await this.host.forfeitPaidDeposit(businessId, booking);
       if (depositForfeit) updated.paymentStatus = DEPOSIT_FORFEITED;
     } else if (updated.paymentStatus === DEPOSIT_FORFEITED) {
       const reinstated = await this.host.prisma.client.$transaction(
@@ -236,7 +236,7 @@ export class BookingsLifecycleInvoicingDelegate {
         actorType: 'USER',
         source: 'bookings',
       });
-      this.raiseRebookObligation(businessId, updated);
+      this.host.raiseRebookObligation(businessId, updated);
       invoicing = await this.host.autoGenerateInvoiceForCompletedBooking(updated, businessId);
     }
 
@@ -394,7 +394,7 @@ export class BookingsLifecycleInvoicingDelegate {
     }
     // V1-28 (CF-43): the same final invoice completion draws up, net of the
     // deposit; it billed the full price again.
-    const outcome = await this.issueFinalInvoice(businessId, bookingId);
+    const outcome = await this.host.issueFinalInvoice(businessId, bookingId);
     if (outcome.status === 'NOT_REQUIRED') {
       throw new BadRequestException(outcome.reason);
     }
@@ -510,7 +510,7 @@ export class BookingsLifecycleInvoicingDelegate {
         drawn = invoice.id;
         // W4-A10c-FINAL-LINK-WINDOW review (CR-A10c-1): the final's row lock is
         // taken before the booking row the link writes (invoices, then bookings).
-        if (deposit) await this.assertLinkedFinalKeepsDepositCurrency(tx, businessId, deposit, invoice);
+        if (deposit) await this.host.assertLinkedFinalKeepsDepositCurrency(tx, businessId, deposit, invoice);
         await tx.booking.update({ where: { id: booking.id }, data: { invoiceId: invoice.id } });
         created = { invoice: invoice as unknown as Invoice, booking: { ...booking, invoiceId: invoice.id } };
         return {

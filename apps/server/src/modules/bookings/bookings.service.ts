@@ -20,7 +20,7 @@ import { schedulersDisabled } from '../../core/config/env';
 import { getTenantContext } from '../../core/tenant/tenant-context';
 import { CancelInitiator } from './dto/update-booking-status.dto';
 import { DEFAULT_BUSINESS_CLOSE_MIN, DEFAULT_BUSINESS_OPEN_MIN, PUBLIC_SLOT_INTERVAL_MINS, isOnSlotGrid, readBusinessDateWindows } from './business-hours.util';
-import { type BusinessHoursMap, REMINDER_CHECK_INTERVAL_MS, type BookingWithRelations, type PrismaTx, type SlotParams, MINUTES_PER_DAY, SLOT_LOCK_NAMESPACE, SLOT_CLAIM_TX_OPTIONS, SLOT_RELEASING_STATUSES, holdsSlot, type StatusWriteTarget, AWAITING_CONFIRMATION, type FinalInvoiceOutcome, type CompletionInvoicing, wallClockFormat, wallClock, zonedInstant } from './delegates/bookings-service.helpers';
+import { type BusinessHoursMap, REMINDER_CHECK_INTERVAL_MS, type RebookableBooking, type BookingWithRelations, type PrismaTx, type SlotParams, MINUTES_PER_DAY, SLOT_LOCK_NAMESPACE, SLOT_CLAIM_TX_OPTIONS, SLOT_RELEASING_STATUSES, holdsSlot, type StatusWriteTarget, AWAITING_CONFIRMATION, type FinalInvoiceOutcome, type CompletionInvoicing, type DepositForfeit, wallClockFormat, wallClock, zonedInstant } from './delegates/bookings-service.helpers';
 import { BookingsLifecycleInvoicingDelegate } from './delegates/bookings-lifecycle-invoicing.delegate';
 import { BookingsPublicCheckoutDelegate } from './delegates/bookings-public-checkout.delegate';
 
@@ -203,6 +203,11 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
     });
   }
 
+  raiseRebookObligation(businessId: string, booking: RebookableBooking): void {
+    if (!this._lifecycleInvoicingDelegate) this._lifecycleInvoicingDelegate = new BookingsLifecycleInvoicingDelegate(this);
+    return this._lifecycleInvoicingDelegate.raiseRebookObligation(businessId, booking);
+  }
+
   settleRebookObligation(businessId: string, contactId: string | null, bookingId: string): void {
     if (!this._lifecycleInvoicingDelegate) this._lifecycleInvoicingDelegate = new BookingsLifecycleInvoicingDelegate(this);
     return this._lifecycleInvoicingDelegate.settleRebookObligation(businessId, contactId, bookingId);
@@ -211,6 +216,11 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
   async updateBookingStatus(businessId: string, bookingId: string, status: BookingStatus, cancelledBy: CancelInitiator = 'BUSINESS') {
     if (!this._lifecycleInvoicingDelegate) this._lifecycleInvoicingDelegate = new BookingsLifecycleInvoicingDelegate(this);
     return this._lifecycleInvoicingDelegate.updateBookingStatus(businessId, bookingId, status, cancelledBy);
+  }
+
+  async forfeitPaidDeposit(businessId: string, booking: Pick<Booking, 'id' | 'contactId' | 'depositInvoiceId'>): Promise<DepositForfeit | null> {
+    if (!this._lifecycleInvoicingDelegate) this._lifecycleInvoicingDelegate = new BookingsLifecycleInvoicingDelegate(this);
+    return this._lifecycleInvoicingDelegate.forfeitPaidDeposit(businessId, booking);
   }
 
   /**
@@ -232,6 +242,11 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
   async issueFinalInvoice(businessId: string, bookingId: string): Promise<FinalInvoiceOutcome> {
     if (!this._lifecycleInvoicingDelegate) this._lifecycleInvoicingDelegate = new BookingsLifecycleInvoicingDelegate(this);
     return this._lifecycleInvoicingDelegate.issueFinalInvoice(businessId, bookingId);
+  }
+
+  async assertLinkedFinalKeepsDepositCurrency(tx: PrismaTx, businessId: string, deposit: { id: string; invoiceNumber: string | null; currency: string | null }, final: { id: string; invoiceNumber: string | null }): Promise<void> {
+    if (!this._lifecycleInvoicingDelegate) this._lifecycleInvoicingDelegate = new BookingsLifecycleInvoicingDelegate(this);
+    return this._lifecycleInvoicingDelegate.assertLinkedFinalKeepsDepositCurrency(tx, businessId, deposit, final);
   }
 
   async updateBookingNotes(businessId: string, bookingId: string, notes: string) {
@@ -1174,6 +1189,22 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
   collectReleaseBookingIds(replaceBookingId?: string | null, releaseBookingIds?: string[] | null): string[] {
     if (!this._publicCheckoutDelegate) this._publicCheckoutDelegate = new BookingsPublicCheckoutDelegate(this);
     return this._publicCheckoutDelegate.collectReleaseBookingIds(replaceBookingId, releaseBookingIds);
+  }
+
+  isBookingUnpaidAndReleasable(row: {
+    status: BookingStatus;
+    paymentStatus: string | null;
+    deletedAt: Date | null;
+    invoice: { id: string; status: string; payments: Array<{ status: string }>; creditNotes: Array<{ amount: unknown }> } | null;
+    depositInvoice: { id: string; status: string; payments: Array<{ status: string }>; creditNotes: Array<{ amount: unknown }> } | null;
+  }): boolean {
+    if (!this._publicCheckoutDelegate) this._publicCheckoutDelegate = new BookingsPublicCheckoutDelegate(this);
+    return this._publicCheckoutDelegate.isBookingUnpaidAndReleasable(row);
+  }
+
+  contactMatchesRebookCaller(stored: { email?: string | null; phone?: string | null; phoneNormalized?: string | null } | null, caller: { email?: string | null; phone?: string | null }, businessCountry?: string | null): boolean {
+    if (!this._publicCheckoutDelegate) this._publicCheckoutDelegate = new BookingsPublicCheckoutDelegate(this);
+    return this._publicCheckoutDelegate.contactMatchesRebookCaller(stored, caller, businessCountry);
   }
 
   async findPreCheckReleasableBookingIds(businessId: string, candidateIds: string[], contactInput: { email?: string | null; phone?: string | null }, businessCountry?: string | null): Promise<string[]> {

@@ -182,10 +182,10 @@
       "priority": "P1",
       "domain": "Monoliths",
       "metric": "monoliths.server_over_1000L",
-      "liveValue": 65,
-      "ceiling": 65,
+      "liveValue": 64,
+      "ceiling": 64,
       "target": 0,
-      "note": "Server prod files >1,000L (14 >2,000L; 332 >500L)"
+      "note": "Server prod files >1,000L (14 >2,000L; 329 >500L)"
     },
     {
       "priority": "P1",
@@ -282,8 +282,8 @@
     "Merge green CLEAN PRs waiting on human approval (D-239/D-240), starting with Self-Governing Code Engines (SE-01..SE-09), Executable Constitution (#960), and Ultimate Harness (UH-01..UH-09).",
     "Seal un-ratcheted DAG & lint slack immediately (live SCC=7 vs ceiling 7; live forwardRefs=99 vs ceiling 99).",
     "Burn down P1 trpc.broken_ctx_business (0 -> 0) and routes.parity_absent (0 -> 0).",
-    "Execute MFAS surgical cycle-cut wave to shrink NestJS SCC (7 -> <= 29) and apply LCOM4 blueprints to top >1,000L monoliths (65 server / 23 web).",
+    "Execute MFAS surgical cycle-cut wave to shrink NestJS SCC (7 -> <= 29) and apply LCOM4 blueprints to top >1,000L monoliths (64 server / 23 web).",
     "Replace fixed E2E waitForTimeout (0) & settle (82) calls using deterministic-wait helpers."
   ],
-  "contentSha256": "71c2edfb25aa085bc9961ee7d60bec6b1394ec5cf98cfbb12d2bf191e1e3771a"
+  "contentSha256": "e0b926e50990f4c5299e623ac654985d82c5039f3dd0afb2598c744c38e20ca0"
 }

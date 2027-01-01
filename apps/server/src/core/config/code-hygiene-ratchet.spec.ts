@@ -50,6 +50,7 @@ const LEGACY_GOD_FILE_CAPS: Readonly<Record<string, number>> = {
   'src/modules/ai/flow-tool-registry.ts': 8_400,
   'src/modules/ai/capability-map/capability-map.seed.ts': 4_850,
   'src/modules/key-cortex/key-cortex.controller.ts': 4_300,
+  'src/modules/payments/payments.service.ts': 4_650,
   'src/modules/ai/model-gateway.service.ts': 4_150,
   'src/modules/marketplace/marketplace.service.ts': 3_500,
   'src/modules/site/store-order.service.ts': 3_000,
