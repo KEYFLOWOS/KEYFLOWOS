@@ -81,7 +81,44 @@ describe('ContactPrivacyService — Wave 8 GDPR Art. 17 extended personal-table 
       botConversationState: { deleteMany: makeDel('botConversationState', 1) },
       responseDraft: { deleteMany: makeDel('responseDraft', 2) },
       interactionIntent: { deleteMany: makeDel('interactionIntent', 1) },
+      journeyTouchpoint: { deleteMany: makeDel('journeyTouchpoint', 2) },
       customerJourney: { deleteMany: makeDel('customerJourney', 1) },
+      // Wave 13 exhaustive 72/72 closure tables
+      sequenceAttribution: { deleteMany: makeDel('sequenceAttribution', 1) },
+      temporalFlowEvent: { deleteMany: makeDel('temporalFlowEvent', 2) },
+      publicEvent: { deleteMany: makeDel('publicEvent', 3) },
+      businessSignal: { deleteMany: makeDel('businessSignal', 1) },
+      revenueAction: { deleteMany: makeDel('revenueAction', 1) },
+      automationOutcome: { deleteMany: makeDel('automationOutcome', 1) },
+      messageIntake: { updateMany: makeUpd('messageIntake', 2) },
+      ingestionItem: { updateMany: makeUpd('ingestionItem', 1) },
+      contractParty: { updateMany: makeUpd('contractParty', 1) },
+      calendarEvent: { updateMany: makeUpd('calendarEvent', 1) },
+      activity: { updateMany: makeUpd('activity', 2) },
+      supportTicket: { updateMany: makeUpd('supportTicket', 1) },
+      commandItem: { updateMany: makeUpd('commandItem', 1) },
+      mediaAsset: { updateMany: makeUpd('mediaAsset', 1) },
+      flowRun: { updateMany: makeUpd('flowRun', 1) },
+      project: { updateMany: makeUpd('project', 1) },
+      expense: { updateMany: makeUpd('expense', 1) },
+      recurringExpense: { updateMany: makeUpd('recurringExpense', 1) },
+      financialTransaction: {
+        aggregate: vi.fn(async () => ({ _count: { _all: 1 } })),
+      },
+      revenueAttribution: { updateMany: makeUpd('revenueAttribution', 1) },
+      timeCostEntry: { updateMany: makeUpd('timeCostEntry', 1) },
+      keystoreServiceOrder: { updateMany: makeUpd('keystoreServiceOrder', 1) },
+      deal: {
+        updateMany: makeUpd('deal', 1),
+        aggregate: vi.fn(async () => ({ _count: { _all: 1 } })),
+      },
+      recurringInvoice: {
+        updateMany: makeUpd('recurringInvoice', 1),
+        aggregate: vi.fn(async () => ({ _count: { _all: 1 } })),
+      },
+      retainerAgreement: {
+        aggregate: vi.fn(async () => ({ _count: { _all: 1 } })),
+      },
       contactAuditEntry: {
         updateMany: vi.fn(async () => ({ count: 2 })),
         create: vi.fn(async ({ data }: { data: Record<string, unknown> }) => {
@@ -133,15 +170,45 @@ describe('ContactPrivacyService — Wave 8 GDPR Art. 17 extended personal-table 
       'botConversationState',
       'responseDraft',
       'interactionIntent',
+      'journeyTouchpoint',
       'customerJourney',
+      'sequenceAttribution',
+      'temporalFlowEvent',
+      'publicEvent',
+      'businessSignal',
+      'revenueAction',
+      'automationOutcome',
     ]) {
       expect(deleteCalls).toContain(expectedDel);
     }
-    expect(updateCalls).toContain('customerNotificationLog');
-    expect(updateCalls).toContain('publicVisitor');
+    for (const expectedUpd of [
+      'customerNotificationLog',
+      'publicVisitor',
+      'messageIntake',
+      'ingestionItem',
+      'contractParty',
+      'calendarEvent',
+      'activity',
+      'supportTicket',
+      'commandItem',
+      'mediaAsset',
+      'flowRun',
+      'project',
+      'expense',
+      'recurringExpense',
+      'revenueAttribution',
+      'timeCostEntry',
+      'keystoreServiceOrder',
+      'deal',
+      'recurringInvoice',
+    ]) {
+      expect(updateCalls).toContain(expectedUpd);
+    }
 
-    const erased = (createdAuditEntry as unknown as { after: { erased: Record<string, number> } }).after.erased;
-    expect(erased).toMatchObject({
+    const after = (createdAuditEntry as unknown as {
+      after: { erased: Record<string, number>; retained: Record<string, number | string> };
+    }).after;
+    expect(after.erased).toMatchObject({
       contactShares: 2,
       conversationAiInsights: 3,
       whatsAppContacts: 1,
@@ -149,7 +216,19 @@ describe('ContactPrivacyService — Wave 8 GDPR Art. 17 extended personal-table 
       customerNotificationLogsScrubbed: 5,
       portalAccessTokensRevoked: 1,
       publicVisitorsUnlinked: 1,
+      journeyTouchpoints: 2,
       customerJourneys: 1,
+      automationOutcomes: 1,
+      messageIntakesScrubbed: 2,
+      contractPartiesScrubbed: 1,
+      dealsScrubbed: 1,
+      recurringInvoicesScrubbed: 1,
+    });
+    expect(after.retained).toMatchObject({
+      deals: 1,
+      recurringInvoices: 1,
+      retainerAgreements: 1,
+      financialTransactions: 1,
     });
   });
 });

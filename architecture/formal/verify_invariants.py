@@ -3,7 +3,7 @@
 Computational Capability Atlas — Engine E10 (CCA-015, MECH:M10, Zero-AI).
 
 Formal Transition-System Safety Invariant Verifier + Mutation Negative Controls:
-  - Models KEYFLOWOS's 6 Crown-Jewel Safety Protocols (INV-01..INV-06) as explicit
+  - Models KEYFLOWOS's 8 Crown-Jewel Safety Protocols (INV-01..INV-08) as explicit
     state machines / multi-step operational relations (NOT single-line P ∧ ¬P
     tautologies):
       INV-01: Multi-tenant PostgreSQL FORCE RLS session-context isolation model
@@ -18,6 +18,11 @@ Formal Transition-System Safety Invariant Verifier + Mutation Negative Controls:
               (PENDING -> STEP_APPROVED -> EXECUTED with requester != approver & TTL).
       INV-06: Multi-release constitutional ratchet trace verifying transitive
               monotonicity of security floors and shrink-only debt ceilings.
+      INV-07: Pooled-connection RLS transaction-batch tenant isolation (SET LOCAL
+              resets tenant context at transaction boundary preventing cross-request
+              leakage onto an unbound pooled query).
+      INV-08: Lexicographical dual-lock acquisition deadlock freedom (matching
+              lockStockRowsInOrder: total order a < b eliminates 2-cycle waits).
   - Scope Honesty: This harness proves properties of the formal state-machine models
     encoding KEYFLOWOS's security protocols; runtime TypeScript/SQL fidelity is proved
     separately by the Jest/Vitest/Node CI gates (rls-tenant-coverage, booking-overlap,
@@ -192,6 +197,47 @@ def _verify_with_z3() -> List[Dict[str, Any]]:
         return s
 
     check_invariant("INV-06-RATCHET-MONOTONICITY", lambda: inv06(True), lambda: inv06(False))
+
+    # INV-07: Pooled-Connection RLS Transaction-Batch Tenant Isolation (SET LOCAL vs SET)
+    # Models a pooled PostgreSQL connection handling tx1 (tenant_a) followed by tx2
+    # (caller_b) where tx2 may fail to bind a fresh tenant variable (tx2_bound = False).
+    def inv07(use_set_local_reset: bool):
+        s = z3.Solver()
+        tenant_a, caller_b, row_tenant = z3.Ints("tenant_a caller_b row_tenant")
+        ctx_after_tx1, ctx_in_tx2 = z3.Ints("ctx_after_tx1 ctx_in_tx2")
+        tx2_bound = z3.Bool("tx2_bound")
+        s.add(tenant_a > 0, caller_b > 0, row_tenant > 0, tenant_a != caller_b)
+        if use_set_local_reset:
+            # SET LOCAL resets session GUC to 0 (unset) upon tx1 COMMIT/ROLLBACK
+            s.add(ctx_after_tx1 == 0)
+        else:
+            # Mutation: session-level SET leaks tenant_a into the pooled connection
+            s.add(ctx_after_tx1 == tenant_a)
+        s.add(z3.If(tx2_bound, ctx_in_tx2 == caller_b, ctx_in_tx2 == ctx_after_tx1))
+        # Row visible under strict RLS iff ctx_in_tx2 != 0 and row_tenant == ctx_in_tx2
+        row_visible_in_tx2 = z3.And(ctx_in_tx2 != 0, row_tenant == ctx_in_tx2)
+        # Negation: can caller_b ever read tenant_a's row across a pooled connection reuse?
+        s.add(row_visible_in_tx2, row_tenant == tenant_a)
+        return s
+
+    check_invariant("INV-07-RLS-TX-BATCH-ISOLATION", lambda: inv07(True), lambda: inv07(False))
+
+    # INV-08: Lexicographical Lock Ordering Deadlock Freedom (lockStockRowsInOrder)
+    # Models two concurrent transactions T1 and T2 each locking two distinct rows
+    # (t1_first -> t1_second) and (t2_first -> t2_second) with FOR UPDATE.
+    def inv08(enforce_lexicographical_order: bool):
+        s = z3.Solver()
+        t1_first, t1_second, t2_first, t2_second = z3.Ints("t1_first t1_second t2_first t2_second")
+        s.add(t1_first != t1_second, t2_first != t2_second)
+        if enforce_lexicographical_order:
+            # Every transaction sorts its lock targets ascending before FOR UPDATE
+            s.add(t1_first < t1_second, t2_first < t2_second)
+        # Negation (2-cycle deadlock): T1 holds t1_first waiting for t1_second, while
+        # T2 holds t2_first (== t1_second) waiting for t2_second (== t1_first).
+        s.add(t1_first == t2_second, t2_first == t1_second)
+        return s
+
+    check_invariant("INV-08-LEXICOGRAPHICAL-LOCK-ORDER", lambda: inv08(True), lambda: inv08(False))
     return results
 
 
@@ -304,12 +350,54 @@ def _verify_bounded_model_check() -> List[Dict[str, Any]]:
                             return {"f0": f0, "f1": f1, "f2": f2, "f3": f3}
         return None
 
+    def inv07(use_set_local_reset: bool) -> Optional[Dict[str, Any]]:
+        for tenant_a in (1, 2):
+            for caller_b in (1, 2):
+                if tenant_a == caller_b:
+                    continue
+                ctx_after_tx1 = 0 if use_set_local_reset else tenant_a
+                for tx2_bound in (False, True):
+                    ctx_in_tx2 = caller_b if tx2_bound else ctx_after_tx1
+                    for row_tenant in (1, 2):
+                        visible = ctx_in_tx2 != 0 and row_tenant == ctx_in_tx2
+                        if visible and row_tenant == tenant_a:
+                            return {
+                                "tenant_a": tenant_a,
+                                "caller_b": caller_b,
+                                "tx2_bound": tx2_bound,
+                                "ctx_in_tx2": ctx_in_tx2,
+                                "row_tenant": row_tenant,
+                            }
+        return None
+
+    def inv08(enforce_lexicographical_order: bool) -> Optional[Dict[str, Any]]:
+        for t1_first in (1, 2, 3):
+            for t1_second in (1, 2, 3):
+                if t1_first == t1_second:
+                    continue
+                if enforce_lexicographical_order and not (t1_first < t1_second):
+                    continue
+                for t2_first in (1, 2, 3):
+                    for t2_second in (1, 2, 3):
+                        if t2_first == t2_second:
+                            continue
+                        if enforce_lexicographical_order and not (t2_first < t2_second):
+                            continue
+                        if t1_first == t2_second and t2_first == t1_second:
+                            return {
+                                "t1": [t1_first, t1_second],
+                                "t2": [t2_first, t2_second],
+                            }
+        return None
+
     check("INV-01-TENANT-NON-INTERFERENCE", inv01)
     check("INV-02-FINANCIAL-CONSERVATION", inv02)
     check("INV-03-PAYMENT-UNIQUENESS", inv03)
     check("INV-04-BOOKING-EXCLUSION", inv04)
     check("INV-05-APPROVAL-GATE", inv05)
     check("INV-06-RATCHET-MONOTONICITY", inv06)
+    check("INV-07-RLS-TX-BATCH-ISOLATION", inv07)
+    check("INV-08-LEXICOGRAPHICAL-LOCK-ORDER", inv08)
     return results
 
 
@@ -331,8 +419,8 @@ def _validate_smt2_file() -> None:
     if depth != 0:
         raise AssertionError("Unbalanced opening parenthesis in crown-jewel-invariants.smt2")
     check_sat_count = content.count("(check-sat)")
-    if check_sat_count != 6:
-        raise AssertionError(f"Expected 6 (check-sat) obligations in SMT2 file, found {check_sat_count}")
+    if check_sat_count != 8:
+        raise AssertionError(f"Expected 8 (check-sat) obligations in SMT2 file, found {check_sat_count}")
 
 
 def main() -> int:

@@ -7,7 +7,7 @@
  *
  * Snapshot header (updated only when models shrink from this list):
  *   - Date:  2027-01-01
- *   - Count: 17
+ *   - Count: 16
  *   - Total schema models at snapshot: 442
  *
  * What counts as "used" (to eliminate false positives):
@@ -55,7 +55,7 @@ export interface UnusedModelEntry {
 }
 
 export const COMMITTED_UNUSED_MODELS_DATE = '2027-01-01';
-export const COMMITTED_UNUSED_MODELS_COUNT = 17;
+export const COMMITTED_UNUSED_MODELS_COUNT = 16;
 export const COMMITTED_UNUSED_MODELS: readonly UnusedModelEntry[] = [
   {
     model: 'AiApprovalRequest',
@@ -66,12 +66,6 @@ export const COMMITTED_UNUSED_MODELS: readonly UnusedModelEntry[] = [
   {
     model: 'AssessmentResult',
     table: 'assessment_results',
-    recordedAt: '2026-11-27',
-    disposition: 'unreviewed',
-  },
-  {
-    model: 'AutomationOutcome',
-    table: 'automation_outcomes',
     recordedAt: '2026-11-27',
     disposition: 'unreviewed',
   },

@@ -23,8 +23,8 @@ const REPO_ROOT = resolve(SERVER_SRC_DIR, '../../..');
 const WEB_SRC_DIR = resolve(REPO_ROOT, 'apps/web/src');
 
 // Shrink-only repo-wide ceilings (origin/main pre-Wave-8 baseline: server=473, web=698).
-const SERVER_BARE_CATCH_CEILING = 405;
-const WEB_BARE_CATCH_CEILING = 660;
+const SERVER_BARE_CATCH_CEILING = 110;
+const WEB_BARE_CATCH_CEILING = 201;
 
 // Hardened Wave 8 hotspot files MUST stay at strictly 0 bare catches forever.
 const ZERO_BARE_CATCH_FILES: readonly string[] = [
