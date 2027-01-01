@@ -63,6 +63,7 @@ describe('Identity e2e', () => {
         { provide: IdentitySignupService, useValue: {} },
         { provide: BusinessContextService, useValue: {} },
         { provide: AiUsageService, useValue: {} },
+        { provide: Symbol.for('KEYFLOWOS.PORT.AI_USAGE'), useExisting: AiUsageService },
         { provide: AuthSecurityService, useValue: { enforce: async () => undefined, audit: async () => undefined } },
         // Added when IdentityController gained password recovery; these suites
         // do not exercise it, but Nest still has to resolve it.

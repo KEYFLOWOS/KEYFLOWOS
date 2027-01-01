@@ -7,12 +7,12 @@ import type { Order } from "../fulfillment-panel";
 function readServerFulfilmentTimelineStatuses(): string[] {
   const serverFile = resolve(
     __dirname,
-    "../../../../../../../server/src/modules/site/store-order.service.ts",
+    "../../../../../../../server/src/core/domain/store-order-access.ts",
   );
   const src = readFileSync(serverFile, "utf8");
   const match = src.match(/const\s+FULFILMENT_TIMELINE_STATUSES\s*:\s*ReadonlySet<string>\s*=\s*new\s+Set\(\[([\s\S]*?)\]\);/);
   if (!match) {
-    throw new Error("Could not locate FULFILMENT_TIMELINE_STATUSES in store-order.service.ts");
+    throw new Error("Could not locate FULFILMENT_TIMELINE_STATUSES in store-order-access.ts");
   }
   return [...match[1].matchAll(/['"]([a-z0-9_]+)['"]/gi)].map((m) => m[1].toLowerCase()).sort();
 }

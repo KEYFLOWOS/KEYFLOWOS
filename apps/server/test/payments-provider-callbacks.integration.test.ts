@@ -593,6 +593,7 @@ beforeAll(async () => {
       },
       // The storefront settlement door (StoreOrderService.completeCheckout) is off this packet's path: a recorder.
       { provide: StoreOrderService, useValue: storeOrders },
+      { provide: Symbol.for('KEYFLOWOS.PORT.STORE_ORDER'), useExisting: StoreOrderService },
       // WiPay's payment events (no email is sent here): a recorder.
       { provide: WiPayConnector, useValue: wipayEvents },
     ],

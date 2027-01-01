@@ -361,6 +361,7 @@ beforeAll(async () => {
       ChartOfAccountsSeederService,
       LedgerBalanceService,
       { provide: AiUsageService, useValue: { callAi: async () => ({ content: '{}' }) } },
+      { provide: Symbol.for('KEYFLOWOS.PORT.AI_USAGE'), useExisting: AiUsageService },
       { provide: ExpensePostingService, useValue: { onProductSold: async () => null } },
       { provide: EventEmitter2, useValue: recorder },
       {
@@ -384,6 +385,7 @@ beforeAll(async () => {
       { provide: StoreReadinessService, useValue: {} },
       PaymentEvidenceService,
       { provide: DocumentIntelligenceService, useValue: {} },
+      { provide: Symbol.for('KEYFLOWOS.PORT.DOCUMENT_INTELLIGENCE'), useExisting: DocumentIntelligenceService },
       { provide: GoogleDriveService, useValue: {} },
     ],
   }).compile();

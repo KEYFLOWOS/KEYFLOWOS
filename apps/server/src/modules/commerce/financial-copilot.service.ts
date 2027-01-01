@@ -3,7 +3,7 @@ const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Inject, Logger } from '@nestjs/common';
 import { OPEN_RECEIVABLE_STATUS_LIST } from './commerce-stats.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { AiUsageService } from '../ai/ai-usage.service';
+import { AI_USAGE_PORT, type AiUsagePort } from '../../core/ports/ai-usage.port';
 import { Prisma } from '@prisma/client';
 
 interface LineItem {
@@ -69,7 +69,7 @@ export class FinancialCopilotService {
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
-    @Inject(AiUsageService) private readonly aiUsage: AiUsageService,
+    @Inject(AI_USAGE_PORT) private readonly aiUsage: AiUsagePort,
   ) {}
 
   private get db() {

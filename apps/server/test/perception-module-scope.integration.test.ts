@@ -478,6 +478,7 @@ beforeAll(async () => {
       CrmRateLimitGuard,
       TeamAuditInterceptor,
       { provide: FlowOrchestratorService, useValue: orchestrator },
+      { provide: Symbol.for('KEYFLOWOS.PORT.FLOW_ORCHESTRATOR'), useExisting: FlowOrchestratorService },
       ExpensesService,
       RecurringExpenseService,
       ExpensePostingService,
@@ -491,6 +492,7 @@ beforeAll(async () => {
       // Review SEC-W1FPMS-1: the real DocumentIntelligenceService behind POST .../expenses/extract-receipt, its model
       // call stood in (an extraction with figures), emitting document.extracted through the real EventEmitter2.
       { provide: DocumentIntelligenceService, useValue: docIntel },
+      { provide: Symbol.for('KEYFLOWOS.PORT.DOCUMENT_INTELLIGENCE'), useExisting: DocumentIntelligenceService },
     ],
   }).compile();
   http = testing.createNestApplication();
@@ -514,7 +516,13 @@ beforeAll(async () => {
   const oversight = new AiOversightService(prisma, { log: async () => undefined } as any, { recordApprovalSignal: async () => undefined } as any, {} as any, {} as any, jobRolePolicy);
   const bridgeRef = {
     get: (token: unknown) =>
-      token === JobRolePolicyService ? jobRolePolicy : token === AiOversightService ? oversight : token === FlowOrchestratorService ? orchestrator : undefined,
+      token === JobRolePolicyService
+        ? jobRolePolicy
+        : token === AiOversightService || token === Symbol.for('KEYFLOWOS.PORT.AI_OVERSIGHT')
+          ? oversight
+          : token === FlowOrchestratorService || token === Symbol.for('KEYFLOWOS.PORT.FLOW_ORCHESTRATOR')
+            ? orchestrator
+            : undefined,
   };
   const bridge = new StaffChatBridgeService(structure, prisma, bridgeRef as any);
   const whatsapp = new WhatsAppService(prisma, { emit: () => true } as any, { resolveContact: async () => ({ contactId: null }) } as any, {} as any, bridge);

@@ -2,7 +2,7 @@ import { Injectable, Inject, Logger } from '@nestjs/common';
 import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { lockBusinessMeta } from '../../core/prisma/business-meta';
-import { AiUsageService } from '../ai/ai-usage.service';
+import { AI_USAGE_PORT, type AiUsagePort } from '../../core/ports/ai-usage.port';
 import { fenceUntrusted, withUntrustedContentRule } from '../../core/ai/untrusted-content';
 import { CrmSequenceService } from './crm-sequence.service';
 import { CrmListsService } from './crm-lists.service';
@@ -60,7 +60,7 @@ export class CrmAiService {
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
-    @Inject(AiUsageService) private readonly aiUsage: AiUsageService,
+    @Inject(AI_USAGE_PORT) private readonly aiUsage: AiUsagePort,
     @Inject(CrmSequenceService) private readonly sequences: CrmSequenceService,
     @Inject(CrmListsService) private readonly lists: CrmListsService,
     @Inject(CrmTimelineService) private readonly timeline: CrmTimelineService,

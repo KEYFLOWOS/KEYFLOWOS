@@ -204,6 +204,7 @@ beforeAll(async () => {
         provide: AiUsageService,
         useValue: {},
       },
+      { provide: Symbol.for('KEYFLOWOS.PORT.AI_USAGE'), useExisting: AiUsageService },
       {
         provide: KeyInboxReplySenderService,
         useValue: {},

@@ -161,6 +161,7 @@ beforeAll(async () => {
       LegacyModulesService,
       SiteService,
       StoreOrderService,
+      { provide: Symbol.for('KEYFLOWOS.PORT.STORE_ORDER'), useExisting: StoreOrderService },
       PromoCodeService,
       PaymentsService,
       { provide: CommerceService, useValue: { isBareIdAccessOpen: async () => false } },
@@ -178,6 +179,7 @@ beforeAll(async () => {
       { provide: CustomerReferralService, useValue: noop },
       { provide: CaseStudyService, useValue: noop },
       { provide: AiUsageService, useValue: noop },
+      { provide: Symbol.for('KEYFLOWOS.PORT.AI_USAGE'), useExisting: AiUsageService },
     ],
   })
     .overrideGuard(AuthGuard)

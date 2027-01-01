@@ -10,6 +10,10 @@
 
 export const AI_OVERSIGHT_PORT = Symbol.for('KEYFLOWOS.PORT.AI_OVERSIGHT');
 export const AI_MESSAGE_SENDER_PORT = Symbol.for('KEYFLOWOS.PORT.AI_MESSAGE_SENDER');
+export const CONNECTOR_INTELLIGENCE_PORT = Symbol.for('KEYFLOWOS.PORT.CONNECTOR_INTELLIGENCE');
+export const DEFAULT_TRIGGERS_PORT = Symbol.for('KEYFLOWOS.PORT.DEFAULT_TRIGGERS');
+export const FLOW_ORCHESTRATOR_PORT = Symbol.for('KEYFLOWOS.PORT.FLOW_ORCHESTRATOR');
+export const KEY_TOOL_SIGHT_PORT = Symbol.for('KEYFLOWOS.PORT.KEY_TOOL_SIGHT');
 
 export interface AiApprovalItemInput {
   toolName: string;
@@ -37,6 +41,50 @@ export interface AiOversightPort {
     resolution: 'approved' | 'rejected' | 'deferred',
     resolvedByUserId: string,
   ): Promise<any>;
+
+  resolveApprovalByAssignment(
+    approvalId: string,
+    businessId: string,
+    assignmentId: string,
+    decision: 'approved' | 'rejected',
+  ): Promise<any>;
+}
+
+export interface ConnectorIntelligencePort {
+  syncGoogleDrive(businessId: string): Promise<Record<string, any>>;
+}
+
+export interface DefaultTriggersPort {
+  seedForBusiness(businessId: string): Promise<any>;
+}
+
+export interface FlowOrchestratorPort {
+  getConversationHistory(businessId: string, sessionId: string): Promise<any[]>;
+  chat(...args: any[]): Promise<{ reply: string; sessionId?: string; [key: string]: any }>;
+}
+
+export interface KeyToolSightPort {
+  resolveKeyToolSight(prisma: any, businessId: string, options?: any): Promise<any>;
+  memberlessHandoffOffered(sight: any): boolean;
+  readBusinessContactRoute(prisma: any, businessId: string): Promise<{
+    phone?: string | null;
+    email?: string | null;
+    website?: string | null;
+  }>;
+  withoutFollowUpPromises(
+    text: string,
+    route: { phone?: string | null; email?: string | null; website?: string | null },
+  ): string;
+}
+
+let registeredKeyToolSightPort: KeyToolSightPort | null = null;
+
+export function registerKeyToolSightPort(port: KeyToolSightPort): void {
+  registeredKeyToolSightPort = port;
+}
+
+export function getRegisteredKeyToolSightPort(): KeyToolSightPort | null {
+  return registeredKeyToolSightPort;
 }
 
 export interface AiSendMessageParams {

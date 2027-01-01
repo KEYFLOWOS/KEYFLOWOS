@@ -21,7 +21,20 @@ import { memberModuleLevel, type ModuleLevelActor } from '../../core/auth/member
 import { LEVEL_RANK, defaultScopesForRole, rankOf } from '../../core/authority/module-vocabulary';
 import { CommerceIntegrationService } from '../marketplace/commerce-integration.service';
 import { ORDER_STATUS_CHANGED_DURING_CANCEL, ROUTING_CLAIM_TX_OPTIONS, releaseOrderFulfilmentForCancel, statusEditMayCancel } from '../marketplace/fulfillment-routing.service';
-import { appendOrderTimeline, recordOrderRefundedTotal, setOrderMetadataKeyOnce } from '../marketplace/order-metadata';
+import { appendOrderTimeline, recordOrderRefundedTotal, setOrderMetadataKeyOnce } from '../../core/domain/order-metadata';
+import {
+  paymentRecorderRefusal,
+  memberMayRecordPayments,
+  FULFILMENT_ORDER_SELECT,
+  redactOrderMetadataForFulfilment,
+  redactOrderForFulfilment,
+} from '../../core/domain/store-order-access';
+export {
+  memberMayRecordPayments,
+  FULFILMENT_ORDER_SELECT,
+  redactOrderMetadataForFulfilment,
+  redactOrderForFulfilment,
+};
 import { OFFLINE_CHECKOUT_METHODS } from '@keyflow/shared';
 import { StoreOrderCreationDelegate, type StoreOrderCreationHost } from './delegates/store-order-creation.delegate';
 import { StoreOrderManagementDelegate, type StoreOrderManagementHost } from './delegates/store-order-management.delegate';
@@ -262,285 +275,6 @@ export function canonicalJson(value: unknown): string {
 
 export const sha256 = (material: string) => createHash('sha256').update(material, 'utf8').digest('hex');
 
-/**
- * Trial-N review (G6PUB-SEC-1, D-46): why `actorId` may not record (or refund)
- * a payment of the business, or null when it may: a member of the business
- * whose revenue level is write or above, read as ModuleScopeGuard reads it (an
- * explicit scope map, else the role's defaults), with no SUPER_ADMIN bypass.
- */
-async function paymentRecorderRefusal(
-  prisma: PrismaService,
-  businessId: string,
-  actorId: string | null | undefined,
-): Promise<string | null> {
-  if (!actorId || isSystemActor(actorId)) return 'A member must record this payment';
-  const membership = await prisma.client.membership.findUnique({
-    where: { userId_businessId: { userId: actorId, businessId } },
-    select: { role: true, permissionScopes: true },
-  });
-  if (!membership) return 'Not a member of this business';
-  const scopes: Record<string, string> =
-    membership.permissionScopes && typeof membership.permissionScopes === 'object'
-      ? (membership.permissionScopes as Record<string, string>)
-      : defaultScopesForRole(membership.role);
-  const level = scopes.revenue || 'none';
-  if (rankOf(level) < LEVEL_RANK.write) return `Insufficient permissions: revenue requires write access (you have ${level})`;
-  return null;
-}
-
-/**
- * W11-SHIPPING-EXPENSE-ONCE (owner ruling D-126): whether `actorId` is a member
- * of the business with revenue write (D-46, no SUPER_ADMIN bypass), the rule
- * StoreOrderService.assertMemberMayRecordPayments enforces, as a boolean for a
- * caller that must not refuse: an order's shipped marking stays open to every
- * member (D-112) and only the member with revenue write books its shipping fee
- * (CommerceIntegrationService.bookShippingExpenseOnce).
- */
-export async function memberMayRecordPayments(
-  prisma: PrismaService,
-  businessId: string,
-  actorId: string | null | undefined,
-): Promise<boolean> {
-  return (await paymentRecorderRefusal(prisma, businessId, actorId)) === null;
-}
-
-/**
- * FU-STORE-ORDERS-MONEY-SCOPE (owner rulings D-100, D-234): the Prisma
- * projection for a reader whose revenue level is below read. Every money
- * column, payment/discount column, billing address, and item price column is
- * excluded at the query boundary so Postgres never returns them; metadata is
- * then allowlist-sanitized via `redactOrderMetadataForFulfilment`.
- */
-export const FULFILMENT_ORDER_SELECT = {
-  id: true,
-  businessId: true,
-  orderNumber: true,
-  status: true,
-  type: true,
-  customerName: true,
-  customerEmail: true,
-  customerPhone: true,
-  customerCountry: true,
-  shippingAddress: true,
-  notes: true,
-  metadata: true,
-  createdAt: true,
-  updatedAt: true,
-  items: {
-    select: {
-      id: true,
-      orderId: true,
-      productId: true,
-      name: true,
-      sku: true,
-      quantity: true,
-    },
-  },
-} satisfies Prisma.MarketplaceOrderSelect;
-
-const FULFILMENT_TIMELINE_STATUSES: ReadonlySet<string> = new Set([
-  'placed',
-  'pending',
-  'confirmed',
-  'processing',
-  'awaiting_fulfillment',
-  'routes_created',
-  'routed',
-  'supplier_ordered',
-  'picking_packing',
-  'shipped',
-  'delivered',
-  'completed',
-  'cancelled',
-  'on_hold',
-  'tracking_updated',
-]);
-
-const hasOwn = (obj: object, key: string): boolean => Object.prototype.hasOwnProperty.call(obj, key);
-
-function isPlainObject(value: unknown): value is Record<string, unknown> {
-  if (value === null || typeof value !== 'object' || Array.isArray(value)) return false;
-  const proto = Object.getPrototypeOf(value);
-  return proto === Object.prototype || proto === null;
-}
-
-/**
- * FU-STORE-ORDERS-MONEY-SCOPE (owner rulings D-100, D-234; R1-SEC-01/02):
- * fail-closed allowlist for `MarketplaceOrder.metadata` when served to a
- * reader below `revenue: read`. Keeps only own properties on plain objects:
- * scalar fulfilment/storefront keys (`source`, `storefrontSlug`,
- * `referralCode`, `visitorId`, `deliveryNotes`, `deliveryInstructions`),
- * `stockNotDecrementedProductIds` (strings only), scalar non-fee `shipping`
- * fields (`zoneId`, `zoneName`, `carrier`, finite/string `estimatedDays`),
- * and `statusTimeline` entries whose own `status` is in
- * `FULFILMENT_TIMELINE_STATUSES`. Strips `taxRate`, `promoCode`,
- * `refundedTotal`, `shippingExpense`, `links` (carries `invoiceId`),
- * `publicToken`, `shipping.fee`, `awaiting_payment`/payment/refund/unknown
- * timeline entries, non-plain objects, inherited keys, and nested objects.
- */
-export function redactOrderMetadataForFulfilment(metadata: unknown): Record<string, unknown> | null {
-  if (!isPlainObject(metadata)) return null;
-  const src = metadata;
-  const out: Record<string, unknown> = {};
-
-  for (const key of [
-    'source',
-    'storefrontSlug',
-    'referralCode',
-    'visitorId',
-    'deliveryNotes',
-    'deliveryInstructions',
-  ] as const) {
-    if (!hasOwn(src, key)) continue;
-    const val = src[key];
-    if (typeof val === 'string' || val === null) out[key] = val;
-  }
-
-  if (hasOwn(src, 'stockNotDecrementedProductIds') && Array.isArray(src.stockNotDecrementedProductIds)) {
-    out.stockNotDecrementedProductIds = src.stockNotDecrementedProductIds.filter(
-      (id): id is string => typeof id === 'string',
-    );
-  }
-
-  if (hasOwn(src, 'shipping') && isPlainObject(src.shipping)) {
-    const ship = src.shipping;
-    const cleanShip: Record<string, unknown> = {};
-    for (const key of ['zoneId', 'zoneName', 'carrier'] as const) {
-      if (!hasOwn(ship, key)) continue;
-      const val = ship[key];
-      if (typeof val === 'string' || val === null) cleanShip[key] = val;
-    }
-    if (hasOwn(ship, 'estimatedDays')) {
-      const val = ship.estimatedDays;
-      if (typeof val === 'string' || (typeof val === 'number' && Number.isFinite(val)) || val === null) {
-        cleanShip.estimatedDays = val;
-      }
-    }
-    out.shipping = cleanShip;
-  }
-
-  if (hasOwn(src, 'statusTimeline') && Array.isArray(src.statusTimeline)) {
-    out.statusTimeline = src.statusTimeline
-      .filter((entry): entry is Record<string, unknown> => {
-        if (!isPlainObject(entry)) return false;
-        if (!hasOwn(entry, 'status') || typeof entry.status !== 'string') return false;
-        return FULFILMENT_TIMELINE_STATUSES.has(entry.status.trim().toLowerCase());
-      })
-      .map((entry) => {
-        const clean: Record<string, unknown> = { status: entry.status };
-        if (hasOwn(entry, 'timestamp') && typeof entry.timestamp === 'string') clean.timestamp = entry.timestamp;
-        if (hasOwn(entry, 'note') && typeof entry.note === 'string') clean.note = entry.note;
-        return clean;
-      });
-  }
-
-  return out;
-}
-
-/**
- * FU-STORE-ORDERS-MONEY-SCOPE (owner rulings D-100, D-234): allowlist-builds
- * the fulfilment-only view of an already-loaded `MarketplaceOrder` row (used
- * for mutation responses like `PATCH .../orders/:orderId/status` when the
- * caller is below `revenue: read`).
- */
-export function redactOrderForFulfilment(order: {
-  id: string;
-  businessId: string;
-  orderNumber: string;
-  status: string;
-  type: string;
-  customerName: string;
-  customerEmail: string | null;
-  customerPhone: string | null;
-  customerCountry: string | null;
-  shippingAddress: unknown;
-  notes: string | null;
-  metadata: unknown;
-  createdAt: Date | string;
-  updatedAt: Date | string;
-  items?: Array<{
-    id: string;
-    orderId: string;
-    productId: string;
-    name: string;
-    sku: string | null;
-    quantity: number;
-  }>;
-  shipments?: Array<{
-    id: string;
-    businessId: string;
-    orderId: string | null;
-    trackingNumber: string | null;
-    carrier: string | null;
-    status: string;
-    originCountry: string | null;
-    destinationCountry: string | null;
-    destinationAddress: unknown;
-    weight: number | null;
-    weightUnit: string | null;
-    dimensions: unknown;
-    estimatedDelivery: Date | string | null;
-    shippedAt: Date | string | null;
-    deliveredAt: Date | string | null;
-    milestones: unknown;
-    createdAt: Date | string;
-    updatedAt: Date | string;
-  }>;
-}) {
-  return {
-    id: order.id,
-    businessId: order.businessId,
-    orderNumber: order.orderNumber,
-    status: order.status,
-    type: order.type,
-    customerName: order.customerName,
-    customerEmail: order.customerEmail,
-    customerPhone: order.customerPhone,
-    customerCountry: order.customerCountry,
-    shippingAddress: order.shippingAddress,
-    notes: order.notes,
-    metadata: redactOrderMetadataForFulfilment(order.metadata),
-    createdAt: order.createdAt,
-    updatedAt: order.updatedAt,
-    ...(Array.isArray(order.items)
-      ? {
-          items: order.items.map((item) => ({
-            id: item.id,
-            orderId: item.orderId,
-            productId: item.productId,
-            name: item.name,
-            sku: item.sku,
-            quantity: item.quantity,
-          })),
-        }
-      : {}),
-    ...(Array.isArray(order.shipments)
-      ? {
-          shipments: order.shipments.map((s) => ({
-            id: s.id,
-            businessId: s.businessId,
-            orderId: s.orderId,
-            trackingNumber: s.trackingNumber,
-            carrier: s.carrier,
-            status: s.status,
-            originCountry: s.originCountry,
-            destinationCountry: s.destinationCountry,
-            destinationAddress: s.destinationAddress,
-            weight: s.weight,
-            weightUnit: s.weightUnit,
-            dimensions: s.dimensions,
-            estimatedDelivery: s.estimatedDelivery,
-            shippedAt: s.shippedAt,
-            deliveredAt: s.deliveredAt,
-            milestones: s.milestones,
-            createdAt: s.createdAt,
-            updatedAt: s.updatedAt,
-          })),
-        }
-      : {}),
-  };
-}
-
 @Injectable()
 export class StoreOrderService {
   private readonly logger = new Logger(StoreOrderService.name);
@@ -561,7 +295,7 @@ export class StoreOrderService {
      */
     @Inject(ExpensePostingService) private readonly expensePosting: ExpensePostingService,
     /** The D-14 refund door (refundOrder). Optional only so the unit harnesses that never refund need not build it. */
-    @Optional() @Inject(forwardRef(() => CommerceService)) private readonly commerce?: CommerceService,
+    @Optional() @Inject(CommerceService) private readonly commerce?: CommerceService,
     /**
      * W11-SHIPPING-EXPENSE-ONCE (D-126): resolves CommerceIntegrationService (MarketplaceModule, which SiteModule does
      * not import) when a SHIPPED marking books the order's shipping fee. W11A-SEAM-REPAIR: ModuleRef is a Nest

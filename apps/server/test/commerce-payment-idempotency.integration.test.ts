@@ -332,6 +332,7 @@ beforeAll(async () => {
       // AI extraction and the Drive download are the stubs.
       PaymentEvidenceService,
       { provide: DocumentIntelligenceService, useValue: docIntelStub },
+      { provide: Symbol.for('KEYFLOWOS.PORT.DOCUMENT_INTELLIGENCE'), useExisting: DocumentIntelligenceService },
       { provide: GoogleDriveService, useValue: {} },
     ],
   }).compile();

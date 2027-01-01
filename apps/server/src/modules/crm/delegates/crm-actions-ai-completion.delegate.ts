@@ -1,7 +1,7 @@
 import { Logger } from '@nestjs/common';
 import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../../core/prisma/prisma.service';
-import { AiUsageService } from '../../ai/ai-usage.service';
+import type { AiUsagePort } from '../../../core/ports/ai-usage.port';
 import { contactWhereBase } from '../crm.helpers';
 import { CrmTimelineService } from '../crm-timeline.service';
 import { CONTACT_EVENT } from '@keyflow/shared';
@@ -17,7 +17,7 @@ export type AiNextAction = {
 export interface CrmActionsAiCompletionHost {
   logger: Logger;
   prisma: PrismaService;
-  aiUsage: AiUsageService;
+  aiUsage: AiUsagePort;
   timeline: CrmTimelineService;
   db: PrismaService['client'];
   contactName(c: { firstName?: string | null; lastName?: string | null }): string;

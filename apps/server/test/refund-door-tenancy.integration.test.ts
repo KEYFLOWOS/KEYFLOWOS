@@ -557,6 +557,7 @@ beforeAll(async () => {
       { provide: TimelineService, useValue: { recordEvent: async () => null } },
       PaymentEvidenceService,
       { provide: DocumentIntelligenceService, useValue: {} },
+      { provide: Symbol.for('KEYFLOWOS.PORT.DOCUMENT_INTELLIGENCE'), useExisting: DocumentIntelligenceService },
       { provide: GoogleDriveService, useValue: {} },
       // The Stripe ledger door, built by the container with the real Stripe connector (D-56's read).
       PaymentsService,

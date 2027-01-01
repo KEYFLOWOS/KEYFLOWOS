@@ -1,5 +1,5 @@
-import { fenceUntrusted, withUntrustedContentRule } from '../../../ai/untrusted-content';
-import type { PresenceInsightsContract } from '../../../ai/ai-output-contracts';
+import { fenceUntrusted, withUntrustedContentRule } from '../../../../core/ai/untrusted-content';
+import type { PresenceInsightsContract } from '../../../../core/ai/ai-output-contracts';
 import { MIN_SAMPLES, InsightCategory, PresenceInsight, PresenceInsightCategoryBlock, PresenceInsightSnapshotPayload, RawAggregate, formatMoney, topByValue, sumMap, prettySource, topInquiryKeyword, safeJsonParse, type StorefrontIntelligenceHost } from './storefront-intelligence-helpers';
 
 export class StorefrontIntelligenceBlocksDelegate {
@@ -532,7 +532,7 @@ Rules:
             headline: obj.headline.slice(0, 140),
             body: obj.narrative.slice(0, 700),
             source: 'ai',
-            modelUsed: response.model,
+            modelUsed: response.model ?? null,
           };
         }
       }

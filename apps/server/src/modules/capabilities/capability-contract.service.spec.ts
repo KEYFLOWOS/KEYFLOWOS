@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import '../ai/flow-tool-registry';
 import { CapabilityContractService } from './capability-contract.service';
 
 /**

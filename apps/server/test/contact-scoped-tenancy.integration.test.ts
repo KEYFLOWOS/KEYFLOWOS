@@ -220,6 +220,7 @@ beforeAll(async () => {
       { provide: FlowTemplateService, useValue: {} },
       { provide: FlowActionRegistry, useValue: {} },
       { provide: RealtimeService, useValue: {} },
+      { provide: Symbol.for('KEYFLOWOS.PORT.REALTIME'), useExisting: RealtimeService },
     ],
   }).compile();
 

@@ -433,6 +433,7 @@ beforeAll(async () => {
       ModuleScopeGuard,
       CrmRateLimitGuard,
       { provide: FlowOrchestratorService, useValue: orchestrator },
+      { provide: Symbol.for('KEYFLOWOS.PORT.FLOW_ORCHESTRATOR'), useExisting: FlowOrchestratorService },
       { provide: ProcurementService, useValue: procurement },
       { provide: TimelineService, useValue: recorder },
     ],

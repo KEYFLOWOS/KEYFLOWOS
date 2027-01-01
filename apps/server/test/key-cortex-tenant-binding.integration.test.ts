@@ -481,6 +481,7 @@ beforeAll(async () => {
           useFactory: (prisma: any) => new AiUsageService(prisma, plan as any, outputTemplatesOff as any, {} as any),
           inject: [PrismaService],
         },
+        { provide: Symbol.for('KEYFLOWOS.PORT.AI_USAGE'), useExisting: AiUsageService },
         {
           provide: KeyCortexVoiceService,
           useFactory: (usage: any) => new KeyCortexVoiceService(usage, {} as any),

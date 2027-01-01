@@ -926,6 +926,7 @@ describe('TOF-GRAPH-SCOPE-ARRAY (D-71, D-119, D-125): a JSON-array permissionSco
             getPendingApprovals: async () => [],
           },
         },
+        { provide: Symbol.for('KEYFLOWOS.PORT.AI_OVERSIGHT'), useExisting: AiOversightService },
         {
           provide: FlowOrchestratorService,
           useValue: {
@@ -935,6 +936,7 @@ describe('TOF-GRAPH-SCOPE-ARRAY (D-71, D-119, D-125): a JSON-array permissionSco
             },
           },
         },
+        { provide: Symbol.for('KEYFLOWOS.PORT.FLOW_ORCHESTRATOR'), useExisting: FlowOrchestratorService },
         { provide: AiExecutionLogService, useValue: { log: async () => undefined, getHistory: async () => ({ logs: [] }) } },
         { provide: WorkspaceRecommendationsService, useValue: {} },
         { provide: APP_INTERCEPTOR, useClass: TenantInterceptor },
@@ -1297,6 +1299,7 @@ describe('TOF-GRAPH-SCOPE-ARRAY review repair (D-71, D-114, D-140, D-57): a JSON
           inject: [PrismaService],
           useFactory: (prisma: any) => new (ProjectsService as any)(prisma, new EventEmitter2(), {}, {}, {}),
         },
+        { provide: Symbol.for('KEYFLOWOS.PORT.PROJECTS'), useExisting: ProjectsService },
         { provide: APP_INTERCEPTOR, useClass: TenantInterceptor },
       ],
     })

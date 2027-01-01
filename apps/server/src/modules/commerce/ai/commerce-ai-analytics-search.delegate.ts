@@ -1,6 +1,6 @@
 import { Logger, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../../core/prisma/prisma.service';
-import { AiUsageService } from '../../ai/ai-usage.service';
+import type { AiUsagePort } from '../../../core/ports/ai-usage.port';
 import { CommerceStatsService } from '../commerce-stats.service';
 import { CommerceService } from '../commerce.service';
 import { CatalogService } from '../../catalog/catalog.service';
@@ -11,7 +11,7 @@ import { MONEY_ROW_WHERE } from '../commerce-ai.service';
 export interface CommerceAiAnalyticsSearchHost {
   readonly logger: Logger;
   readonly prisma: PrismaService;
-  readonly aiUsage: AiUsageService;
+  readonly aiUsage: AiUsagePort;
   readonly stats: CommerceStatsService;
   readonly catalog: CatalogService;
   readonly commerce: CommerceService;

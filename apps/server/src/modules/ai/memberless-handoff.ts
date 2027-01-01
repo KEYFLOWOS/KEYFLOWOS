@@ -12,7 +12,8 @@
 import { Logger as __KfNfLogger } from '@nestjs/common';
 const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import type { PrismaService } from '../../core/prisma/prisma.service';
-import type { KeyToolSight } from './key-tool-sight';
+import { registerKeyToolSightPort } from '../../core/ports/ai-governance-and-messaging.port';
+import { resolveKeyToolSight, type KeyToolSight } from './key-tool-sight';
 import { MEMBERLESS_KEY_TOOL_NAMES } from './memberless-key-tools';
 
 /** The tool a turn with no member uses to put the conversation before a human. */
@@ -251,3 +252,10 @@ export function withoutFollowUpPromises(reply: string, route: BusinessContactRou
   const next = inboundNoHandoffNextStep(route);
   return text ? `${text}${eol}${eol}${next}` : next;
 }
+
+registerKeyToolSightPort({
+  resolveKeyToolSight,
+  memberlessHandoffOffered,
+  readBusinessContactRoute,
+  withoutFollowUpPromises,
+});

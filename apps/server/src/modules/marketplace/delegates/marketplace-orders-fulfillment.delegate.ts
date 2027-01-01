@@ -2,7 +2,7 @@ import { Logger, NotFoundException, BadRequestException, ConflictException } fro
 import { randomBytes } from 'crypto';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { PrismaService } from '../../../core/prisma/prisma.service';
-import { StoreOrderService } from '../../site/store-order.service';
+import type { StoreOrderPort } from '../../../core/ports/store-order.port';
 import { TransactionalEmailService, NotificationType } from '../../notifications/transactional-email.service';
 import { FulfillmentRoutingService, ORDER_STATUS_CHANGED_DURING_CANCEL, ORDER_STATUS_CHANGED_DURING_EDIT, ROUTING_CLAIM_TX_OPTIONS, assertStatusEditTransition, canTransitionOrder, namedOrderStatus, releaseOrderFulfilmentForCancel, statusEditMayCancel, statusEditMayTransition } from '../fulfillment-routing.service';
 import { appendOrderTimeline, publicOrderTimeline } from '../order-metadata';
@@ -10,7 +10,7 @@ import { StoreOrderCreatedPayload } from '../../../core/event-bus/events.types';
 import { offlinePaymentMethod, normalisedPaymentStatus, marksPaymentPaid, ORDER_PAYMENT_FIELDS, ORDER_PAYMENT_STATUS_CHANGED, cancelsOrder, assertPlainField } from '../marketplace.service';
 
 export interface MarketplaceOrdersFulfillmentHost {
-  storeOrders(): StoreOrderService;
+  storeOrders(): StoreOrderPort;
   generateOrderNumber(): string;
   orderAmount(data: Record<string, unknown>, field: string): number;
   readonly prisma: PrismaService;

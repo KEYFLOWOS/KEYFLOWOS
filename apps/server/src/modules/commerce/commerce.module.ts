@@ -52,7 +52,6 @@ import { CrmModule } from '../crm/crm.module';
 import { FinanceModule } from '../finance/finance.module';
 import { PublicEventsModule } from '../public-events/public-events.module';
 import { SubscriptionsModule } from '../subscriptions/subscriptions.module';
-import { AiModule } from '../ai/ai.module';
 import { TimeTrackingModule } from '../time-tracking/time-tracking.module';
 import { CatalogModule } from '../catalog/catalog.module';
 import { PlanLimitGuard } from '../subscriptions/plan-limit.guard';
@@ -79,7 +78,6 @@ import type { NotificationsModule as NotificationsModuleType } from '../notifica
     // is the join the capability map calls out: both legs existed and nothing
     // in commerce or projects read timeEntry.
     TimeTrackingModule,
-    forwardRef(() => AiModule),
     CatalogModule,
     // Registers DocumentTemplateController itself. This module ALSO listed that
     // controller in its own `controllers` array, so Nest mapped all five of its

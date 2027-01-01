@@ -10,11 +10,12 @@ import { createHash, randomBytes } from 'crypto';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import {
-  StoreOrderService,
+  STORE_ORDER_PORT,
+  type StoreOrderPort,
   type QuickSaleCommittedResult,
   type QuickSaleInvoiceSummary,
   type QuickSalePaymentSummary,
-} from '../site/store-order.service';
+} from '../../core/ports/store-order.port';
 import { resolveCrmAccess, visibilityClause } from '../crm/crm-permissions.helper';
 import { computeDocumentAmounts, lineAmount } from '../commerce/money';
 import type { CreateQuickSaleDto } from './dto/quick-sale.dto';
@@ -54,8 +55,8 @@ export class QuickSaleService {
     @Inject(ModuleRef) private readonly moduleRef: ModuleRef,
   ) {}
 
-  private storeOrders(): StoreOrderService {
-    return this.moduleRef.get(StoreOrderService, { strict: false });
+  private storeOrders(): StoreOrderPort {
+    return this.moduleRef.get<StoreOrderPort>(STORE_ORDER_PORT, { strict: false });
   }
 
   /**
@@ -285,7 +286,7 @@ export class QuickSaleService {
           items: orderItems,
           receiptToken,
           idempotency: idemSlot && requestHash ? { slot: idemSlot, requestHash } : null,
-          onCommitted: (summary, replayed = false) => {
+          onCommitted: (summary: QuickSaleCommittedResult, replayed = false) => {
             committedHolder.value = summary;
             committedHolder.replayed = replayed;
           },

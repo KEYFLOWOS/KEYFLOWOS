@@ -208,8 +208,6 @@ import { CommerceModule } from '../commerce/commerce.module';
 import { CatalogModule } from '../catalog/catalog.module';
 import { BookingsModule } from '../bookings/bookings.module';
 import { CommunicationsModule } from '../communications/communications.module';
-import { FlowModule } from '../flow/flow.module';
-import { AutopilotModule } from '../autopilot/autopilot.module';
 import { TemporalFlowModule } from '../temporal-flow/temporal-flow.module';
 import { KeyInboxModule } from '../key-inbox/key-inbox.module';
 import { FlowSignalModule } from '../flow-signal/flow-signal.module';
@@ -219,7 +217,6 @@ import { BlueprintModule } from '../blueprint/blueprint.module';
 import { KeyAutonomyModule } from '../key-autonomy/key-autonomy.module';
 import { BusinessEventModule } from '../business-events/business-event.module';
 import { NotificationsModule } from '../notifications/notifications.module';
-import { ProjectsModule } from '../projects/projects.module';
 import { KeystoreModule } from '../keystore/keystore.module';
 import { PortalModule } from '../portal/portal.module';
 import { SiteModule } from '../site/site.module';
@@ -258,45 +255,39 @@ import { CapabilitiesModule } from '../capabilities/capabilities.module';
     forwardRef(() => BlueprintModule),
 
     // -- v2: Domain module adapters --
-    // The universal connector needs to call services in each of these
-    // modules.  forwardRef prevents circular dependency issues at
-    // bootstrap time (e.g. CrmModule -> AiModule -> KeyCortexModule ->
-    // CrmModule).
-    forwardRef(() => CrmModule),
-    forwardRef(() => CommerceModule),
-    forwardRef(() => CatalogModule),
-    forwardRef(() => BookingsModule),
-    forwardRef(() => CommunicationsModule),
-    forwardRef(() => FlowModule),
-    forwardRef(() => AutopilotModule),
+    // Acyclic domain modules are imported directly without forwardRef();
+    // only the remaining cyclic core (Ai, Blueprint, TemporalFlow, Genome, Autonomy)
+    // retains forwardRef() wrappers (Wave 11 ARCH-DAG-02).
+    CrmModule,
+    CommerceModule,
+    CatalogModule,
+    BookingsModule,
+    CommunicationsModule,
     forwardRef(() => TemporalFlowModule),
-    forwardRef(() => KeyInboxModule),
-    forwardRef(() => FlowSignalModule),
+    KeyInboxModule,
+    FlowSignalModule,
     forwardRef(() => BusinessGenomeModule),
     forwardRef(() => KeyGenomeModule),
     forwardRef(() => KeyAutonomyModule),
-    forwardRef(() => NotificationsModule),
-    forwardRef(() => ProjectsModule),
+    NotificationsModule,
 
     // -- KeyStore Service Marketplace --
-    // Enables KEY Cortex to manage service orders, browse listings, and
-    // track deliverable requests through the Keystore module.
-    forwardRef(() => KeystoreModule),
+    KeystoreModule,
 
     // -- Phase 2 Body: Outward-facing modules --
-    forwardRef(() => PortalModule),
-    forwardRef(() => SiteModule),
-    forwardRef(() => KeyConnectorModule),
-    forwardRef(() => SocialModule),
+    PortalModule,
+    SiteModule,
+    KeyConnectorModule,
+    SocialModule,
 
     // -- Phase 2 Organs: Finance, Analytics, Intelligence, Settings --
-    forwardRef(() => FinanceModule),
-    forwardRef(() => ExpensesModule),
-    forwardRef(() => ReportsModule),
-    forwardRef(() => GrowthIntelligenceModule),
-    forwardRef(() => IdentityModule),
-    forwardRef(() => IntegrationHubModule),
-    forwardRef(() => CommandModule),
+    FinanceModule,
+    ExpensesModule,
+    ReportsModule,
+    GrowthIntelligenceModule,
+    IdentityModule,
+    IntegrationHubModule,
+    CommandModule,
 
     // Business events for unified audit trail
     BusinessEventModule,

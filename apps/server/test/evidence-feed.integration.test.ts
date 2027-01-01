@@ -705,6 +705,7 @@ beforeAll(async () => {
       { provide: StoreReadinessService, useValue: {} },
       { provide: PaymentEvidenceService, useValue: {} },
       { provide: DocumentIntelligenceService, useValue: {} },
+      { provide: Symbol.for('KEYFLOWOS.PORT.DOCUMENT_INTELLIGENCE'), useExisting: DocumentIntelligenceService },
       { provide: GoogleDriveService, useValue: {} },
       // W4-TIMELINE-SCOPE: the legacy feed route reads real rows through the
       // real ActivityService; FlowController's other collaborators are stubs

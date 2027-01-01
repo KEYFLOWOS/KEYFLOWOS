@@ -1,14 +1,13 @@
-import { Injectable, Inject, Logger, OnModuleInit } from '@nestjs/common';
+import { Injectable, Inject, Logger, OnModuleInit, Optional } from '@nestjs/common';
 import { ModuleRef } from '@nestjs/core';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { LegacyModulesService } from '../../core/identity/legacy-modules.service';
-import { resolveKeyToolSight } from '../ai/key-tool-sight';
 import {
-  memberlessHandoffOffered,
-  readBusinessContactRoute,
-  withoutFollowUpPromises,
-} from '../ai/memberless-handoff';
+  KEY_TOOL_SIGHT_PORT,
+  getRegisteredKeyToolSightPort,
+  type KeyToolSightPort,
+} from '../../core/ports/ai-governance-and-messaging.port';
 import { InteractionClassifierService } from './interaction-classifier.service';
 import { ProfitTrajectoryService } from './profit-trajectory.service';
 import { ResponseDraftService } from './response-draft.service';
@@ -53,6 +52,7 @@ export class OmnichannelProcessorService implements OnModuleInit {
     @Inject(TriggerDefinitionService) private readonly triggers: TriggerDefinitionService,
     @Inject(CommandService) private readonly commands: CommandService,
     @Inject(ModuleRef) private readonly moduleRef?: ModuleRef,
+    @Optional() @Inject(KEY_TOOL_SIGHT_PORT) private readonly keyToolSight?: KeyToolSightPort,
   ) {}
 
   onModuleInit() {
@@ -381,10 +381,12 @@ export class OmnichannelProcessorService implements OnModuleInit {
    * must not promise human follow-up when the business's tool sight refuses the memberless hand-off.
    */
   private async honestAutoReply(businessId: string, body: string): Promise<string> {
-    const toolSight = await resolveKeyToolSight(this.prisma, businessId, this.toolSightOptions());
-    if (memberlessHandoffOffered(toolSight)) return body;
-    const contactRoute = await readBusinessContactRoute(this.prisma, businessId);
-    return withoutFollowUpPromises(body, contactRoute);
+    const sightPort = this.keyToolSight ?? getRegisteredKeyToolSightPort();
+    if (!sightPort) return body;
+    const toolSight = await sightPort.resolveKeyToolSight(this.prisma, businessId, this.toolSightOptions());
+    if (sightPort.memberlessHandoffOffered(toolSight)) return body;
+    const contactRoute = await sightPort.readBusinessContactRoute(this.prisma, businessId);
+    return sightPort.withoutFollowUpPromises(body, contactRoute);
   }
 
   private toolSightOptions() {

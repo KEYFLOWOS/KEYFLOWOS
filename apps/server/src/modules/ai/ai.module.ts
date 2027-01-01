@@ -4,7 +4,20 @@ import { DOCUMENT_INTELLIGENCE_PORT } from '../../core/ports/document-intelligen
 import {
   AI_OVERSIGHT_PORT,
   AI_MESSAGE_SENDER_PORT,
+  CONNECTOR_INTELLIGENCE_PORT,
+  DEFAULT_TRIGGERS_PORT,
+  FLOW_ORCHESTRATOR_PORT,
+  KEY_TOOL_SIGHT_PORT,
+  registerKeyToolSightPort,
 } from '../../core/ports/ai-governance-and-messaging.port';
+import { FLOW_TOOL_CATALOG_PORT } from '../../core/ports/flow-tool-catalog.port';
+import { FLOW_TOOLS, getToolByName } from './flow-tool-registry';
+import { resolveKeyToolSight } from './key-tool-sight';
+import {
+  memberlessHandoffOffered,
+  readBusinessContactRoute,
+  withoutFollowUpPromises,
+} from './memberless-handoff';
 import { AiController } from './ai.controller';
 import { AiSettingsController } from './ai-settings.controller';
 import { AiSettingsService } from './ai-settings.service';
@@ -107,7 +120,7 @@ import { AiApprovalsService } from './ai-approvals.service';
 
 @Global()
 @Module({
-  imports: [PrismaModule, RedisModule, SubscriptionsModule, forwardRef(() => BlueprintModule), TimelineModule, forwardRef(() => FinanceModule), CommandModule, GoogleDriveModule, TaskAssignmentModule, forwardRef(() => KeyAutonomyModule), forwardRef(() => KeyCortexModule), ExpensesModule, ContractsModule, HelpdeskModule, forwardRef(() => KeyInboxModule), forwardRef(() => CommerceModule), forwardRef(() => WhatsAppModule), McpModule, StructureModule, PayrollModule, StaffPerformanceModule, KeyGenomeModule],
+  imports: [PrismaModule, RedisModule, SubscriptionsModule, forwardRef(() => BlueprintModule), TimelineModule, FinanceModule, CommandModule, GoogleDriveModule, TaskAssignmentModule, forwardRef(() => KeyAutonomyModule), forwardRef(() => KeyCortexModule), ExpensesModule, ContractsModule, HelpdeskModule, KeyInboxModule, forwardRef(() => CommerceModule), forwardRef(() => WhatsAppModule), McpModule, StructureModule, PayrollModule, StaffPerformanceModule, KeyGenomeModule],
   controllers: [AiController, AiSettingsController, OutputTemplateController, AiFlowController, GraphActionsController, AiUsageAdminController, AiIntelligenceController, BlueprintOnboardingController, AiApprovalsController, AgentController, CodeExecutorController],
   providers: [
     AiListener,
@@ -122,6 +135,7 @@ import { AiApprovalsService } from './ai-approvals.service';
     AiUsageAlertSchedulerService,
     OutputTemplateService,
     FlowOrchestratorService,
+    { provide: FLOW_ORCHESTRATOR_PORT, useExisting: FlowOrchestratorService },
     ConversationGenomeExtractorService,
     CodeExecutorService,
     BusinessGraphService,
@@ -155,9 +169,11 @@ import { AiApprovalsService } from './ai-approvals.service';
     AgentStateMachineService,
     PatternDetectorService,
     DefaultTriggersService,
+    { provide: DEFAULT_TRIGGERS_PORT, useExisting: DefaultTriggersService },
     DocumentIntelligenceService,
     { provide: DOCUMENT_INTELLIGENCE_PORT, useExisting: DocumentIntelligenceService },
     ConnectorIntelligenceService,
+    { provide: CONNECTOR_INTELLIGENCE_PORT, useExisting: ConnectorIntelligenceService },
     ConversationalAIService,
     CalendarIntelligenceService,
     UndoService,
@@ -181,6 +197,23 @@ import { AiApprovalsService } from './ai-approvals.service';
     CrossBusinessIntelligenceService,
     KeyAgentConfigService,
     { provide: MODEL_LIFECYCLE_CATALOG_TOKEN, useValue: MODEL_LIFECYCLE_CATALOG },
+    {
+      provide: FLOW_TOOL_CATALOG_PORT,
+      useValue: { tools: FLOW_TOOLS, getToolByName },
+    },
+    {
+      provide: KEY_TOOL_SIGHT_PORT,
+      useFactory: () => {
+        const port = {
+          resolveKeyToolSight,
+          memberlessHandoffOffered,
+          readBusinessContactRoute,
+          withoutFollowUpPromises,
+        };
+        registerKeyToolSightPort(port);
+        return port;
+      },
+    },
   ],
   exports: [
     ModelGatewayService,
@@ -193,6 +226,7 @@ import { AiApprovalsService } from './ai-approvals.service';
     AiUsageAlertSchedulerService,
     OutputTemplateService,
     FlowOrchestratorService,
+    FLOW_ORCHESTRATOR_PORT,
     BusinessGraphService,
     AiOversightService,
     AI_OVERSIGHT_PORT,
@@ -220,9 +254,11 @@ import { AiApprovalsService } from './ai-approvals.service';
     AgentStateMachineService,
     PatternDetectorService,
     DefaultTriggersService,
+    DEFAULT_TRIGGERS_PORT,
     DocumentIntelligenceService,
     DOCUMENT_INTELLIGENCE_PORT,
     ConnectorIntelligenceService,
+    CONNECTOR_INTELLIGENCE_PORT,
     ConversationalAIService,
     CalendarIntelligenceService,
     UndoService,
@@ -243,6 +279,8 @@ import { AiApprovalsService } from './ai-approvals.service';
     TaskRebalancerService,
     ChaserService,
     KeyAgentConfigService,
+    FLOW_TOOL_CATALOG_PORT,
+    KEY_TOOL_SIGHT_PORT,
     LocalMeshProviderService,
   ],
 })

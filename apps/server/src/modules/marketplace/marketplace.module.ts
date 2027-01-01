@@ -1,5 +1,5 @@
 // @keyflow:dormant — UI surface gated by featureFlags (KEY-9 cleanup target).
-import { Module, forwardRef } from '@nestjs/common';
+import { Module } from '@nestjs/common';
 import { MarketplaceController } from './marketplace.controller';
 import { MarketplacePublicController } from './marketplace-public.controller';
 import { MarketplaceService } from './marketplace.service';
@@ -15,7 +15,7 @@ import { FinanceModule } from '../finance/finance.module';
 import { SubscriptionsModule } from '../subscriptions/subscriptions.module';
 
 @Module({
-  imports: [PrismaModule, NotificationsModule, forwardRef(() => CrmModule), ExpensesModule, FinanceModule, SubscriptionsModule],
+  imports: [PrismaModule, NotificationsModule, CrmModule, ExpensesModule, FinanceModule, SubscriptionsModule],
   controllers: [MarketplaceController, MarketplacePublicController],
   providers: [MarketplaceService, QuickSaleService, FulfillmentRoutingService, CommerceIntegrationService, StoreOrderRoutingListener],
   exports: [MarketplaceService, QuickSaleService, FulfillmentRoutingService, CommerceIntegrationService],

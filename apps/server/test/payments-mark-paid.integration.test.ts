@@ -651,6 +651,7 @@ beforeAll(async () => {
       { provide: StoreReadinessService, useValue: {} },
       PaymentEvidenceService,
       { provide: DocumentIntelligenceService, useValue: {} },
+      { provide: Symbol.for('KEYFLOWOS.PORT.DOCUMENT_INTELLIGENCE'), useExisting: DocumentIntelligenceService },
       { provide: GoogleDriveService, useValue: {} },
       // R0-20b: the legacy Stripe route and the Stripe ledger door it hands verified events to.
       PaymentsService,
@@ -658,6 +659,7 @@ beforeAll(async () => {
       // R0-20b review repairs: the storefront settle the door calls (SEC-R020B-1) and the
       // connector event the legacy route emits (CR-R020B-2), both recording stubs.
       { provide: StoreOrderService, useValue: storeOrderStub },
+      { provide: Symbol.for('KEYFLOWOS.PORT.STORE_ORDER'), useExisting: StoreOrderService },
       { provide: StripeConnector, useValue: stripeConnectorStub },
     ],
   }).compile();

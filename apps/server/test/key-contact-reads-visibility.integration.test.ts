@@ -296,6 +296,7 @@ beforeAll(async () => {
       BusinessGuard,
       CrmRateLimitGuard,
       { provide: FlowOrchestratorService, useValue: orchestrator },
+      { provide: Symbol.for('KEYFLOWOS.PORT.FLOW_ORCHESTRATOR'), useExisting: FlowOrchestratorService },
     ],
   }).compile();
 

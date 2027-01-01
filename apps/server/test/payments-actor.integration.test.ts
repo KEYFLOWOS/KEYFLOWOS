@@ -545,6 +545,7 @@ beforeAll(async () => {
       // extraction and the Drive download are the stubs.
       PaymentEvidenceService,
       { provide: DocumentIntelligenceService, useValue: docIntelStub },
+      { provide: Symbol.for('KEYFLOWOS.PORT.DOCUMENT_INTELLIGENCE'), useExisting: DocumentIntelligenceService },
       { provide: GoogleDriveService, useValue: {} },
       // R0-CMF2 (PA-18): the real DriveIntakeOrchestrator over the real
       // CommerceService and InvoiceWorkflowService. The seeded plans carry
@@ -552,6 +553,7 @@ beforeAll(async () => {
       DriveIntakeOrchestrator,
       { provide: Symbol.for('KEYFLOWOS.PORT.DRIVE_INTAKE'), useExisting: DriveIntakeOrchestrator },
       { provide: ConnectorIntelligenceService, useValue: {} },
+      { provide: Symbol.for('KEYFLOWOS.PORT.CONNECTOR_INTELLIGENCE'), useExisting: ConnectorIntelligenceService },
       { provide: CrmCommunicationService, useValue: {} },
       { provide: TransactionalEmailService, useValue: {} },
       { provide: AiOversightService, useValue: { resolveApproval: async () => undefined } },

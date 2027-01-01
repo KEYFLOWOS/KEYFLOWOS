@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+import { Global, Module } from '@nestjs/common';
 import { BLUEPRINT_INTEGRITY_PORT } from '../../core/ports/platform-ports';
 import { PrismaModule } from '../../core/prisma/prisma.module';
 import { TemporalFlowModule } from '../temporal-flow/temporal-flow.module';
@@ -7,6 +7,7 @@ import { BlueprintController } from './blueprint.controller';
 import { BlueprintReaderInterceptor } from './blueprint-reader.interceptor';
 import { BlueprintService } from './blueprint.service';
 
+@Global()
 @Module({
   imports: [PrismaModule, TemporalFlowModule, KeyGenomeModule],
   controllers: [BlueprintController],

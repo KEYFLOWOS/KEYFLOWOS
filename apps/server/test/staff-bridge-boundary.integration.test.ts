@@ -375,7 +375,13 @@ beforeAll(async () => {
   orchestratorChat = { chat: vi.fn(async () => ({ reply: 'stub KEY reply', sessionId: null })), getConversationHistory: vi.fn(async () => []) };
   const bridgeRef = {
     get: (token: unknown) =>
-      token === JobRolePolicyService ? policy : token === AiOversightService ? oversight : token === FlowOrchestratorService ? orchestratorChat : undefined,
+      token === JobRolePolicyService
+        ? policy
+        : token === AiOversightService || token === Symbol.for('KEYFLOWOS.PORT.AI_OVERSIGHT')
+          ? oversight
+          : token === FlowOrchestratorService || token === Symbol.for('KEYFLOWOS.PORT.FLOW_ORCHESTRATOR')
+            ? orchestratorChat
+            : undefined,
   };
   bridge = new StaffChatBridgeService(structure, prisma as any, bridgeRef as any);
   const entityResolution = { resolveContact: vi.fn(async () => ({ contactId: null, matchedOn: 'none', isNew: false, merged: false })) };

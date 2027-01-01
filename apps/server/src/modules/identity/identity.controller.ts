@@ -68,7 +68,7 @@ import { UpdateUserDto } from './dto/update-user.dto';
 import { GenerateFieldDto } from './dto/generate-field.dto';
 import { GenerateProfileDto } from './dto/generate-profile.dto';
 import { BootstrapDto, UserIdentityDataDto } from './dto/bootstrap.dto';
-import { AiUsageService } from '../ai/ai-usage.service';
+import { AI_USAGE_PORT, type AiUsagePort } from '../../core/ports/ai-usage.port';
 import { CurrentUser, AuthenticatedUser } from '../../core/decorators/current-user.decorator';
 import { generateDocumentRecommendations } from './document-guidance.util';
 import { PROFILE_COMPLETENESS_FIELDS, COMPLETENESS_TIERS } from './profile-completeness.constants';
@@ -220,7 +220,7 @@ export class IdentityController {
 
   constructor(
     @Inject(IdentityService) private readonly identity: IdentityService,
-    @Inject(AiUsageService) private readonly aiUsage: AiUsageService,
+    @Inject(AI_USAGE_PORT) private readonly aiUsage: AiUsagePort,
     @Inject(BusinessContextService) private readonly bizContext: BusinessContextService,
     @Inject(IdentitySignupService) private readonly signupSvc: IdentitySignupService,
     @Inject(AuthSecurityService) private readonly authSec: AuthSecurityService,

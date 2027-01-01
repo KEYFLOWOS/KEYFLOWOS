@@ -379,6 +379,7 @@ beforeAll(async () => {
           updateDnaSection: async () => undefined,
         },
       },
+      { provide: Symbol.for('KEYFLOWOS.PORT.BLUEPRINT_INTEGRITY'), useExisting: BlueprintService },
       { provide: BusinessAssetsService, useValue: { list: async () => [] } },
       {
         provide: ConstitutionVersionService,

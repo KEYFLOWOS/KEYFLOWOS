@@ -185,7 +185,11 @@ function collectFlowOrchestratorSymbols(sf: ts.SourceFile): {
   receivers: Set<string>;
   helperMethods: Set<string>;
 } {
-  const typeNames = new Set<string>(['FlowOrchestratorService']);
+  const typeNames = new Set<string>([
+    'FlowOrchestratorService',
+    'FlowOrchestratorPort',
+    'FLOW_ORCHESTRATOR_PORT',
+  ]);
   const receivers = new Set<string>();
   const helperMethods = new Set<string>();
 
@@ -193,7 +197,11 @@ function collectFlowOrchestratorSymbols(sf: ts.SourceFile): {
   const findImports = (node: ts.Node) => {
     if (ts.isImportSpecifier(node)) {
       const imported = node.propertyName ? node.propertyName.text : node.name.text;
-      if (imported === 'FlowOrchestratorService') {
+      if (
+        imported === 'FlowOrchestratorService' ||
+        imported === 'FlowOrchestratorPort' ||
+        imported === 'FLOW_ORCHESTRATOR_PORT'
+      ) {
         typeNames.add(node.name.text);
       }
     }

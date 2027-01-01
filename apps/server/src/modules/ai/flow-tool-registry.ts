@@ -1,4 +1,5 @@
 import { GROWTH_FLOW_TOOLS } from './growth-tools';
+import { registerFlowToolCatalog } from '../../core/ports/flow-tool-catalog.port';
 export type RiskLevel = 'low' | 'medium' | 'high';
 export type RiskTier = 1 | 2 | 3 | 4;
 export type ToolFamily = 'read' | 'draft' | 'organize' | 'execute' | 'crud';
@@ -8283,3 +8284,5 @@ export function getToolCount(): { total: number; byFamily: Record<ToolFamily, nu
     },
   };
 }
+
+registerFlowToolCatalog(FLOW_TOOLS as unknown as readonly import('../../core/ports/flow-tool-catalog.port').FlowToolSummary[]);

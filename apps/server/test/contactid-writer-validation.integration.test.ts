@@ -153,7 +153,9 @@ beforeAll(async () => {
       { provide: TimelineService, useValue: { recordEvent: async () => undefined } },
       { provide: NotificationsService, useValue: { create: async () => undefined } },
       { provide: RealtimeService, useValue: { emit: () => undefined } },
+      { provide: Symbol.for('KEYFLOWOS.PORT.REALTIME'), useExisting: RealtimeService },
       { provide: DocumentIntelligenceService, useValue: { extractFromDocument: async () => null } },
+      { provide: Symbol.for('KEYFLOWOS.PORT.DOCUMENT_INTELLIGENCE'), useExisting: DocumentIntelligenceService },
     ],
   }).compile();
 

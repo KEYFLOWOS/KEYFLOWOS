@@ -354,6 +354,7 @@ beforeAll(async () => {
       BusinessGuard,
       ModuleScopeGuard,
       { provide: BlueprintService, useValue: makeRecorder('BlueprintService') },
+      { provide: Symbol.for('KEYFLOWOS.PORT.BLUEPRINT_INTEGRITY'), useExisting: BlueprintService },
       { provide: BusinessGenesisService, useValue: makeRecorder('BusinessGenesisService') },
       { provide: GenesisMarketStrategyService, useValue: makeRecorder('GenesisMarketStrategyService') },
       { provide: GenomeChatService, useValue: makeRecorder('GenomeChatService') },

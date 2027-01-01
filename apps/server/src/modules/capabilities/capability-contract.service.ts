@@ -1,6 +1,11 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable, Optional } from '@nestjs/common';
 import { resolveV1AppLink } from '@keyflow/shared';
-import { FLOW_TOOLS, type FlowTool } from '../ai/flow-tool-registry';
+import {
+  FLOW_TOOL_CATALOG_PORT,
+  getRegisteredFlowTools,
+  type FlowToolCatalogPort,
+  type FlowToolSummary,
+} from '../../core/ports/flow-tool-catalog.port';
 
 /**
  * Platform Capability Contract (convergence plan §5.2).
@@ -86,13 +91,13 @@ function ownerFor(name: string): string {
   return 'platform';
 }
 
-function executionModeFor(tool: FlowTool): 'SYNC' | 'ASYNC' {
+function executionModeFor(tool: FlowToolSummary): 'SYNC' | 'ASYNC' {
   // Reads and drafts answer inline; anything that mutates the world queues
   // through governance and may complete asynchronously.
   return tool.family === 'read' || tool.family === 'draft' ? 'SYNC' : 'ASYNC';
 }
 
-function idempotencyFor(tool: FlowTool): CapabilityDefinition['idempotency'] {
+function idempotencyFor(tool: FlowToolSummary): CapabilityDefinition['idempotency'] {
   if (tool.family === 'execute' || tool.family === 'crud') return 'REQUIRED';
   if (tool.family === 'organize') return 'SUPPORTED';
   return 'NONE';
@@ -100,13 +105,23 @@ function idempotencyFor(tool: FlowTool): CapabilityDefinition['idempotency'] {
 
 @Injectable()
 export class CapabilityContractService {
-  private readonly definitions: CapabilityDefinition[];
+  private cachedDefinitions: CapabilityDefinition[] | null = null;
 
-  constructor() {
-    this.definitions = FLOW_TOOLS.map((tool) => this.project(tool));
+  constructor(
+    @Optional() @Inject(FLOW_TOOL_CATALOG_PORT) private readonly catalog?: FlowToolCatalogPort,
+  ) {}
+
+  private get definitions(): CapabilityDefinition[] {
+    if (this.cachedDefinitions && this.cachedDefinitions.length > 0) {
+      return this.cachedDefinitions;
+    }
+    const tools = this.catalog?.tools ?? getRegisteredFlowTools();
+    const projected = tools.map((tool) => this.project(tool));
+    if (projected.length > 0) this.cachedDefinitions = projected;
+    return projected;
   }
 
-  private project(tool: FlowTool): CapabilityDefinition {
+  private project(tool: FlowToolSummary): CapabilityDefinition {
     const owner = ownerFor(tool.name);
     const tier = (tool.riskTier ?? (tool.riskLevel === 'high' ? 3 : tool.riskLevel === 'medium' ? 2 : 1)) as CapabilityDefinition['riskTier'];
     return {
@@ -122,8 +137,8 @@ export class CapabilityContractService {
       requiresApproval: tier >= 3,
       executionMode: executionModeFor(tool),
       idempotency: idempotencyFor(tool),
-      family: tool.family,
-      manualEquivalentRoute: resolveV1AppLink(tool.manualEquivalentRoute),
+      family: tool.family ?? 'read',
+      manualEquivalentRoute: resolveV1AppLink(tool.manualEquivalentRoute ?? ''),
       changedEntities: tool.changedEntities ?? [],
     };
   }

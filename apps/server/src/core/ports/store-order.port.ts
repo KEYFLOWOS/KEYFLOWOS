@@ -5,6 +5,33 @@ import type { Prisma } from '@prisma/client';
  */
 export const STORE_ORDER_PORT = Symbol.for('KEYFLOWOS.PORT.STORE_ORDER');
 
+export interface QuickSaleInvoiceSummary {
+  id: string;
+  invoiceNumber: string;
+  status: string;
+  subtotal: number;
+  taxAmount: number;
+  total: number;
+  currency: string;
+  contactId: string;
+}
+
+export interface QuickSalePaymentSummary {
+  id: string;
+  amount: number;
+  currency: string;
+  method: string;
+  status: string;
+  providerPaymentId: string | null;
+}
+
+export interface QuickSaleCommittedResult {
+  order: any;
+  invoice: QuickSaleInvoiceSummary;
+  payment: QuickSalePaymentSummary;
+  receiptToken: string;
+}
+
 export interface StoreOrderPort {
   updatePaymentStatus(
     orderId: string,
@@ -27,6 +54,21 @@ export interface StoreOrderPort {
   ): Promise<{ flipped: boolean }>;
 
   announceProviderRefund(orderId: string, businessId: string, invoiceId: string): Promise<void>;
+
+  assertMemberMayRecordPayments(
+    businessId: string,
+    actorId: string | null | undefined,
+  ): Promise<void>;
+
+  completeCheckout(input: any): Promise<any>;
+
+  refundOrder(
+    orderId: string,
+    businessId: string,
+    input?: any,
+  ): Promise<any>;
+
+  hasCheckoutInvoice(businessId: string, orderNumber: string): Promise<boolean>;
 }
 
 /**

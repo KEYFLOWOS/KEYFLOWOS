@@ -1,7 +1,7 @@
 import { Logger as __KfNfLogger } from '@nestjs/common';
 const __kfNfLogger = new __KfNfLogger('NonFatalError');
 import { Injectable, Logger, Inject, HttpException, HttpStatus } from '@nestjs/common';
-import { AiUsageService } from '../ai/ai-usage.service';
+import { AI_USAGE_PORT, type AiUsagePort } from '../../core/ports/ai-usage.port';
 
 /**
  * W7-AI-SERVICES-503 (the R0-07a rule; COST-LEDGER-001 section 7 item 7): the
@@ -34,7 +34,7 @@ export class CommerceVisionService {
   private readonly logger = new Logger(CommerceVisionService.name);
 
   constructor(
-    @Inject(AiUsageService) private readonly aiUsage: AiUsageService,
+    @Inject(AI_USAGE_PORT) private readonly aiUsage: AiUsagePort,
   ) {}
 
   async extractProductsFromImage(businessId: string, imageBase64: string, businessCurrency?: string): Promise<ExtractedProduct[]> {

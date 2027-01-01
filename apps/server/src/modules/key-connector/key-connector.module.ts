@@ -7,6 +7,8 @@ import { KeyConnectorController } from './key-connector.controller';
 import { ProviderRegistryService } from './providers/provider-registry.service';
 import { HealthCheckService } from './health/health-check.service';
 import { SyncEngineService, SYNC_ENGINE_OPTIONS } from './sync/sync-engine.service';
+import { ExternalObjectMapRepository } from './sync/external-object-map.repository';
+import { SyncAdapterRegistrarService } from './sync/sync-adapter-registrar.service';
 import { AiGatewayService } from './ai-gateway/ai-gateway.service';
 
 /**
@@ -43,9 +45,11 @@ import { AiGatewayService } from './ai-gateway/ai-gateway.service';
     ProviderRegistryService,
     HealthCheckService,
     { provide: SYNC_ENGINE_OPTIONS, useValue: {} },
+    ExternalObjectMapRepository,
     SyncEngineService,
+    SyncAdapterRegistrarService,
     AiGatewayService,
   ],
-  exports: [KeyConnectorService],
+  exports: [KeyConnectorService, SyncEngineService, ExternalObjectMapRepository],
 })
 export class KeyConnectorModule {}

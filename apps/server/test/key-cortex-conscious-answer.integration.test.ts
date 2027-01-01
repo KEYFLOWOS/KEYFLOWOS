@@ -510,6 +510,7 @@ beforeAll(async () => {
       ModuleScopeGuard,
       CrmRateLimitGuard,
       { provide: FlowOrchestratorService, useValue: orchestrator },
+      { provide: Symbol.for('KEYFLOWOS.PORT.FLOW_ORCHESTRATOR'), useExisting: FlowOrchestratorService },
       {
         provide: KeyCortexConversationService,
         useFactory: (prisma: any) => new KeyCortexConversationService(prisma, inMemoryRedis(cache) as any),

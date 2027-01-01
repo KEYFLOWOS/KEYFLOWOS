@@ -115,6 +115,7 @@ const WITHHELD_METRIC_KEYS = [
 const OFF_BOUNDARY = new Set([
   'SiteService',
   'StoreOrderService',
+  'Symbol(KEYFLOWOS.PORT.STORE_ORDER)',
   'PromoCodeService',
   'IntakeService',
   'QualificationService',

@@ -1,8 +1,8 @@
 import { logNonFatalError } from '../../core/observability/non-fatal-error';
-import { Injectable, Logger, NotFoundException } from '@nestjs/common';
+import { Inject, Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { ownStockRows } from '../../core/inventory/inventory-mode';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { AiUsageService } from '../ai/ai-usage.service';
+import { AI_USAGE_PORT, type AiUsagePort } from '../../core/ports/ai-usage.port';
 import { LandedCostEngine } from './landed-cost-engine.service';
 import { MarginAnalysisService } from './margin-analysis.service';
 
@@ -12,7 +12,7 @@ export class CommerceIntelligenceService {
 
   constructor(
     private readonly prisma: PrismaService,
-    private readonly aiUsage: AiUsageService,
+    @Inject(AI_USAGE_PORT) private readonly aiUsage: AiUsagePort,
     private readonly landedCostEngine: LandedCostEngine,
     private readonly marginAnalysis: MarginAnalysisService,
   ) {}

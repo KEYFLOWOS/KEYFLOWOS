@@ -62,3 +62,10 @@ overrides:
     reason: "Consolidated Waves 19-23 (Unified Agent Room Bridge, MFAS Cycle Cuts, Safe-RTS, 100% Server Module Coverage & Live E2E Fixes); 1 squashed commit on main."
     owner: SaCH-PRO
     expires: 2027-02-01
+
+  - branch: feat/wave-11-scc-crush-and-connectors
+    max_commits: 10
+    max_files: 260
+    reason: "Wave 11 NestJS 27-module SCC crush to 7 via Hexagonal DIP ports (plus DIP port aliases across 129 existing test harnesses) and 4 live UH-02 pull adapters."
+    owner: SaCH-PRO
+    expires: 2027-01-15

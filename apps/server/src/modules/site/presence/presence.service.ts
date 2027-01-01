@@ -7,6 +7,12 @@ import { z } from 'zod';
 import { randomBytes } from 'crypto';
 import { PrismaService } from '../../../core/prisma/prisma.service';
 import { isBusinessOwnerMember } from '../../../core/auth/business-owner';
+import {
+  REPLACED_SLUGS_KEY,
+  replacedSlugsOf,
+  draftPayloadFollowingBusinessSlug,
+} from '../../../core/domain/presence-slug';
+export { draftPayloadFollowingBusinessSlug };
 
 // ---------------------------------------------------------------------------
 // Schema — discriminated by section type so each section has typed, runtime-
@@ -225,60 +231,10 @@ function sanitizePayload(input: unknown): PresencePayload {
  * instead of refusing a slug change the member never made. A remembered slug
  * is never put on the draft or on Business.slug for a non-owner.
  */
-const REPLACED_SLUGS_KEY = 'replacedSlugs';
-/** How many replaced slugs a draft remembers (the latest ones). */
-const REPLACED_SLUGS_MAX = 20;
-
-/** The slugs the owner's PATCH replaced, as the stored draft payload remembers them. */
-function replacedSlugsOf(stored: Prisma.JsonValue | null | undefined): string[] {
-  if (!stored || typeof stored !== 'object' || Array.isArray(stored)) return [];
-  const list = (stored as Prisma.JsonObject)[REPLACED_SLUGS_KEY];
-  return Array.isArray(list) ? list.filter((s): s is string => typeof s === 'string') : [];
-}
-
 /** The draft payload to store: the cleaned presence payload and the replaced slugs it remembers (none: no key). */
 function withReplacedSlugs(cleaned: PresencePayload, replaced: string[]): Prisma.InputJsonValue {
   const json = asJson(cleaned) as Prisma.InputJsonObject;
   return (replaced.length ? { ...json, [REPLACED_SLUGS_KEY]: replaced } : json) as Prisma.InputJsonValue;
-}
-
-/**
- * W7-SLUG-PRESENCE-DRAFT (owner ruling D-11, review CR-1): the stored draft
- * payload once the owner's PATCH /identity/businesses/:businessId has moved
- * Business.slug to `businessSlug` (IdentityService.updateBusiness writes it in
- * the PATCH's transaction, under the business row lock and a lock on the draft
- * row). The draft cannot tell a stale slug (the address before the PATCH) from
- * a pending one (saved by the owner, not yet published), and the PATCH is the
- * owner's latest word on the address, so a draft carrying either takes the
- * PATCHed slug: the owner's next publish cannot put an older address back on
- * Business.slug. A slug the presence payload cannot carry (presenceSchema.slug)
- * leaves the draft without one, so the publish keeps the PATCHed Business.slug.
- * Repair SEC-W7SPD-2 / CRR-1: the draft's replaced slug and
- * `previousBusinessSlug` (Business.slug before the PATCH) join the slugs the
- * draft remembers (REPLACED_SLUGS_KEY), so a non-owner's editor still holding
- * one of them keeps saving content. Only the slug and that key change; the rest
- * of the stored payload stays as stored. Undefined when there is nothing to
- * write: the draft carries no slug, or already carries this one.
- */
-export function draftPayloadFollowingBusinessSlug(
-  stored: Prisma.JsonValue | null | undefined,
-  businessSlug: string,
-  previousBusinessSlug?: string | null,
-): Prisma.InputJsonObject | undefined {
-  if (!stored || typeof stored !== 'object' || Array.isArray(stored)) return undefined;
-  const { slug: draftSlug, ...rest } = stored as Prisma.JsonObject;
-  if (typeof draftSlug !== 'string' || draftSlug === businessSlug) return undefined;
-  delete rest[REPLACED_SLUGS_KEY];
-  const replaced = [...replacedSlugsOf(stored), draftSlug, previousBusinessSlug]
-    .filter((s): s is string => typeof s === 'string' && s.length > 0 && s !== businessSlug);
-  // Each slug once, at its latest position; the latest REPLACED_SLUGS_MAX are kept.
-  const remembered = replaced.filter((s, i) => replaced.lastIndexOf(s) === i).slice(-REPLACED_SLUGS_MAX);
-  const carried = presenceSchema.shape.slug.safeParse(businessSlug).success;
-  return {
-    ...rest,
-    ...(carried ? { slug: businessSlug } : {}),
-    [REPLACED_SLUGS_KEY]: remembered,
-  } as Prisma.InputJsonObject;
 }
 
 /** The Prisma client inside an interactive transaction (the shape catalog.service.ts names). */

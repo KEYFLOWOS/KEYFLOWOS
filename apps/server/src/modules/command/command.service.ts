@@ -3,7 +3,11 @@ import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { TimelineService } from '../timeline/timeline.service';
 import { NotificationsService } from '../notifications/notifications.service';
-import { RealtimeService, resolveCommandSourceModules } from '../realtime/realtime.service';
+import {
+  REALTIME_PORT,
+  resolveCommandSourceModulesFallback,
+  type RealtimePort,
+} from '../../core/ports/realtime.port';
 import { contactVisibilityFilter, resolveCrmAccess, type CrmAccess } from '../../core/crm/crm-permissions.helper';
 import { memberModuleLevel } from '../../core/auth/member-module-level';
 import { projectCommandItemForMoneySight, type CommandItemMoneyLike } from './command-money-sight';
@@ -46,6 +50,7 @@ function contactsNamedBy(item: ContactNamingItem): string[] {
 }
 
 function commandRequiredModules(
+  realtime: RealtimePort,
   item: ContactNamingItem & {
     sourceModule?: string | null;
     sourceType?: string | null;
@@ -53,12 +58,15 @@ function commandRequiredModules(
     actionType?: string | null;
   },
 ) {
-  return resolveCommandSourceModules(item.sourceModule, {
+  const opts = {
     sourceType: item.sourceType,
     category: item.category,
     actionType: item.actionType,
     namesContact: contactsNamedBy(item).length > 0,
-  });
+  };
+  return typeof realtime?.resolveCommandSourceModules === 'function'
+    ? realtime.resolveCommandSourceModules(item.sourceModule, opts)
+    : resolveCommandSourceModulesFallback(item.sourceModule, opts);
 }
 
 /** The contacts row `ci` of command_items names, one per column, NULL where a column names none (contactsNamedBy). */
@@ -120,7 +128,7 @@ export class CommandService {
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(TimelineService) private readonly timeline: TimelineService,
     @Inject(NotificationsService) private readonly notifications: NotificationsService,
-    @Inject(RealtimeService) private readonly realtime: RealtimeService,
+    @Inject(REALTIME_PORT) private readonly realtime: RealtimePort,
   ) {}
 
   private async assertContactInBusiness(
@@ -210,7 +218,7 @@ export class CommandService {
       businessId,
       type: 'command.created',
       payload: { id: item.id, title: shown, status: item.status, category: item.category },
-      requiredModules: commandRequiredModules(item),
+      requiredModules: commandRequiredModules(this.realtime, item),
     });
     // Notify for high-priority or approval-required commands
     if (item.requiresApproval || item.priority >= 80 || item.riskTier >= 3) {
@@ -507,7 +515,7 @@ export class CommandService {
       businessId,
       type: 'command.updated',
       payload: { id: updated.id, title: channelTitle(updated), status: updated.status },
-      requiredModules: commandRequiredModules(updated),
+      requiredModules: commandRequiredModules(this.realtime, updated),
     });
 
     const projected = await this.projectItemForActor(businessId, updated, actorUserId);
@@ -691,7 +699,7 @@ export class CommandService {
       businessId,
       type: 'command.completed',
       payload: { id: item.id, title: channelTitle(existing) },
-      requiredModules: commandRequiredModules(existing),
+      requiredModules: commandRequiredModules(this.realtime, existing),
     });
     return this.projectItemForActor(businessId, item, actorUserId);
   }
@@ -721,7 +729,7 @@ export class CommandService {
       businessId,
       type: 'command.assigned',
       payload: { id: item.id, title: channelTitle(existing, item), ownerType, ownerId },
-      requiredModules: [...new Set([...commandRequiredModules(existing), ...commandRequiredModules(item)])],
+      requiredModules: [...new Set([...commandRequiredModules(this.realtime, existing), ...commandRequiredModules(this.realtime, item)])],
     });
     return this.projectItemForActor(businessId, item, actorUserId);
   }
@@ -843,7 +851,7 @@ export class CommandService {
       businessId,
       type: 'command.bulk_completed',
       payload: { count, ids },
-      requiredModules: [...new Set(existing.flatMap((it) => commandRequiredModules(it)))],
+      requiredModules: [...new Set(existing.flatMap((it) => commandRequiredModules(this.realtime, it)))],
     });
     return { count };
   }
@@ -881,7 +889,7 @@ export class CommandService {
       businessId,
       type: 'command.bulk_dismissed',
       payload: { count, ids },
-      requiredModules: [...new Set(existing.flatMap((it) => commandRequiredModules(it)))],
+      requiredModules: [...new Set(existing.flatMap((it) => commandRequiredModules(this.realtime, it)))],
     });
     return { count };
   }

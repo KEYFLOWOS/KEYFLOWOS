@@ -153,6 +153,7 @@ describe('GenomeDocumentPackService', () => {
             calculateGenomeIntegrity: async () => mockGenome,
           },
         },
+        { provide: Symbol.for('KEYFLOWOS.PORT.BLUEPRINT_INTEGRITY'), useExisting: BlueprintService },
       ],
     }).compile();
 

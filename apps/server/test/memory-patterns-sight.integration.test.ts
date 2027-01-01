@@ -362,6 +362,7 @@ beforeAll(async () => {
       TeamAuditInterceptor,
       { provide: EventEmitter2, useValue: new EventEmitter2() },
       { provide: FlowOrchestratorService, useValue: orchestrator },
+      { provide: Symbol.for('KEYFLOWOS.PORT.FLOW_ORCHESTRATOR'), useExisting: FlowOrchestratorService },
     ],
   }).compile();
   http = testing.createNestApplication();

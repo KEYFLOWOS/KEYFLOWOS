@@ -1,7 +1,6 @@
-import { Module, forwardRef } from '@nestjs/common';
+import { Module } from '@nestjs/common';
 import { PrismaModule } from '../../core/prisma/prisma.module';
 import { STORE_ORDER_PORT } from '../../core/ports/store-order.port';
-import { AiModule } from '../ai/ai.module';
 import { PaymentsModule } from '../payments/payments.module';
 import { NotificationsModule } from '../notifications/notifications.module';
 import { CrmModule } from '../crm/crm.module';
@@ -32,7 +31,6 @@ import { ExternalWebsiteImporterService } from './external-website-importer.serv
 @Module({
   imports: [
     PrismaModule,
-    AiModule,
     SubscriptionsModule,
     PaymentsModule,
     NotificationsModule,
@@ -40,7 +38,7 @@ import { ExternalWebsiteImporterService } from './external-website-importer.serv
     CommerceModule,
     CatalogModule,
     FinanceModule,
-    forwardRef(() => PublicEventsModule),
+    PublicEventsModule,
   ],
   controllers: [SiteController, PresenceController],
   providers: [SiteService, BrandSiteSetupService, CustomDomainService, ExternalWebsiteImporterService, StoreOrderService, { provide: STORE_ORDER_PORT, useExisting: StoreOrderService }, PromoCodeService, IntakeService, QualificationService, StorefrontConversionService, StorefrontConversionScheduler, PresenceService, PresenceOverviewService, StorefrontIntelligenceService, StorefrontIntelligenceScheduler, CustomerReferralService, CaseStudyService],

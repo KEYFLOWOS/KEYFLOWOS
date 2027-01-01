@@ -221,6 +221,7 @@ beforeAll(async () => {
       { provide: EventEmitter2, useValue: eventStub },
       { provide: TimelineService, useValue: { recordEvent: async () => null } },
       { provide: DocumentIntelligenceService, useValue: {} },
+      { provide: Symbol.for('KEYFLOWOS.PORT.DOCUMENT_INTELLIGENCE'), useExisting: DocumentIntelligenceService },
     ],
   }).compile();
 

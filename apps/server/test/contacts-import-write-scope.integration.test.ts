@@ -423,6 +423,7 @@ beforeAll(async () => {
       EntityResolutionService,
       CrmGoogleService,
       { provide: AiUsageService, useValue: { trackVision } },
+      { provide: Symbol.for('KEYFLOWOS.PORT.AI_USAGE'), useExisting: AiUsageService },
       { provide: EventEmitter2, useValue: new EventEmitter2() },
       // CrmTimelineService's side channels: the unified activity ledger,
       // evidence and task assignment. The ContactEvent row itself is real.

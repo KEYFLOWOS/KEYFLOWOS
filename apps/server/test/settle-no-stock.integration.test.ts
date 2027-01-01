@@ -257,6 +257,7 @@ beforeAll(async () => {
       RevenueAttributionService,
       InventoryRiskService,
       StoreOrderService,
+      { provide: Symbol.for('KEYFLOWOS.PORT.STORE_ORDER'), useExisting: StoreOrderService },
       FulfillmentRoutingService,
       StoreOrderRoutingListener,
       LandedCostEngine,
@@ -276,6 +277,7 @@ beforeAll(async () => {
       { provide: TransactionalEmailService, useValue: emailSpy },
       { provide: CommerceIntegrationService, useValue: {} },
       { provide: AiUsageService, useValue: aiUsageSpy },
+      { provide: Symbol.for('KEYFLOWOS.PORT.AI_USAGE'), useExisting: AiUsageService },
     ],
   }).compile();
 

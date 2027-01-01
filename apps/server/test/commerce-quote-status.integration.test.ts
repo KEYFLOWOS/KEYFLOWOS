@@ -342,6 +342,7 @@ beforeAll(async () => {
     providers: [
       CommerceAiService,
       { provide: AiUsageService, useValue: {} },
+      { provide: Symbol.for('KEYFLOWOS.PORT.AI_USAGE'), useExisting: AiUsageService },
       PrismaService,
       AuthGuard,
       BusinessGuard,

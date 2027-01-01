@@ -304,9 +304,11 @@ beforeAll(async () => {
           getBlueprint: async (businessId: string) => blueprintOf(businessId),
         },
       },
+      { provide: Symbol.for('KEYFLOWOS.PORT.BLUEPRINT_INTEGRITY'), useExisting: BlueprintService },
       // Not on the answers or apply path (no model call, no generated documents).
       { provide: ModelGatewayService, useValue: {} },
       { provide: AiUsageService, useValue: {} },
+      { provide: Symbol.for('KEYFLOWOS.PORT.AI_USAGE'), useExisting: AiUsageService },
       { provide: GenesisActionPlanBuilder, useValue: {} },
       { provide: GenesisDocumentPackService, useValue: {} },
       { provide: GenesisRiskRegisterService, useValue: {} },

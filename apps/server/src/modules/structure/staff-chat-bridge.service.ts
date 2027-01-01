@@ -1,8 +1,12 @@
 import { Injectable, Logger, Inject } from '@nestjs/common';
 import { ModuleRef } from '@nestjs/core';
 import { StructureService } from './structure.service';
-import { FlowOrchestratorService } from '../ai/flow-orchestrator.service';
-import { AiOversightService } from '../ai/ai-oversight.service';
+import {
+  AI_OVERSIGHT_PORT,
+  FLOW_ORCHESTRATOR_PORT,
+  type AiOversightPort,
+  type FlowOrchestratorPort,
+} from '../../core/ports/ai-governance-and-messaging.port';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { JobRolePolicyService } from './job-role-policy.service';
 
@@ -38,7 +42,7 @@ export class StaffChatBridgeService {
   ) {}
 
   private getFlowOrchestrator() {
-    return this.moduleRef.get(FlowOrchestratorService, { strict: false });
+    return this.moduleRef.get<FlowOrchestratorPort>(FLOW_ORCHESTRATOR_PORT, { strict: false });
   }
 
   private getJobRolePolicy() {
@@ -46,7 +50,7 @@ export class StaffChatBridgeService {
   }
 
   private getOversight() {
-    return this.moduleRef.get(AiOversightService, { strict: false });
+    return this.moduleRef.get<AiOversightPort>(AI_OVERSIGHT_PORT, { strict: false });
   }
 
   /** Simple, deliberately conservative yes/no parse — anything else is ambiguous. */

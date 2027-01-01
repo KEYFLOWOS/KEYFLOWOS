@@ -191,6 +191,7 @@ beforeAll(async () => {
       { provide: APP_INTERCEPTOR, useClass: TenantInterceptor },
       // Not on the seed-demo path: no AI, catalog or wizard-state call.
       { provide: AiUsageService, useValue: {} },
+      { provide: Symbol.for('KEYFLOWOS.PORT.AI_USAGE'), useExisting: AiUsageService },
       { provide: CatalogService, useValue: {} },
       { provide: OnboardingStateService, useValue: {} },
       // Completion reads the blueprint for its genome recommendation (advice;
@@ -203,6 +204,7 @@ beforeAll(async () => {
           getBlueprint: async () => null,
         },
       },
+      { provide: Symbol.for('KEYFLOWOS.PORT.BLUEPRINT_INTEGRITY'), useExisting: BlueprintService },
     ],
   }).compile();
 

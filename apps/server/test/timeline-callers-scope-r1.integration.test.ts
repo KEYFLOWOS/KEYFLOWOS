@@ -139,6 +139,7 @@ beforeAll(async () => {
           calculateGenomeIntegrity: async () => ({ genomeIntegrity: 80, threePillarMinimumMet: true }),
         },
       },
+      { provide: Symbol.for('KEYFLOWOS.PORT.BLUEPRINT_INTEGRITY'), useExisting: BlueprintService },
     ],
   }).compile();
 

@@ -94,6 +94,7 @@ describe('Auth callback -> /identity/bootstrap (server middleware path)', () => 
         { provide: IdentitySignupService, useValue: {} },
         { provide: BusinessContextService, useValue: {} },
         { provide: AiUsageService, useValue: {} },
+        { provide: Symbol.for('KEYFLOWOS.PORT.AI_USAGE'), useExisting: AiUsageService },
         { provide: AuthSecurityService, useValue: { enforce: vi.fn(async () => undefined), audit: vi.fn(async () => undefined) } },
         // Added when IdentityController gained password recovery; these suites
         // do not exercise it, but Nest still has to resolve it.

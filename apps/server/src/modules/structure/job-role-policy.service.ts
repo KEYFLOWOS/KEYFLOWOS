@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import type { JobRole, Membership, User } from '@prisma/client';
-import { FLOW_TOOLS } from '../ai/flow-tool-registry';
+import { getRegisteredFlowTools } from '../../core/ports/flow-tool-catalog.port';
 import { defaultCrmAccessForLevel } from '../crm/crm-permissions.helper';
 import {
   CANONICAL_MODULES,
@@ -693,7 +693,7 @@ function boundBy(position: JobRoleEnvelope, holder: JobRoleEnvelope): JobRoleEnv
   return {
     jobRoleId: position.jobRoleId,
     jobRoleName: position.jobRoleName,
-    approvedTools: FLOW_TOOLS.filter(
+    approvedTools: getRegisteredFlowTools().filter(
       (t) => passesEnvelope(position, t.name, t.riskTier) && passesEnvelope(holder, t.name, t.riskTier),
     ).map((t) => t.name),
     blockedTools: [],
@@ -747,7 +747,7 @@ export class JobRolePolicyService {
     const approved = [...new Set(grants.flatMap((g) => g.patterns))];
     // Per-grant cap: a registry tool some pattern lists but no single grant covers at its
     // tier and route level is blocked, whatever the strongest key in the map is.
-    const blocked = FLOW_TOOLS.filter(
+    const blocked = getRegisteredFlowTools().filter(
       (t) => matches(approved, t.name) && !grants.some((g) => covers(g, t.name, t.riskTier)),
     ).map((t) => t.name);
 

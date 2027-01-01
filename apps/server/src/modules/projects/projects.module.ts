@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+import { Global, Module } from '@nestjs/common';
 import { PROJECTS_PORT } from '../../core/ports/platform-ports';
 import { ProjectsController } from './projects.controller';
 import { ProjectsService } from './projects.service';
@@ -12,6 +12,7 @@ import { EvidenceModule } from '../evidence/evidence.module';
 import { AiModule } from '../ai/ai.module';
 import { BlueprintModule } from '../blueprint/blueprint.module';
 
+@Global()
 @Module({
   imports: [TimelineModule, TaskAssignmentModule, EvidenceModule, AiModule, BlueprintModule],
   controllers: [ProjectsController],

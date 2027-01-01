@@ -734,6 +734,7 @@ beforeAll(async () => {
       { provide: StoreReadinessService, useValue: {} },
       PaymentEvidenceService,
       { provide: DocumentIntelligenceService, useValue: {} },
+      { provide: Symbol.for('KEYFLOWOS.PORT.DOCUMENT_INTELLIGENCE'), useExisting: DocumentIntelligenceService },
       { provide: GoogleDriveService, useValue: {} },
     ],
   }).compile();
@@ -821,6 +822,7 @@ beforeAll(async () => {
       { provide: TimelineService, useValue: { recordEvent: async () => null } },
       { provide: NotificationsService, useValue: { create: async () => null } },
       { provide: RealtimeService, useValue: { emit: () => undefined } },
+      { provide: Symbol.for('KEYFLOWOS.PORT.REALTIME'), useExisting: RealtimeService },
     ],
   }).compile();
   osApp = osRef.createNestApplication();

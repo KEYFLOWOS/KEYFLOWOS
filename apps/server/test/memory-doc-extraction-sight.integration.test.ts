@@ -404,6 +404,7 @@ beforeAll(async () => {
       TeamAuditInterceptor,
       { provide: EventEmitter2, useValue: new EventEmitter2() },
       { provide: FlowOrchestratorService, useValue: orchestrator },
+      { provide: Symbol.for('KEYFLOWOS.PORT.FLOW_ORCHESTRATOR'), useExisting: FlowOrchestratorService },
       { provide: AiMemoryService, useValue: memory },
       { provide: ProfileIntelligenceService, useValue: profile },
       { provide: SemanticMemoryService, useValue: semantic },

@@ -161,8 +161,10 @@ beforeAll(async () => {
       BusinessGuard,
       { provide: PrismaService, useValue: prismaMock },
       { provide: BlueprintService, useValue: blueprintMock },
+      { provide: Symbol.for('KEYFLOWOS.PORT.BLUEPRINT_INTEGRITY'), useExisting: BlueprintService },
       { provide: ModelGatewayService, useValue: {} },
       { provide: AiUsageService, useValue: aiUsageMock },
+      { provide: Symbol.for('KEYFLOWOS.PORT.AI_USAGE'), useExisting: AiUsageService },
     ],
   }).compile();
 

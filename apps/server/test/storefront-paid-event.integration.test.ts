@@ -560,6 +560,7 @@ beforeAll(async () => {
     providers: [
       PrismaService,
       StoreOrderService,
+      { provide: Symbol.for('KEYFLOWOS.PORT.STORE_ORDER'), useExisting: StoreOrderService },
       CommerceIntegrationService,
       workflowMod.InvoiceWorkflowService,
       RevenueAttributionService,
@@ -3619,6 +3620,7 @@ describe('V1-18 storefront paid-event integrity (real database, real event bus)'
           HoneypotGuard,
           { provide: REDIS_CLIENT, useValue: redis },
           { provide: StoreOrderService, useValue: storeOrders },
+          { provide: Symbol.for('KEYFLOWOS.PORT.STORE_ORDER'), useExisting: StoreOrderService },
           { provide: SiteService, useValue: stub },
           { provide: PromoCodeService, useValue: stub },
           { provide: IntakeService, useValue: stub },

@@ -108,7 +108,7 @@ export class DelegationLoopService implements OnModuleInit, OnModuleDestroy {
     // AiOversightService is provided by AiModule, but the class reference is
     // undefined here at decoration time — autopilot and ai import each other.
     // @Inject(X) with X undefined fails exactly like no decorator at all.
-    @Inject(forwardRef(() => AiOversightService)) @Inject(forwardRef(() => AiOversightService)) private readonly governance: AiOversightService,
+    @Inject(AiOversightService) private readonly governance: AiOversightService,
     @Inject(AiMemoryService) private readonly memory: AiMemoryService,
     @Inject(AiExecutionLogService) private readonly executionLog: AiExecutionLogService,
     @Inject(TransactionalEmailService) private readonly emailService: TransactionalEmailService,

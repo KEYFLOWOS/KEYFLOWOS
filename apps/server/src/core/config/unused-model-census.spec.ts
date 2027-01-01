@@ -6,8 +6,8 @@
  * `apps/`, `packages/`, or `scripts/` reads or writes.
  *
  * Snapshot header (updated only when models shrink from this list):
- *   - Date:  2026-12-31
- *   - Count: 18
+ *   - Date:  2027-01-01
+ *   - Count: 17
  *   - Total schema models at snapshot: 442
  *
  * What counts as "used" (to eliminate false positives):
@@ -54,8 +54,8 @@ export interface UnusedModelEntry {
   readonly disposition: string;
 }
 
-export const COMMITTED_UNUSED_MODELS_DATE = '2026-12-31';
-export const COMMITTED_UNUSED_MODELS_COUNT = 18;
+export const COMMITTED_UNUSED_MODELS_DATE = '2027-01-01';
+export const COMMITTED_UNUSED_MODELS_COUNT = 17;
 export const COMMITTED_UNUSED_MODELS: readonly UnusedModelEntry[] = [
   {
     model: 'AiApprovalRequest',
@@ -90,12 +90,6 @@ export const COMMITTED_UNUSED_MODELS: readonly UnusedModelEntry[] = [
   {
     model: 'BusinessInitiative',
     table: 'business_initiatives',
-    recordedAt: '2026-11-27',
-    disposition: 'unreviewed',
-  },
-  {
-    model: 'ExternalObjectMap',
-    table: 'external_object_maps',
     recordedAt: '2026-11-27',
     disposition: 'unreviewed',
   },

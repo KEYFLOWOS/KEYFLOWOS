@@ -469,7 +469,9 @@ beforeAll(async () => {
         },
       },
       { provide: AiOversightService, useValue: governance },
+      { provide: Symbol.for('KEYFLOWOS.PORT.AI_OVERSIGHT'), useExisting: AiOversightService },
       { provide: FlowOrchestratorService, useValue: orchestrator },
+      { provide: Symbol.for('KEYFLOWOS.PORT.FLOW_ORCHESTRATOR'), useExisting: FlowOrchestratorService },
       AiExecutionLogService,
       { provide: WorkspaceRecommendationsService, useValue: {} },
       AiApprovalsService,
@@ -485,9 +487,11 @@ beforeAll(async () => {
       { provide: BusinessEventService, useValue: { emit: async (e: any) => void businessEvents.push(e), getTimeline: async () => [] } },
       { provide: BUSINESS_EVENT_PORT, useExisting: BusinessEventService },
       AutopilotService,
+      { provide: Symbol.for('KEYFLOWOS.PORT.AUTOPILOT'), useExisting: AutopilotService },
       { provide: CrmTimelineService, useValue: { logEvent: async (...args: any[]) => void timelineEvents.push(args) } },
       { provide: AutopilotAiService, useValue: {} },
       { provide: DelegationLoopService, useValue: {} },
+      { provide: Symbol.for('KEYFLOWOS.PORT.DELEGATION_LOOP'), useExisting: DelegationLoopService },
     ],
   }).overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
 

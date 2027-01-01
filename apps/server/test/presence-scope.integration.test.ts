@@ -162,6 +162,7 @@ beforeAll(async () => {
       { provide: StorefrontIntelligenceService, useValue: {} },
       { provide: RevenueActionService, useValue: {} },
       { provide: StoreOrderService, useValue: {} },
+      { provide: Symbol.for('KEYFLOWOS.PORT.STORE_ORDER'), useExisting: StoreOrderService },
       { provide: REDIS_CLIENT, useValue: {} },
       { provide: APP_INTERCEPTOR, useClass: TenantInterceptor },
     ],

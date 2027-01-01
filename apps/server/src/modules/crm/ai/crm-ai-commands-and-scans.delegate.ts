@@ -2,7 +2,7 @@ import { Logger } from '@nestjs/common';
 import { OPEN_RECEIVABLE_STATUS_LIST } from '../../commerce/commerce-stats.service';
 import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../../core/prisma/prisma.service';
-import { AiUsageService } from '../../ai/ai-usage.service';
+import type { AiUsagePort } from '../../../core/ports/ai-usage.port';
 import { fenceUntrusted, withUntrustedContentRule } from '../../../core/ai/untrusted-content';
 import { CrmSequenceService } from '../crm-sequence.service';
 import { CrmListsService } from '../crm-lists.service';
@@ -19,7 +19,7 @@ import { BULK_STATUS_BATCH, type ContactScope } from '../crm-ai.service';
 export interface CrmAiCommandsAndScansHost {
   readonly logger: Logger;
   readonly prisma: PrismaService;
-  readonly aiUsage: AiUsageService;
+  readonly aiUsage: AiUsagePort;
   readonly sequences: CrmSequenceService;
   readonly lists: CrmListsService;
   readonly timeline: CrmTimelineService;

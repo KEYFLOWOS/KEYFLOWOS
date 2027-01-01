@@ -1012,6 +1012,7 @@ describe('W10-ADVISOR-TIMELINE (D-63): the AI advisor chat reads only the timeli
               },
             },
           },
+          { provide: Symbol.for('KEYFLOWOS.PORT.AI_USAGE'), useExisting: AiUsageService },
           { provide: StrategicIntelligenceService, useValue: {} },
           {
             provide: BlueprintService,
@@ -1028,6 +1029,7 @@ describe('W10-ADVISOR-TIMELINE (D-63): the AI advisor chat reads only the timeli
               }),
             },
           },
+          { provide: Symbol.for('KEYFLOWOS.PORT.BLUEPRINT_INTEGRITY'), useExisting: BlueprintService },
         ],
       })
         .useMocker(() => ({}))
@@ -1277,8 +1279,10 @@ describe('W11-AI-CASHFLOW-REVENUE (D-57, D-100): the AI cash-flow forecast needs
               },
             },
           },
+          { provide: Symbol.for('KEYFLOWOS.PORT.AI_USAGE'), useExisting: AiUsageService },
           { provide: StrategicIntelligenceService, useValue: {} },
           { provide: BlueprintService, useValue: {} },
+          { provide: Symbol.for('KEYFLOWOS.PORT.BLUEPRINT_INTEGRITY'), useExisting: BlueprintService },
         ],
       })
         .useMocker(() => ({}))
@@ -1467,8 +1471,10 @@ describe('W11-AI-SIMULATE-VIEWER (D-63, D-100): the AI simulation reads only wha
               },
             },
           },
+          { provide: Symbol.for('KEYFLOWOS.PORT.AI_USAGE'), useExisting: AiUsageService },
           { provide: StrategicIntelligenceService, useValue: {} },
           { provide: BlueprintService, useValue: {} },
+          { provide: Symbol.for('KEYFLOWOS.PORT.BLUEPRINT_INTEGRITY'), useExisting: BlueprintService },
         ],
       })
         .useMocker(() => ({}))
@@ -1959,6 +1965,7 @@ describe('W6-BRIEFINGS-SCOPE (D-63): the end-of-day and daily briefings follow t
           { provide: EventEmitter2, useValue: { emit: (name: string, payload: any) => { emitted.push({ name, payload }); return true; } } },
           MorningBriefingService,
           { provide: AiOversightService, useValue: { getToolTier: (tool: string) => AiOversightService.prototype.getToolTier.call({}, tool) } },
+          { provide: Symbol.for('KEYFLOWOS.PORT.AI_OVERSIGHT'), useExisting: AiOversightService },
           { provide: WorkloadAggregatorService, useValue: { getWorkloadForBusiness: async () => ({ overloaded: [], underutilized: [] }) } },
         ],
       })
@@ -2376,6 +2383,7 @@ describe('W7-BRIEFINGS-REST (D-63, D-73): the advisor, weekly and revenue-intell
               },
             },
           },
+          { provide: Symbol.for('KEYFLOWOS.PORT.AI_USAGE'), useExisting: AiUsageService },
           { provide: StrategicIntelligenceService, useValue: { getStrategicDashboard: async () => STRATEGIC } },
           {
             provide: SlowPayerDetector,
@@ -2967,6 +2975,7 @@ describe('W8-REVENUE-ACTIONS-SCOPE (D-63): the revenue-actions routes and the st
           { provide: EventEmitter2, useValue: { emit: () => true } },
           { provide: ModelGatewayService, useValue: {} },
           { provide: AiUsageService, useValue: {} },
+          { provide: Symbol.for('KEYFLOWOS.PORT.AI_USAGE'), useExisting: AiUsageService },
           { provide: TransactionalEmailService, useValue: {} },
         ],
       })

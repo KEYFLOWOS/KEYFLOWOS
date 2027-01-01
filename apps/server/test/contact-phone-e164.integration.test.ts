@@ -359,6 +359,7 @@ beforeAll(async () => {
       { provide: CrmDuplicateDetectionService, useValue: {} },
       // CSV only: the vision model is never reached.
       { provide: AiUsageService, useValue: {} },
+      { provide: Symbol.for('KEYFLOWOS.PORT.AI_USAGE'), useExisting: AiUsageService },
       { provide: EventEmitter2, useValue: new EventEmitter2() },
       // Side channels off the contact write; the claims here are the rows.
       { provide: CrmTimelineService, useValue: { logEvent: async () => undefined, logContactEvent: async () => undefined } },
@@ -395,6 +396,7 @@ beforeAll(async () => {
       },
       { provide: SiteService, useValue: {} },
       { provide: StoreOrderService, useValue: {} },
+      { provide: Symbol.for('KEYFLOWOS.PORT.STORE_ORDER'), useExisting: StoreOrderService },
       { provide: PromoCodeService, useValue: {} },
       { provide: QualificationService, useValue: {} },
       { provide: CustomerReferralService, useValue: {} },
