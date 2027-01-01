@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Plus, Trash2, Link2, Eye, EyeOff } from "lucide-react";
 import { listPortalAccess, createPortalAccess, revokePortalAccess } from "@/lib/portal";
@@ -70,7 +70,7 @@ export default function PortalPage() {
     });
   const setContactId = (value: string) => setForm((f) => (f ? { ...f, contactId: value } : f));
 
-  async function loadData() {
+  const loadData = useCallback(async () => {
     const askedFor = businessId;
     if (!askedFor || currentBusiness.current !== askedFor) return;
     const read = ++latestRead.current;
@@ -84,12 +84,12 @@ export default function PortalPage() {
         : { businessId: askedFor, list: [], error: res.status === 403 ? "refused" : "failed", readAt: Date.now() },
     );
     setPending(null);
-  }
+  }, [businessId]);
 
   useEffect(() => {
     if (!businessId) return;
     queueMicrotask(loadData);
-  }, [businessId]);
+  }, [businessId, loadData]);
 
   async function handleCreate() {
     if (!businessId || !contactId || !openForm) return;

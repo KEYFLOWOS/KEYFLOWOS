@@ -32,7 +32,7 @@ export const JURISDICTION_PROFILES: Record<JurisdictionCode, JurisdictionProfile
     taxIdLabel: "BIR File Number & NIS Employer Number",
     indirectTaxLabel: "VAT (12.5%)",
     indirectTaxRateBps: 1250,
-    indirectTaxThresholdCents: 60_000_000, // TT$600,000
+    indirectTaxThresholdCents: 60_000_000, // TTD 600,000
     estimatedIncomeTaxReserveBps: 2500,
   },
   US: {

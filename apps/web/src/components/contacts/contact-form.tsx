@@ -4,7 +4,7 @@ import { useState, useEffect, useMemo, useRef } from "react";
 import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
 import { useOverlayLayer } from "@/components/ui/overlay-stack";
-import { useForm, useFieldArray, Controller } from "react-hook-form";
+import { useForm, useFieldArray, useWatch, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { X, User, Mail, Phone, Building2, Tag, Briefcase, MessageSquare, FileText, MapPin, ChevronDown, Shield, Linkedin, Instagram, Twitter, Link2, CalendarClock, Plus, Trash2, Users, Heart, Zap } from "lucide-react";
 import { useUnsavedChanges } from "@/hooks/use-unsaved-changes";
@@ -17,6 +17,49 @@ import { NO_RESERVED_KEYS, contactFormSchemaFor, FieldError, SectionHeader, STAT
 
 export type { CustomFieldEntry, ContactFormData, ContactFormRefusal, ContactFormAccepted } from "./contact-form-schema";
 
+const DEFAULT_CONTACT_FORM_VALUES: ContactFormData = {
+  firstName: "",
+  lastName: "",
+  email: "",
+  phone: "",
+  status: "LEAD",
+  source: "",
+  tags: "",
+  companyName: "",
+  jobTitle: "",
+  preferredChannel: "WhatsApp",
+  lifecycleStage: "",
+  initialNote: "",
+  addressLine1: "",
+  city: "",
+  country: "Trinidad",
+  department: "",
+  industry: "",
+  segment: "",
+  secondaryEmail: "",
+  secondaryPhone: "",
+  whatsappNumber: "",
+  displayName: "",
+  language: "",
+  addressLine2: "",
+  state: "",
+  postalCode: "",
+  timezone: "",
+  marketingOptIn: false,
+  doNotContact: false,
+  notesInternal: "",
+  ageGroup: "",
+  birthday: "",
+  relationshipType: "",
+  priority: "",
+  linkedinUrl: "",
+  instagramUrl: "",
+  twitterUrl: "",
+  referredBy: "",
+  nextScheduledInteraction: "",
+  customFields: [],
+};
+
 function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialCustomFieldValues, checkDuplicates, businessId, reservedCustomKeys = NO_RESERVED_KEYS, defaultQuickMode }: ContactFormProps) {
   const isEditing = !!initialValues;
   const isMobile = useIsMobile();
@@ -26,49 +69,7 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
   const isQuickMode = !isEditing && (quickModeChoice ?? isMobile);
   const modalRef = useRef<HTMLDivElement>(null);
   const [customFieldValues, setCustomFieldValues] = useState<Record<string, unknown>>(initialCustomFieldValues ?? {});
-
-  const defaults: ContactFormData = {
-    firstName: "",
-    lastName: "",
-    email: "",
-    phone: "",
-    status: "LEAD",
-    source: "",
-    tags: "",
-    companyName: "",
-    jobTitle: "",
-    preferredChannel: "WhatsApp",
-    lifecycleStage: "",
-    initialNote: "",
-    addressLine1: "",
-    city: "",
-    country: "Trinidad",
-    department: "",
-    industry: "",
-    segment: "",
-    secondaryEmail: "",
-    secondaryPhone: "",
-    whatsappNumber: "",
-    displayName: "",
-    language: "",
-    addressLine2: "",
-    state: "",
-    postalCode: "",
-    timezone: "",
-    marketingOptIn: false,
-    doNotContact: false,
-    notesInternal: "",
-    ageGroup: "",
-    birthday: "",
-    relationshipType: "",
-    priority: "",
-    linkedinUrl: "",
-    instagramUrl: "",
-    twitterUrl: "",
-    referredBy: "",
-    nextScheduledInteraction: "",
-    customFields: [],
-  };
+  const defaults = DEFAULT_CONTACT_FORM_VALUES;
 
   // On an edit the email boxes are plain text boxes (with the email keyboard): a type="email" box makes the browser
   // itself refuse the whole save, with its own bubble, for a stored address its syntax check does not take (a quoted
@@ -97,7 +98,7 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
     register,
     handleSubmit: rhfHandleSubmit,
     control,
-    watch,
+    getValues,
     setValue,
     reset,
     formState: { errors, isDirty },
@@ -106,8 +107,8 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
     defaultValues: defaults,
   });
 
-  const phoneValue = watch("phone");
-  const whatsappValue = watch("whatsappNumber");
+  const phoneValue = useWatch({ control, name: "phone" });
+  const whatsappValue = useWatch({ control, name: "whatsappNumber" });
 
   const { fields, append, remove } = useFieldArray({ control, name: "customFields" });
 
@@ -135,7 +136,7 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
   // Sync initialValues when they change (edit mode)
   useEffect(() => {
     reset({
-      ...defaults,
+      ...DEFAULT_CONTACT_FORM_VALUES,
       ...Object.fromEntries(Object.entries(initialValues || {}).filter(([, v]) => v !== undefined && v !== null)),
     });
   }, [initialValues, reset]);
@@ -241,7 +242,7 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
   const confirmDuplicateSubmit = async () => {
     setPendingSubmit(true);
     try {
-      const data = watch();
+      const data = getValues();
       await doSubmit(data);
     } finally {
       setPendingSubmit(false);
@@ -292,7 +293,7 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
 
   useOverlayLayer(true, modalRef, handleCancel);
 
-  const firstName = watch("firstName");
+  const firstName = useWatch({ control, name: "firstName" });
   const hasErrors = Object.keys(errors).length > 0;
 
   return (
@@ -367,7 +368,9 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
         </div>
 
         <form
-          onSubmit={rhfHandleSubmit(onFormSubmit)}
+          onSubmit={(e) => {
+            void rhfHandleSubmit(onFormSubmit)(e);
+          }}
           className="p-5 space-y-3 overflow-y-auto flex-1 min-h-0"
         >
           {isQuickMode ? (

@@ -200,12 +200,18 @@ async function openToday(page: Page): Promise<Locator> {
   const blockHeading = main.getByRole("heading").filter({ hasText: /^\s*(needs you|today|pulse|get set up)\s*$/i });
   await blockHeading.first().waitFor({ state: "visible", timeout: 15_000 });
   let last = -1;
-  for (let round = 0; round < 12; round += 1) {
-    const now = await main.getByRole("heading").filter({ visible: true }).count();
-    if (now === last) break;
-    last = now;
-    await page.waitForTimeout(1_000);
-  }
+  await expect
+    .configure({ soft: true })
+    .poll(
+      async () => {
+        const now = await main.getByRole("heading").filter({ visible: true }).count();
+        const stable = now === last;
+        last = now;
+        return stable;
+      },
+      { timeout: 12_000, intervals: [1_000] },
+    )
+    .toBe(true);
   return main;
 }
 

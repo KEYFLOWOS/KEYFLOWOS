@@ -50,15 +50,17 @@ export function KeyFlowProperties({
 }: KeyFlowPropertiesProps) {
   const [draft, setDraft] = useState<Record<string, unknown>>({});
   const [labelDraft, setLabelDraft] = useState("");
+  const nodeId = node?.id;
+  const nodeData = node?.data;
 
-  /* Sync draft when node changes */
+  /* Sync draft only when selection or node data changes (never on drag position updates) */
   /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
-    if (node) {
-      setDraft({ ...node.data.config });
-      setLabelDraft(node.data.label);
+    if (nodeId && nodeData) {
+      setDraft({ ...nodeData.config });
+      setLabelDraft(nodeData.label);
     }
-  }, [node?.id]);
+  }, [nodeId, nodeData]);
   /* eslint-enable react-hooks/set-state-in-effect */
 
   if (!isOpen) return null;

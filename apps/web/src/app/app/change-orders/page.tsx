@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Plus, Trash2, FileText, CheckCircle, Clock, AlertCircle } from "lucide-react";
 import { listChangeOrders, createChangeOrder, approveChangeOrder, deleteChangeOrder } from "@/lib/change-orders";
@@ -27,18 +27,18 @@ export default function ChangeOrdersPage() {
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState({ projectId: "", title: "", description: "", additionalAmount: "", additionalHours: "" });
 
-  async function loadData() {
+  const loadData = useCallback(async () => {
     if (!businessId) return;
     setLoading(true);
     const res = await listChangeOrders(businessId);
     if (res.data) setItems(res.data);
     setLoading(false);
-  }
+  }, [businessId]);
 
   useEffect(() => {
     if (!businessId) return;
     queueMicrotask(loadData);
-  }, [businessId]);
+  }, [businessId, loadData]);
 
   async function handleCreate() {
     if (!businessId) return;

@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Check, Landmark, Scale, ShieldCheck } from "lucide-react";
 import { fetchInvoices } from "@/lib/client/crm-contacts";
 import { fetchExpenseSummary } from "@/lib/client/expenses-ai-chat";
+import { getBusinessById } from "@/lib/client/quotes-identity-services";
+import { formatCurrency } from "@/lib/currency";
 import {
   buildJurisdictionComplianceBlueprint,
   JURISDICTION_PROFILES,
@@ -16,7 +18,15 @@ interface LegalCompliancePanelProps {
   businessId: string | null;
 }
 
-const JURISDICTIONS: readonly JurisdictionCode[] = ["TT", "US", "GB", "CA", "JM", "BB", "GLOBAL"];
+const JURISDICTIONS: readonly JurisdictionCode[] = ["GLOBAL", "US", "GB", "CA", "TT", "JM", "BB"];
+const CURRENCY_TO_JURISDICTION: Readonly<Record<string, JurisdictionCode>> = {
+  TTD: "TT",
+  JMD: "JM",
+  BBD: "BB",
+  USD: "US",
+  GBP: "GB",
+  CAD: "CA",
+};
 const STRUCTURES: readonly { id: EntityStructure; label: string }[] = [
   { id: "sole_proprietor", label: "Sole Proprietor" },
   { id: "llc_limited", label: "LLC / Limited Co." },
@@ -25,12 +35,12 @@ const STRUCTURES: readonly { id: EntityStructure; label: string }[] = [
 ];
 
 function fmtMoney(cents: number, currency: string): string {
-  const sym = currency === "GBP" ? "£" : currency === "TTD" ? "TT$" : currency === "JMD" ? "J$" : "$";
-  return `${sym}${Math.round(cents / 100).toLocaleString("en-US")}`;
+  return formatCurrency(Math.round(cents / 100), currency);
 }
 
 export function LegalCompliancePanel({ businessId }: LegalCompliancePanelProps) {
-  const [jurisdiction, setJurisdiction] = useState<JurisdictionCode>("TT");
+  const [jurisdiction, setJurisdiction] = useState<JurisdictionCode>("GLOBAL");
+  const manualJurisdictionRef = useRef(false);
   const [structure, setStructure] = useState<EntityStructure>("llc_limited");
   const [monthlyRevenue, setMonthlyRevenue] = useState(18000);
   const [monthlyExpenses, setMonthlyExpenses] = useState(7500);
@@ -40,10 +50,18 @@ export function LegalCompliancePanel({ businessId }: LegalCompliancePanelProps) 
     if (!businessId) return;
     let cancelled = false;
     void Promise.all([
+      getBusinessById(businessId).catch(() => ({ data: null })),
       fetchInvoices(businessId).catch(() => ({ data: null })),
       fetchExpenseSummary(businessId, "30d").catch(() => ({ data: null })),
-    ]).then(([invRes, expRes]) => {
+    ]).then(([bizRes, invRes, expRes]) => {
       if (cancelled) return;
+      const bizCurrency = typeof bizRes.data?.currency === "string"
+        ? bizRes.data.currency.trim().toUpperCase()
+        : "";
+      const inferred = CURRENCY_TO_JURISDICTION[bizCurrency];
+      if (inferred && !manualJurisdictionRef.current) {
+        setJurisdiction(inferred);
+      }
       const invoices = Array.isArray(invRes.data) ? invRes.data : [];
       const paid = invoices
         .filter((i) => (i.status ?? "").toUpperCase() === "PAID")
@@ -106,7 +124,10 @@ export function LegalCompliancePanel({ businessId }: LegalCompliancePanelProps) 
             <span className="text-white/60">Jurisdiction</span>
             <select
               value={jurisdiction}
-              onChange={(e) => setJurisdiction(e.target.value as JurisdictionCode)}
+              onChange={(e) => {
+                manualJurisdictionRef.current = true;
+                setJurisdiction(e.target.value as JurisdictionCode);
+              }}
               className="w-full rounded-xl border border-white/[0.12] bg-black/70 px-3 py-2 text-white focus:outline-none"
             >
               {JURISDICTIONS.map((code) => (

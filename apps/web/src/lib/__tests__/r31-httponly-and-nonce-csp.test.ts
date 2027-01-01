@@ -133,6 +133,31 @@ describe("R31: Edge HMAC-SHA256, Nonce CSP & HttpOnly BFF Cookies", () => {
     expect(scriptDirective).not.toContain("'unsafe-eval'");
     expect(csp).toContain("frame-ancestors 'none'");
     expect(csp).toContain("object-src 'none'");
+
+    // Wave 10: Public /auth/* routes also emit unique per-request Nonce CSP without redirecting.
+    const authRes1 = middleware(new NextRequest("https://app.keyflowos.com/auth/login"));
+    const authRes2 = middleware(new NextRequest("https://app.keyflowos.com/auth/signup"));
+    expect(authRes1.headers.get("location")).toBeNull();
+    expect(authRes1.headers.get("x-middleware-next")).toBe("1");
+    expect(authRes2.headers.get("location")).toBeNull();
+    const authNonce1 = authRes1.headers.get("x-nonce");
+    const authNonce2 = authRes2.headers.get("x-nonce");
+    expect(authNonce1).toBeTruthy();
+    expect(authNonce2).toBeTruthy();
+    expect(authNonce1).not.toBe(authNonce2);
+    const authCsp = authRes1.headers.get("content-security-policy") ?? "";
+    const authScript = authCsp.split(";").map((d) => d.trim()).find((d) => d.startsWith("script-src ")) ?? "";
+    expect(authScript).toContain(`'nonce-${authNonce1}'`);
+    expect(authScript).toContain("'strict-dynamic'");
+    expect(authScript).not.toContain("'unsafe-inline'");
+
+    // Marketing homepage (outside middleware matcher) must use full-document <a> links into /auth/*
+    // so navigating from `/` to `/auth/login` or `/auth/signup` replaces the static document CSP
+    // with the edge middleware's per-request Nonce CSP instead of keeping `'unsafe-inline'`.
+    const homeSrc = fs.readFileSync(path.resolve(__dirname, "../../app/page.tsx"), "utf8");
+    expect(homeSrc).not.toMatch(/<Link\b[^>]*href=["']\/auth\//);
+    expect(homeSrc).toMatch(/<a\b[^>]*href=["']\/auth\/login["']/);
+    expect(homeSrc).toMatch(/<a\b[^>]*href=["']\/auth\/signup["']/);
   });
 
   it("BFF /api/auth/session stores HttpOnly cookies, never echoes raw tokens on GET, and clears on DELETE", async () => {

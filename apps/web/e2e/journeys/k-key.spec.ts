@@ -222,7 +222,10 @@ test.describe("journey K: ask KEY (optional)", () => {
         "/app/commerce?tab=pipeline&view=quotes",
         async (p) => {
           const direct = p.getByRole("button", { name: /^new quote$/i }).filter({ visible: true });
-          if (await direct.count()) await direct.first().click();
+          if (await direct.count()) {
+            await direct.first().click();
+            await expect(p.getByRole("dialog").or(p.locator("form")).filter({ visible: true }).first()).toBeVisible();
+          }
         },
       ],
       ["New invoice", "/app/commerce/invoices/new", null],
@@ -231,7 +234,10 @@ test.describe("journey K: ask KEY (optional)", () => {
         "/app/bookings",
         async (p) => {
           const open = p.getByRole("button", { name: /^new booking$/i }).filter({ visible: true });
-          if (await open.count()) await open.first().click();
+          if (await open.count()) {
+            await open.first().click();
+            await expect(p.getByRole("dialog").or(p.locator("form")).filter({ visible: true }).first()).toBeVisible();
+          }
         },
       ],
     ];
@@ -245,7 +251,6 @@ test.describe("journey K: ask KEY (optional)", () => {
         if (path === "/app/command-center") await expectTodayLoaded(page);
         if (then) {
           await then(page);
-          await page.waitForTimeout(800);
         }
         const findings = await keyUiFindings(page);
         const paste = await page.getByLabel(/paste the customer.s message/i).filter({ visible: true }).count();
@@ -336,7 +341,8 @@ test.describe("journey K: ask KEY (optional)", () => {
       // holding Space is not push-to-talk: the page behind a modal dialog is inert.
       await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
       await page.keyboard.down("Space");
-      await page.waitForTimeout(200);
+      const pttAppeared = await pttOverlay.first().waitFor({ state: "visible", timeout: 300 }).then(() => true).catch(() => false);
+      expect(pttAppeared, "no push-to-talk while a modal dialog is open").toBe(false);
       await expect(pttOverlay, "no push-to-talk while a modal dialog is open").toHaveCount(0);
       await page.keyboard.up("Space");
       await expect(page.getByRole("dialog").filter({ visible: true }).first(), "the form is still open").toBeVisible();
@@ -418,10 +424,11 @@ test.describe("journey K: ask KEY (optional)", () => {
         const carries = (r: Request) =>
           (isChatPost(r) && (r.postData() ?? "").includes(text)) || (way === "Deep think" && isDeepThinkStreamCarrying(r, text));
         const posted = page.waitForRequest(carries, { timeout: 10_000 }).then(() => true).catch(() => false);
+        const answered = page.waitForResponse((r) => carries(r.request()), { timeout: 5_000 }).catch(() => null);
         const pressed = await send().then(() => "").catch((e: Error) => e.message.split("\n")[0]);
         expect.soft(pressed, `${way} can be used in the KEY drawer`).toBe("");
         expect.soft(await posted, `${way} sends '${text}' to KEY (${way === "Deep think" ? "its reasoning stream or " : ""}the chat; BUG-040: Send and Deep think send nothing)`).toBe(true);
-        await page.waitForTimeout(1_000);
+        await answered;
       });
     }
     expect.soft(errors.filter((e) => /trim is not a function|TypeError/i.test(e)), "page errors while sending (BUG-040: '(e ?? n.input).trim is not a function')").toEqual([]);
@@ -439,13 +446,22 @@ test.describe("journey K: ask KEY (optional)", () => {
       await test.step(`open ${round}: one GET .../flow/sessions in 10 s`, async () => {
         const before = lists.length;
         await openDrawer(page);
-        await page.waitForTimeout(10_000);
+        let roundLists = 0;
+        await page
+          .waitForRequest(
+            (r) =>
+              r.method() === "GET" &&
+              /\/ai\/businesses\/[^/]+\/flow\/sessions$/.test(new URL(r.url()).pathname) &&
+              ++roundLists >= 2,
+            { timeout: 10_000 },
+          )
+          .catch(() => null);
         const during = lists.length - before;
         test.info().annotations.push({ type: "session-lists", description: `open ${round}: ${during} GET .../flow/sessions in 10 s` });
         // D-399 (4), OQ-JRN-04: at most one per open (P433 loads sessions when the chat shell mounts, not on each open).
         expect.soft(during, `session-list requests during open ${round} (BUG-043: a loop, hundreds in 30 s)`).toBeLessThanOrEqual(1);
         await closeDrawer(page);
-        await page.waitForTimeout(1_000);
+        await page.waitForLoadState("networkidle", { timeout: 1_500 }).catch(() => {});
       });
     }
   });
@@ -484,12 +500,23 @@ test.describe("journey K: ask KEY (optional)", () => {
       // The drawer as it settles (a restored conversation may load after it opens): what is there before the
       // question is never the reply.
       let before = await drawer.innerText();
-      for (let round = 0; round < 10; round += 1) {
-        await p.waitForTimeout(1_000);
-        const now = await drawer.innerText();
-        if (now === before) break;
-        before = now;
-      }
+      let stableReads = 0;
+      await expect
+        .configure({ soft: true })
+        .poll(
+          async () => {
+            const now = await drawer.innerText();
+            if (now === before) {
+              stableReads += 1;
+            } else {
+              before = now;
+              stableReads = 0;
+            }
+            return stableReads >= 2;
+          },
+          { timeout: 10_000, intervals: [1_000] },
+        )
+        .toBe(true);
       await drawer.getByPlaceholder(/message KEY/i).or(drawer.getByRole("textbox")).first().fill(question);
       const answered = p.waitForResponse((r) => isChatPost(r.request()) && (r.request().postData() ?? "").includes(question), { timeout: 180_000 });
       await drawer.getByRole("button", { name: /^send$/i }).first().click();
@@ -497,12 +524,18 @@ test.describe("journey K: ask KEY (optional)", () => {
       expect.soft(res, `KEY's chat route answers '${question}'`).not.toBeNull();
       const body = res ? chatBodyText(await res.text().catch(() => "")) : "";
       let reply = "";
-      for (const until = Date.now() + 60_000; Date.now() < until; ) {
-        const now = replyLines(before, await drawer.innerText(), question);
-        if (now !== "" && now === reply) break;
-        reply = now;
-        await p.waitForTimeout(2_000);
-      }
+      await expect
+        .configure({ soft: true })
+        .poll(
+          async () => {
+            const now = replyLines(before, await drawer.innerText(), question);
+            const settled = now !== "" && now === reply;
+            reply = now;
+            return settled;
+          },
+          { timeout: 60_000, intervals: [2_000] },
+        )
+        .toBe(true);
       test.info().annotations.push({ type: "key-answer", description: `${question} -> ${res?.status() ?? "no answer"}: ${reply.slice(0, 300)} | body: ${body.slice(0, 300)}` });
       expect.soft(reply, `KEY's reply to '${question}' in the drawer`).not.toBe("");
       return { reply, body, status: res?.status() ?? 0 };

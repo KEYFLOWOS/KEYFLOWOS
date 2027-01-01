@@ -38,11 +38,24 @@ if (process.env.NODE_ENV === 'production') {
   }
 }
 
-// @keyflow/db reads DATABASE_URL at import time — require it only after env is set.
-// eslint-disable-next-line @typescript-eslint/no-var-requires
-const { db } = require('@keyflow/db');
+// Lazy-load @keyflow/db on first job execution rather than at module import time:
+// LiveKit spawns multiple pre-warmed worker child processes that import this file;
+// eager Prisma Client initialization blocked every child's startup event loop
+// (120-574ms loop_monitor warnings in production).
+type LazyDbClient = VoiceToolDbClient & VoicePersistenceDbClient & {
+  business: { findUnique: (args: { where: { id: string }; select: { name: boolean } }) => Promise<{ name: string | null } | null> };
+  businessBlueprint: { findUnique: (args: { where: { businessId: string } }) => Promise<Record<string, unknown> | null> };
+};
+let cachedDb: LazyDbClient | null = null;
+function getDb(): LazyDbClient {
+  if (!cachedDb) {
+    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    cachedDb = (require('@keyflow/db') as { db: LazyDbClient }).db;
+  }
+  return cachedDb;
+}
 
-import { cli, defineAgent, JobContext, llm, voice, WorkerOptions } from '@livekit/agents';
+import { cli, defineAgent, JobContext, JobProcess, llm, voice, WorkerOptions } from '@livekit/agents';
 import * as openai from '@livekit/agents-plugin-openai';
 import { z } from 'zod';
 import { keyDisabled, KEY_DISABLED_JOB_NOTICE, screenJobRequest, voiceAgentEgressDisabled } from './key-switch';
@@ -95,7 +108,12 @@ function startHealthServer(): void {
   server.listen(HEALTH_PORT, '0.0.0.0');
 }
 
-startHealthServer();
+// Only the supervisor process needs to listen on VOICE_AGENT_HEALTH_PORT;
+// LiveKit forked child job workers have an IPC channel (`typeof process.send === 'function'`)
+// and should not contend for the health port on every spawned worker process.
+if (typeof process.send !== 'function') {
+  startHealthServer();
+}
 
 interface RoomMeta {
   businessId?: string;
@@ -109,13 +127,16 @@ function sanitizePromptField(val: unknown, maxLen: number): string | null {
   return cleaned ? cleaned.slice(0, maxLen) : null;
 }
 
-async function buildInstructions(businessId: string): Promise<{ instructions: string; businessName: string }> {
+async function buildInstructions(
+  businessId: string,
+  prisma: LazyDbClient = getDb(),
+): Promise<{ instructions: string; businessName: string }> {
   let businessName = 'your business';
   let context = '';
   try {
     const [business, blueprint] = await Promise.all([
-      db.business.findUnique({ where: { id: businessId }, select: { name: true } }),
-      db.businessBlueprint.findUnique({ where: { businessId } }),
+      prisma.business.findUnique({ where: { id: businessId }, select: { name: true } }),
+      prisma.businessBlueprint.findUnique({ where: { businessId } }),
     ]);
     const identity = (blueprint?.identity as Record<string, unknown>) ?? {};
     const brand = (blueprint?.brand as Record<string, unknown>) ?? {};
@@ -193,6 +214,12 @@ function extractTextFromEvent(ev: unknown): { speaker?: 'USER' | 'KEY'; text: st
 }
 
 export default defineAgent({
+  // Initialize @keyflow/db during child-worker prewarm (off the supervisor's boot loop
+  // and before accepting any live caller) so missing/broken DB clients fail fast and
+  // the first caller greeting suffers zero synchronous require() latency.
+  prewarm: (proc: JobProcess) => {
+    proc.userData.db = getDb();
+  },
   entry: async (ctx: JobContext) => {
     // V1-24b review (SEC-V124b-2) + U05-R1: KEY_DISABLED / ALL_MODEL_EGRESS_DISABLED /
     // LLM_DISABLED / SPEECH_MODELS_DISABLED stop the job before joining the room or
@@ -227,7 +254,8 @@ export default defineAgent({
     }
 
     activeSessions += 1;
-    const { instructions, businessName } = await buildInstructions(businessId);
+    const typedDb = (ctx.proc?.userData?.db as LazyDbClient | undefined) ?? getDb();
+    const { instructions, businessName } = await buildInstructions(businessId, typedDb);
     const realtimeModelName = process.env.KEY_VOICE_REALTIME_MODEL ?? 'gpt-realtime';
 
     const toolCtx: VoiceToolContext = {
@@ -235,7 +263,6 @@ export default defineAgent({
       userId: meta.userId ?? null,
       sessionId: meta.sessionId ?? null,
     };
-    const typedDb = db as unknown as VoiceToolDbClient & VoicePersistenceDbClient;
     const recorder = new VoiceTranscriptRecorder({
       businessId,
       userId: meta.userId ?? null,

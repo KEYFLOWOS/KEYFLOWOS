@@ -305,7 +305,8 @@ test.describe("journey H: know my money", () => {
       .poll(async () => amountAfter(await mainText(page), /\bcash(?: balance| on hand)?\b/i), { timeout: 15_000 })
       .not.toBeNull()
       .catch(() => {});
-    await page.waitForTimeout(1_500);
+    await expectMoneyOverviewLoaded(page);
+    await page.waitForLoadState("networkidle", { timeout: 5_000 }).catch(() => {});
     const text = await mainText(page);
     test.info().annotations.push({ type: "overview", description: text.slice(0, 1500) });
     const shown = {
@@ -596,10 +597,13 @@ test.describe("journey H: know my money", () => {
     for (const round of [1, 2]) {
       for (const name of names) {
         await main.getByRole("tab", { name, exact: true }).or(main.getByRole("button", { name, exact: true })).filter({ visible: true }).first().click();
-        await page.waitForTimeout(1_200);
+        const crashShown = await crashed().first().waitFor({ state: "visible", timeout: 1_200 }).then(() => true).catch(() => false);
+        if (!crashShown) {
+          await expectReportsLoaded(page);
+        }
         visited.push(`${round}:${name}`);
-        // One read after the tab's 1.2 s: a crash boundary that clears itself is still a crash (not a retrying toHaveCount).
-        const crashes = await crashed().count();
+        // One read after the tab settles: a crash boundary that clears itself is still a crash (not a retrying toHaveCount).
+        const crashes = crashShown ? Math.max(1, await crashed().count()) : await crashed().count();
         expect.soft(crashes, `Reports after opening '${name}' (round ${round}; opened: ${visited.join(" > ")})`).toBe(0);
         if (crashes) {
           await page.reload();

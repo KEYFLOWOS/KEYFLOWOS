@@ -322,7 +322,7 @@ jobs:
       # a reviewer, and the run that proves it is the one where it broke a file
       # while removing a comment.
       - name: Lint web
-        run: pnpm --filter web lint --max-warnings 26 --cache --cache-strategy content --cache-location .eslintcache-web
+        run: pnpm --filter web lint --max-warnings 0 --cache --cache-strategy content --cache-location .eslintcache-web
 
   # Security Scan (V1-01-SEC-CREDENTIAL-SECRET-SCAN, PRS-M07; ports #189's
   # secret scan and #114's outcome capture). Until this packet the job could

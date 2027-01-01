@@ -253,14 +253,27 @@ test.describe("journey J: work with my team safely", () => {
       // and the screen's own text (an inline reason under the form).
       const notices = new Set<string>();
       let screen = "";
-      for (let i = 0; i < 12; i += 1) {
-        for (const t of await page.locator("[data-sonner-toast], [role=alert]").filter({ visible: true }).allInnerTexts()) notices.add(t.replace(/\s+/g, " ").trim());
-        screen = (await page.locator("main").first().innerText().catch(() => "")).replace(/\s+/g, " ");
-        await page.waitForTimeout(500);
-      }
+      let sawRefusal = false;
+      const observeStart = Date.now();
+      await expect
+        .configure({ soft: true })
+        .poll(
+          async () => {
+            for (const t of await page.locator("[data-sonner-toast], [role=alert]").filter({ visible: true }).allInnerTexts()) {
+              notices.add(t.replace(/\s+/g, " ").trim());
+            }
+            screen = (await page.locator("main").first().innerText().catch(() => "")).replace(/\s+/g, " ");
+            if ([...notices].some((n) => /already/i.test(n)) || /already (a (team )?member|invited|on (the|your) team)/i.test(screen)) {
+              sawRefusal = true;
+            }
+            return sawRefusal && Date.now() - observeStart >= 5_500;
+          },
+          { timeout: 8_000, intervals: [500], message: `the screen says ${address.toUpperCase()} is already on the team` },
+        )
+        .toBe(true);
+      expect.soft(sawRefusal, `the screen says ${address.toUpperCase()} is already on the team`).toBe(true);
       const told = [...notices];
       test.info().annotations.push({ type: "invite-case-screen", description: `notices ${JSON.stringify(told)}` });
-      expect.soft(told.some((n) => /already/i.test(n)) || /already (a (team )?member|invited|on (the|your) team)/i.test(screen), `the screen says ${address.toUpperCase()} is already on the team (notices: ${JSON.stringify(told)})`).toBe(true);
       expect.soft(told.filter((n) => /\b(invite|invitation) sent\b|\bsent (an |the )?invit|invited successfully|has been invited/i.test(n)), "a notice claiming the refused invite was sent").toEqual([]);
     });
   });

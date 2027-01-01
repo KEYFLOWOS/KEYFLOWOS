@@ -320,8 +320,8 @@ async function putInCart(page: Page, name: string): Promise<void> {
     await page.getByRole("button", { name: /^add to cart$/i }).filter({ visible: true }).first().click();
   }
   // A detail that stays open after the add is closed (its X, the backdrop, or Escape), so the cart can open.
-  await page.waitForTimeout(500);
   const detail = page.getByRole("dialog").filter({ visible: true }).filter({ hasNot: page.getByRole("button", { name: /proceed to checkout/i }) });
+  await detail.first().waitFor({ state: "visible", timeout: 500 }).catch(() => {});
   if (await detail.count()) {
     const close = detail.first().getByRole("button", { name: /^close$/i }).filter({ visible: true });
     if (await close.count()) await close.first().click().catch(() => {});

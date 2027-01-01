@@ -255,6 +255,14 @@ export function middleware(req: NextRequest) {
     return refused;
   }
 
+  // 0b. Public /auth/* routes (login, signup, reset, callback) pass straight
+  // through with a per-request 128-bit cryptographic Nonce CSP so login/signup
+  // pages never fall back to static `'unsafe-inline'` scripts.
+  const underAuth = (p: string) => p === "/auth" || p.startsWith("/auth/");
+  if (underAuth(decoded ?? decodeAsciiEscapes(pathname))) {
+    return nextWithNonceCsp(req);
+  }
+
   // Skip Next.js internal routes and known static assets. A broad `.` check
   // would let dotted application routes (e.g. /app/reports.v2) bypass auth,
   // so we only allow-list specific file extensions.
@@ -298,5 +306,5 @@ export function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/app/:path*", "/admin/:path*"],
+  matcher: ["/app/:path*", "/admin/:path*", "/auth/:path*"],
 };

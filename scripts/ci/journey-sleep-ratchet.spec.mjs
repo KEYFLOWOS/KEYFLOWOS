@@ -108,7 +108,7 @@ const HELPERS = 'journey-helpers.ts';
 /** `settle(` call sites in the journeys; shrink-only. */
 export const SETTLE_CALLS_CEILING = 82;
 /** `.waitForTimeout(` calls in the journeys outside settle's own body; shrink-only. */
-export const WAIT_FOR_TIMEOUT_CEILING = 17;
+export const WAIT_FOR_TIMEOUT_CEILING = 0;
 
 /** The marker comment that allows the one timer on the next line in journey-helpers.ts (coveringElement's watchdog). */
 export const ALLOW_MARKER = 'journey-sleep-ratchet allow: coveringElement frame watchdog';
@@ -340,7 +340,7 @@ describe('JOURNEY-SPEC-RACES: the journeys against the fixed-sleep ratchet', () 
     assert.deepEqual(result.settleDefinitions, [`${HELPERS}:${result.settleDefinitions[0]?.split(':')[1]}`]);
     assert.equal(result.sleepsInSettle, 1, "settle's own waitForTimeout is found (and excluded)");
     assert.equal(result.allowedTimers, 1, "coveringElement's AbortSignal.timeout watchdog is found (and allowed)");
-    assert.ok(result.settleCalls > 0 && result.waitForTimeoutCalls > 0);
+    assert.ok(result.settleCalls > 0 && result.waitForTimeoutCalls === WAIT_FOR_TIMEOUT_CEILING);
   });
 
   it('holds every rule', () => {

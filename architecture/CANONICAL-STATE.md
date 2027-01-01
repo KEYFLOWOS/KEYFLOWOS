@@ -63,16 +63,16 @@ Run `node scripts/ci/audit-enforcement-truth.mjs` and `node scripts/os/os-heartb
 ## Live Compiled Map Accounting (Auto-Synced — Zero Drift)
 
 <!-- AUTO-MAP:START -->
-> **Compiled by `node scripts/ci/live-map.mjs --write` (Zero-Drift Merkle Root: `ef04f76265733397`)**
+> **Compiled by `node scripts/ci/live-map.mjs --write` (Zero-Drift Merkle Root: `611f6a484dcee9ae`)**
 
 | Live L0 Dimension | Exact Compiled Count |
 |---|---:|
-| Runtime Non-Test Source Files (`apps/` + `packages/`) | `3612` |
-| Mapped HTTP / Next.js Routes & Pages | `2614` |
-| Domain Event Flows Tracked | `326` |
-| Prisma Schema Models (`13104L`) | `448` |
+| Runtime Non-Test Source Files (`apps/` + `packages/`) | `3909` |
+| Mapped HTTP / Next.js Routes & Pages | `2704` |
+| Domain Event Flows Tracked | `330` |
+| Prisma Schema Models (`13343L`) | `455` |
 | Living Constitution (`563` Clauses): Wired Runtime / CI-Gated | `312` / `36` (`0` paper-green) |
-| NestJS Module DAG: `maxSccSize` / Bidirectional Pairs / `forwardRef`s | `39` / `22` / `160` |
-| Monoliths `>1,000L` (Server / Web) & Server `>2,000L` | `61` / `21` (`17` `>2,000L`) |
-| R&D Atlas Taxonomy Queue / Multi-Lens Corpus | `27/undefined` / `23` |
+| NestJS Module DAG: `maxSccSize` / Bidirectional Pairs / `forwardRef`s | `27` / `13` / `146` |
+| Monoliths `>1,000L` (Server / Web) & Server `>2,000L` | `61` / `25` (`17` `>2,000L`) |
+| R&D Atlas Taxonomy Queue / Multi-Lens Corpus | `27/50` / `23` |
 <!-- AUTO-MAP:END -->

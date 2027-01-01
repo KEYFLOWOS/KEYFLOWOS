@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { motion } from "framer-motion";
 import {
@@ -27,20 +27,20 @@ export default function PlanDetailPage() {
   const [loading, setLoading] = useState(false);
   const [undoingStepId, setUndoingStepId] = useState<string | null>(null);
 
-  async function loadPlan() {
+  const loadPlan = useCallback(async () => {
     if (!businessId || !planId) return;
     setLoading(true);
     const res = await getPlan(businessId, planId);
     if (res.data) setPlan(res.data);
     setLoading(false);
-  }
+  }, [businessId, planId]);
 
   useEffect(() => {
     if (!businessId || !planId) return;
     queueMicrotask(loadPlan);
     const interval = setInterval(loadPlan, 3000); // Live refresh
     return () => clearInterval(interval);
-  }, [businessId, planId]);
+  }, [businessId, planId, loadPlan]);
 
   async function handleApprove() {
     if (!businessId || !plan) return;

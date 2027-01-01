@@ -72,13 +72,13 @@ export default function Home() {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
-              <Link
+              <a
                 href="/auth/signup"
                 className="group w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#f97316] to-[#ea580c] hover:brightness-110 font-semibold text-base text-white transition-all flex items-center justify-center gap-2 shadow-[0_0_40px_-8px_rgba(249,115,22,0.65)]"
               >
                 Get Started Free
                 <ArrowRight className="w-4.5 h-4.5 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
-              </Link>
+              </a>
               <Link
                 href="/pricing"
                 className="group w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.11] font-semibold text-base text-neutral-100 transition-all flex items-center justify-center gap-2 backdrop-blur-md"
@@ -198,13 +198,13 @@ export default function Home() {
               Spend less of your day on operations and more on your customers.
             </p>
             <div className="relative flex flex-col sm:flex-row gap-3 justify-center items-center mb-8">
-              <Link
+              <a
                 href="/auth/signup"
                 className="group w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-[#f97316] to-[#ea580c] hover:brightness-110 font-semibold text-base text-white transition-all flex items-center justify-center gap-2 shadow-[0_0_40px_-8px_rgba(249,115,22,0.6)]"
               >
                 Start Free — No Credit Card
                 <ArrowRight className="w-4.5 h-4.5 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
-              </Link>
+              </a>
             </div>
             <div className="relative flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-neutral-400">
               <span className="flex items-center gap-1.5">
@@ -280,18 +280,18 @@ export default function Home() {
             >
               Pricing
             </Link>
-            <Link
+            <a
               href="/auth/login"
               className="text-sm text-neutral-300 hover:text-white transition-colors px-2 py-1.5"
             >
               Log in
-            </Link>
-            <Link
+            </a>
+            <a
               href="/auth/signup"
               className="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-[#f97316] to-[#ea580c] hover:brightness-110 transition-all shadow-[0_0_24px_-6px_rgba(249,115,22,0.55)]"
             >
               Start Free
-            </Link>
+            </a>
           </div>
         </div>
       </nav>
@@ -314,12 +314,12 @@ export default function Home() {
             <Link href="/pricing" className="hover:text-white transition-colors">
               Pricing
             </Link>
-            <Link href="/auth/login" className="hover:text-white transition-colors">
+            <a href="/auth/login" className="hover:text-white transition-colors">
               Log in
-            </Link>
-            <Link href="/auth/signup" className="hover:text-white transition-colors">
+            </a>
+            <a href="/auth/signup" className="hover:text-white transition-colors">
               Sign up
-            </Link>
+            </a>
           </div>
         </div>
       </footer>

@@ -1012,7 +1012,7 @@ function Minimap({
   edges,
   viewport,
   bounds,
-  onChangeViewport,
+  onChangeViewport: _onChangeViewport,
 }: {
   nodes: FlowNodeUI[];
   edges: FlowEdgeUI[];

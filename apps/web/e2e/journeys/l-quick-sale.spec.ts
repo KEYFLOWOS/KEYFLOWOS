@@ -218,7 +218,9 @@ async function quickSale(page: Page, items: Array<[Item, number]>, method: "cash
   await press(page.getByRole("button", { name: /^(complete sale|take payment|charge|confirm sale|record sale)/i }).filter({ visible: true }).first(), "the quick sale's confirm");
   const res = await done;
   const text = await res.text();
-  await page.waitForTimeout(1_000);
+  await page
+    .waitForRequest((r) => r.method() === "POST" && /quick-sales?/.test(new URL(r.url()).pathname), { timeout: 1_000 })
+    .catch(() => null);
   return { status: res.status(), body: (text ? JSON.parse(text) : {}) as Record<string, unknown>, confirms: writes.length };
 }
 

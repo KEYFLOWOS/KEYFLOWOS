@@ -75,10 +75,11 @@ describe("MAG-01 the middleware runs on the admin shell", () => {
     expect(matched("/admin/login")).toBe(true);
   });
 
-  it("still covers /app and does not reach public pages", () => {
+  it("still covers /app, covers /auth for R31 Nonce CSP without redirecting, and does not reach marketing root", () => {
     expect(matched("/app")).toBe(true);
     expect(matched("/app/crm/contacts")).toBe(true);
-    expect(matched("/auth/login")).toBe(false);
+    expect(matched("/auth/login")).toBe(true);
+    expectPassed(run("/auth/login"));
     expect(matched("/")).toBe(false);
     expect(matched("/administrator")).toBe(false);
   });
