@@ -129,6 +129,7 @@ const OFF_BOUNDARY = new Set([
   'CaseStudyService',
   'PaymentsService',
   'AiUsageService',
+  'Symbol(KEYFLOWOS.PORT.AI_USAGE)',
   'Symbol(REDIS_CLIENT)',
 ]);
 

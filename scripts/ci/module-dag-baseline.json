@@ -5,7 +5,7 @@
   "maxSccSize": 7,
   "cyclicModuleCount": 11,
   "bidirectionalPairs": 9,
-  "forwardRefCount": 97,
+  "forwardRefCount": 99,
   "lakosCcd": 2092,
   "circularityIndex": 0.1053
 }

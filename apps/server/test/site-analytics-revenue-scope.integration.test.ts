@@ -78,7 +78,7 @@ const ID = {
 /** The collaborators SiteController holds for its other routes; GET analytics reaches none of them. */
 const OFF_BOUNDARY = new Set([
   'PromoCodeService', 'IntakeService', 'QualificationService', 'CustomerReferralService',
-  'CaseStudyService', 'PaymentsService', 'AiUsageService',
+  'CaseStudyService', 'PaymentsService', 'AiUsageService', 'Symbol(KEYFLOWOS.PORT.AI_USAGE)',
   // PublicRateLimitGuard's Redis client (the guard sits on the public routes only, not on this one).
   'Symbol(REDIS_CLIENT)',
 ]);

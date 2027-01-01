@@ -120,7 +120,7 @@ import { AiApprovalsService } from './ai-approvals.service';
 
 @Global()
 @Module({
-  imports: [PrismaModule, RedisModule, SubscriptionsModule, forwardRef(() => BlueprintModule), TimelineModule, FinanceModule, CommandModule, GoogleDriveModule, TaskAssignmentModule, forwardRef(() => KeyAutonomyModule), forwardRef(() => KeyCortexModule), ExpensesModule, ContractsModule, HelpdeskModule, KeyInboxModule, CommerceModule, WhatsAppModule, McpModule, StructureModule, PayrollModule, StaffPerformanceModule, KeyGenomeModule],
+  imports: [PrismaModule, RedisModule, SubscriptionsModule, forwardRef(() => BlueprintModule), TimelineModule, FinanceModule, CommandModule, GoogleDriveModule, TaskAssignmentModule, forwardRef(() => KeyAutonomyModule), forwardRef(() => KeyCortexModule), ExpensesModule, ContractsModule, HelpdeskModule, KeyInboxModule, forwardRef(() => CommerceModule), forwardRef(() => WhatsAppModule), McpModule, StructureModule, PayrollModule, StaffPerformanceModule, KeyGenomeModule],
   controllers: [AiController, AiSettingsController, OutputTemplateController, AiFlowController, GraphActionsController, AiUsageAdminController, AiIntelligenceController, BlueprintOnboardingController, AiApprovalsController, AgentController, CodeExecutorController],
   providers: [
     AiListener,
