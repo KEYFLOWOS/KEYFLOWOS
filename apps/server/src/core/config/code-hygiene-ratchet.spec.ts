@@ -16,6 +16,7 @@ import { join, relative, resolve, sep } from 'node:path';
 
 const BARE_CATCH_RE = /\}\s*catch\s*\{/g;
 const GOD_FILE_LOC_THRESHOLD = 2_500;
+const WEB_GOD_FILE_LOC_THRESHOLD = 2_000;
 
 const SERVER_SRC_DIR = resolve(__dirname, '../..');
 const REPO_ROOT = resolve(SERVER_SRC_DIR, '../../..');
@@ -43,18 +44,15 @@ const ZERO_BARE_CATCH_FILES: readonly string[] = [
 
 // Frozen legacy god-file allowlist (> 2,500 LOC in apps/server/src).
 // No NEW file may cross 2,500 LOC, and no allowlisted file may exceed its cap.
+// Wave 12 retired commerce.service.ts, payments.service.ts, crm.service.ts, and bookings.service.ts (< 2,000 LOC each).
 const LEGACY_GOD_FILE_CAPS: Readonly<Record<string, number>> = {
   'src/modules/ai/flow-orchestrator.service.ts': 9_950,
   'src/modules/ai/flow-tool-registry.ts': 8_400,
-  'src/modules/commerce/commerce.service.ts': 7_250,
   'src/modules/ai/capability-map/capability-map.seed.ts': 4_850,
-  'src/modules/payments/payments.service.ts': 4_650,
   'src/modules/key-cortex/key-cortex.controller.ts': 4_300,
   'src/modules/ai/model-gateway.service.ts': 4_150,
-  'src/modules/crm/crm.service.ts': 3_550,
   'src/modules/marketplace/marketplace.service.ts': 3_500,
   'src/modules/site/store-order.service.ts': 3_000,
-  'src/modules/bookings/bookings.service.ts': 2_900,
   'src/modules/key-cortex/memory-path-registry.ts': 2_900,
   'src/modules/key-cortex/key-cortex-flow-studio.service.ts': 2_800,
   'src/modules/key-cortex/key-cortex-query-pipeline.service.ts': 2_800,
@@ -162,6 +160,16 @@ describe('P09 Code-Hygiene & God-File Shrink-Only CI Ratchet', () => {
     expect(violations).toEqual([]);
   });
 
+  it('forbids any web source file exceeding 2,000 LOC (Wave 12 zero-monolith ratchet)', () => {
+    if (!existsSync(WEB_SRC_DIR)) return;
+    const webFiles = walkNonTestSourceFiles(WEB_SRC_DIR).map((abs) => ({
+      relPath: toPosix(relative(REPO_ROOT, abs)),
+      loc: readFileSync(abs, 'utf8').split('\n').length,
+    }));
+    const violations = checkGodFileViolations(webFiles, {}, WEB_GOD_FILE_LOC_THRESHOLD);
+    expect(violations).toEqual([]);
+  });
+
   it('negative control: bare-catch and god-file detectors fail closed on synthetic regressions', () => {
     expect(countBareCatchesInText('try { foo(); } catch { return null; }')).toBe(1);
     expect(countBareCatchesInText('try { foo(); } catch (err) { logger.warn(err); }')).toBe(0);
@@ -174,5 +182,13 @@ describe('P09 Code-Hygiene & God-File Shrink-Only CI Ratchet', () => {
     expect(godViolations).toHaveLength(2);
     expect(godViolations[0]).toContain('NEW god-file');
     expect(godViolations[1]).toContain('Legacy god-file grew past cap');
+
+    const webViolations = checkGodFileViolations(
+      [{ relPath: 'apps/web/src/components/ui/giant-canvas.tsx', loc: 2_001 }],
+      {},
+      WEB_GOD_FILE_LOC_THRESHOLD,
+    );
+    expect(webViolations).toHaveLength(1);
+    expect(webViolations[0]).toContain('NEW god-file exceeds 2000 LOC');
   });
 });
