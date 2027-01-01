@@ -222,7 +222,10 @@ test.describe("journey K: ask KEY (optional)", () => {
         "/app/commerce?tab=pipeline&view=quotes",
         async (p) => {
           const direct = p.getByRole("button", { name: /^new quote$/i }).filter({ visible: true });
-          if (await direct.count()) await direct.first().click();
+          if (await direct.count()) {
+            await direct.first().click();
+            await expect(p.getByRole("dialog").or(p.locator("form")).filter({ visible: true }).first()).toBeVisible();
+          }
         },
       ],
       ["New invoice", "/app/commerce/invoices/new", null],
@@ -231,7 +234,10 @@ test.describe("journey K: ask KEY (optional)", () => {
         "/app/bookings",
         async (p) => {
           const open = p.getByRole("button", { name: /^new booking$/i }).filter({ visible: true });
-          if (await open.count()) await open.first().click();
+          if (await open.count()) {
+            await open.first().click();
+            await expect(p.getByRole("dialog").or(p.locator("form")).filter({ visible: true }).first()).toBeVisible();
+          }
         },
       ],
     ];
@@ -245,8 +251,6 @@ test.describe("journey K: ask KEY (optional)", () => {
         if (path === "/app/command-center") await expectTodayLoaded(page);
         if (then) {
           await then(page);
-          await page.getByRole("dialog").or(page.locator("form")).filter({ visible: true }).first().waitFor({ state: "visible", timeout: 1_500 }).catch(() => {});
-          await page.waitForLoadState("networkidle", { timeout: 1_500 }).catch(() => {});
         }
         const findings = await keyUiFindings(page);
         const paste = await page.getByLabel(/paste the customer.s message/i).filter({ visible: true }).count();
