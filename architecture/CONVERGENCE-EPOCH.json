@@ -15,10 +15,10 @@
   "organismDna": {
     "version": "2.0.0",
     "totalGenes": 16,
-    "dnaSha256": "abcd6e323aa95c93a4e6e37645d7bccaa0724b95bbdeaa851c178213bd7b1bfd",
-    "cultureLedgerSha256": "0a3a39b841c7b24a98d3657ca7101c3c2b41923de0f9f45a68d4d75105cee14e",
-    "enforcedCultureGuards": 11,
-    "totalCultureLessons": 11
+    "dnaSha256": "bd21e21f4efa7a968c33d62323df7e051bb85d53c4679b9015f0069e6ca11963",
+    "cultureLedgerSha256": "9c7a727ad16a3e8669bf691f1148e480458ed55d11fce4ffa9b8caefb8417e8c",
+    "enforcedCultureGuards": 16,
+    "totalCultureLessons": 16
   },
   "streamFold": {
     "merkleRoot": "041d36064884366d0331ab1f2ba41f339c81b4f3d6afca40d7b137c687b69937",
@@ -71,5 +71,5 @@
     "seamContentionIndex": 0,
     "surfaceSyncLagEpochs": 0
   },
-  "epochSha256": "0d0a0dca37a973b674a640a7cddd32c55418147c249acee82c767658036eb7b4"
+  "epochSha256": "cde816ab741ad300294958146aefc44deff432f441e916f4842fa46bfc52be3f"
 }
