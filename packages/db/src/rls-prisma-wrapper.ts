@@ -286,22 +286,23 @@ export function wrapPrismaClientWithStrictRls<TClient extends object>(
 
   function wrapRootDelegate(prop: string, rawDelegate: Record<PropertyKey, unknown>): Record<PropertyKey, unknown> {
     const methodCache = new Map<PropertyKey, unknown>();
-    const originalMethods = new Map<PropertyKey, unknown>();
+    const overriddenOps = new Set<PropertyKey>();
     return new Proxy(rawDelegate, {
       get(target, op, receiver) {
-        const current = Reflect.get(target, op, receiver);
-        if (originalMethods.has(op) && current !== originalMethods.get(op)) {
-          // Method was replaced by a test spy (e.g. vi.spyOn(db.contact, 'findMany')).
-          return current;
+        if (overriddenOps.has(op)) {
+          return Reflect.get(target, op, receiver);
         }
         if (methodCache.has(op)) return methodCache.get(op);
+        const current = Reflect.get(target, op, receiver);
         if (typeof current !== 'function') return current;
-        originalMethods.set(op, current);
         const wrappedOp = (...callArgs: unknown[]) => {
           const bypass = opts.isBypassArgs(callArgs[0]);
           const { safeBusinessId, safeUserId } = resolveValidatedScope(bypass);
 
-          const createRaw = () => (current as (...a: unknown[]) => unknown).apply(target, callArgs);
+          const createRaw = () => {
+            const fresh = Reflect.get(target, op) as (...a: unknown[]) => unknown;
+            return fresh.apply(target, callArgs);
+          };
 
           if (!bypass && !safeBusinessId && !safeUserId) {
             return createRaw();
@@ -325,6 +326,18 @@ export function wrapPrismaClientWithStrictRls<TClient extends object>(
         };
         methodCache.set(op, wrappedOp);
         return wrappedOp;
+      },
+      set(target, op, value, receiver) {
+        overriddenOps.add(op);
+        return Reflect.set(target, op, value, receiver);
+      },
+      defineProperty(target, op, descriptor) {
+        overriddenOps.add(op);
+        return Reflect.defineProperty(target, op, descriptor);
+      },
+      deleteProperty(target, op) {
+        overriddenOps.delete(op);
+        return Reflect.deleteProperty(target, op);
       },
     });
   }

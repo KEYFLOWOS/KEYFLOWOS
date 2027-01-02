@@ -281,4 +281,45 @@ describe('Wave 14: N-API-safe JS-layer strict PostgreSQL RLS Prisma wrapper', ()
     expect(await wrapped.contact.findMany({})).toEqual(['mocked']);
     expect(spy).toHaveBeenCalledTimes(1);
   });
+
+  it('Wave 14b regression: keeps wrapping strict RLS on every repeated call when Prisma extended delegate allocates a fresh closure per property access', async () => {
+    const { client, events } = createFakePrismaClient();
+    const tenantAls = new AsyncLocalStorage<string>();
+
+    // Simulate Prisma 6 `$extends` proxy delegate returning a brand-new function on EVERY `get`.
+    const baseMembership = client.membership;
+    (client as Record<string, unknown>).membership = new Proxy(baseMembership, {
+      get(target, op) {
+        const orig = (target as Record<PropertyKey, unknown>)[op];
+        if (typeof orig !== 'function') return orig;
+        return (...args: unknown[]) => (orig as (...a: unknown[]) => unknown).apply(target, args);
+      },
+    });
+
+    const wrapped = wrapPrismaClientWithStrictRls(client, {
+      getTenantBusinessId: () => tenantAls.getStore(),
+      getUserId: () => undefined,
+      isBypassArgs: isBypass,
+    });
+
+    // Call #1: unbound -> passes straight through to root
+    await wrapped.membership.findMany({});
+    // Call #2: tenant-bound -> MUST STILL wrap in strict RLS transaction (not bypass due to fresh closure!)
+    await tenantAls.run('biz_repeat_01', async () => {
+      await wrapped.membership.findMany({});
+      // Call #3: repeated tenant-bound call -> MUST STILL wrap in strict RLS transaction
+      await wrapped.membership.findMany({});
+    });
+    // Call #4: unbound again -> passes straight through
+    await wrapped.membership.findMany({});
+
+    expect(events).toEqual([
+      { scope: 'root', op: 'membership.findMany', args: [{}] },
+      { scope: 1, op: '$queryRawUnsafe', args: [SET_LOCAL_STRICT_AND_TENANT_RLS_SQL, 'biz_repeat_01'] },
+      { scope: 1, op: 'membership.findMany', args: [{}] },
+      { scope: 2, op: '$queryRawUnsafe', args: [SET_LOCAL_STRICT_AND_TENANT_RLS_SQL, 'biz_repeat_01'] },
+      { scope: 2, op: 'membership.findMany', args: [{}] },
+      { scope: 'root', op: 'membership.findMany', args: [{}] },
+    ]);
+  });
 });
