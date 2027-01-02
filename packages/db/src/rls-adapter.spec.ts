@@ -166,13 +166,39 @@ describe('Strict PostgreSQL RLS Prisma driver adapter (Audit Finding #1 / EG-011
     await tx.commit();
 
     expect(ops).toEqual([
-      { txId: null, kind: 'queryRaw', sql: 'SELECT id FROM contacts', args: [] },
       { txId: 1, kind: 'startTransaction' },
-      { txId: 1, kind: 'queryRaw', sql: SET_LOCAL_STRICT_AND_TENANT_RLS_SQL, args: ['biz_bypass_03'] },
       { txId: 1, kind: 'queryRaw', sql: CLEAR_LOCAL_RLS_SQL, args: [] },
-      { txId: 1, kind: 'queryRaw', sql: 'SELECT id FROM financial_transactions WHERE id = $1', args: ['ft_1'] },
-      { txId: 1, kind: 'queryRaw', sql: SET_LOCAL_STRICT_AND_TENANT_RLS_SQL, args: ['biz_bypass_03'] },
       { txId: 1, kind: 'queryRaw', sql: 'SELECT id FROM contacts', args: [] },
+      { txId: 1, kind: 'executeRaw', sql: 'COMMIT', args: [] },
+      { txId: 1, kind: 'commit' },
+      { txId: 2, kind: 'startTransaction' },
+      { txId: 2, kind: 'queryRaw', sql: SET_LOCAL_STRICT_AND_TENANT_RLS_SQL, args: ['biz_bypass_03'] },
+      { txId: 2, kind: 'queryRaw', sql: CLEAR_LOCAL_RLS_SQL, args: [] },
+      { txId: 2, kind: 'queryRaw', sql: 'SELECT id FROM financial_transactions WHERE id = $1', args: ['ft_1'] },
+      { txId: 2, kind: 'queryRaw', sql: SET_LOCAL_STRICT_AND_TENANT_RLS_SQL, args: ['biz_bypass_03'] },
+      { txId: 2, kind: 'queryRaw', sql: 'SELECT id FROM contacts', args: [] },
+      { txId: 2, kind: 'commit' },
+    ]);
+  });
+
+  it('Wave 14: clears role-level app.rls_strict=on inside unbound transactions when skipTenantIsolation runs, then restores strict mode', async () => {
+    const { factory, ops } = createFakeAdapterFactory();
+    const wrapped = createTenantRlsDriverAdapterFactory(factory, () => undefined);
+    const adapter = await wrapped.connect();
+
+    const tx = await adapter.startTransaction();
+    await tx.queryRaw(sampleQuery);
+    await runWithRlsBypass(async () => {
+      await tx.queryRaw({ sql: 'SELECT id FROM memberships WHERE user_id = $1', args: ['u_1'], argTypes: [{ scalarType: 'string', arity: 'scalar' }] });
+    });
+    await tx.commit();
+
+    expect(ops).toEqual([
+      { txId: 1, kind: 'startTransaction' },
+      { txId: 1, kind: 'queryRaw', sql: 'SELECT id FROM contacts', args: [] },
+      { txId: 1, kind: 'queryRaw', sql: CLEAR_LOCAL_RLS_SQL, args: [] },
+      { txId: 1, kind: 'queryRaw', sql: 'SELECT id FROM memberships WHERE user_id = $1', args: ['u_1'] },
+      { txId: 1, kind: 'queryRaw', sql: `SELECT set_config('app.rls_strict', 'on', true)`, args: [] },
       { txId: 1, kind: 'commit' },
     ]);
   });

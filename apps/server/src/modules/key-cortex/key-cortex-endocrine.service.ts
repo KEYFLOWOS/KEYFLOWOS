@@ -37,6 +37,7 @@ const __kfNfLogger = new __KfNfLogger('NonFatalError');
 
 import { Injectable, Logger, Optional } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 import type { CanonicalModule } from '../../core/authority/module-vocabulary';
 import { EVENT_MODULES, type ModuleSight } from './key-cortex-prompt-context.service';
 
@@ -298,56 +299,39 @@ export class KeyCortexEndocrineService {
    * strength.
    */
   private async persist(businessId: string): Promise<void> {
-    if (!this.prisma) return;
+    if (!this.prisma || !businessId.trim()) return;
 
     try {
-      const existing = await this.prisma.client.keyCortexMemory.findFirst({
-        where: { businessId, type: MEMORY_TYPE_HORMONES, key: MEMORY_KEY_HORMONES },
-        select: { id: true, value: true },
+      await runForTenant(businessId, async () => {
+        const existing = await this.prisma!.client.keyCortexMemory.findFirst({
+          where: { businessId, type: MEMORY_TYPE_HORMONES, key: MEMORY_KEY_HORMONES },
+          select: { id: true, value: true },
+        });
+
+        const merged = new Map<HormoneName, HormoneLevel>();
+
+        for (const h of this.parseStored(existing?.value)) merged.set(h.name, h);
+        for (const h of this.levels.get(businessId)?.values() ?? []) merged.set(h.name, h);
+
+        const value = JSON.stringify([...merged.values()]);
+
+        if (existing) {
+          await this.prisma!.client.keyCortexMemory.update({
+            where: { id: existing.id },
+            data: { value, lastAccessedAt: new Date() },
+          });
+        } else {
+          await this.prisma!.client.keyCortexMemory.create({
+            data: {
+              businessId,
+              type: MEMORY_TYPE_HORMONES,
+              key: MEMORY_KEY_HORMONES,
+              value,
+              source: 'endocrine',
+            },
+          });
+        }
       });
-
-      // MERGE, never overwrite.
-      //
-      // The first version of this serialised `this.levels.get(businessId)`
-      // directly, and that DESTROYED DATA. A process that has not hydrated a
-      // business holds only the hormone it just released, so writing that map
-      // wholesale erased every level it had never seen. Proved against the real
-      // database: a business carrying cortisol and humility was reduced to a
-      // single malaise entry by one cold release.
-      //
-      // The homeostasis cron made it systematic rather than rare — it sweeps
-      // EVERY business every 30 minutes from a process that has usually never
-      // hydrated any of them, so within half an hour of a deploy the stored
-      // disposition of the entire estate would be replaced by whatever that one
-      // sweep observed.
-      //
-      // In-memory wins per hormone (it is the fresher observation), but a
-      // hormone this process has never seen is carried through untouched. It
-      // stays correctly aged because levels are anchored to their own
-      // updatedAt, so a preserved entry keeps decaying from when it was set.
-      const merged = new Map<HormoneName, HormoneLevel>();
-
-      for (const h of this.parseStored(existing?.value)) merged.set(h.name, h);
-      for (const h of this.levels.get(businessId)?.values() ?? []) merged.set(h.name, h);
-
-      const value = JSON.stringify([...merged.values()]);
-
-      if (existing) {
-        await this.prisma.client.keyCortexMemory.update({
-          where: { id: existing.id },
-          data: { value, lastAccessedAt: new Date() },
-        });
-      } else {
-        await this.prisma.client.keyCortexMemory.create({
-          data: {
-            businessId,
-            type: MEMORY_TYPE_HORMONES,
-            key: MEMORY_KEY_HORMONES,
-            value,
-            source: 'endocrine',
-          },
-        });
-      }
     } catch (err: unknown) {
       // Never propagate: losing durability must not lose the observation.
       this.logger.warn(
@@ -370,14 +354,16 @@ export class KeyCortexEndocrineService {
    * undo an observation made while the read was in flight.
    */
   async hydrate(businessId: string): Promise<void> {
-    if (!this.prisma || this.hydrated.has(businessId)) return;
+    if (!this.prisma || !businessId.trim() || this.hydrated.has(businessId)) return;
     this.hydrated.add(businessId);
 
     try {
-      const row = await this.prisma.client.keyCortexMemory.findFirst({
-        where: { businessId, type: MEMORY_TYPE_HORMONES, key: MEMORY_KEY_HORMONES },
-        select: { value: true },
-      });
+      const row = await runForTenant(businessId, () =>
+        this.prisma!.client.keyCortexMemory.findFirst({
+          where: { businessId, type: MEMORY_TYPE_HORMONES, key: MEMORY_KEY_HORMONES },
+          select: { value: true },
+        }),
+      );
       const forBusiness = this.levels.get(businessId) ?? new Map<HormoneName, HormoneLevel>();
       for (const h of this.parseStored(row?.value)) {
         if (forBusiness.has(h.name)) continue;

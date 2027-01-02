@@ -1,0 +1,419 @@
+import { AsyncLocalStorage } from 'node:async_hooks';
+import {
+  assertValidRlsBusinessId,
+  SAVE_AND_CLEAR_LOCAL_RLS_SQL,
+  SET_LOCAL_STRICT_AND_USER_RLS_SQL,
+  SET_LOCAL_STRICT_RLS_SQL,
+} from './rls';
+import {
+  CLEAR_LOCAL_RLS_SQL,
+  SET_LOCAL_STRICT_AND_TENANT_RLS_SQL,
+} from './rls-adapter';
+
+/**
+ * Wave 14 (EG-011 / Prisma 6 N-API Strict-RLS Binding):
+ *
+ * Prisma 6.x invokes `@prisma/adapter-pg` callbacks from its Rust Query Engine
+ * over Node.js N-API `ThreadsafeFunction`, which executes on libuv OUTSIDE the
+ * caller's `AsyncLocalStorage` frame. Consequently, a driver-adapter wrapper
+ * alone observes `getCurrentBusinessId() === undefined` and
+ * `isRlsBypassActive() === false` under real `PrismaClient` traffic — leaving
+ * production `keyflow_app` (`ALTER ROLE keyflow_app SET app.rls_strict = 'on'`)
+ * with `app.current_business_id = NULL` on every query.
+ *
+ * This wrapper runs in pure JavaScript BEFORE crossing Prisma's N-API boundary,
+ * where `AsyncLocalStorage` (`TenantContext`, `runWithRlsUserContext`) and
+ * per-call bypass markers are 100% intact and concurrency-safe:
+ *
+ *   - Standalone model ops & raw SQL with active tenant/user/bypass context
+ *     execute in a short interactive transaction with transaction-local
+ *     `set_config(..., is_local = true)` bound on the pinned Postgres connection.
+ *   - Interactive `db.$transaction(fn, opts)` binds `set_config(..., is_local = true)`
+ *     once at transaction start and wraps `tx` so explicit bypass queries inside
+ *     `tx` serialize, clear local RLS for that single query, and immediately
+ *     restore the prior strict RLS scope.
+ *   - Array batch `db.$transaction([p1, p2, ...], opts)` unwraps lazy deferred
+ *     `PrismaPromise` elements and prepends `set_config(..., is_local = true)`
+ *     as statement 0 in the same atomic transaction, slicing it off the result.
+ *   - Calls with neither tenant context, user RLS context, nor bypass pass
+ *     directly to `innerDb` so non-RLS tables incur zero transaction overhead
+ *     and tenant tables fail closed under role-level `app.rls_strict = 'on'`.
+ */
+
+const CREATE_RAW_PRISMA_PROMISE = Symbol('kf.rls.createRawPrismaPromise');
+
+const RAW_SQL_METHODS = new Set([
+  '$queryRaw',
+  '$queryRawUnsafe',
+  '$executeRaw',
+  '$executeRawUnsafe',
+]);
+
+const RLS_SINGLE_OP_TX_OPTIONS = Object.freeze({
+  maxWait: 10_000,
+  timeout: 30_000,
+});
+
+interface SoftDeleteTxContext {
+  tx: unknown;
+}
+
+const activeSoftDeleteTxStorage = new AsyncLocalStorage<SoftDeleteTxContext>();
+const softDeleteReentryStorage = new AsyncLocalStorage<boolean>();
+
+/** Returns the active strict-RLS transaction client for soft-delete updates, if any. */
+export function getActiveSoftDeleteTx<T>(): T | undefined {
+  return activeSoftDeleteTxStorage.getStore()?.tx as T | undefined;
+}
+
+/** Runs soft-delete's converted `update`/`updateMany` without re-entering tenant scope injection. */
+export function runSoftDeleteReentry<T>(fn: () => Promise<T>): Promise<T> {
+  return softDeleteReentryStorage.run(true, fn);
+}
+
+/** True iff the current JS frame is executing a soft-delete `update`/`updateMany` already scoped by `delete`/`deleteMany`. */
+export function isSoftDeleteReentry(): boolean {
+  return softDeleteReentryStorage.getStore() === true;
+}
+
+interface DeferredRlsPromise<T> extends PromiseLike<T> {
+  [CREATE_RAW_PRISMA_PROMISE]: () => unknown;
+  catch<TResult = never>(
+    onrejected?: ((reason: unknown) => TResult | PromiseLike<TResult>) | null,
+  ): Promise<T | TResult>;
+  finally(onfinally?: (() => void) | null): Promise<T>;
+  readonly [Symbol.toStringTag]: string;
+}
+
+function createLazyRlsPromise<T>(
+  createRaw: () => unknown,
+  execute: () => Promise<T>,
+): DeferredRlsPromise<T> {
+  let started: Promise<T> | null = null;
+  const run = (): Promise<T> => {
+    if (!started) {
+      started = Promise.resolve().then(execute);
+    }
+    return started;
+  };
+
+  return {
+    [CREATE_RAW_PRISMA_PROMISE]: createRaw,
+    [Symbol.toStringTag]: 'PrismaPromise',
+    then(onfulfilled, onrejected) {
+      return run().then(onfulfilled, onrejected);
+    },
+    catch(onrejected) {
+      return run().catch(onrejected);
+    },
+    finally(onfinally) {
+      return run().finally(onfinally);
+    },
+  };
+}
+
+function isDeferredRlsPromise(value: unknown): value is DeferredRlsPromise<unknown> {
+  return (
+    value !== null &&
+    typeof value === 'object' &&
+    typeof (value as Record<symbol, unknown>)[CREATE_RAW_PRISMA_PROMISE] === 'function'
+  );
+}
+
+export interface StrictRlsWrapperOptions {
+  getTenantBusinessId: () => string | undefined;
+  getUserId: () => string | undefined;
+  isBypassArgs: (args: unknown) => boolean;
+}
+
+interface TxLike {
+  $queryRawUnsafe: (sql: string, ...values: unknown[]) => Promise<unknown>;
+  [key: string]: unknown;
+}
+
+function wrapInteractiveTx<TTx extends TxLike>(
+  rawTx: TTx,
+  safeBusinessId: string | undefined,
+  safeUserId: string | undefined,
+  isBypassArgs: (args: unknown) => boolean,
+): TTx {
+  const delegateCache = new Map<PropertyKey, unknown>();
+  let bypassTail: Promise<void> | null = null;
+
+  async function waitForAnyBypass(): Promise<void> {
+    while (bypassTail) {
+      await bypassTail.catch(() => undefined);
+    }
+  }
+
+  function runWithTxBypass<T>(exec: () => Promise<T>): Promise<T> {
+    const prev = bypassTail ?? Promise.resolve();
+    let release!: () => void;
+    const gate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const nextTail = prev.then(() => gate, () => gate);
+    bypassTail = nextTail;
+
+    return prev
+      .catch(() => undefined)
+      .then(async () => {
+        const saved = await rawTx.$queryRawUnsafe(SAVE_AND_CLEAR_LOCAL_RLS_SQL);
+        const prevStrict =
+          Array.isArray(saved) && saved.length > 0 && saved[0] && typeof saved[0] === 'object'
+            ? String((saved[0] as { prev_strict?: unknown }).prev_strict ?? '')
+            : '';
+        let failed = false;
+        try {
+          return await exec();
+        } catch (err) {
+          failed = true;
+          throw err;
+        } finally {
+          try {
+            if (!failed) {
+              if (safeBusinessId) {
+                await rawTx.$queryRawUnsafe(SET_LOCAL_STRICT_AND_TENANT_RLS_SQL, safeBusinessId);
+              } else if (safeUserId) {
+                await rawTx.$queryRawUnsafe(SET_LOCAL_STRICT_AND_USER_RLS_SQL, safeUserId);
+              } else if (prevStrict === 'on') {
+                await rawTx.$queryRawUnsafe(SET_LOCAL_STRICT_RLS_SQL);
+              }
+            }
+          } finally {
+            if (bypassTail === nextTail) {
+              bypassTail = null;
+            }
+            release();
+          }
+        }
+      });
+  }
+
+  function wrapTxDelegate(rawDelegate: Record<PropertyKey, unknown>): Record<PropertyKey, unknown> {
+    const methodCache = new Map<PropertyKey, unknown>();
+    return new Proxy(rawDelegate, {
+      get(target, op, receiver) {
+        if (methodCache.has(op)) return methodCache.get(op);
+        const val = Reflect.get(target, op, receiver);
+        if (typeof val !== 'function') return val;
+        const wrappedOp = (...callArgs: unknown[]) => {
+          const firstArg = callArgs[0];
+          const bypass = isBypassArgs(firstArg);
+          if (bypass) {
+            return runWithTxBypass(() =>
+              activeSoftDeleteTxStorage.run({ tx: rawTx }, () =>
+                Promise.resolve((val as (...a: unknown[]) => unknown).apply(target, callArgs)),
+              ),
+            );
+          }
+          if (!bypassTail) {
+            return activeSoftDeleteTxStorage.run({ tx: rawTx }, () =>
+              (val as (...a: unknown[]) => unknown).apply(target, callArgs),
+            );
+          }
+          return waitForAnyBypass().then(() =>
+            activeSoftDeleteTxStorage.run({ tx: rawTx }, () =>
+              (val as (...a: unknown[]) => unknown).apply(target, callArgs),
+            ),
+          );
+        };
+        methodCache.set(op, wrappedOp);
+        return wrappedOp;
+      },
+    });
+  }
+
+  return new Proxy(rawTx, {
+    get(target, prop, receiver) {
+      if (typeof prop === 'string' && !prop.startsWith('$') && !prop.startsWith('_')) {
+        if (delegateCache.has(prop)) return delegateCache.get(prop);
+        const val = Reflect.get(target, prop, receiver);
+        if (val && typeof val === 'object') {
+          const wrapped = wrapTxDelegate(val as Record<PropertyKey, unknown>);
+          delegateCache.set(prop, wrapped);
+          return wrapped;
+        }
+        return val;
+      }
+      const val = Reflect.get(target, prop, receiver);
+      return typeof val === 'function' ? val.bind(target) : val;
+    },
+  });
+}
+
+/**
+ * Wraps an extended PrismaClient so every query, raw SQL call, array batch
+ * `$transaction([...])`, and interactive `$transaction(fn)` binds strict
+ * PostgreSQL RLS transaction-locally in pure JS before crossing Prisma 6's
+ * N-API query engine boundary.
+ */
+export function wrapPrismaClientWithStrictRls<TClient extends object>(
+  innerDb: TClient,
+  opts: StrictRlsWrapperOptions,
+): TClient {
+  const delegateCache = new Map<PropertyKey, unknown>();
+
+  function resolveValidatedScope(bypass: boolean): {
+    safeBusinessId: string | undefined;
+    safeUserId: string | undefined;
+  } {
+    if (bypass) {
+      return { safeBusinessId: undefined, safeUserId: undefined };
+    }
+    const rawBusinessId = opts.getTenantBusinessId();
+    if (rawBusinessId !== undefined) {
+      return {
+        safeBusinessId: assertValidRlsBusinessId(rawBusinessId),
+        safeUserId: undefined,
+      };
+    }
+    const rawUserId = opts.getUserId();
+    if (rawUserId !== undefined) {
+      return {
+        safeBusinessId: undefined,
+        safeUserId: assertValidRlsBusinessId(rawUserId),
+      };
+    }
+    return { safeBusinessId: undefined, safeUserId: undefined };
+  }
+
+  const innerAny = innerDb as unknown as {
+    $transaction: (...args: unknown[]) => Promise<unknown>;
+    $queryRawUnsafe: (sql: string, ...values: unknown[]) => unknown;
+    [key: string]: unknown;
+  };
+
+  function wrapRootDelegate(prop: string, rawDelegate: Record<PropertyKey, unknown>): Record<PropertyKey, unknown> {
+    const methodCache = new Map<PropertyKey, unknown>();
+    const originalMethods = new Map<PropertyKey, unknown>();
+    return new Proxy(rawDelegate, {
+      get(target, op, receiver) {
+        const current = Reflect.get(target, op, receiver);
+        if (originalMethods.has(op) && current !== originalMethods.get(op)) {
+          // Method was replaced by a test spy (e.g. vi.spyOn(db.contact, 'findMany')).
+          return current;
+        }
+        if (methodCache.has(op)) return methodCache.get(op);
+        if (typeof current !== 'function') return current;
+        originalMethods.set(op, current);
+        const wrappedOp = (...callArgs: unknown[]) => {
+          const bypass = opts.isBypassArgs(callArgs[0]);
+          const { safeBusinessId, safeUserId } = resolveValidatedScope(bypass);
+
+          const createRaw = () => (current as (...a: unknown[]) => unknown).apply(target, callArgs);
+
+          if (!bypass && !safeBusinessId && !safeUserId) {
+            return createRaw();
+          }
+
+          return createLazyRlsPromise(createRaw, async () => {
+            return innerAny.$transaction(async (rawTx: TxLike) => {
+              if (bypass) {
+                await rawTx.$queryRawUnsafe(CLEAR_LOCAL_RLS_SQL);
+              } else if (safeBusinessId) {
+                await rawTx.$queryRawUnsafe(SET_LOCAL_STRICT_AND_TENANT_RLS_SQL, safeBusinessId);
+              } else if (safeUserId) {
+                await rawTx.$queryRawUnsafe(SET_LOCAL_STRICT_AND_USER_RLS_SQL, safeUserId);
+              }
+              const txDelegate = rawTx[prop] as Record<PropertyKey, (...a: unknown[]) => Promise<unknown>>;
+              return activeSoftDeleteTxStorage.run({ tx: rawTx }, () =>
+                txDelegate[op](...callArgs),
+              );
+            }, RLS_SINGLE_OP_TX_OPTIONS);
+          });
+        };
+        methodCache.set(op, wrappedOp);
+        return wrappedOp;
+      },
+    });
+  }
+
+  const wrappedTransaction = (arg: unknown, txOptions?: unknown): Promise<unknown> => {
+    const { safeBusinessId, safeUserId } = resolveValidatedScope(false);
+
+    if (Array.isArray(arg)) {
+      const rawOps = arg.map((item) =>
+        isDeferredRlsPromise(item) ? item[CREATE_RAW_PRISMA_PROMISE]() : item,
+      );
+      if (safeBusinessId) {
+        const bindOp = innerAny.$queryRawUnsafe(SET_LOCAL_STRICT_AND_TENANT_RLS_SQL, safeBusinessId);
+        return innerAny
+          .$transaction([bindOp, ...rawOps], txOptions)
+          .then((res) => (Array.isArray(res) ? res.slice(1) : res));
+      }
+      if (safeUserId) {
+        const bindOp = innerAny.$queryRawUnsafe(SET_LOCAL_STRICT_AND_USER_RLS_SQL, safeUserId);
+        return innerAny
+          .$transaction([bindOp, ...rawOps], txOptions)
+          .then((res) => (Array.isArray(res) ? res.slice(1) : res));
+      }
+      return innerAny.$transaction(rawOps, txOptions);
+    }
+
+    if (typeof arg === 'function') {
+      const userFn = arg as (tx: unknown) => Promise<unknown>;
+      return innerAny.$transaction(async (rawTx: TxLike) => {
+        if (safeBusinessId) {
+          await rawTx.$queryRawUnsafe(SET_LOCAL_STRICT_AND_TENANT_RLS_SQL, safeBusinessId);
+        } else if (safeUserId) {
+          await rawTx.$queryRawUnsafe(SET_LOCAL_STRICT_AND_USER_RLS_SQL, safeUserId);
+        }
+        const wrappedTx = wrapInteractiveTx(rawTx, safeBusinessId, safeUserId, opts.isBypassArgs);
+        return userFn(wrappedTx);
+      }, txOptions);
+    }
+
+    return innerAny.$transaction(arg, txOptions);
+  };
+
+  function makeWrappedRawSqlMethod(methodName: string) {
+    return (...callArgs: unknown[]) => {
+      const { safeBusinessId, safeUserId } = resolveValidatedScope(false);
+      const rawFn = innerAny[methodName] as (...a: unknown[]) => unknown;
+      const createRaw = () => rawFn.apply(innerDb, callArgs);
+      if (!safeBusinessId && !safeUserId) {
+        return createRaw();
+      }
+      return createLazyRlsPromise(createRaw, async () => {
+        return innerAny.$transaction(async (rawTx: TxLike) => {
+          if (safeBusinessId) {
+            await rawTx.$queryRawUnsafe(SET_LOCAL_STRICT_AND_TENANT_RLS_SQL, safeBusinessId);
+          } else if (safeUserId) {
+            await rawTx.$queryRawUnsafe(SET_LOCAL_STRICT_AND_USER_RLS_SQL, safeUserId);
+          }
+          const txRawFn = rawTx[methodName] as (...a: unknown[]) => Promise<unknown>;
+          return txRawFn.apply(rawTx, callArgs);
+        }, RLS_SINGLE_OP_TX_OPTIONS);
+      });
+    };
+  }
+
+  const rawSqlWrappers = new Map<string, (...args: unknown[]) => unknown>();
+  for (const name of RAW_SQL_METHODS) {
+    rawSqlWrappers.set(name, makeWrappedRawSqlMethod(name));
+  }
+
+  return new Proxy(innerDb, {
+    get(target, prop, receiver) {
+      if (prop === '$transaction') {
+        return wrappedTransaction;
+      }
+      if (typeof prop === 'string' && rawSqlWrappers.has(prop)) {
+        return rawSqlWrappers.get(prop);
+      }
+      if (typeof prop === 'string' && !prop.startsWith('$') && !prop.startsWith('_')) {
+        if (delegateCache.has(prop)) return delegateCache.get(prop);
+        const val = Reflect.get(target, prop, receiver);
+        if (val && typeof val === 'object') {
+          const wrapped = wrapRootDelegate(prop, val as Record<PropertyKey, unknown>);
+          delegateCache.set(prop, wrapped);
+          return wrapped;
+        }
+        return val;
+      }
+      const val = Reflect.get(target, prop, receiver);
+      return typeof val === 'function' ? val.bind(target) : val;
+    },
+  });
+}

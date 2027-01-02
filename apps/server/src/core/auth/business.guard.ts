@@ -1,5 +1,6 @@
 import { CanActivate, ExecutionContext, Inject, Injectable, UnauthorizedException, ForbiddenException, Logger } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
+import { runForTenant } from '../tenant/tenant-context';
 import { resolveRequestBusinessId } from './request-business-id';
 import { securitySignals } from '../observability/security-signals';
 import type { TenantBearingRequest } from './request-business-id';
@@ -27,11 +28,14 @@ export interface BusinessGuardedRequest extends TenantBearingRequest {
  * lookup itself fails; callers decide how to refuse.
  */
 export async function userCanAccessBusiness(prisma: PrismaService, userId: string, businessId: string): Promise<boolean> {
-  const business = await prisma.client.business.findFirst({
-    where: { id: businessId, members: { some: { userId } } },
-    select: { id: true },
+  if (!businessId || !businessId.trim()) return false;
+  return runForTenant(businessId, async () => {
+    const business = await prisma.client.business.findFirst({
+      where: { id: businessId, members: { some: { userId } } },
+      select: { id: true },
+    });
+    return !!business;
   });
-  return !!business;
 }
 
 /**
@@ -51,11 +55,13 @@ export async function businessOwnerRecipient(
   businessId: string,
   ownerId: string | null | undefined,
 ): Promise<{ email: string | null; name: string | null } | null> {
-  if (!ownerId) return null;
-  return prisma.client.user.findFirst({
-    where: { id: ownerId, businesses: { some: { businessId, role: 'OWNER' } } },
-    select: { email: true, name: true },
-  });
+  if (!ownerId || !businessId || !businessId.trim()) return null;
+  return runForTenant(businessId, () =>
+    prisma.client.user.findFirst({
+      where: { id: ownerId, businesses: { some: { businessId, role: 'OWNER' } } },
+      select: { email: true, name: true },
+    }),
+  );
 }
 
 /**

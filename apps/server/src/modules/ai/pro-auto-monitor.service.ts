@@ -1,5 +1,6 @@
 import { Injectable, Logger, Inject, OnModuleInit, OnModuleDestroy, Optional } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 import { BusinessGraphService, BusinessGraphSnapshot } from './business-graph.service';
 import { AiOversightService, type AutonomySettings } from './ai-oversight.service';
 import { AiExecutionLogService } from './ai-execution-log.service';
@@ -131,11 +132,13 @@ export class ProAutoMonitorService implements OnModuleInit, OnModuleDestroy {
 
     for (const biz of businesses) {
       try {
-        const settings = await this.governance.getAutonomySettings(biz.id);
-        if (settings.mode === 'restricted' || settings.mode === 'advisory') continue;
+        await runForTenant(biz.id, async () => {
+          const settings = await this.governance.getAutonomySettings(biz.id);
+          if (settings.mode === 'restricted' || settings.mode === 'advisory') return;
 
-        const insights = await this.scanInsights(biz.id);
-        await this.escalateInsights(biz.id, insights, settings);
+          const insights = await this.scanInsights(biz.id);
+          await this.escalateInsights(biz.id, insights, settings);
+        });
       } catch (err: unknown) {
         this.logger.warn(`Scan failed for business ${biz.id}: ${err instanceof Error ? err.message : String(err)}`);
       }

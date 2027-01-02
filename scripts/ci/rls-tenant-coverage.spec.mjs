@@ -166,5 +166,10 @@ test('Audit Finding #1 (2026-12-21): PrismaPg is wrapped by createTenantRlsDrive
     /export\s+\{[^}]*\brunWithRlsBypass\b/,
     'packages/db/src/client.ts must NEVER publicly re-export runWithRlsBypass',
   );
+  assert.match(
+    clientSrc,
+    /wrapPrismaClientWithStrictRls\(\s*extendedDb/,
+    'CULTURE-016: client.ts must wrap extendedDb with JS-layer wrapPrismaClientWithStrictRls before Prisma 6 N-API boundary',
+  );
 });
 

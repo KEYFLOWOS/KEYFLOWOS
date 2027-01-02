@@ -204,6 +204,17 @@
       "preventiveInvariant": "Core @keyflow/shared deterministic kernels must maintain >= 90% real-source semantic mutant kill rate and all 8 formal Z3 transition-system invariants + SAT mutation negative controls must verify cleanly in CI.",
       "guardFile": "apps/server/src/core/deterministic/cca-mutant-kill-rate.spec.ts",
       "guardId": "CCA-MUTANT-KILL-RATE-90PCT"
+    },
+    {
+      "id": "CULTURE-016",
+      "status": "ENFORCED",
+      "category": "prisma-napi-als-strict-rls-binding",
+      "incident": "Production sign-in failed with 403 OWNER_MEMBERSHIP_REQUIRED and background crons threw PostgreSQL 42501 row-level security violations under `ALTER ROLE keyflow_app SET app.rls_strict = 'on'` even when `runWithTenant` / `runForTenant` was active.",
+      "rootCause": "Prisma 6 invokes `@prisma/adapter-pg` callbacks from its Rust Query Engine over N-API ThreadsafeFunction on libuv outside the caller's AsyncLocalStorage frame, so `createTenantRlsDriverAdapterFactory` always observed `getCurrentBusinessId() === undefined` and `isRlsBypassActive() === false` under real PrismaClient traffic (missed by pure-JS adapter mock tests). Additionally, NestJS guards (`BusinessGuard`, `ModuleScopeGuard`, `BusinessMemberGuard`, `GenomeGateGuard`) and pre-tenant workspace discovery (`listBusinesses`, `ensureBootstrapWorkspace`, `createBusiness`) ran before `TenantInterceptor` without binding tenant/user RLS GUCs, and `20261217010000` overwrote `key_self_model_*` platform `business_id IS NULL` RLS predicates.",
+      "solution": "Wrapped the extended `db` client with `wrapPrismaClientWithStrictRls` in pure JS before crossing Prisma's N-API boundary (binding transaction-local `set_config` for standalone queries, raw SQL, array `$transaction([...])`, interactive `$transaction(fn)`, and `skipTenantIsolation` bypasses), bound `runForTenant` in all pre-tenant NestJS guards and background crons, added narrow `app.current_user_id` self-discovery/self-logout RLS policies + `key_self_model_*` platform-scope policy in forward migration `20270102010000`, and locked the JS-layer wrapper in `rls-tenant-coverage.spec.mjs` and `rls-prisma-wrapper.spec.ts`.",
+      "preventiveInvariant": "Strict PostgreSQL RLS context (`app.current_business_id`, `app.current_user_id`, and `skipTenantIsolation` local clear/restore) must ALWAYS be resolved in pure JS before Prisma 6's N-API boundary and bound via transaction-local `set_config(..., true)` on the pinned transaction connection, never relying solely on AsyncLocalStorage surviving N-API callbacks.",
+      "guardFile": "packages/db/src/rls-prisma-wrapper.spec.ts",
+      "guardId": "PRISMA-NAPI-STRICT-RLS-WRAPPER"
     }
   ],
   "sweepQueue": [

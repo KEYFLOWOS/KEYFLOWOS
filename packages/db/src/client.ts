@@ -5,11 +5,25 @@ import { softDelete } from "./middleware/soft-delete";
 import { tokenEncryptionExtension } from "./middleware/token-encryption";
 import {
   createTenantRlsDriverAdapterFactory,
+  getCurrentRlsUserId,
   runWithRlsBypass,
   runWithRlsTransactionBatch,
+  runWithRlsUserContext,
   isRlsTransactionBatchActive,
+  SET_LOCAL_STRICT_AND_TENANT_RLS_SQL,
 } from "./rls-adapter";
-export { runWithRlsTransactionBatch, isRlsTransactionBatchActive };
+import {
+  getActiveSoftDeleteTx,
+  isSoftDeleteReentry,
+  runSoftDeleteReentry,
+  wrapPrismaClientWithStrictRls,
+} from "./rls-prisma-wrapper";
+export {
+  runWithRlsTransactionBatch,
+  isRlsTransactionBatchActive,
+  runWithRlsUserContext,
+  SET_LOCAL_STRICT_AND_TENANT_RLS_SQL,
+};
 export {
   tokenEncryptionKeySource,
   isProductionTokenEncryptionEnv,
@@ -699,6 +713,7 @@ function assertUpdateDataTenantSafe(data: unknown, businessId: string): void {
 
 /** update / updateMany / updateManyAndReturn: scope `where` AND block cross-tenant `data` reassignment. */
 function scopedUpdate(model: string, args: unknown): unknown {
+  if (isSoftDeleteReentry()) return args;
   if (!tenantOperationAllowed(model) || skipRequested(args)) return stripSkipFlag(args);
   const businessId = activeBusinessId()!;
   const a = (args ?? {}) as Record<string, unknown>;
@@ -934,7 +949,10 @@ const softDeleteExtension = softDelete([
   "ProjectTask",
   "Site",
   "CalendarEvent",
-]).forClient(baseClient);
+]).forClient(
+  () => getActiveSoftDeleteTx<PrismaClient>() ?? baseClient,
+  runSoftDeleteReentry,
+);
 const immutableAuthorityLedgerExtension = Prisma.defineExtension({
   query: Object.fromEntries(
     [...APPEND_ONLY_IMMUTABLE_MODELS].map((model) => [
@@ -963,13 +981,19 @@ const immutableAuthorityLedgerExtension = Prisma.defineExtension({
   ),
 } as never);
 
-export const db = baseClient
+const extendedDb = baseClient
   .$extends(immutableAuthorityLedgerExtension)
   .$extends(tenantIsolationExtension)
   .$extends(tenantWriteIsolationExtension)
   .$extends(softDeleteExtension)
   .$extends(defaultTakeExtension)
   .$extends(tokenEncryptionExtension);
+
+export const db = wrapPrismaClientWithStrictRls(extendedDb, {
+  getTenantBusinessId: getCurrentBusinessId,
+  getUserId: getCurrentRlsUserId,
+  isBypassArgs: skipRequested,
+});
 
 /**
  * Health-check the database connection.
@@ -1006,6 +1030,9 @@ export {
   BAN_005_EXCLUDED_RLS_TABLES,
   RLS_STRICT_SETTING_KEY,
   RLS_TENANT_SETTING_KEY,
+  RLS_USER_SETTING_KEY,
+  SAVE_AND_CLEAR_LOCAL_RLS_SQL,
+  SET_LOCAL_STRICT_AND_USER_RLS_SQL,
   SET_LOCAL_STRICT_RLS_SQL,
   SET_LOCAL_TENANT_RLS_SQL,
   TENANT_RLS_TABLES,

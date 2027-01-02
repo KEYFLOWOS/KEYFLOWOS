@@ -23,6 +23,7 @@ import {
 } from '@nestjs/common';
 import type { Request, Response } from 'express';
 import { isIPv4, isIPv6 } from 'node:net';
+import { runWithRlsUserContext } from '@keyflow/db';
 import type { V1HiddenModuleKey } from '@keyflow/shared';
 import { IdentityService } from './identity.service';
 import { IdentitySignupService, isEmailVerificationRequired } from './identity-signup.service';
@@ -926,7 +927,9 @@ export class IdentityController {
     // receiving web-push notifications after logout. Isolated like the other
     // local legs so a DB error is audited and never blocks logout.
     try {
-      await this.prisma.client.pushSubscription.deleteMany({ where: { userId } });
+      await runWithRlsUserContext(userId, () =>
+        this.prisma.client.pushSubscription.deleteMany({ where: { userId } }),
+      );
     } catch (err: any) {
       this.logger.warn(`Push subscription cleanup failed on logout for ${userId}: ${err instanceof Error ? err.message : err}`);
       failed.push('push_subscriptions');
