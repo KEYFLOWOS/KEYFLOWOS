@@ -31,8 +31,8 @@
     "unmappedServerModules": 0,
     "zeroTestServerModules": 0,
     "maxZeroTestServerModules": 0,
-    "cultureLessonsTotal": 15,
-    "cultureEnforcedGuards": 15
+    "cultureLessonsTotal": 16,
+    "cultureEnforcedGuards": 16
   },
   "zeroDebtLocks": [
     {
@@ -285,5 +285,5 @@
     "Execute MFAS surgical cycle-cut wave to shrink NestJS SCC (7 -> <= 29) and apply LCOM4 blueprints to top >1,000L monoliths (65 server / 23 web).",
     "Replace fixed E2E waitForTimeout (0) & settle (82) calls using deterministic-wait helpers."
   ],
-  "contentSha256": "08739f2bcb58ad3f2e87b8b4cb8f48dae0806784c82c983d91b18a0be06954bb"
+  "contentSha256": "7a08c365ab90f0ab7b717352d6890b40d5dba7fa48fdd3e188a012e6a2e6f5c9"
 }

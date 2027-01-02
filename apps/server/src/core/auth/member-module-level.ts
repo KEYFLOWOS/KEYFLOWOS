@@ -1,5 +1,6 @@
 import { ForbiddenException } from '@nestjs/common';
 import type { PrismaService } from '../prisma/prisma.service';
+import { getCurrentBusinessId, runForTenant } from '../tenant/tenant-context';
 import { CANONICAL_MODULES, LEVEL_RANK, defaultScopesForRole, isAccessLevel, type AccessLevel, type CanonicalModule } from '../authority/module-vocabulary';
 
 /** The member a request acts for, as AuthMiddleware attaches it. */
@@ -28,10 +29,13 @@ export async function memberModuleLevel(
 ): Promise<AccessLevel> {
   if (!actor?.id) return 'none';
   if (actor.role === 'SUPER_ADMIN') return 'admin';
-  const membership = await prisma.client.membership.findUnique({
-    where: { userId_businessId: { userId: actor.id, businessId } },
-    select: { role: true, permissionScopes: true },
-  });
+  if (!businessId || !businessId.trim()) return 'none';
+  const read = () =>
+    prisma.client.membership.findUnique({
+      where: { userId_businessId: { userId: actor.id!, businessId } },
+      select: { role: true, permissionScopes: true },
+    });
+  const membership = getCurrentBusinessId() ? await read() : await runForTenant(businessId, read);
   if (!membership) return 'none';
   const stored = membership.permissionScopes;
   const scopes: Record<string, unknown> =
@@ -58,10 +62,13 @@ export async function memberModuleLevels(
   };
   if (!actor?.id) return all('none');
   if (actor.role === 'SUPER_ADMIN') return all('admin');
-  const membership = await prisma.client.membership.findUnique({
-    where: { userId_businessId: { userId: actor.id, businessId } },
-    select: { role: true, permissionScopes: true },
-  });
+  if (!businessId || !businessId.trim()) return all('none');
+  const read = () =>
+    prisma.client.membership.findUnique({
+      where: { userId_businessId: { userId: actor.id!, businessId } },
+      select: { role: true, permissionScopes: true },
+    });
+  const membership = getCurrentBusinessId() ? await read() : await runForTenant(businessId, read);
   if (!membership) return all('none');
   const stored = membership.permissionScopes;
   const scopes: Record<string, unknown> =

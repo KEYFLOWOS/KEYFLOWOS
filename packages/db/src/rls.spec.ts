@@ -4,6 +4,9 @@ import {
   BAN_005_EXCLUDED_RLS_TABLES,
   RLS_STRICT_SETTING_KEY,
   RLS_TENANT_SETTING_KEY,
+  RLS_USER_SETTING_KEY,
+  SAVE_AND_CLEAR_LOCAL_RLS_SQL,
+  SET_LOCAL_STRICT_AND_USER_RLS_SQL,
   SET_LOCAL_STRICT_RLS_SQL,
   SET_LOCAL_TENANT_RLS_SQL,
   TENANT_RLS_TABLES,
@@ -81,5 +84,14 @@ describe('PostgreSQL RLS tenant context helpers (LC-D41 EG-011)', () => {
     expect(calls[0].sql).toContain(RLS_STRICT_SETTING_KEY);
     expect(calls[1].sql).toBe(SET_LOCAL_TENANT_RLS_SQL);
     expect(calls[1].args).toEqual(['biz_strict_01']);
+  });
+
+  it('exports transaction-local user RLS and save-and-clear SQL statements (Wave 14)', () => {
+    expect(RLS_USER_SETTING_KEY).toBe('app.current_user_id');
+    expect(SET_LOCAL_STRICT_AND_USER_RLS_SQL).toContain(RLS_STRICT_SETTING_KEY);
+    expect(SET_LOCAL_STRICT_AND_USER_RLS_SQL).toContain(RLS_USER_SETTING_KEY);
+    expect(SET_LOCAL_STRICT_AND_USER_RLS_SQL).toContain(', true)');
+    expect(SAVE_AND_CLEAR_LOCAL_RLS_SQL).toContain('prev_strict');
+    expect(SAVE_AND_CLEAR_LOCAL_RLS_SQL).toContain(RLS_TENANT_SETTING_KEY);
   });
 });

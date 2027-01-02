@@ -609,7 +609,7 @@ export class KeyCortexReflectionService {
   @OnEvent('compounding.shadow_replay.requested')
   async onShadowReplayRequested(payload: { businessId?: string }): Promise<void> {
     if (!payload?.businessId) return;
-    await this.runShadowReplayAndCanarySweep(payload.businessId);
+    await runForTenant(payload.businessId, () => this.runShadowReplayAndCanarySweep(payload.businessId!));
   }
 
   async runShadowReplayAndCanarySweep(businessId: string): Promise<{
@@ -667,7 +667,7 @@ export class KeyCortexReflectionService {
     if (!(await claimOccurrence(this.redis, 'key-reflection-dream', utcDateSlot(), 23 * 60 * 60 * 1000))) return;
     const allBusinesses = await this.findAllActiveBusinesses();
     for (const businessId of allBusinesses) {
-      await this.runDream(businessId).catch((err) =>
+      await runForTenant(businessId, () => this.runDream(businessId)).catch((err) =>
         this.logger.error(`Scheduled dream failed for ${businessId}: ${err instanceof Error ? err.message : String(err)}`),
       );
     }
@@ -681,7 +681,7 @@ export class KeyCortexReflectionService {
     if (!(await claimOccurrence(this.redis, 'key-reflection-synthesis', utcWeekSlot(), 6 * 24 * 60 * 60 * 1000))) return;
     const allBusinesses = await this.findAllActiveBusinesses();
     for (const businessId of allBusinesses) {
-      await this.runSynthesis(businessId).catch((err) =>
+      await runForTenant(businessId, () => this.runSynthesis(businessId)).catch((err) =>
         this.logger.error(`Scheduled synthesis failed for ${businessId}: ${err instanceof Error ? err.message : String(err)}`),
       );
     }
@@ -695,7 +695,7 @@ export class KeyCortexReflectionService {
     if (!(await claimOccurrence(this.redis, 'key-reflection-maintenance', utcDateSlot(), 23 * 60 * 60 * 1000))) return;
     const allBusinesses = await this.findAllActiveBusinesses();
     for (const businessId of allBusinesses) {
-      await this.runMaintenance(businessId).catch((err) =>
+      await runForTenant(businessId, () => this.runMaintenance(businessId)).catch((err) =>
         this.logger.error(`Scheduled maintenance failed for ${businessId}: ${err instanceof Error ? err.message : String(err)}`),
       );
     }

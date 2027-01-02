@@ -6,9 +6,14 @@
  */
 
 export const RLS_TENANT_SETTING_KEY = 'app.current_business_id' as const;
+export const RLS_USER_SETTING_KEY = 'app.current_user_id' as const;
 export const RLS_STRICT_SETTING_KEY = 'app.rls_strict' as const;
 export const SET_LOCAL_STRICT_RLS_SQL =
   `SELECT set_config('${RLS_STRICT_SETTING_KEY}', 'on', true)` as const;
+export const SET_LOCAL_STRICT_AND_USER_RLS_SQL =
+  `SELECT set_config('${RLS_STRICT_SETTING_KEY}', 'on', true), set_config('${RLS_USER_SETTING_KEY}', $1, true)` as const;
+export const SAVE_AND_CLEAR_LOCAL_RLS_SQL =
+  `SELECT current_setting('${RLS_STRICT_SETTING_KEY}', true) AS prev_strict, set_config('${RLS_STRICT_SETTING_KEY}', '', true), set_config('${RLS_TENANT_SETTING_KEY}', '', true)` as const;
 
 /**
  * The 29 core tenant-scoped PostgreSQL tables protected by `tenant_isolation_policy`

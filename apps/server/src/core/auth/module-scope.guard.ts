@@ -1,6 +1,7 @@
 import { CanActivate, ExecutionContext, Inject, Injectable, Optional, ForbiddenException, Logger, SetMetadata } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { PrismaService } from '../prisma/prisma.service';
+import { runForTenant } from '../tenant/tenant-context';
 import { LEVEL_RANK, memberModuleLevel, rankOf, isCanonicalModule } from '../authority/module-vocabulary';
 import { EffectiveAuthorityResolver } from '../authority/effective-authority.resolver';
 import { resolveRequestBusinessId } from './request-business-id';
@@ -101,48 +102,50 @@ export class ModuleScopeGuard implements CanActivate {
 
     // Same resolver as BusinessGuard and the bare-id handlers (core/auth/request-business-id.ts).
     const businessId = resolveRequestBusinessId(req);
-    if (!businessId) throw new ForbiddenException('businessId is required');
+    if (!businessId || !businessId.trim()) throw new ForbiddenException('businessId is required');
 
-    const membership = await this.prisma.client.membership.findUnique({
-      where: { userId_businessId: { userId: user.id, businessId } },
-    });
+    return runForTenant(businessId, async () => {
+      const membership = await this.prisma.client.membership.findUnique({
+        where: { userId_businessId: { userId: user.id!, businessId } },
+      });
 
-    if (!membership) {
-      securitySignals.record('cross_business_refusal', 'module_scope_guard');
-      throw new ForbiddenException('Not a member of this business');
-    }
-
-    // The explicit map (any non-null object, an array included) else the role's defaults; a
-    // missing key is 'none'. One helper, shared with the readers that must agree with this guard
-    // (PR195-PORT review SEC-P195-2: KEY's standing context had read an array as role defaults).
-    const evaluated = requirements.map((requirement) => {
-      const memberLevel = memberModuleLevel(membership, requirement.module);
-      const memberRank = rankOf(memberLevel);
-      const requiredRank = LEVEL_RANK[requirement.minLevel] ?? 1;
-      return { requirement, memberLevel, allows: memberRank >= requiredRank };
-    });
-
-    const legacyAllows = evaluated.some((entry) => entry.allows);
-
-    // Shadow AFTER the legacy decision is computed and BEFORE it is acted on, so a
-    // mismatch is recorded for both outcomes rather than only for the ones that pass.
-    if (this.reflector.get<boolean>(AUTHORITY_SHADOW_KEY, context.getHandler())) {
-      await this.shadowCompare(businessId, user.id, evaluated, legacyAllows);
-    }
-
-    if (!legacyAllows) {
-      if (evaluated.length === 1) {
-        const [{ requirement, memberLevel }] = evaluated;
-        throw new ForbiddenException(
-          `Insufficient permissions: ${requirement.module} requires ${requirement.minLevel} access (you have ${memberLevel})`,
-        );
+      if (!membership) {
+        securitySignals.record('cross_business_refusal', 'module_scope_guard');
+        throw new ForbiddenException('Not a member of this business');
       }
-      const needed = evaluated.map((e) => `${e.requirement.module} ${e.requirement.minLevel}`).join(' or ');
-      const held = evaluated.map((e) => `${e.requirement.module}:${e.memberLevel}`).join(', ');
-      throw new ForbiddenException(`Insufficient permissions: requires ${needed} access (you have ${held})`);
-    }
 
-    return true;
+      // The explicit map (any non-null object, an array included) else the role's defaults; a
+      // missing key is 'none'. One helper, shared with the readers that must agree with this guard
+      // (PR195-PORT review SEC-P195-2: KEY's standing context had read an array as role defaults).
+      const evaluated = requirements.map((requirement) => {
+        const memberLevel = memberModuleLevel(membership, requirement.module);
+        const memberRank = rankOf(memberLevel);
+        const requiredRank = LEVEL_RANK[requirement.minLevel] ?? 1;
+        return { requirement, memberLevel, allows: memberRank >= requiredRank };
+      });
+
+      const legacyAllows = evaluated.some((entry) => entry.allows);
+
+      // Shadow AFTER the legacy decision is computed and BEFORE it is acted on, so a
+      // mismatch is recorded for both outcomes rather than only for the ones that pass.
+      if (this.reflector.get<boolean>(AUTHORITY_SHADOW_KEY, context.getHandler())) {
+        await this.shadowCompare(businessId, user.id!, evaluated, legacyAllows);
+      }
+
+      if (!legacyAllows) {
+        if (evaluated.length === 1) {
+          const [{ requirement, memberLevel }] = evaluated;
+          throw new ForbiddenException(
+            `Insufficient permissions: ${requirement.module} requires ${requirement.minLevel} access (you have ${memberLevel})`,
+          );
+        }
+        const needed = evaluated.map((e) => `${e.requirement.module} ${e.requirement.minLevel}`).join(' or ');
+        const held = evaluated.map((e) => `${e.requirement.module}:${e.memberLevel}`).join(', ');
+        throw new ForbiddenException(`Insufficient permissions: requires ${needed} access (you have ${held})`);
+      }
+
+      return true;
+    });
   }
 
   /**

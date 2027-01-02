@@ -1,5 +1,6 @@
 import { ForbiddenException, UnauthorizedException } from '@nestjs/common';
 import type { PrismaService } from '../prisma/prisma.service';
+import { getCurrentBusinessId, runForTenant } from '../tenant/tenant-context';
 
 /** The member a request acts for, as AuthMiddleware attaches it. */
 export type OwnerActor = { id?: string; role?: string } | null | undefined;
@@ -30,11 +31,13 @@ export async function isBusinessOwnerMember(
   businessId: string,
   userId: string | null | undefined,
 ): Promise<boolean> {
-  if (!userId) return false;
-  const membership = await db.membership.findUnique({
-    where: { userId_businessId: { userId, businessId } },
-    select: { role: true },
-  });
+  if (!userId || !businessId || !businessId.trim()) return false;
+  const read = () =>
+    db.membership.findUnique({
+      where: { userId_businessId: { userId, businessId } },
+      select: { role: true },
+    });
+  const membership = getCurrentBusinessId() ? await read() : await runForTenant(businessId, read);
   return membership?.role === 'OWNER';
 }
 

@@ -1,5 +1,6 @@
 import { CanActivate, ExecutionContext, ForbiddenException, Inject, Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
+import { runForTenant } from '../tenant/tenant-context';
 import { resolveRequestBusinessId } from './request-business-id';
 import { securitySignals } from '../observability/security-signals';
 
@@ -23,11 +24,13 @@ export class BusinessMemberGuard implements CanActivate {
     const userId = req.user?.id;
     if (!userId) throw new ForbiddenException('Authentication required');
     const businessId = resolveRequestBusinessId(req);
-    if (!businessId) throw new ForbiddenException('businessId is required');
-    const membership = await this.prisma.client.membership.findUnique({
-      where: { userId_businessId: { userId, businessId } },
-      select: { id: true },
-    });
+    if (!businessId || !businessId.trim()) throw new ForbiddenException('businessId is required');
+    const membership = await runForTenant(businessId, () =>
+      this.prisma.client.membership.findUnique({
+        where: { userId_businessId: { userId, businessId } },
+        select: { id: true },
+      }),
+    );
     if (!membership) {
       securitySignals.record('cross_business_refusal', 'business_member_guard');
       throw new ForbiddenException('No access to this business');

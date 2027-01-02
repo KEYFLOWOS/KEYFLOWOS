@@ -2,6 +2,7 @@ import { CanActivate, ExecutionContext, ForbiddenException, Inject, Injectable, 
 import { ModuleRef } from '@nestjs/core';
 import { BLUEPRINT_INTEGRITY_PORT, type BlueprintIntegrityPort } from '../ports/platform-ports';
 import { PrismaService } from '../prisma/prisma.service';
+import { runForTenant } from '../tenant/tenant-context';
 import { genomeReaderReadsRevenue } from './genome-reader-revenue';
 import type { DnaSectionKey } from '../blueprint/blueprint.types';
 
@@ -37,7 +38,7 @@ export class GenomeGateGuard implements CanActivate {
     const request = context.switchToHttp().getRequest();
     const businessId = request.params.businessId ?? request.params.business_id;
 
-    if (!businessId) {
+    if (!businessId || typeof businessId !== 'string' || !businessId.trim()) {
       throw new ForbiddenException('Missing businessId');
     }
 
@@ -46,26 +47,28 @@ export class GenomeGateGuard implements CanActivate {
       throw new ForbiddenException('Blueprint integrity service unavailable');
     }
 
-    const result = await blueprint.calculateGenomeIntegrity(businessId);
-    if (result.threePillarMinimumMet) {
-      return true;
-    }
+    return runForTenant(businessId, async () => {
+      const result = await blueprint.calculateGenomeIntegrity(businessId);
+      if (result.threePillarMinimumMet) {
+        return true;
+      }
 
-    const pillarKeys: DnaSectionKey[] = ['founder', 'business', 'market'];
-    const missingPillars = pillarKeys.filter((key) => result.genomeDnaScores[key] < 50);
+      const pillarKeys: DnaSectionKey[] = ['founder', 'business', 'market'];
+      const missingPillars = pillarKeys.filter((key) => result.genomeDnaScores[key] < 50);
 
-    // FU-GENOME-EVOLUTION-SURFACES (D-233): the integrity is a composite that weights the financial and sales DNA; the
-    // refusal names it only to a reader with revenue read (ModuleScopeGuard's reading). The missing pillars (founder,
-    // business, market) are not money sections and stay.
-    const user = request.user as { id?: string; role?: string } | undefined;
-    const readsRevenue = this.prisma && user?.id
-      ? await genomeReaderReadsRevenue(this.prisma, businessId, { id: user.id, role: user.role }).catch(() => false)
-      : false;
-    throw new ForbiddenException({
-      code: 'GENOME_GATE_BLOCKED',
-      message: 'Three-Pillar Minimum not met. Complete Founder, Business, and Market DNA to unlock this action.',
-      ...(readsRevenue ? { genomeIntegrity: result.genomeIntegrity } : {}),
-      missingPillars,
+      // FU-GENOME-EVOLUTION-SURFACES (D-233): the integrity is a composite that weights the financial and sales DNA; the
+      // refusal names it only to a reader with revenue read (ModuleScopeGuard's reading). The missing pillars (founder,
+      // business, market) are not money sections and stay.
+      const user = request.user as { id?: string; role?: string } | undefined;
+      const readsRevenue = this.prisma && user?.id
+        ? await genomeReaderReadsRevenue(this.prisma, businessId, { id: user.id, role: user.role }).catch(() => false)
+        : false;
+      throw new ForbiddenException({
+        code: 'GENOME_GATE_BLOCKED',
+        message: 'Three-Pillar Minimum not met. Complete Founder, Business, and Market DNA to unlock this action.',
+        ...(readsRevenue ? { genomeIntegrity: result.genomeIntegrity } : {}),
+        missingPillars,
+      });
     });
   }
 }

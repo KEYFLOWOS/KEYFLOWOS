@@ -1,5 +1,10 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
-import { assertValidRlsBusinessId, RLS_STRICT_SETTING_KEY, RLS_TENANT_SETTING_KEY } from './rls';
+import {
+  assertValidRlsBusinessId,
+  RLS_STRICT_SETTING_KEY,
+  RLS_TENANT_SETTING_KEY,
+  SET_LOCAL_STRICT_RLS_SQL,
+} from './rls';
 
 /**
  * Audit Finding #1 (EG-011 Strict DB-Level RLS Binding):
@@ -32,6 +37,22 @@ export const CLEAR_LOCAL_RLS_SQL =
 const STRING_ARG_TYPE = Object.freeze({ scalarType: 'string', arity: 'scalar' });
 
 const rlsBypassStorage = new AsyncLocalStorage<boolean>();
+const rlsUserStorage = new AsyncLocalStorage<string>();
+
+/**
+ * Binds transaction-local `app.current_user_id` (while keeping `app.rls_strict = 'on'`)
+ * for narrow pre-tenant self-discovery / self-cleanup operations (`memberships` and
+ * `push_subscriptions`). Fails closed on invalid userId formats.
+ */
+export function runWithRlsUserContext<T>(userId: string, fn: () => T): T {
+  const safeUserId = assertValidRlsBusinessId(userId);
+  return rlsUserStorage.run(safeUserId, fn);
+}
+
+/** Returns the active pre-tenant RLS userId, if inside `runWithRlsUserContext`. */
+export function getCurrentRlsUserId(): string | undefined {
+  return rlsUserStorage.getStore();
+}
 
 interface RlsBatchState {
   tx: DriverTransaction | null;
@@ -173,6 +194,14 @@ function clearLocalRlsQuery(): DriverSqlQuery {
   };
 }
 
+function restoreStrictRlsQuery(): DriverSqlQuery {
+  return {
+    sql: SET_LOCAL_STRICT_RLS_SQL,
+    args: [],
+    argTypes: [],
+  };
+}
+
 function controlSql(sql: 'COMMIT' | 'ROLLBACK'): DriverSqlQuery {
   return { sql, args: [], argTypes: [] };
 }
@@ -242,6 +271,56 @@ function wrapStrictRlsTransaction(
 }
 
 /**
+ * Wraps an interactive transaction opened without an active tenant context so
+ * an explicit `skipTenantIsolation(...)` query inside that transaction clears
+ * role-level `app.rls_strict = 'on'` for that single query and immediately
+ * restores strict mode before returning.
+ */
+function wrapUnboundRlsTransaction(tx: DriverTransaction): DriverTransaction {
+  async function runQueryWithOptionalBypass<T>(exec: () => Promise<T>): Promise<T> {
+    if (!isRlsBypassActive()) {
+      return exec();
+    }
+    await tx.queryRaw(clearLocalRlsQuery());
+    let queryFailed = false;
+    try {
+      return await exec();
+    } catch (err) {
+      queryFailed = true;
+      throw err;
+    } finally {
+      if (!queryFailed) {
+        await tx.queryRaw(restoreStrictRlsQuery());
+      }
+    }
+  }
+
+  return {
+    get provider() {
+      return tx.provider;
+    },
+    get adapterName() {
+      return tx.adapterName;
+    },
+    get options() {
+      return tx.options;
+    },
+    queryRaw(query: DriverSqlQuery) {
+      return runQueryWithOptionalBypass(() => tx.queryRaw(query));
+    },
+    executeRaw(query: DriverSqlQuery) {
+      return runQueryWithOptionalBypass(() => tx.executeRaw(query));
+    },
+    commit() {
+      return tx.commit();
+    },
+    rollback() {
+      return tx.rollback();
+    },
+  };
+}
+
+/**
  * Wraps a Prisma `SqlDriverAdapterFactory` (such as `PrismaPg`) so every query
  * and transaction executed under an active tenant context binds
  * `app.rls_strict = 'on'` and `app.current_business_id = $1` transaction-locally.
@@ -263,6 +342,22 @@ export function createTenantRlsDriverAdapterFactory<TFactory extends DriverAdapt
   }
 
   function wrapAdapter(inner: DriverAdapter): DriverAdapter {
+    async function runStandaloneWithBypass<T>(
+      exec: (tx: DriverTransaction) => Promise<T>,
+    ): Promise<T> {
+      const tx = await inner.startTransaction();
+      try {
+        await tx.queryRaw(clearLocalRlsQuery());
+        const result = await exec(tx);
+        await tx.executeRaw(controlSql('COMMIT'));
+        await tx.commit();
+        return result;
+      } catch (err) {
+        await safeRollbackAndRelease(tx);
+        throw err;
+      }
+    }
+
     async function runStandaloneUnderStrictRls<T>(
       safeBusinessId: string,
       exec: (tx: DriverTransaction) => Promise<T>,
@@ -341,6 +436,9 @@ export function createTenantRlsDriverAdapterFactory<TFactory extends DriverAdapt
         return inner.adapterName;
       },
       async queryRaw(query: DriverSqlQuery) {
+        if (isRlsBypassActive()) {
+          return runStandaloneWithBypass((tx) => tx.queryRaw(query));
+        }
         const safeBusinessId = resolveActiveTenantId();
         if (!safeBusinessId) {
           return inner.queryRaw(query);
@@ -348,6 +446,9 @@ export function createTenantRlsDriverAdapterFactory<TFactory extends DriverAdapt
         return runUnderStrictRls(safeBusinessId, (tx) => tx.queryRaw(query));
       },
       async executeRaw(query: DriverSqlQuery) {
+        if (isRlsBypassActive()) {
+          return runStandaloneWithBypass((tx) => tx.executeRaw(query));
+        }
         const safeBusinessId = resolveActiveTenantId();
         if (!safeBusinessId) {
           return inner.executeRaw(query);
@@ -355,10 +456,20 @@ export function createTenantRlsDriverAdapterFactory<TFactory extends DriverAdapt
         return runUnderStrictRls(safeBusinessId, (tx) => tx.executeRaw(query));
       },
       async startTransaction(isolationLevel?: string) {
-        const safeBusinessId = resolveActiveTenantId();
+        const bypass = isRlsBypassActive();
+        const safeBusinessId = bypass ? undefined : resolveActiveTenantId();
         const tx = await inner.startTransaction(isolationLevel);
+        if (bypass) {
+          try {
+            await tx.queryRaw(clearLocalRlsQuery());
+            return tx;
+          } catch (err) {
+            await safeRollbackAndRelease(tx);
+            throw err;
+          }
+        }
         if (!safeBusinessId) {
-          return tx;
+          return wrapUnboundRlsTransaction(tx);
         }
         try {
           await tx.queryRaw(bindStrictRlsQuery(safeBusinessId));

@@ -1,6 +1,7 @@
 import { logNonFatalError } from '../observability/non-fatal-error';
 import { LEVEL_RANK, memberModuleLevel, rankOf } from '../authority/module-vocabulary';
 import type { PrismaService } from '../prisma/prisma.service';
+import { getCurrentBusinessId, runForTenant } from '../tenant/tenant-context';
 
 /** Who reads the genome: the authenticated user ({ id, role } as AuthMiddleware attaches it), or none. */
 export type GenomeReader = { id?: string; role?: string } | undefined;
@@ -33,10 +34,15 @@ export async function genomeReaderRevenueLevel(
     }
     if (platformRole === 'SUPER_ADMIN') return 'admin';
   }
-  const membership = await prisma.client.membership.findUnique({
-    where: { userId_businessId: { userId: reader.id, businessId } },
-    select: { role: true, permissionScopes: true },
-  });
+  if (!businessId || !businessId.trim()) return 'none';
+  const readMembership = () =>
+    prisma.client.membership.findUnique({
+      where: { userId_businessId: { userId: reader.id!, businessId } },
+      select: { role: true, permissionScopes: true },
+    });
+  const membership = getCurrentBusinessId()
+    ? await readMembership()
+    : await runForTenant(businessId, readMembership);
   if (!membership) return 'none';
   return memberModuleLevel(membership, 'revenue');
 }

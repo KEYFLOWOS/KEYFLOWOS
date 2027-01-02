@@ -1,7 +1,13 @@
 import { BadRequestException, ConflictException, ForbiddenException, Inject, Injectable, Logger, NotFoundException, UnauthorizedException } from '@nestjs/common';
-import { skipTenantIsolation } from '@keyflow/db';
+import {
+  assertValidRlsBusinessId,
+  runWithRlsUserContext,
+  SET_LOCAL_STRICT_AND_TENANT_RLS_SQL,
+  skipTenantIsolation,
+} from '@keyflow/db';
 import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 import { isLostTransactionConflict } from '../../core/prisma/transaction-conflict';
 import {
   BUSINESS_SETTING_INVALID,
@@ -335,12 +341,14 @@ export class IdentityService {
    */
   async listBusinesses(userId: string, userRole?: string) {
     if (!userId) throw new UnauthorizedException('User ID is required to list businesses');
-    const items = await this.prisma.client.business.findMany({
-      where: { deletedAt: null, members: { some: { userId } } },
-      // FU-IDENTITY-FINANCE-COLUMNS: the caller's own membership of each business, read with it (a relation include,
-      // not a Membership operation: no tenant context narrows it), so each entry is answered by that membership.
-      include: { members: { where: { userId }, select: { role: true, permissionScopes: true } } },
-    });
+    const items = await runWithRlsUserContext(userId, () =>
+      this.prisma.client.business.findMany({
+        where: { deletedAt: null, members: { some: { userId } } },
+        // FU-IDENTITY-FINANCE-COLUMNS: the caller's own membership of each business, read with it (a relation include,
+        // not a Membership operation: no tenant context narrows it), so each entry is answered by that membership.
+        include: { members: { where: { userId }, select: { role: true, permissionScopes: true } } },
+      }),
+    );
     // FU-IDENTITY-FINANCE-COLUMNS (V1-71, D-205): each business answers the finance settings columns
     // (BUSINESS_FINANCE_SETTINGS_FIELDS) only when the caller holds revenue read on it, as GET finance settings does
     // (a SUPER_ADMIN passes, as ModuleScopeGuard passes them); the membership rows are not answered.
@@ -514,13 +522,15 @@ export class IdentityService {
     // nested create in one implicit transaction, so the atomicity is identical
     // while the business id never has to be read back and carried to a second
     // statement.
-    const business = await this.prisma.client.business.create({
-      data: {
-        name: input.name.trim(),
-        ownerId: input.ownerId,
-        members: { create: { userId: input.ownerId, role: 'OWNER' } },
-      },
-    });
+    const business = await runWithRlsUserContext(input.ownerId, () =>
+      this.prisma.client.business.create({
+        data: {
+          name: input.name.trim(),
+          ownerId: input.ownerId,
+          members: { create: { userId: input.ownerId, role: 'OWNER' } },
+        },
+      }),
+    );
 
     // Seed the autopilot defaults for this business.
     //
@@ -538,7 +548,9 @@ export class IdentityService {
     // Wrapped: a business must be created even if seeding fails. The seed is
     // idempotent, so a later retry costs nothing.
     try {
-      const seeded = await this.defaultTriggers.seedForBusiness(business.id);
+      const seeded = await runForTenant(business.id, () =>
+        this.defaultTriggers.seedForBusiness(business.id),
+      );
       this.logger.log(`Seeded ${seeded} autopilot triggers for business ${business.id}`);
     } catch (err: unknown) {
       this.logger.warn(
@@ -2203,8 +2215,9 @@ export class IdentityService {
 
     for (let attempt = 0; attempt <= IdentityService.BOOTSTRAP_CONFLICT_RETRIES; attempt++) {
       try {
-        return await this.prisma.client.$transaction(
-          async (tx) => {
+        return await runWithRlsUserContext(userId, () =>
+          this.prisma.client.$transaction(
+            async (tx) => {
             const existingBusiness = await tx.business.findFirst({
               where: { ownerId: userId, deletedAt: null },
               orderBy: { createdAt: 'asc' },
@@ -2269,6 +2282,18 @@ export class IdentityService {
               },
             });
 
+            // Bind transaction-local tenant RLS for the newly created workspace before
+            // upserting its founding OWNER Membership under FORCE ROW LEVEL SECURITY.
+            const rawTx = tx as unknown as {
+              $queryRawUnsafe?: (sql: string, ...values: unknown[]) => Promise<unknown>;
+            };
+            if (typeof rawTx.$queryRawUnsafe === 'function') {
+              await rawTx.$queryRawUnsafe(
+                SET_LOCAL_STRICT_AND_TENANT_RLS_SQL,
+                assertValidRlsBusinessId(business.id),
+              );
+            }
+
             // The founding OWNER row of the business just created (KF-EXEC-TENANT-001).
             // `update: {}`: a row already there is kept exactly as it is.
             await tx.membership.upsert({
@@ -2285,7 +2310,8 @@ export class IdentityService {
 
             return { business, isNewBusiness: true };
           },
-          { isolationLevel: 'Serializable' },
+            { isolationLevel: 'Serializable' },
+          ),
         );
       } catch (err: unknown) {
         if (!IdentityService.isWriteConflict(err)) throw err;
