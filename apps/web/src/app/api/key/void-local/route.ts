@@ -93,8 +93,11 @@ async function tryNestJsChatFallback(
     const reply = typeof data?.reply === "string" ? data.reply.trim() : "";
     if (!reply) return null;
     return { reply, engine: "key-cortex" };
-  } catch {
+  } catch (err: unknown) {
     clearTimeout(timer);
+    if (err instanceof Error && err.name !== "AbortError") {
+      // NestJS advisor fallback unavailable; caller handles offline reply cleanly.
+    }
     return null;
   }
 }
