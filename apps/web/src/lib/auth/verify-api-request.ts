@@ -49,8 +49,16 @@ export function extractBearerHeader(req: Request): string | null {
   return null;
 }
 
+export function resolveInternalApiBase(): string {
+  return (
+    process.env.KEYFLOW_API_INTERNAL_URL?.trim() ||
+    process.env.KEYFLOW_INTERNAL_API_URL?.trim() ||
+    "http://127.0.0.1:3001"
+  ).replace(/\/+$/, "");
+}
+
 function internalApiBase(): string {
-  return (process.env.KEYFLOW_INTERNAL_API_URL || "http://127.0.0.1:3001").replace(/\/+$/, "");
+  return resolveInternalApiBase();
 }
 
 function isTruthyFlag(val: string | undefined): boolean {

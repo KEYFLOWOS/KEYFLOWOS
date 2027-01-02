@@ -215,6 +215,17 @@
       "preventiveInvariant": "Strict PostgreSQL RLS context (`app.current_business_id`, `app.current_user_id`, and `skipTenantIsolation` local clear/restore) must ALWAYS be resolved in pure JS before Prisma 6's N-API boundary and bound via transaction-local `set_config(..., true)` on the pinned transaction connection, never relying solely on AsyncLocalStorage surviving N-API callbacks.",
       "guardFile": "packages/db/src/rls-prisma-wrapper.spec.ts",
       "guardId": "PRISMA-NAPI-STRICT-RLS-WRAPPER"
+    },
+    {
+      "id": "CULTURE-017",
+      "status": "ENFORCED",
+      "category": "web-internal-api-url-and-rls-tx-preamble-ordering",
+      "incident": "Next.js `/api/key/*` routes (KEY Void Local AI) failed in Docker production with HTTP 503 because `verify-api-request.ts` read `KEYFLOW_INTERNAL_API_URL` instead of `KEYFLOW_API_INTERNAL_URL` (set to `http://api:3001`), while `GET /identity/businesses/:businessId/legacy-modules` threw PostgreSQL SQLSTATE 25001 (`SET TRANSACTION ISOLATION LEVEL must be called before any query`) because eager `SELECT set_config(...)` ran before `SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY`, and `BusinessEventQueueService` BullMQ worker inserted into `business_events` without `runForTenant`.",
+      "rootCause": "Two Next.js auth helpers used an inverted env var name (`KEYFLOW_INTERNAL_API_URL`) instead of canonical `KEYFLOW_API_INTERNAL_URL`, `wrapInteractiveTx` eagerly emitted `SELECT set_config(...)` ahead of transaction-header SQL statements, `docker-compose.production.yml` lacked a local Ollama sidecar for KEY Void, and `BusinessEventQueueService.process` ran outside tenant ALS scope.",
+      "solution": "Canonicalized `resolveInternalApiBase()` (`KEYFLOW_API_INTERNAL_URL || KEYFLOW_INTERNAL_API_URL || 127.0.0.1:3001`), deferred strict-RLS `set_config` in `wrapInteractiveTx` until after strictly allowlisted single-statement `SET TRANSACTION ...` / `SET LOCAL statement_timeout|lock_timeout` preambles (never bypassing on queries, semicolons, or `app.*` GUCs), wrapped `BusinessEventQueueService.process` in `runForTenant`, added an internal resource-bounded `ollama` sidecar (`ollama/ollama:0.6.5`) plus NestJS `/ai/businesses/:businessId/chat` fallback in `/api/key/void-local`, and locked all invariants in tests.",
+      "preventiveInvariant": "Next.js server routes must resolve the NestJS backend via `resolveInternalApiBase()` (`KEYFLOW_API_INTERNAL_URL`), interactive strict-RLS transactions must permit only allowlisted transaction-header SQL before binding `set_config(..., true)` ahead of the first query, and BullMQ tenant workers must bind `runForTenant(businessId, ...)`.",
+      "guardFile": "apps/web/src/lib/auth/__tests__/verify-api-request.test.ts",
+      "guardId": "WEB-INTERNAL-API-URL-AND-RLS-TX-PREAMBLE"
     }
   ],
   "sweepQueue": [

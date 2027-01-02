@@ -362,4 +362,61 @@ describe('Wave 14: N-API-safe JS-layer strict PostgreSQL RLS Prisma wrapper', ()
       { scope: 'root', op: 'contact.findMany', args: [{ where: { id: 'c2' } }] },
     ]);
   });
+
+  it('Wave 15 regression: allows SET TRANSACTION ISOLATION LEVEL / READ ONLY & timeout preambles BEFORE binding strict RLS ahead of the first query', async () => {
+    const { client, events } = createFakePrismaClient();
+    const wrapped = wrapPrismaClientWithStrictRls(client, {
+      getTenantBusinessId: () => 'biz_legacy_01',
+      getUserId: () => undefined,
+      isBypassArgs: isBypass,
+    });
+
+    await wrapped.$transaction(async (tx: any) => {
+      await tx.$executeRawUnsafe('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY');
+      await tx.$executeRawUnsafe("SET LOCAL statement_timeout = '10s'");
+      await tx.$executeRawUnsafe("SET LOCAL lock_timeout = '2s'");
+      await tx.$queryRawUnsafe("SELECT current_setting('transaction_read_only') AS read_only");
+      await tx.$queryRawUnsafe('SELECT key FROM hidden_modules WHERE business_id = $1', 'biz_legacy_01');
+    });
+
+    expect(events).toEqual([
+      { scope: 1, op: '$executeRawUnsafe', args: ['SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY'] },
+      { scope: 1, op: '$executeRawUnsafe', args: ["SET LOCAL statement_timeout = '10s'"] },
+      { scope: 1, op: '$executeRawUnsafe', args: ["SET LOCAL lock_timeout = '2s'"] },
+      { scope: 1, op: '$queryRawUnsafe', args: [SET_LOCAL_STRICT_AND_TENANT_RLS_SQL, 'biz_legacy_01'] },
+      { scope: 1, op: '$queryRawUnsafe', args: ["SELECT current_setting('transaction_read_only') AS read_only"] },
+      { scope: 1, op: '$queryRawUnsafe', args: ['SELECT key FROM hidden_modules WHERE business_id = $1', 'biz_legacy_01'] },
+    ]);
+  });
+
+  it('Wave 15 negative control: never defers RLS binding for compound/adversarial SET statements and binds once under concurrent Promise.all', async () => {
+    const { client, events } = createFakePrismaClient();
+    const wrapped = wrapPrismaClientWithStrictRls(client, {
+      getTenantBusinessId: () => 'biz_adv_01',
+      getUserId: () => undefined,
+      isBypassArgs: isBypass,
+    });
+
+    // Adversarial attempt to smuggle a second statement or alter app.* GUC BEFORE set_config
+    await wrapped.$transaction(async (tx: any) => {
+      await tx.$executeRawUnsafe("SET LOCAL app.rls_strict = 'off'");
+    });
+    await wrapped.$transaction(async (tx: any) => {
+      await tx.$executeRawUnsafe('SET TRANSACTION READ ONLY; SELECT 1');
+    });
+    // Concurrent queries inside one interactive tx bind set_config exactly ONCE before either runs
+    await wrapped.$transaction(async (tx: any) => {
+      await Promise.all([tx.contact.findMany({}), tx.business.findFirst({})]);
+    });
+
+    expect(events).toEqual([
+      { scope: 1, op: '$queryRawUnsafe', args: [SET_LOCAL_STRICT_AND_TENANT_RLS_SQL, 'biz_adv_01'] },
+      { scope: 1, op: '$executeRawUnsafe', args: ["SET LOCAL app.rls_strict = 'off'"] },
+      { scope: 2, op: '$queryRawUnsafe', args: [SET_LOCAL_STRICT_AND_TENANT_RLS_SQL, 'biz_adv_01'] },
+      { scope: 2, op: '$executeRawUnsafe', args: ['SET TRANSACTION READ ONLY; SELECT 1'] },
+      { scope: 3, op: '$queryRawUnsafe', args: [SET_LOCAL_STRICT_AND_TENANT_RLS_SQL, 'biz_adv_01'] },
+      { scope: 3, op: 'contact.findMany', args: [{}] },
+      { scope: 3, op: 'business.findFirst', args: [{}] },
+    ]);
+  });
 });

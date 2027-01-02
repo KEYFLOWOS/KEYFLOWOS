@@ -33,6 +33,16 @@ describe("void-command-engine: questions answer with live data instead of deflec
     expect(res.liveQuery).toEqual({ kind: "products" });
   });
 
+  it("handles casual greetings like 'Whats up' and 'hey' deterministically in Tier-0 without hijacking open-ended questions", () => {
+    const greet = evaluateVoidUtterance("Whats up", null);
+    expect(greet.handledBy).toBe("tier-0-code");
+    expect(greet.reply).toMatch(/online/i);
+    expect(greet.portalLinks.some((l) => l.href === "/app/command-center")).toBe(true);
+
+    const openEnded = evaluateVoidUtterance("Local ai is crap?", null);
+    expect(openEnded.handledBy).toBe("needs-ai");
+  });
+
   it("sends open-ended follow-up 'can you tell me?' to AI with live snapshot instead of deflecting", () => {
     const res = evaluateVoidUtterance("can you tell me?", null);
     expect(res.handledBy).toBe("needs-ai");

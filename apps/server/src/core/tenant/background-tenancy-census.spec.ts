@@ -566,8 +566,9 @@ export const BACKGROUND_TENANCY_CENSUS: readonly BackgroundTenancyRow[] = [
     key: 'BusinessEventQueueService.onModuleInit[business-events]',
     file: 'modules/business-events/business-event.queue.ts',
     kind: 'new Worker',
-    mode: 'PER_TENANT_OPEN',
-    followUpSlice: 'RR-JOB-TENANT-BULLMQ-WORKERS',
+    mode: 'PER_TENANT_WRAPPED',
+    wrappingMethod: 'BusinessEventQueueService.process',
+    notes: 'Wave 15: wraps each business-event BullMQ job execution in runForTenant(data.businessId, ...)',
   },
   {
     key: 'QueueService.onModuleInit[ai-cron-triggers]',
