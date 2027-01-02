@@ -651,6 +651,7 @@ export function KeyVoidLyricsOS({
           body: JSON.stringify({
             message: clean,
             stream: true,
+            businessId: getStoredBusinessId() || undefined,
             workspaceSnapshot,
             activeDraft: currentDraft
               ? {
@@ -757,7 +758,8 @@ export function KeyVoidLyricsOS({
         const engineRaw = finalPayload?.engine && finalPayload.engine !== "offline" ? finalPayload.engine : "local";
         const ttftTag =
           typeof finalPayload?.ttftMs === "number" ? ` · ${(finalPayload.ttftMs / 1000).toFixed(1)}s first word` : "";
-        const engineLabel = `${engineRaw}${ttftTag} · $0`;
+        const costTag = engineRaw.startsWith("ollama:") || engineRaw === "local" ? " · $0" : "";
+        const engineLabel = `${engineRaw}${ttftTag}${costTag}`;
 
         const keyTurn: LyricTurn = {
           id: `k-ol-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
@@ -784,9 +786,12 @@ export function KeyVoidLyricsOS({
           return;
         }
         const isUnauthorized = err instanceof Error && err.message === "HTTP 401";
+        const isUnavailable = err instanceof Error && /^HTTP 50[234]$/.test(err.message);
         const fallback = isUnauthorized
-          ? "Sign in to your KEYFLOWOS workspace to unlock Local AI answers — or use instant commands like 'setup my business', 'how many contacts', or 'invoice Marcus $3,400'."
-          : "Local AI took a bit too long — try again or use a direct command like 'setup my business', 'how many contacts', 'how's my money?', or 'Invoice Marcus $3,400'.";
+          ? "Sign in to your KEYFLOWOS workspace to unlock AI answers — or use instant commands like 'setup my business', 'how many contacts', or 'invoice Marcus $3,400'."
+          : isUnavailable
+            ? "KEY AI service is reconnecting — try again in a moment, or use instant commands like 'how many contacts', 'how's my money?', or 'Invoice Marcus $3,400'."
+            : "Local AI took a bit too long — try again or use a direct command like 'setup my business', 'how many contacts', 'how's my money?', or 'Invoice Marcus $3,400'.";
         setStreamingText("");
         setTurns((prev) => [
           ...prev,

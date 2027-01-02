@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import {
   isKeyEgressDisabled,
+  resolveInternalApiBase,
   verifyAuthenticatedApiRequest,
+  verifyTenantAccessForApiRequest,
 } from "@/lib/auth/verify-api-request";
 import {
   VOID_VERIFIED_ROUTES,
@@ -41,6 +43,7 @@ interface WorkspaceSnapshot {
 interface RequestBody {
   message?: unknown;
   stream?: unknown;
+  businessId?: unknown;
   activeDraft?: {
     kind?: string;
     title?: string;
@@ -48,6 +51,52 @@ interface RequestBody {
   } | null;
   recentTurns?: Array<{ role?: string; text?: string }>;
   workspaceSnapshot?: WorkspaceSnapshot | null;
+}
+
+async function tryNestJsChatFallback(
+  req: Request,
+  body: RequestBody,
+  message: string,
+): Promise<{ reply: string; engine: string } | null> {
+  const requestedBusinessId = typeof body.businessId === "string" ? body.businessId.trim() : null;
+  const tenant = await verifyTenantAccessForApiRequest(req, requestedBusinessId);
+  if (!tenant.authorized) return null;
+
+  const history = Array.isArray(body.recentTurns)
+    ? body.recentTurns
+        .slice(-4)
+        .filter((t): t is { role?: string; text: string } => !!t && typeof t.text === "string" && t.text.trim().length > 0)
+        .map((t) => ({
+          role: t.role === "user" ? "user" : "assistant",
+          content: t.text.trim().slice(0, 240),
+        }))
+    : undefined;
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 20_000);
+  try {
+    const res = await fetch(
+      `${resolveInternalApiBase()}/ai/businesses/${encodeURIComponent(tenant.businessId)}/chat`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: tenant.bearerHeader,
+        },
+        signal: controller.signal,
+        body: JSON.stringify({ message, history }),
+      },
+    );
+    clearTimeout(timer);
+    if (!res.ok) return null;
+    const data = (await res.json().catch(() => null)) as { reply?: unknown } | null;
+    const reply = typeof data?.reply === "string" ? data.reply.trim() : "";
+    if (!reply) return null;
+    return { reply, engine: "key-cortex" };
+  } catch {
+    clearTimeout(timer);
+    return null;
+  }
 }
 
 let cachedFastModel: { name: string; checkedAt: number } | null = null;
@@ -260,6 +309,26 @@ export async function POST(req: Request) {
           });
         } catch (err) {
           clearTimeout(timer);
+          if (!fullRaw) {
+            const cortexFallback = await tryNestJsChatFallback(req, body, message);
+            if (cortexFallback) {
+              const cleanReply = stripStreamControlTags(cortexFallback.reply);
+              const portalLinks = extractVerifiedLinksFromText(cortexFallback.reply);
+              send({ type: "meta", engine: cortexFallback.engine });
+              send({ type: "token", text: cleanReply });
+              send({
+                type: "done",
+                ok: true,
+                engine: cortexFallback.engine,
+                ttftMs: Date.now() - startedAt,
+                latencyMs: Date.now() - startedAt,
+                reply: cleanReply,
+                portalLinks,
+                draftAction: null,
+              });
+              return;
+            }
+          }
           const reason = err instanceof Error ? err.message : "Local model unavailable";
           send({
             type: "done",
@@ -270,7 +339,7 @@ export async function POST(req: Request) {
             latencyMs: Date.now() - startedAt,
             error: reason,
             reply:
-              "Local AI is warming up or busy — try again in a second, or jump straight into Brand Setup, CEO Runway, or ask a direct question like 'how many contacts' or 'invoice Marcus $3,400'.",
+              "Local AI is warming up right now — try again in a moment, or use an instant command like 'how many contacts', 'how's my money?', or 'invoice Marcus $3,400'.",
             portalLinks: [
               { label: "Start Brand & Socials", href: "/app/brand-setup", tone: "amber" },
               { label: "CEO Runway & Receipts", href: "/app/ceo-ops", tone: "teal" },
@@ -335,6 +404,19 @@ export async function POST(req: Request) {
     });
   } catch (err) {
     clearTimeout(timer);
+    const cortexFallback = await tryNestJsChatFallback(req, body, message);
+    if (cortexFallback) {
+      const reply = stripStreamControlTags(cortexFallback.reply);
+      const portalLinks = extractVerifiedLinksFromText(cortexFallback.reply);
+      return NextResponse.json({
+        ok: true,
+        engine: cortexFallback.engine,
+        latencyMs: Date.now() - startedAt,
+        reply,
+        portalLinks,
+        draftAction: null as VoidDraftActionPayload | null,
+      });
+    }
     const reason = err instanceof Error ? err.message : "Local model unavailable";
     return NextResponse.json({
       ok: false,
@@ -343,7 +425,7 @@ export async function POST(req: Request) {
       latencyMs: Date.now() - startedAt,
       error: reason,
       reply:
-        "Local AI isn't responding right now — try a direct command like 'how many contacts', 'how's my money?', or 'invoice Marcus $3,400'.",
+        "Local AI is warming up right now — try a direct command like 'how many contacts', 'how's my money?', or 'invoice Marcus $3,400'.",
       portalLinks: [
         { label: "Open Today", href: "/app/command-center", tone: "amber" },
         { label: "Open Store & Website", href: "/app/store", tone: "teal" },

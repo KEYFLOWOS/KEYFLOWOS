@@ -71,6 +71,9 @@ services:
       PORT: "5000"
       APP_URL: ${APP_URL}
       KEYFLOW_API_INTERNAL_URL: http://api:3001
+      OLLAMA_BASE_URL: http://ollama:11434
+      OLLAMA_VOID_MODEL: ${OLLAMA_VOID_MODEL:-qwen2.5:1.5b}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:1.5b}
       ADMIN_JWT_SECRET: ${ADMIN_JWT_SECRET:-}
       NEXT_PUBLIC_API_BASE_URL: ${PUBLIC_API_URL}
       NEXT_PUBLIC_APP_URL: ${APP_URL}
@@ -128,6 +131,9 @@ services:
       DOCLING_URL: http://docling:5001
       COMPUTE_ENGINE_URL: http://compute-engine:8090
       COMPUTE_ENGINE_SECRET: ${COMPUTE_ENGINE_SECRET:-}
+      OLLAMA_BASE_URL: http://ollama:11434
+      OLLAMA_DEFAULT_MODEL: ${OLLAMA_DEFAULT_MODEL:-qwen2.5:1.5b}
+      OLLAMA_PREFER_LOCAL: ${OLLAMA_PREFER_LOCAL:-true}
       LIVEKIT_URL: http://livekit:7880
       LIVEKIT_WS_URL: ${PUBLIC_LIVEKIT_WS_URL}
       CHATWOOT_URL: http://chatwoot:3000
@@ -334,6 +340,27 @@ services:
       - app
       - data
 
+  ollama:
+    image: ollama/ollama:0.6.5
+    restart: unless-stopped
+    logging: *default-logging
+    mem_limit: 2560m
+    cpus: "2.0"
+    environment:
+      OLLAMA_KEEP_ALIVE: "15m"
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+    volumes:
+      - prod_ollama:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    networks:
+      - app
+
   chatwoot: &chatwoot
     image: chatwoot/chatwoot:v4.21.0
     restart: unless-stopped
@@ -386,6 +413,7 @@ volumes:
   prod_db:
   prod_redis:
   prod_minio:
+  prod_ollama:
   prod_chatwoot:
   caddy_data:
   caddy_config:
