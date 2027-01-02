@@ -286,22 +286,28 @@ export function wrapPrismaClientWithStrictRls<TClient extends object>(
 
   function wrapRootDelegate(prop: string, rawDelegate: Record<PropertyKey, unknown>): Record<PropertyKey, unknown> {
     const methodCache = new Map<PropertyKey, unknown>();
-    const originalMethods = new Map<PropertyKey, unknown>();
+    const overrideMap = new Map<PropertyKey, unknown>();
+    const overrideDescriptors = new Map<PropertyKey, PropertyDescriptor>();
     return new Proxy(rawDelegate, {
       get(target, op, receiver) {
-        const current = Reflect.get(target, op, receiver);
-        if (originalMethods.has(op) && current !== originalMethods.get(op)) {
-          // Method was replaced by a test spy (e.g. vi.spyOn(db.contact, 'findMany')).
-          return current;
+        if (overrideMap.has(op)) {
+          return overrideMap.get(op);
+        }
+        if (overrideDescriptors.has(op)) {
+          const desc = overrideDescriptors.get(op)!;
+          return desc.get ? desc.get.call(receiver) : desc.value;
         }
         if (methodCache.has(op)) return methodCache.get(op);
+        const current = Reflect.get(target, op, receiver);
         if (typeof current !== 'function') return current;
-        originalMethods.set(op, current);
         const wrappedOp = (...callArgs: unknown[]) => {
           const bypass = opts.isBypassArgs(callArgs[0]);
           const { safeBusinessId, safeUserId } = resolveValidatedScope(bypass);
 
-          const createRaw = () => (current as (...a: unknown[]) => unknown).apply(target, callArgs);
+          const createRaw = () => {
+            const fresh = Reflect.get(target, op) as (...a: unknown[]) => unknown;
+            return fresh.apply(target, callArgs);
+          };
 
           if (!bypass && !safeBusinessId && !safeUserId) {
             return createRaw();
@@ -325,6 +331,22 @@ export function wrapPrismaClientWithStrictRls<TClient extends object>(
         };
         methodCache.set(op, wrappedOp);
         return wrappedOp;
+      },
+      set(_target, op, value) {
+        // Store test monkey-patches locally without mutating rawDelegate so wrappedOp's createRaw never recurses.
+        overrideDescriptors.delete(op);
+        overrideMap.set(op, value);
+        return true;
+      },
+      defineProperty(_target, op, descriptor) {
+        overrideMap.delete(op);
+        overrideDescriptors.set(op, descriptor);
+        return true;
+      },
+      deleteProperty(_target, op) {
+        overrideMap.delete(op);
+        overrideDescriptors.delete(op);
+        return true;
       },
     });
   }
@@ -394,8 +416,18 @@ export function wrapPrismaClientWithStrictRls<TClient extends object>(
     rawSqlWrappers.set(name, makeWrappedRawSqlMethod(name));
   }
 
+  const rootOverrideMap = new Map<PropertyKey, unknown>();
+  const rootOverrideDescriptors = new Map<PropertyKey, PropertyDescriptor>();
+
   return new Proxy(innerDb, {
     get(target, prop, receiver) {
+      if (rootOverrideMap.has(prop)) {
+        return rootOverrideMap.get(prop);
+      }
+      if (rootOverrideDescriptors.has(prop)) {
+        const desc = rootOverrideDescriptors.get(prop)!;
+        return desc.get ? desc.get.call(receiver) : desc.value;
+      }
       if (prop === '$transaction') {
         return wrappedTransaction;
       }
@@ -414,6 +446,21 @@ export function wrapPrismaClientWithStrictRls<TClient extends object>(
       }
       const val = Reflect.get(target, prop, receiver);
       return typeof val === 'function' ? val.bind(target) : val;
+    },
+    set(_target, prop, value) {
+      rootOverrideDescriptors.delete(prop);
+      rootOverrideMap.set(prop, value);
+      return true;
+    },
+    defineProperty(_target, prop, descriptor) {
+      rootOverrideMap.delete(prop);
+      rootOverrideDescriptors.set(prop, descriptor);
+      return true;
+    },
+    deleteProperty(_target, prop) {
+      rootOverrideMap.delete(prop);
+      rootOverrideDescriptors.delete(prop);
+      return true;
     },
   });
 }

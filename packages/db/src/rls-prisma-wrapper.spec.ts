@@ -281,4 +281,85 @@ describe('Wave 14: N-API-safe JS-layer strict PostgreSQL RLS Prisma wrapper', ()
     expect(await wrapped.contact.findMany({})).toEqual(['mocked']);
     expect(spy).toHaveBeenCalledTimes(1);
   });
+
+  it('Wave 14b regression: keeps wrapping strict RLS on every repeated call when Prisma extended delegate allocates a fresh closure per property access', async () => {
+    const { client, events } = createFakePrismaClient();
+    const tenantAls = new AsyncLocalStorage<string>();
+
+    // Simulate Prisma 6 `$extends` proxy delegate returning a brand-new function on EVERY `get`.
+    const baseMembership = client.membership;
+    (client as Record<string, unknown>).membership = new Proxy(baseMembership, {
+      get(target, op) {
+        const orig = (target as Record<PropertyKey, unknown>)[op];
+        if (typeof orig !== 'function') return orig;
+        return (...args: unknown[]) => (orig as (...a: unknown[]) => unknown).apply(target, args);
+      },
+    });
+
+    const wrapped = wrapPrismaClientWithStrictRls(client, {
+      getTenantBusinessId: () => tenantAls.getStore(),
+      getUserId: () => undefined,
+      isBypassArgs: isBypass,
+    });
+
+    // Call #1: unbound -> passes straight through to root
+    await wrapped.membership.findMany({});
+    // Call #2: tenant-bound -> MUST STILL wrap in strict RLS transaction (not bypass due to fresh closure!)
+    await tenantAls.run('biz_repeat_01', async () => {
+      await wrapped.membership.findMany({});
+      // Call #3: repeated tenant-bound call -> MUST STILL wrap in strict RLS transaction
+      await wrapped.membership.findMany({});
+    });
+    // Call #4: unbound again -> passes straight through
+    await wrapped.membership.findMany({});
+
+    expect(events).toEqual([
+      { scope: 'root', op: 'membership.findMany', args: [{}] },
+      { scope: 1, op: '$queryRawUnsafe', args: [SET_LOCAL_STRICT_AND_TENANT_RLS_SQL, 'biz_repeat_01'] },
+      { scope: 1, op: 'membership.findMany', args: [{}] },
+      { scope: 2, op: '$queryRawUnsafe', args: [SET_LOCAL_STRICT_AND_TENANT_RLS_SQL, 'biz_repeat_01'] },
+      { scope: 2, op: 'membership.findMany', args: [{}] },
+      { scope: 'root', op: 'membership.findMany', args: [{}] },
+    ]);
+  });
+
+  it('Wave 14b regression: supports manual monkey-patching of delegate methods and $queryRawUnsafe without infinite recursion', async () => {
+    const { client, events } = createFakePrismaClient();
+    const wrapped = wrapPrismaClientWithStrictRls(client, {
+      getTenantBusinessId: () => undefined,
+      getUserId: () => undefined,
+      isBypassArgs: isBypass,
+    });
+
+    const delegate = wrapped.contact;
+    const origFindMany = delegate.findMany;
+    const origQueryRaw = wrapped.$queryRawUnsafe;
+    let findCalls = 0;
+    let rawCalls = 0;
+
+    delegate.findMany = (...a: unknown[]) => {
+      findCalls += 1;
+      return origFindMany.apply(delegate, a as [unknown]);
+    };
+    wrapped.$queryRawUnsafe = ((...a: unknown[]) => {
+      rawCalls += 1;
+      return (origQueryRaw as (...x: unknown[]) => unknown).apply(wrapped, a);
+    }) as typeof wrapped.$queryRawUnsafe;
+
+    await wrapped.contact.findMany({ where: { id: 'c1' } });
+    await wrapped.$queryRawUnsafe('SELECT 1');
+
+    delegate.findMany = origFindMany;
+    wrapped.$queryRawUnsafe = origQueryRaw;
+
+    await wrapped.contact.findMany({ where: { id: 'c2' } });
+
+    expect(findCalls).toBe(1);
+    expect(rawCalls).toBe(1);
+    expect(events).toEqual([
+      { scope: 'root', op: 'contact.findMany', args: [{ where: { id: 'c1' } }] },
+      { scope: 'root', op: '$queryRawUnsafe', args: ['SELECT 1'] },
+      { scope: 'root', op: 'contact.findMany', args: [{ where: { id: 'c2' } }] },
+    ]);
+  });
 });
