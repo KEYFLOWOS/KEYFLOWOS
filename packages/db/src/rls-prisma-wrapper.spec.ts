@@ -322,4 +322,44 @@ describe('Wave 14: N-API-safe JS-layer strict PostgreSQL RLS Prisma wrapper', ()
       { scope: 'root', op: 'membership.findMany', args: [{}] },
     ]);
   });
+
+  it('Wave 14b regression: supports manual monkey-patching of delegate methods and $queryRawUnsafe without infinite recursion', async () => {
+    const { client, events } = createFakePrismaClient();
+    const wrapped = wrapPrismaClientWithStrictRls(client, {
+      getTenantBusinessId: () => undefined,
+      getUserId: () => undefined,
+      isBypassArgs: isBypass,
+    });
+
+    const delegate = wrapped.contact;
+    const origFindMany = delegate.findMany;
+    const origQueryRaw = wrapped.$queryRawUnsafe;
+    let findCalls = 0;
+    let rawCalls = 0;
+
+    delegate.findMany = (...a: unknown[]) => {
+      findCalls += 1;
+      return origFindMany.apply(delegate, a as [unknown]);
+    };
+    wrapped.$queryRawUnsafe = ((...a: unknown[]) => {
+      rawCalls += 1;
+      return (origQueryRaw as (...x: unknown[]) => unknown).apply(wrapped, a);
+    }) as typeof wrapped.$queryRawUnsafe;
+
+    await wrapped.contact.findMany({ where: { id: 'c1' } });
+    await wrapped.$queryRawUnsafe('SELECT 1');
+
+    delegate.findMany = origFindMany;
+    wrapped.$queryRawUnsafe = origQueryRaw;
+
+    await wrapped.contact.findMany({ where: { id: 'c2' } });
+
+    expect(findCalls).toBe(1);
+    expect(rawCalls).toBe(1);
+    expect(events).toEqual([
+      { scope: 'root', op: 'contact.findMany', args: [{ where: { id: 'c1' } }] },
+      { scope: 'root', op: '$queryRawUnsafe', args: ['SELECT 1'] },
+      { scope: 'root', op: 'contact.findMany', args: [{ where: { id: 'c2' } }] },
+    ]);
+  });
 });
