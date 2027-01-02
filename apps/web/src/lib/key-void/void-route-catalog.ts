@@ -110,6 +110,32 @@ export function matchDirectBusinessIntent(
   activeDraft: VoidDraftCard | null,
   elapsed: () => number,
 ): VoidEngineResult | null {
+  const normalizedGreeting = input
+    .trim()
+    .replace(/[!?.]+$/g, "")
+    .replace(/\s+/g, " ");
+  if (
+    /^(?:hi|hey|hello|yo|sup|heya|hiya|howdy|good\s+(?:morning|afternoon|evening)|what'?s\s+up|whats\s+up|wassup|wazzup|how\s+are\s+you(?:\s+doing)?|how'?s\s+it\s+going|hows\s+it\s+going|are\s+you\s+(?:there|online|up)|what\s+can\s+you\s+do|help)(?:\s+key)?$/i.test(
+      normalizedGreeting,
+    )
+  ) {
+    return {
+      handledBy: "tier-0-code",
+      latencyMs: elapsed(),
+      reply:
+        "I’m online and connected to your KEYFLOWOS workspace. Ask for live numbers ('how many contacts', 'how's my money?'), draft an invoice ('invoice Marcus $3,400'), or tap a workspace below.",
+      portalLinks: [
+        { label: "Open Today", href: "/app/command-center", tone: "amber" },
+        { label: "Start Brand & Socials", href: "/app/brand-setup", tone: "teal" },
+        { label: "Open Money Hub", href: "/app/money", tone: "amber" },
+      ],
+      nextDraft: activeDraft,
+      draftMutated: false,
+      shouldPushUndo: false,
+      shouldUndo: false,
+    };
+  }
+
   if (
     /\b(set\s*up|setup|start|launch|build|create)\b/i.test(input) &&
     /\b(business|company|brand|everything|eveeything|everthing|evrything|all i need|from scratch)\b/i.test(input) &&

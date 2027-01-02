@@ -128,7 +128,11 @@ export async function authorizeFounderRequest(
         : null;
 
   if (bearerHeader) {
-    const apiBase = process.env.KEYFLOW_INTERNAL_API_URL || "http://127.0.0.1:3001";
+    const apiBase = (
+      process.env.KEYFLOW_API_INTERNAL_URL?.trim() ||
+      process.env.KEYFLOW_INTERNAL_API_URL?.trim() ||
+      "http://127.0.0.1:3001"
+    ).replace(/\/+$/, "");
     for (const endpoint of ["/api/admin/auth/me", "/identity/me"]) {
       try {
         const controller = new AbortController();

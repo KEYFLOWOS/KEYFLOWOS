@@ -2,6 +2,7 @@ import { Injectable, Logger, OnModuleInit, OnModuleDestroy, Inject } from '@nest
 import { Queue, Worker, Job } from 'bullmq';
 import { REDIS_CLIENT } from '../../core/redis/redis.constants';
 import type { Redis } from 'ioredis';
+import { runForTenant } from '../../core/tenant/tenant-context';
 import { BusinessEventService } from './business-event.service';
 import { BusinessEventAnomalyService } from './business-event-anomaly.service';
 
@@ -78,26 +79,34 @@ export class BusinessEventQueueService implements OnModuleInit, OnModuleDestroy 
 
   private async process(job: Job<BusinessEventJob>) {
     const data = job.data;
-    await this.events.emit({
-      businessId: data.businessId,
-      eventType: data.eventType,
-      subjectType: data.subjectType,
-      subjectId: data.subjectId,
-      actorType: data.actorType as any,
-      actorId: data.actorId,
-      action: data.action,
-      before: data.before,
-      after: data.after,
-      source: data.source as any,
-      metadata: data.metadata,
-      evidenceIds: data.evidenceIds,
-      messageIds: data.messageIds,
-      approvalId: data.approvalId,
-      riskScore: data.riskScore,
-    });
+    const execute = async () => {
+      await this.events.emit({
+        businessId: data.businessId,
+        eventType: data.eventType,
+        subjectType: data.subjectType,
+        subjectId: data.subjectId,
+        actorType: data.actorType as any,
+        actorId: data.actorId,
+        action: data.action,
+        before: data.before,
+        after: data.after,
+        source: data.source as any,
+        metadata: data.metadata,
+        evidenceIds: data.evidenceIds,
+        messageIds: data.messageIds,
+        approvalId: data.approvalId,
+        riskScore: data.riskScore,
+      });
 
-    // Anomaly detection on significant events
-    await this.anomaly.inspect(data);
+      // Anomaly detection on significant events
+      await this.anomaly.inspect(data);
+    };
+
+    if (typeof data.businessId === 'string' && data.businessId.trim().length > 0) {
+      await runForTenant(data.businessId, execute);
+      return;
+    }
+    await execute();
   }
 
   async getHealth(): Promise<{ queueDepth: number; failedCount: number; workerStatus: string }> {

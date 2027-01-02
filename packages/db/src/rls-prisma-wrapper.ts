@@ -49,6 +49,17 @@ const RAW_SQL_METHODS = new Set([
   '$executeRawUnsafe',
 ]);
 
+/**
+ * Strict allowlist of PostgreSQL transaction-header statements that Postgres
+ * requires BEFORE the first query (`SELECT set_config(...)` counts as a query
+ * and triggers SQLSTATE 25001 if run ahead of `SET TRANSACTION ...`).
+ *
+ * Security: single statement only (no semicolons, no `app.*` GUCs, no subqueries).
+ * Any statement outside this allowlist forces `ensureRlsBound()` first.
+ */
+const SAFE_TX_PREAMBLE_SQL_RE =
+  /^\s*SET\s+(?:TRANSACTION\s+(?:ISOLATION\s+LEVEL\s+(?:SERIALIZABLE|REPEATABLE\s+READ|READ\s+COMMITTED|READ\s+UNCOMMITTED)|READ\s+(?:ONLY|WRITE)|(?:NOT\s+)?DEFERRABLE)(?:\s*,\s*(?:ISOLATION\s+LEVEL\s+(?:SERIALIZABLE|REPEATABLE\s+READ|READ\s+COMMITTED|READ\s+UNCOMMITTED)|READ\s+(?:ONLY|WRITE)|(?:NOT\s+)?DEFERRABLE))*|LOCAL\s+(?:statement_timeout|lock_timeout|idle_in_transaction_session_timeout)\s*=\s*(?:'[^';\\]*'|\d+))\s*$/i;
+
 const RLS_SINGLE_OP_TX_OPTIONS = Object.freeze({
   maxWait: 10_000,
   timeout: 30_000,
@@ -138,7 +149,28 @@ function wrapInteractiveTx<TTx extends TxLike>(
   isBypassArgs: (args: unknown) => boolean,
 ): TTx {
   const delegateCache = new Map<PropertyKey, unknown>();
+  const rawSqlCache = new Map<string, (...args: unknown[]) => unknown>();
   let bypassTail: Promise<void> | null = null;
+  let rlsBound = !safeBusinessId && !safeUserId;
+  let rlsBindingPromise: Promise<void> | null = null;
+
+  async function ensureRlsBound(): Promise<void> {
+    if (rlsBound) return;
+    if (!rlsBindingPromise) {
+      rlsBindingPromise = (async () => {
+        if (safeBusinessId) {
+          await rawTx.$queryRawUnsafe(SET_LOCAL_STRICT_AND_TENANT_RLS_SQL, safeBusinessId);
+        } else if (safeUserId) {
+          await rawTx.$queryRawUnsafe(SET_LOCAL_STRICT_AND_USER_RLS_SQL, safeUserId);
+        }
+        rlsBound = true;
+      })().catch((err) => {
+        rlsBindingPromise = null;
+        throw err;
+      });
+    }
+    await rlsBindingPromise;
+  }
 
   async function waitForAnyBypass(): Promise<void> {
     while (bypassTail) {
@@ -158,6 +190,9 @@ function wrapInteractiveTx<TTx extends TxLike>(
     return prev
       .catch(() => undefined)
       .then(async () => {
+        if (rlsBindingPromise) {
+          await rlsBindingPromise.catch(() => undefined);
+        }
         const saved = await rawTx.$queryRawUnsafe(SAVE_AND_CLEAR_LOCAL_RLS_SQL);
         const prevStrict =
           Array.isArray(saved) && saved.length > 0 && saved[0] && typeof saved[0] === 'object'
@@ -174,8 +209,10 @@ function wrapInteractiveTx<TTx extends TxLike>(
             if (!failed) {
               if (safeBusinessId) {
                 await rawTx.$queryRawUnsafe(SET_LOCAL_STRICT_AND_TENANT_RLS_SQL, safeBusinessId);
+                rlsBound = true;
               } else if (safeUserId) {
                 await rawTx.$queryRawUnsafe(SET_LOCAL_STRICT_AND_USER_RLS_SQL, safeUserId);
+                rlsBound = true;
               } else if (prevStrict === 'on') {
                 await rawTx.$queryRawUnsafe(SET_LOCAL_STRICT_RLS_SQL);
               }
@@ -207,16 +244,18 @@ function wrapInteractiveTx<TTx extends TxLike>(
               ),
             );
           }
-          if (!bypassTail) {
+          if (rlsBound && !bypassTail) {
             return activeSoftDeleteTxStorage.run({ tx: rawTx }, () =>
               (val as (...a: unknown[]) => unknown).apply(target, callArgs),
             );
           }
-          return waitForAnyBypass().then(() =>
-            activeSoftDeleteTxStorage.run({ tx: rawTx }, () =>
-              (val as (...a: unknown[]) => unknown).apply(target, callArgs),
-            ),
-          );
+          return ensureRlsBound()
+            .then(() => waitForAnyBypass())
+            .then(() =>
+              activeSoftDeleteTxStorage.run({ tx: rawTx }, () =>
+                (val as (...a: unknown[]) => unknown).apply(target, callArgs),
+              ),
+            );
         };
         methodCache.set(op, wrappedOp);
         return wrappedOp;
@@ -224,8 +263,37 @@ function wrapInteractiveTx<TTx extends TxLike>(
     });
   }
 
+  function makeWrappedTxRawSql(methodName: string, rawFn: (...a: unknown[]) => unknown) {
+    return (...callArgs: unknown[]) => {
+      if (
+        methodName === '$executeRawUnsafe' &&
+        !rlsBound &&
+        !rlsBindingPromise &&
+        callArgs.length === 1 &&
+        typeof callArgs[0] === 'string' &&
+        SAFE_TX_PREAMBLE_SQL_RE.test(callArgs[0])
+      ) {
+        return rawFn.apply(rawTx, callArgs);
+      }
+      if (rlsBound && !bypassTail) {
+        return rawFn.apply(rawTx, callArgs);
+      }
+      return ensureRlsBound()
+        .then(() => waitForAnyBypass())
+        .then(() => rawFn.apply(rawTx, callArgs));
+    };
+  }
+
   return new Proxy(rawTx, {
     get(target, prop, receiver) {
+      if (typeof prop === 'string' && RAW_SQL_METHODS.has(prop)) {
+        if (rawSqlCache.has(prop)) return rawSqlCache.get(prop);
+        const val = Reflect.get(target, prop, receiver);
+        if (typeof val !== 'function') return val;
+        const wrapped = makeWrappedTxRawSql(prop, val as (...a: unknown[]) => unknown);
+        rawSqlCache.set(prop, wrapped);
+        return wrapped;
+      }
       if (typeof prop === 'string' && !prop.startsWith('$') && !prop.startsWith('_')) {
         if (delegateCache.has(prop)) return delegateCache.get(prop);
         const val = Reflect.get(target, prop, receiver);
@@ -376,11 +444,6 @@ export function wrapPrismaClientWithStrictRls<TClient extends object>(
     if (typeof arg === 'function') {
       const userFn = arg as (tx: unknown) => Promise<unknown>;
       return innerAny.$transaction(async (rawTx: TxLike) => {
-        if (safeBusinessId) {
-          await rawTx.$queryRawUnsafe(SET_LOCAL_STRICT_AND_TENANT_RLS_SQL, safeBusinessId);
-        } else if (safeUserId) {
-          await rawTx.$queryRawUnsafe(SET_LOCAL_STRICT_AND_USER_RLS_SQL, safeUserId);
-        }
         const wrappedTx = wrapInteractiveTx(rawTx, safeBusinessId, safeUserId, opts.isBypassArgs);
         return userFn(wrappedTx);
       }, txOptions);
